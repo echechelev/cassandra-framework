@@ -1475,6 +1475,624 @@
       color: #ffffff !important;
       text-shadow: 0 0 0.8vmin rgba(255, 255, 255, 0.5) !important;
     }
+
+    /* === СТИЛИ ДЛЯ КНОПОК МОДАЛКИ СБРОСА === */
+    .reset-btn {
+      padding: 1.5vmin 4vmin;
+      background: transparent;
+      border-radius: 0.6vmin;
+      font-size: 1.4vmin;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1vmin;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    /* Кнопка Cancel (Красная) */
+    .reset-btn-cancel {
+      border: 0.15vmin solid rgba(255, 107, 107, 0.5);
+      color: #ff6b6b;
+    }
+
+    .reset-btn-cancel:hover {
+      background: rgba(255, 77, 77, 0.9);
+      border-color: rgba(255, 77, 77, 1);
+      color: #ffffff;
+      box-shadow: 0 0 2vmin rgba(255, 77, 77, 0.6);
+    }
+
+    /* Кнопка Confirm (Синяя, в стиле Кассандры) */
+    .reset-btn-confirm {
+      border: 0.15vmin solid rgba(77, 166, 255, 0.8);
+      background: rgba(77, 166, 255, 0.15);
+      color: #4da6ff;
+    }
+
+    .reset-btn-confirm:hover {
+      background: rgba(77, 166, 255, 0.9);
+      border-color: rgba(77, 166, 255, 1);
+      color: #ffffff;
+      box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.6);
+    }
+
+    /* === СУПЕР ТЕРМИНАЛ КАССАНДРЫ === */
+
+    /* Backdrop — более тёмный для эффекта погружения */
+    .terminal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 22, 0.15);
+      /* ✅ почти прозрачный */
+      backdrop-filter: blur(4px);
+      /* ✅ лёгкое размытие */
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .terminal-modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Контейнер — со скошенными углами и свечением */
+    .terminal-modal-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+      width: 90%;
+      max-width: 100vmin;
+      filter: drop-shadow(0 0 6vmin rgba(77, 166, 255, 0.6));
+    }
+
+    .terminal-modal-container.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .terminal-modal-content {
+      background: rgba(12, 18, 45, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 0.15vmin solid rgba(77, 166, 255, 0.5);
+      border-radius: 1.5vmin;
+      padding: 4vmin;
+      box-shadow:
+        0 0 6vmin rgba(77, 166, 255, 0.4),
+        inset 0 0 2vmin rgba(77, 166, 255, 0.1),
+        inset 0 0 0.5vmin rgba(77, 166, 255, 0.05);
+      position: relative;
+      color: #e8ecff;
+      display: flex;
+      flex-direction: column;
+      min-height: 60vmin;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    @keyframes terminal-flicker {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      92% {
+        opacity: 1;
+      }
+
+      93% {
+        opacity: 0.97;
+      }
+
+      94% {
+        opacity: 1;
+      }
+
+      96% {
+        opacity: 0.99;
+      }
+
+      97% {
+        opacity: 1;
+      }
+    }
+
+    /* Сканлайны (эффект старого монитора) */
+    .terminal-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.1) 2px,
+          rgba(0, 0, 0, 0.1) 4px);
+    }
+
+    .terminal-footer {
+      text-align: center;
+      padding-top: 2vmin;
+      border-top: 0.1vmin dashed rgba(77, 166, 255, 0.3);
+      margin-top: auto;
+      /* ✅ Прижимает футер к низу */
+    }
+
+    /* Угловые маркеры */
+    .terminal-corner {
+      position: absolute;
+      width: 3vmin;
+      height: 3vmin;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .terminal-corner.tl {
+      top: 0;
+      left: 0;
+      border-top: 0.2vmin solid rgba(77, 166, 255, 0.8);
+      border-left: 0.2vmin solid rgba(77, 166, 255, 0.8);
+    }
+
+    .terminal-corner.tr {
+      top: 0;
+      right: 0;
+      border-top: 0.2vmin solid rgba(77, 166, 255, 0.8);
+      border-right: 0.2vmin solid rgba(77, 166, 255, 0.8);
+    }
+
+    .terminal-corner.bl {
+      bottom: 0;
+      left: 0;
+      border-bottom: 0.2vmin solid rgba(77, 166, 255, 0.8);
+      border-left: 0.2vmin solid rgba(77, 166, 255, 0.8);
+    }
+
+    .terminal-corner.br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 0.2vmin solid rgba(77, 166, 255, 0.8);
+      border-right: 0.2vmin solid rgba(77, 166, 255, 0.8);
+    }
+
+    /* Верхняя панель статуса */
+    .terminal-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1vmin 2.5vmin;
+      background: rgba(77, 166, 255, 0.05);
+      border-bottom: 0.1vmin solid rgba(77, 166, 255, 0.2);
+      font-family: 'Courier New', monospace;
+      font-size: 1.1vmin;
+      color: #4da6ff;
+      letter-spacing: 0.15vmin;
+      position: relative;
+      z-index: 15;
+      margin-top: -2.5vmin;
+      /* ✅ Поднимаем полосу выше */
+    }
+
+    .terminal-status-indicators {
+      display: flex;
+      gap: 0.6vmin;
+    }
+
+    .status-dot {
+      width: 0.8vmin;
+      height: 0.8vmin;
+      border-radius: 50%;
+      animation: blink-dot 2s infinite;
+    }
+
+    .status-dot.green {
+      background: #2ecc71;
+      box-shadow: 0 0 0.6vmin #2ecc71;
+    }
+
+    .status-dot.yellow {
+      background: #f1c40f;
+      box-shadow: 0 0 0.6vmin #f1c40f;
+      animation-delay: 0.3s;
+    }
+
+    .status-dot.red {
+      background: #e74c3c;
+      box-shadow: 0 0 0.6vmin #e74c3c;
+      animation-delay: 0.6s;
+    }
+
+    @keyframes blink-dot {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #4da6ff;
+      /* ← стало синий */
+      font-family: 'Courier New', monospace;
+      font-size: 1.5vmin;
+      caret-color: #4da6ff;
+    }
+
+    .terminal-input::placeholder {
+      color: rgba(122, 134, 184, 0.35);
+    }
+
+
+
+    .terminal-top-time {
+      color: #4da6ff;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.5);
+    }
+
+    .terminal-top-title {
+      font-weight: 700;
+      letter-spacing: 0.25vmin;
+      color: #4da6ff;
+      text-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.6);
+    }
+
+    /* Тело терминала */
+    /* Строка терминала — всё в одну линию, без переносов */
+    .terminal-body .line {
+      margin: 1.5vmin 0;
+      opacity: 0;
+      animation: fadeInLine 0.3s forwards;
+      display: flex;
+      align-items: baseline;
+      gap: 0.3vmin;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Префикс CASSANDRA — белосиний стиль */
+    .terminal-body .cassandra-prefix {
+      font-size: 1.4vmin;
+      /* ← уменьшили */
+      font-weight: 600;
+      letter-spacing: 0.05vmin;
+      flex-shrink: 0;
+      margin-right: 0.4vmin;
+    }
+
+
+
+    .terminal-body .cassandra-prefix .cassan-part {
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 0 0.5vmin rgba(255, 255, 255, 0.3);
+    }
+
+    .terminal-body .cassandra-prefix .dra-part {
+      color: #4da6ff;
+      font-weight: 700;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.5);
+    }
+
+    .terminal-body .cassandra-prefix .colon {
+      color: #ffffff;
+      font-weight: 700;
+      margin-left: 0.1vmin;
+    }
+
+    /* Текст после префикса — всегда белый */
+    .terminal-body .line .message-text {
+      color: #ffffff;
+    }
+
+    .terminal-body .line .message-text {
+      color: #ffffff;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      flex: 1;
+      min-width: 0;
+      /* важно для flex-переноса */
+    }
+
+    /* Переопределяем старые классы — текст внутри строки всегда белый */
+    .terminal-body .status-info .message-text,
+    .terminal-body .status-data .message-text,
+    .terminal-body .status-dim .message-text,
+    .terminal-body .status-ok .message-text,
+    .terminal-body .status-warning .message-text {
+      color: #ffffff;
+    }
+
+    .terminal-body .status-user {
+      color: #4da6ff;
+      font-weight: 600;
+    }
+
+    .terminal-body .status-user .message-text {
+      color: #4da6ff;
+    }
+
+    .terminal-body .user-prefix {
+      color: #4da6ff;
+      font-weight: 600;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.5);
+      flex-shrink: 0;
+      margin-right: 0.4vmin;
+    }
+
+    .terminal-body {
+      padding-top: 3vmin;
+    }
+
+    /* Для dim-сообщений можно оставить приглушённым, если хочешь — скажи */
+
+    @keyframes fadeInLine {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .terminal-body .status-ok {
+      color: #2ecc71;
+    }
+
+    .terminal-body .status-warning {
+      color: #f39c12;
+    }
+
+    .terminal-body .status-info {
+      color: #4da6ff;
+      font-weight: bold;
+    }
+
+    .terminal-body .status-data {
+      color: #ffffff;
+    }
+
+    .terminal-body .status-dim {
+      color: #7a86b8;
+    }
+
+    /* Строка с промптом и курсором */
+    .terminal-cursor-line {
+      padding: 1vmin 3vmin;
+      font-family: 'Courier New', monospace;
+      font-size: 1.5vmin;
+      display: flex;
+      align-items: center;
+      gap: 0.8vmin;
+      border: 0.1vmin solid rgba(77, 166, 255, 0.2);
+      border-radius: 0.4vmin;
+      background: rgba(77, 166, 255, 0.03);
+      box-shadow: inset 0 0 0.3vmin rgba(77, 166, 255, 0.05);
+      position: relative;
+      z-index: 15;
+      margin: auto 3vmin 0;
+      /* ← auto сверху прижимает к низу */
+      transition: all 0.3s ease;
+    }
+
+    .terminal-cursor-line:hover {
+      border-color: rgba(77, 166, 255, 0.4);
+      background: rgba(77, 166, 255, 0.06);
+      box-shadow: inset 0 0 0.5vmin rgba(77, 166, 255, 0.1);
+    }
+
+    .terminal-prompt {
+      color: #4da6ff;
+      font-weight: 600;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.5);
+    }
+
+    .terminal-cursor {
+      display: inline-block;
+      color: #4da6ff;
+      animation: blink 1s step-end infinite;
+      font-weight: bold;
+    }
+
+    .terminal-body .cassandra-prefix {
+      color: #4da6ff;
+      font-weight: 700;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.5);
+    }
+
+    /* Нижняя панель */
+    .terminal-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 1vmin 3vmin;
+      background: rgba(77, 166, 255, 0.05);
+      border-top: 0.1vmin solid rgba(77, 166, 255, 0.2);
+      font-family: 'Courier New', monospace;
+      font-size: 1.1vmin;
+      color: #7a86b8;
+      letter-spacing: 0.15vmin;
+      position: relative;
+      z-index: 15;
+      margin: 0 -2.5vmin -2.5vmin -2.5vmin;
+      /* ← Добавили */
+    }
+
+
+    /* === ИНДИКАТОР ПУЛЬСАЦИИ КАССАНДРЫ (ПРИГЛУШЕННЫЙ) === */
+    .cassandra-pulse-indicator {
+      display: flex;
+      gap: 0.8vmin;
+      align-items: center;
+    }
+
+    .pulse-circle {
+      width: 0.9vmin;
+      height: 0.9vmin;
+      border-radius: 50%;
+      /* Исходный цвет — приглушенный белый */
+      background: #c8d0e8;
+      box-shadow: 0 0 0.8vmin rgba(200, 208, 232, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    /* Анимация цикла: Приглушенный белый → Синий → Приглушенный белый */
+    @keyframes cassandraFillReset {
+
+      /* 0-20%: Все белые (пауза перед стартом) */
+      0%,
+      20% {
+        background: #c8d0e8;
+        box-shadow: 0 0 0.8vmin rgba(200, 208, 232, 0.3);
+      }
+
+      /* 30-50%: Заполнение синим по очереди */
+      30% {
+        background: #4da6ff;
+        box-shadow: 0 0 0.6vmin rgba(77, 166, 255, 0.3);
+      }
+
+      50% {
+        background: #4da6ff;
+        box-shadow: 0 0 0.6vmin rgba(77, 166, 255, 0.3);
+      }
+
+      /* 60-80%: Сброс в белый по очереди */
+      60% {
+        background: #c8d0e8;
+        box-shadow: 0 0 0.8vmin rgba(200, 208, 232, 0.3);
+      }
+
+      80% {
+        background: #c8d0e8;
+        box-shadow: 0 0 0.8vmin rgba(200, 208, 232, 0.3);
+      }
+
+      /* 90-100%: Пауза перед новым циклом */
+      90%,
+      100% {
+        background: #c8d0e8;
+        box-shadow: 0 0 0.8vmin rgba(200, 208, 232, 0.3);
+      }
+    }
+
+    /* Запускаем анимацию с задержкой для каждого кружка */
+    .pulse-circle:nth-child(1) {
+      animation: cassandraFillReset 5s infinite 0s;
+    }
+
+    .pulse-circle:nth-child(2) {
+      animation: cassandraFillReset 5s infinite 0.5s;
+    }
+
+    .pulse-circle:nth-child(3) {
+      animation: cassandraFillReset 5s infinite 1.0s;
+    }
+
+    .pulse-circle:nth-child(4) {
+      animation: cassandraFillReset 5s infinite 1.5s;
+    }
+
+    .pulse-circle:nth-child(5) {
+      animation: cassandraFillReset 5s infinite 2.0s;
+    }
+
+    /* === КОСМИЧЕСКАЯ ПОЛОСА ЗАГРУЗКИ === */
+    .loading-bar-container {
+      margin: 2vmin 0;
+      padding: 1.5vmin 2vmin;
+      background: rgba(5, 8, 22, 0.6);
+      border: 1px solid rgba(77, 166, 255, 0.3);
+      border-radius: 0.6vmin;
+      box-shadow: inset 0 0 1vmin rgba(77, 166, 255, 0.1);
+    }
+
+    .loading-bar-label {
+      font-family: 'Courier New', monospace;
+      font-size: 1.1vmin;
+      color: #4da6ff;
+      text-transform: uppercase;
+      letter-spacing: 0.1vmin;
+      margin-bottom: 0.8vmin;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .loading-bar-track {
+      width: 100%;
+      height: 0.8vmin;
+      background: rgba(77, 166, 255, 0.1);
+      border-radius: 0.4vmin;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 0.3vmin rgba(0, 0, 0, 0.5);
+    }
+
+    .loading-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg,
+          rgba(77, 166, 255, 0.6) 0%,
+          #4da6ff 50%,
+          rgba(77, 166, 255, 0.8) 100%);
+      border-radius: 0.4vmin;
+      box-shadow: 0 0 1vmin rgba(77, 166, 255, 0.6);
+      transition: width 0.1s linear;
+      position: relative;
+    }
+
+    .loading-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.3) 50%,
+          transparent 100%);
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .loading-bar-complete {
+      color: #2ecc71 !important;
+      text-shadow: 0 0 0.8vmin rgba(46, 204, 113, 0.5);
+    }
+
+    .loading-bar-complete .loading-bar-fill {
+      background: linear-gradient(90deg,
+          rgba(46, 204, 113, 0.6) 0%,
+          #2ecc71 50%,
+          rgba(46, 204, 113, 0.8) 100%);
+      box-shadow: 0 0 1vmin rgba(46, 204, 113, 0.6);
+    }
   </style>
 </head>
 
@@ -1799,32 +2417,83 @@
   </div>
 
   <!-- МОДАЛКА ПОДТВЕРЖДЕНИЯ СБРОСА -->
-  <div id="reset-confirm-overlay" class="error-modal-overlay" style="display: none;">
-    <div class="error-modal-content"
-      style="max-width: 50vmin; border-color: rgba(255, 193, 7, 0.6); box-shadow: 0 0 3vmin rgba(255, 193, 7, 0.3);">
+  <div id="reset-confirm-overlay" class="error-modal-overlay">
+    <div class="error-modal-content" style="max-width: 50vmin;
+background: rgba(10, 15, 40, 0.97);
+border: 0.2vmin solid rgba(77, 166, 255, 0.6);
+box-shadow: 0 0 4vmin rgba(77, 166, 255, 0.4), inset 0 0 2vmin rgba(77, 166, 255, 0.15);">
       <div style="text-align: center; margin-bottom: 3vmin;">
-        <div style="font-size: 5vmin;">⚠️</div>
-        <div
-          style="font-size: 1.8vmin; color: #ffc107; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1vmin;">
+        <div style="font-size: 5vmin; filter: drop-shadow(0 0 1.5vmin rgba(77, 166, 255, 0.7));">⚠️</div>
+        <div style="font-size: 1.8vmin;
+color: #4da6ff;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.15vmin;
+text-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.5);">
           Cascade Reset Required
         </div>
       </div>
-      <div style="font-size: 1.4vmin; color: #e8ecff; line-height: 1.8; text-align: center; margin-bottom: 4vmin;">
+      <div style="font-size: 1.4vmin;
+color: #e8ecff;
+line-height: 1.8;
+text-align: center;
+margin-bottom: 4vmin;">
         Changing mission destination will reset the following modules:<br>
-        <strong id="reset-modules-list" style="color: #ff6b6b;"></strong><br><br>
+        <strong id="reset-modules-list" style="color: #4da6ff;
+text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);"></strong><br><br>
         All progress in these modules will be lost. Continue?
       </div>
-      <div style="display: flex; gap: 2vmin; justify-content: center;">
-        <button id="reset-cancel-btn"
-          style="padding: 1.5vmin 4vmin; background: transparent; border: 0.15vmin solid rgba(255, 107, 107, 0.5); border-radius: 0.6vmin; color: #ff6b6b; font-size: 1.4vmin; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1vmin; cursor: pointer; transition: all 0.3s ease;">
-          Cancel
-        </button>
-        <button id="reset-confirm-btn"
-          style="padding: 1.5vmin 4vmin; background: rgba(255, 193, 7, 0.2); border: 0.15vmin solid rgba(255, 193, 7, 0.8); border-radius: 0.6vmin; color: #ffc107; font-size: 1.4vmin; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1vmin; cursor: pointer; transition: all 0.3s ease;">
-          Confirm Reset
-        </button>
-      </div>
+      <button id="reset-cancel-btn" class="reset-btn reset-btn-cancel">
+        Cancel
+      </button>
+      <button id="reset-confirm-btn" class="reset-btn reset-btn-confirm">
+        Confirm Reset
+      </button>
     </div>
+  </div>
+
+  <!-- === ТЕРМИНАЛ-МОДАЛКА (КАРТА 5) === -->
+  <div id="terminal-modal-backdrop" class="terminal-modal-backdrop" onclick="closeTerminalModal()"></div>
+  <div id="terminal-modal" class="terminal-modal-container">
+    <div class="terminal-modal-content">
+      <!-- Декоративные угловые маркеры -->
+      <div class="terminal-corner tl"></div>
+      <div class="terminal-corner tr"></div>
+      <div class="terminal-corner bl"></div>
+      <div class="terminal-corner br"></div>
+
+      <!-- Сканлайны (эффект старого монитора) -->
+      <div class="terminal-scanlines"></div>
+
+      <div class="terminal-top-bar">
+        <div class="cassandra-pulse-indicator">
+          <span class="pulse-circle"></span>
+          <span class="pulse-circle"></span>
+          <span class="pulse-circle"></span>
+          <span class="pulse-circle"></span>
+          <span class="pulse-circle"></span>
+        </div>
+
+        <div class="terminal-top-title">
+          <span>MISSION TERMINAL v2.0</span>
+        </div>
+        <div class="terminal-top-time" id="terminal-clock">00:00:00</div>
+      </div>
+
+
+
+      <!-- Тело терминала -->
+      <div class="terminal-body" id="terminal-output"></div>
+
+      <!-- Строка ввода -->
+      <div class="terminal-cursor-line">
+        <span class="terminal-prompt" id="terminal-prompt">CASSANDRA:</span>
+        <input type="password" class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false">
+      </div>
+
+    </div>
+  </div>
+  </div>
   </div>
 
 </body>
@@ -1836,6 +2505,130 @@
   let editModeBackupCard2 = null;
   let originalModalBodyHTML = null;
   let selectedVessel = null; // Глобальная переменная для выбранного корабля
+  let terminalState = 'awaiting_password'; // 'awaiting_password' | 'authorized'
+  const ACCESS_KEY = 'COMET_42'; // Хардкод для AURORA (пока нет бэка)
+
+  let terminalUserCallsign = 'UNKNOWN'; // Сохраняем callsign после авторизации
+
+
+  // === КЛЮЧ ИСТОРИИ ТЕРМИНАЛА (динамический, по callsign) ===
+  function getHistoryKey() {
+    return `${terminalUserCallsign}TerminalHistory`;
+  }
+
+  function loadHistory() {
+    try {
+      return JSON.parse(sessionStorage.getItem(getHistoryKey())) || [];
+    } catch (e) { return []; }
+  }
+
+  function saveHistory(history) {
+    sessionStorage.setItem(getHistoryKey(), JSON.stringify(history));
+  }
+
+  function pushHistory(entry) {
+    if (terminalState !== 'authorized' && entry.type !== 'system') return;
+    const history = loadHistory();
+    history.push(entry);
+    saveHistory(history);
+  }
+
+  function clearTerminalHistory() {
+    const key = getHistoryKey();
+    sessionStorage.removeItem(key);
+  }
+
+  // === ФЛАГИ СОСТОЯНИЯ ТЕРМИНАЛА (для F5) ===
+  function setTerminalWasOpen(open) {
+    sessionStorage.setItem('terminalWasOpen', open ? 'true' : 'false');
+  }
+
+  function isTerminalWasOpen() {
+    return sessionStorage.getItem('terminalWasOpen') === 'true';
+  }
+
+  function setTerminalWasAuthorized(authorized) {
+    sessionStorage.setItem('terminalWasAuthorized', authorized ? 'true' : 'false');
+  }
+
+  function isTerminalWasAuthorized() {
+    return sessionStorage.getItem('terminalWasAuthorized') === 'true';
+  }
+
+  // === ФЛАГ АКТИВНОЙ СЕССИИ ТЕРМИНАЛА ===
+  function setTerminalSessionActive(active) {
+    sessionStorage.setItem('terminalSessionActive', active ? 'true' : 'false');
+  }
+
+  function isTerminalSessionActive() {
+    return sessionStorage.getItem('terminalSessionActive') === 'true';
+  }
+
+
+  // === ОБНОВЛЕНИЕ ОПИСАНИЯ ДИРЕКТИВЫ В ИНФО-БЛОКЕ ===
+  function updateDirectiveInfo(directiveName) {
+    const infoText = document.getElementById('card-2-info-text');
+    const infoContainer = document.getElementById('card-2-info-container');
+    if (!infoText || !infoContainer) return;
+
+    const descriptions = {
+      'orbital': "🛰️ <strong style='color: #4da6ff;'>ORBITAL RECON:</strong> Unmanned reconnaissance probe deployment. The vessel will achieve stable orbit and begin comprehensive atmospheric sampling, surface mapping, and climate data collection. High-resolution imaging systems will chart terrain features and identify resource deposits. No crew return required — this is a one-way data gathering mission.",
+      'expedition': "👨‍🚀 <strong style='color: #4da6ff;'>CREWED EXPEDITION:</strong> Crewed landing mission with full surface exploration capabilities. The team will conduct deep atmospheric analysis, soil composition studies, and long-term climate monitoring. Primary objective: assess planetary habitability and identify optimal sites for future colonization. Sample return capsule included for Earth-based research.",
+      'colonization': "🌱 <strong style='color: #4da6ff;'>COLONIZATION ARK:</strong> Permanent settlement mission — humanity's new home. Generation ship carrying colonists, life support systems, and terraforming equipment for long-term habitation. This is not exploration; this is relocation. The colony will establish self-sustaining infrastructure and begin adapting the environment for human life."
+    };
+
+    infoText.innerHTML = descriptions[directiveName] || "Please select Mission Directive";
+    infoContainer.style.transition = 'opacity 0.3s ease';
+    infoContainer.style.opacity = '0.5';
+    setTimeout(() => {
+      infoContainer.style.opacity = '1';
+    }, 50);
+  }
+
+  // === ОБНОВЛЕНИЕ ИНФОРМАЦИИ О ДВИГАТЕЛЕ (описание + цвет + спидометр) ===
+  function updateEngineInfo(selectedDriveName, vesselData) {
+    const infoText = document.getElementById('card-3-engine-info-text');
+    const infoContainer = document.getElementById('card-3-engine-info-container');
+    const needle = document.getElementById('speed-needle');
+
+    if (!selectedDriveName || !vesselData || !infoText || !infoContainer) return;
+
+    const selectedDrive = vesselData.driveType.find(d => d.name === selectedDriveName);
+    if (!selectedDrive) return;
+
+    infoText.style.opacity = '0.3';
+    setTimeout(() => {
+      infoText.textContent = selectedDrive.description;
+      infoText.style.opacity = '1';
+
+      // Цветовая индикация по скорости
+      let borderColor, outerShadow, innerShadow, bgColor;
+      if (selectedDrive.speed <= 0.5) {
+        borderColor = 'rgba(77, 166, 255, 0.8)';
+        outerShadow = 'rgba(77, 166, 255, 0.4)';
+        innerShadow = 'rgba(77, 166, 255, 0.15)';
+        bgColor = 'linear-gradient(135deg, rgba(5, 8, 22, 0.8), rgba(10, 20, 50, 0.9))';
+      } else if (selectedDrive.speed <= 0.8) {
+        borderColor = 'rgba(255, 215, 0, 0.8)';
+        outerShadow = 'rgba(255, 215, 0, 0.4)';
+        innerShadow = 'rgba(255, 215, 0, 0.15)';
+        bgColor = 'linear-gradient(135deg, rgba(22, 20, 5, 0.8), rgba(40, 35, 5, 0.9))';
+      } else {
+        borderColor = 'rgba(255, 77, 77, 0.8)';
+        outerShadow = 'rgba(255, 77, 77, 0.4)';
+        innerShadow = 'rgba(255, 77, 77, 0.15)';
+        bgColor = 'linear-gradient(135deg, rgba(22, 5, 5, 0.8), rgba(50, 10, 10, 0.9))';
+      }
+      infoContainer.style.borderColor = borderColor;
+      infoContainer.style.boxShadow = `0 0 1.5vmin ${outerShadow}, inset 0 0 1.5vmin ${innerShadow}`;
+      infoContainer.style.background = bgColor;
+
+      // Спидометр
+      if (needle && selectedDrive.needleAngle !== undefined) {
+        needle.style.transform = `rotate(${selectedDrive.needleAngle}deg)`;
+      }
+    }, 200);
+  }
 
   // === ФУНКЦИЯ ЦВЕТОВОЙ ИНДИКАЦИИ МОДИФИКАТОРОВ ===
   function getModColor(type, value) {
@@ -2344,28 +3137,7 @@
             const label = this.querySelector('.directive-label');
             selectedDirective = label ? label.textContent.toLowerCase() : null;
 
-            // Обновляем текст в инфо-блоке
-            const infoText = document.getElementById('card-2-info-text');
-            const infoContainer = document.getElementById('card-2-info-container');
-
-            if (infoText && infoContainer) {
-              const descriptions = {
-                'orbital': "🛰️ <strong style='color: #4da6ff;'>ORBITAL RECON:</strong> Unmanned reconnaissance probe deployment. The vessel will achieve stable orbit and begin comprehensive atmospheric sampling, surface mapping, and climate data collection. High-resolution imaging systems will chart terrain features and identify resource deposits. No crew return required — this is a one-way data gathering mission.",
-
-                'expedition': "👨‍🚀 <strong style='color: #4da6ff;'>CREWED EXPEDITION:</strong> Crewed landing mission with full surface exploration capabilities. The team will conduct deep atmospheric analysis, soil composition studies, and long-term climate monitoring. Primary objective: assess planetary habitability and identify optimal sites for future colonization. Sample return capsule included for Earth-based research.",
-
-                'colonization': "🌱 <strong style='color: #4da6ff;'>COLONIZATION ARK:</strong> Permanent settlement mission — humanity's new home. Generation ship carrying colonists, life support systems, and terraforming equipment for long-term habitation. This is not exploration; this is relocation. The colony will establish self-sustaining infrastructure and begin adapting the environment for human life."
-              };
-
-              infoText.innerHTML = descriptions[selectedDirective] || "Please select Mission Directive";
-
-              // Плавное появление без сдвига
-              infoContainer.style.transition = 'opacity 0.3s ease';
-              infoContainer.style.opacity = '0.5';
-              setTimeout(() => {
-                infoContainer.style.opacity = '1';
-              }, 50);
-            }
+            updateDirectiveInfo(selectedDirective);
 
           });
         });
@@ -2382,6 +3154,7 @@
                 if (circle) circle.classList.add('directive-selected');
               }
             });
+            updateDirectiveInfo(targetLabel.toLowerCase());
           } catch (e) {
             console.error('Failed to parse DirectiveCard2 for edit mode', e);
           }
@@ -2545,53 +3318,22 @@
 
                 // 5. Обработчик выбора двигателя: подтягиваем описание + ЦВЕТОВАЯ ИНДИКАЦИЯ + СПИДОМЕТР
                 engineSelect.addEventListener('change', function () {
-                  const selectedDriveName = this.value;
-                  const selectedDrive = vesselData.driveType.find(d => d.name === selectedDriveName);
-                  const infoText = document.getElementById('card-3-engine-info-text');
-                  const infoContainer = document.getElementById('card-3-engine-info-container');
-                  const needle = document.getElementById('speed-needle');
-
-                  if (selectedDrive && infoText && infoContainer) {
-                    infoText.style.opacity = '0.3';
-
-                    setTimeout(() => {
-                      infoText.textContent = selectedDrive.description;
-                      infoText.style.opacity = '1';
-
-                      // 🎨 ЛОГИКА ЦВЕТОВОЙ ИНДИКАЦИИ ПО СКОРОСТИ
-                      let borderColor, outerShadow, innerShadow, bgColor;
-
-                      if (selectedDrive.speed <= 0.5) {
-                        // 🔵 Штатный режим (Синий)
-                        borderColor = 'rgba(77, 166, 255, 0.8)';
-                        outerShadow = 'rgba(77, 166, 255, 0.4)';
-                        innerShadow = 'rgba(77, 166, 255, 0.15)';
-                        bgColor = 'linear-gradient(135deg, rgba(5, 8, 22, 0.8), rgba(10, 20, 50, 0.9))';
-                      } else if (selectedDrive.speed <= 0.8) {
-                        // 🟡 Повышенная нагрузка (Желтый/Золотой)
-                        borderColor = 'rgba(255, 215, 0, 0.8)';
-                        outerShadow = 'rgba(255, 215, 0, 0.4)';
-                        innerShadow = 'rgba(255, 215, 0, 0.15)';
-                        bgColor = 'linear-gradient(135deg, rgba(22, 20, 5, 0.8), rgba(40, 35, 5, 0.9))';
-                      } else {
-                        // 🔴 Красная тревога (Красный, только 0.9)
-                        borderColor = 'rgba(255, 77, 77, 0.8)';
-                        outerShadow = 'rgba(255, 77, 77, 0.4)';
-                        innerShadow = 'rgba(255, 77, 77, 0.15)';
-                        bgColor = 'linear-gradient(135deg, rgba(22, 5, 5, 0.8), rgba(50, 10, 10, 0.9))';
-                      }
-
-                      infoContainer.style.borderColor = borderColor;
-                      infoContainer.style.boxShadow = `0 0 1.5vmin ${outerShadow}, inset 0 0 1.5vmin ${innerShadow}`;
-                      infoContainer.style.background = bgColor;
-
-                      // 🚀 ПОВОРОТ СТРЕЛКИ СПИДОМЕТРА (берем точный угол из data.js)
-                      if (needle && selectedDrive.needleAngle !== undefined) {
-                        needle.style.transform = `rotate(${selectedDrive.needleAngle}deg)`;
-                      }
-                    }, 200);
-                  }
+                  updateEngineInfo(this.value, vesselData);
                 });
+
+                // === ВОССТАНОВЛЕНИЕ ВЫБОРА ДВИГАТЕЛЯ В РЕЖИМЕ РЕДАКТИРОВАНИЯ ===
+                if (isEditMode) {
+                  try {
+                    const parsedVesselData = JSON.parse(savedVesselData);
+                    if (parsedVesselData.driveName && engineSelect) {
+                      engineSelect.value = parsedVesselData.driveName;
+                      updateEngineInfo(parsedVesselData.driveName, vesselData);
+                    }
+
+                  } catch (e) {
+                    console.error('Failed to parse DirectiveCard2 for Card 3 auto-fill', e);
+                  }
+                }
               }
             }
           } catch (e) {
@@ -2600,13 +3342,12 @@
         }
       }
     }
-
     // === ЛОГИКА ДЛЯ КАРТЫ 4 ===
     else if (stepNumber === 4) {
       if (internalTitle) internalTitle.textContent = 'Mission Configuration';
       modalContainer.classList.add('no-close-btn-card-4');
 
-      const savedConfigData = sessionStorage.getItem('ModuleCard4');
+      const savedConfigData = sessionStorage.getItem('ConfigurationCard4');
       const isEditMode = savedConfigData !== null;
 
       if (isEditMode && acceptBtn) {
@@ -3018,13 +3759,14 @@
         document.getElementById('reset-modules-list').innerHTML = modulesList;
 
         const resetOverlay = document.getElementById('reset-confirm-overlay');
-        resetOverlay.style.display = 'flex';
+        resetOverlay.classList.add('active');
 
         // Обработчик отмены
         document.getElementById('reset-cancel-btn').onclick = function () {
-          resetOverlay.style.display = 'none';
+          resetOverlay.classList.remove('active'); // ✅ СТАЛО ТАК
           console.log('❌ Reset cancelled by user');
         };
+
 
         // Обработчик подтверждения
         document.getElementById('reset-confirm-btn').onclick = function () {
@@ -3041,19 +3783,36 @@
           window._card4Selections = {};
           window._card4ConfigStarted = false;
 
-          // 4. Сбрасываем UI карт 2-4 в placeholder
+          // 4. ВИЗУАЛЬНЫЙ СБРОС КАРТОЧЕК 2-5 (скрываем заполненные данные)
+          for (let step = 2; step <= 5; step++) {
+            const card = document.querySelector(`.wizard-card[data-step="${step}"]`);
+            if (card) {
+              // Скрываем названия и подзаголовки
+              const names = card.querySelectorAll('.planet-name, .vessel-name, .directive-subtitle, .vessel-subtitle');
+              names.forEach(el => el.style.display = 'none');
+
+              // Скрываем статус (TARGET ACQUIRED)
+              const status = card.querySelector('.target-status');
+              if (status) status.style.display = 'none';
+
+              // Сбрасываем картинку на пустую заглушку
+              const img = card.querySelector('img');
+              if (img) img.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E';
+            }
+          }
+
+          // 5. Обновляем замки и подсказки
           checkCardsState();
 
-          // 5. Обновляем телеметрию
+          // 6. Обновляем телеметрию
           let callsign = 'UNKNOWN';
           try {
             const userData = JSON.parse(sessionStorage.getItem('currentUser'));
             callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
           } catch (e) { }
-
           const telemetry = document.getElementById('dashboard-telemetry');
           if (telemetry) {
-            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #ffc107;">${callsign}, DESTINATION UPDATED. MODULES 2-4 RESET. PLEASE RECONFIGURE.</span>`;
+            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION DIRECTIVE.</span>`;
           }
 
           console.log('✅ Destination updated, modules reset:', keysToReset);
@@ -3093,10 +3852,80 @@
         showError('Please select a mission directive.');
         return;
       }
-
       const selectedLabel = selectedCircle.closest('.directive-point').querySelector('.directive-label');
       const directive = selectedLabel ? selectedLabel.textContent.toLowerCase() : null;
 
+      // === ПРОВЕРЯЕМ НАЛИЧИЕ КЛЮЧЕЙ 3-4 ===
+      const keysToReset = [];
+      if (sessionStorage.getItem('VesselCard3')) keysToReset.push('VesselCard3');
+      if (sessionStorage.getItem('ConfigurationCard4')) keysToReset.push('ConfigurationCard4');
+
+      // Если есть зависимые ключи — показываем модалку подтверждения
+      if (keysToReset.length > 0) {
+        const moduleNames = {
+          'VesselCard3': 'Module 3 (Mission Vessel)',
+          'ConfigurationCard4': 'Module 4 (Mission Configuration)'
+        };
+        const modulesList = keysToReset.map(key => moduleNames[key]).join('<br>');
+        document.getElementById('reset-modules-list').innerHTML = modulesList;
+        const resetOverlay = document.getElementById('reset-confirm-overlay');
+        resetOverlay.classList.add('active');
+
+        // Обработчик отмены
+        document.getElementById('reset-cancel-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+          console.log('❌ Reset cancelled by user');
+        };
+
+        // Обработчик подтверждения
+        document.getElementById('reset-confirm-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+
+          // 1. Сохраняем новую директиву
+          sessionStorage.setItem('DirectiveCard2', JSON.stringify({ directive }));
+          updateCard2(directive);
+
+          // 2. Удаляем зависимые ключи
+          keysToReset.forEach(key => sessionStorage.removeItem(key));
+
+          // 3. Чистим память Карты 4
+          window._card4Selections = {};
+          window._card4ConfigStarted = false;
+
+          // 4. ВИЗУАЛЬНЫЙ СБРОС КАРТОЧЕК 3-5
+          for (let step = 3; step <= 5; step++) {
+            const card = document.querySelector(`.wizard-card[data-step="${step}"]`);
+            if (card) {
+              const names = card.querySelectorAll('.vessel-name, .vessel-subtitle, .planet-name, .directive-subtitle');
+              names.forEach(el => el.style.display = 'none');
+              const status = card.querySelector('.target-status');
+              if (status) status.style.display = 'none';
+              const img = card.querySelector('img');
+              if (img) img.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E';
+            }
+          }
+
+          // 5. Обновляем замки и подсказки
+          checkCardsState();
+
+          // 6. Обновляем телеметрию
+          let callsign = 'UNKNOWN';
+          try {
+            const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+            callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+          } catch (e) { }
+          const telemetry = document.getElementById('dashboard-telemetry');
+          if (telemetry) {
+            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION VESSEL.</span>`;
+          }
+
+          console.log('✅ Directive updated, modules reset:', keysToReset);
+          closeMissionModal();
+        };
+        return;
+      }
+
+      // Если зависимых ключей нет — просто сохраняем
       sessionStorage.setItem('DirectiveCard2', JSON.stringify({ directive }));
       updateCard2(directive);
       checkCardsState();
@@ -3106,12 +3935,12 @@
         const userData = JSON.parse(sessionStorage.getItem('currentUser'));
         callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
       } catch (e) { }
-
       const telemetry = document.getElementById('dashboard-telemetry');
       if (telemetry) {
         telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION VESSEL.</span>`;
       }
 
+      console.log('✅ Directive Saved:', directive);
       closeMissionModal();
       return;
     }
@@ -3167,7 +3996,7 @@
 
       const telemetry = document.getElementById('dashboard-telemetry');
       if (telemetry) {
-        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, VESSEL CONFIRMED. MODULE 4 UNLOCKED.</span>`;
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION CONFIGURATION.</span>`;
       }
 
       console.log('✅ Vessel Saved:', vesselDataToSave);
@@ -3229,7 +4058,6 @@
 
       // === НОВОЕ: обновляем вид карточки 4 и разблокируем карту 5 ===
       updateCard4();
-      updateCard5();
       checkCardsState();
 
       let callsign = 'UNKNOWN';
@@ -3240,7 +4068,7 @@
 
       const telemetry = document.getElementById('dashboard-telemetry');
       if (telemetry) {
-        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CONFIGURATION CONFIRMED. SYSTEM READY FOR LAUNCH.</span>`;
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, PROCEED TO TERMINAL.</span>`;
       }
 
       console.log('✅ Configuration Saved:', configData);
@@ -3500,7 +4328,7 @@
 
             const telemetry = document.getElementById('dashboard-telemetry');
             if (telemetry) {
-              telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, VESSEL CONFIRMED. MODULE 4 UNLOCKED.</span>`;
+              telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION CONFIGURATION.</span>`;
             }
           } catch (e) {
             console.error('Failed to parse VesselCard3', e);
@@ -3520,7 +4348,7 @@
 
           const telemetry = document.getElementById('dashboard-telemetry');
           if (telemetry) {
-            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CONFIGURATION CONFIRMED. SYSTEM READY FOR LAUNCH.</span>`;
+            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, PROCEED TO TERMINAL.</span>`;
           }
         }
 
@@ -3677,19 +4505,45 @@
 
   // === 10. ИНИЦИАЛИЗАЦИЯ СОБЫТИЙ ПРИ ЗАГРУЗКЕ ===
   document.addEventListener('DOMContentLoaded', () => {
+    // === ПРОВЕРКА F5 ===
+    if (isTerminalSessionActive()) {
+      console.log('⚠️ F5 detected — terminal session was active, keeping history');
+      try {
+        const user = JSON.parse(sessionStorage.getItem('currentUser'));
+        if (user && user.callsign) {
+          terminalUserCallsign = user.callsign.toUpperCase();
+        }
+      } catch (e) { }
+    } else {
+      try {
+        const user = JSON.parse(sessionStorage.getItem('currentUser'));
+        if (user && user.callsign) {
+          terminalUserCallsign = user.callsign.toUpperCase();
+          clearTerminalHistory();
+        }
+      } catch (e) { }
+    }
+
     const modalBody = document.getElementById('mission-modal-body');
     if (modalBody) {
       originalModalBodyHTML = modalBody.innerHTML;
     }
-
     initDashboard();
     restorePageState();
 
     const missionCards = document.querySelectorAll('.wizard-card');
+
     missionCards.forEach(card => {
       card.addEventListener('click', function () {
         if (this.classList.contains('placeholder')) return;
         const step = parseInt(this.getAttribute('data-step'), 10);
+
+        // 🚀 Карта 5 — открываем терминал-модалку
+        if (step === 5) {
+          openTerminalModal();
+          return;
+        }
+
         openMissionModal(step);
       });
     });
@@ -3702,7 +4556,457 @@
     }
 
     attachSelectHandlers();
+
+    // === АВТОМАТИЧЕСКОЕ ОТКРЫТИЕ ТЕРМИНАЛА ПРИ F5 ===
+    if (isTerminalWasOpen()) {
+      console.log('🔄 Restoring terminal after F5');
+      setTimeout(() => {
+        openTerminalModal();
+        // Если был авторизован — сразу переходим в режим authorized
+        if (isTerminalWasAuthorized()) {
+          terminalState = 'authorized';
+        }
+      }, 600);  // Небольшая задержка после загрузки страницы
+    }
   });
+
+  // === ТЕРМИНАЛ-МОДАЛКА (КАРТА 5) ===
+  function openTerminalModal() {
+    terminalState = 'awaiting_password';
+
+    // Получаем callsign для ключа истории
+    try {
+      const user = JSON.parse(sessionStorage.getItem('currentUser'));
+      if (user && user.callsign) terminalUserCallsign = user.callsign.toUpperCase();
+    } catch (e) { }
+
+    const backdrop = document.getElementById('terminal-modal-backdrop');
+    const container = document.getElementById('terminal-modal');
+    if (backdrop) backdrop.classList.add('active');
+    if (container) container.classList.add('active');
+
+    // Ставим флаг активной сессии
+    setTerminalSessionActive(true);
+    setTerminalWasOpen(true);              // ← ДОБАВЬ
+    setTerminalWasAuthorized(false);
+
+    setTimeout(startTerminal, 500);
+  }
+
+  function closeTerminalModal() {
+    const backdrop = document.getElementById('terminal-modal-backdrop');
+    const container = document.getElementById('terminal-modal');
+    if (backdrop) backdrop.classList.remove('active');
+    if (container) container.classList.remove('active');
+
+    const terminalOutput = document.getElementById('terminal-output');
+    if (terminalOutput) terminalOutput.innerHTML = '';
+
+    // Снимаем все флаги и чистим историю
+    setTerminalSessionActive(false);
+    setTerminalWasOpen(false);
+    setTerminalWasAuthorized(false);
+    clearTerminalHistory();
+
+    terminalState = 'awaiting_password';
+    terminalUserCallsign = 'UNKNOWN';
+  }
+
+  // === ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ТЕРМИНАЛА ===
+  const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+  // === УНИВЕРСАЛЬНАЯ ПОЛОСА ЗАГРУЗКИ ===
+  async function showLoadingBar(label = 'Loading', duration = 5000) {
+    const terminalOutput = document.getElementById('terminal-output');
+    if (!terminalOutput) return;
+
+    // Создаём контейнер
+    const container = document.createElement('div');
+    container.className = 'line loading-bar-container';
+    container.style.opacity = '0';
+    container.style.animation = 'fadeInLine 0.3s forwards';
+
+    container.innerHTML = `
+    <div class="loading-bar-label">
+      <span>${label}</span>
+      <span class="loading-percent">0%</span>
+    </div>
+    <div class="loading-bar-track">
+      <div class="loading-bar-fill"></div>
+    </div>
+  `;
+
+    terminalOutput.appendChild(container);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+
+    const fill = container.querySelector('.loading-bar-fill');
+    const percentLabel = container.querySelector('.loading-percent');
+    const labelSpan = container.querySelector('.loading-bar-label span:first-child');
+
+    // Анимация заполнения через await sleep
+    const steps = 100;
+    const stepDuration = duration / steps;
+
+    for (let i = 1; i <= steps; i++) {
+      await sleep(stepDuration);
+      const percent = Math.floor((i / steps) * 100);
+      fill.style.width = `${percent}%`;
+      percentLabel.textContent = `${percent}%`;
+    }
+
+    // Завершение
+    container.classList.add('loading-bar-complete');
+    labelSpan.textContent = 'Complete';
+    percentLabel.textContent = '100%';
+  }
+
+  async function typeLine(text, className = 'status-info', speed = 30) {
+    const terminalOutput = document.getElementById('terminal-output');
+    if (!terminalOutput) return;
+    const line = document.createElement('div');
+    line.className = `line ${className}`;
+    terminalOutput.appendChild(line);
+    for (let i = 0; i < text.length; i++) {
+      line.textContent += text[i];
+      await sleep(speed + Math.random() * 20);
+    }
+  }
+
+  // Мгновенный рендер (для истории)
+  function renderLineInstant(text, className, showPrefix = false, entry) {
+    const terminalOutput = document.getElementById('terminal-output');
+    if (!terminalOutput) return;
+    const line = document.createElement('div');
+    line.className = `line ${className}`;
+
+    // === ОБРАБОТКА ЭХО КОМАНДЫ ЮЗЕРА ===
+    if (className === 'status-user' && entry && entry.callsign) {
+      const prefixSpan = document.createElement('span');
+      prefixSpan.className = 'user-prefix';
+      prefixSpan.textContent = `${entry.callsign}:`;
+      line.appendChild(prefixSpan);
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'message-text';
+      textSpan.textContent = ` ${text}`;
+      line.appendChild(textSpan);
+    }
+    // === СТАНДАРТНЫЙ РЕНДЕР (CASSANDRA или обычный текст) ===
+    else {
+      if (showPrefix) {
+        const prefixSpan = document.createElement('span');
+        prefixSpan.className = 'cassandra-prefix';
+        prefixSpan.innerHTML =
+          '<span class="cassan-part">CASSAN</span>' +
+          '<span class="dra-part">DRA</span>' +
+          '<span class="colon">:</span>';
+        line.appendChild(prefixSpan);
+      }
+      const textSpan = document.createElement('span');
+      textSpan.className = 'message-text';
+      textSpan.textContent = text;
+      line.appendChild(textSpan);
+    }
+
+    terminalOutput.appendChild(line);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+  // Печатная машинка с префиксом CASSAN+DRA в одну строку
+  async function typeLineToTerminal(text, className = 'status-info', speed = 25, showPrefix = false) {
+    const terminalOutput = document.getElementById('terminal-output');
+    if (!terminalOutput) return;
+
+    const line = document.createElement('div');
+    line.className = `line ${className}`;
+    terminalOutput.appendChild(line);
+
+    // Если нужен префикс — добавляем CASSAN(белый) + DRA(синий) + :(белый)
+    if (showPrefix) {
+      const prefixSpan = document.createElement('span');
+      prefixSpan.className = 'cassandra-prefix';
+      prefixSpan.innerHTML =
+        '<span class="cassan-part">CASSAN</span>' +
+        '<span class="dra-part">DRA</span>' +
+        '<span class="colon">:</span>';
+      line.appendChild(prefixSpan);
+    }
+
+    // Печатаем основной текст — всегда белым
+    const textSpan = document.createElement('span');
+    textSpan.className = 'message-text';
+    line.appendChild(textSpan);
+
+    for (let i = 0; i < text.length; i++) {
+      textSpan.textContent += text[i];
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      await sleep(speed + Math.random() * 20);
+    }
+  }
+
+  // === ПРИВЕТСТВИЕ ПРИ ПЕРВОМ ВХОДЕ ===
+  async function showTerminalWelcome() {
+    const welcomeText = 'Welcome, Researcher. For identity verification, please enter your access key.';
+    await typeLineToTerminal(welcomeText, 'status-data', 25, true);
+    const hint = 'Type your access key and press Enter to continue.';
+    await typeLineToTerminal(hint, 'status-dim', 20, false);
+    // НЕ пишем в историю — до авторизации история не ведётся
+  }
+
+  async function checkAccessKey(key) {
+    if (key === ACCESS_KEY) {
+      try {
+        const user = JSON.parse(sessionStorage.getItem('currentUser'));
+        if (user && user.callsign) terminalUserCallsign = user.callsign.toUpperCase();
+      } catch (e) { }
+      const terminalOutput = document.getElementById('terminal-output');
+      if (terminalOutput) terminalOutput.innerHTML = '';
+      const welcomeText = `${terminalUserCallsign}, welcome to the Mission Terminal. We need to initialize the launch sequence and load flight information into the vessel's onboard systems. Are you ready to begin?`;
+      await typeLineToTerminal(welcomeText, 'status-ok', 25, true);
+      pushHistory({ type: 'system', text: welcomeText, cls: 'status-ok', prefix: true });
+      // ⚠️ НЕ авторизуем сразу — ждём подтверждения
+      terminalState = 'awaiting_ready_confirm';
+      const input = document.getElementById('terminal-input');
+      if (input) input.type = 'text'; // код уже введён, дальше команды не секрет
+
+    } else {
+      const errorText = 'Access denied. Invalid access key. Please try again.';
+      await typeLineToTerminal(errorText, 'status-warning', 25, true);
+    }
+  }
+
+  // === ОБРАБОТКА КОМАНД ТЕРМИНАЛА ===
+  async function handleTerminalCommand(raw) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+
+    let userCallsign = 'UNKNOWN';
+    try {
+      const user = JSON.parse(sessionStorage.getItem('currentUser'));
+      if (user && user.callsign) userCallsign = user.callsign.toUpperCase();
+    } catch (e) { }
+
+    // Маскируем пароль при вводе
+    const displayCmd = terminalState === 'awaiting_password' ? '*'.repeat(cmd.length) : cmd;
+    await typeLineToTerminal(`${userCallsign}: ${displayCmd}`, 'status-user', 25, false);
+
+    // Сохраняем в историю ТОЛЬКО после авторизации (не пароль!)
+    if (terminalState === 'authorized') {
+      pushHistory({ type: 'user', text: displayCmd, cls: 'status-user', prefix: false, callsign: userCallsign });
+    }
+
+    // === 1. ЖДЁМ ПАРОЛЬ? ===
+    if (terminalState === 'awaiting_password') {
+      await checkAccessKey(cmd);
+      return;
+    }
+
+    // === 2. ЖДЁМ ПОДТВЕРЖДЕНИЕ ГОТОВНОСТИ? ===
+    if (terminalState === 'awaiting_ready_confirm') {
+      const answer = cmd.toLowerCase();
+
+      if (answer === 'yes' || answer === 'да') {
+        let shipName = 'Unknown Vessel';
+        try {
+          const vesselData = JSON.parse(sessionStorage.getItem('VesselCard3'));
+          if (vesselData && vesselData.shipName) {
+            shipName = vesselData.shipName;
+          }
+        } catch (e) {
+          console.error('Failed to parse VesselCard3', e);
+        }
+
+        const initText = `Initiating connection to the main core of vessel "${shipName}". Loading flight data and mission parameters...`;
+        await typeLineToTerminal(initText, 'status-info', 25, true);
+        pushHistory({ type: 'system', text: initText, cls: 'status-info', prefix: true });
+
+        // 🚀 ПОЛОСА ЗАГРУЗКИ (5 секунд)
+        await showLoadingBar('Core initialization', 5000);
+
+        const loadedText = `Data loaded successfully. All systems ready for launch sequence.`;
+        await typeLineToTerminal(loadedText, 'status-ok', 25, true);
+        pushHistory({ type: 'system', text: loadedText, cls: 'status-ok', prefix: true });
+
+        terminalState = 'authorized';
+        setTerminalWasAuthorized(true);
+        const input = document.getElementById('terminal-input');
+        if (input) input.type = 'text';
+        return;
+
+      } else if (answer === 'no' || answer === 'нет') {
+        const cancelText = `Launch sequence cancelled. Awaiting further instructions.`;
+        await typeLineToTerminal(cancelText, 'status-warning', 25, true);
+        pushHistory({ type: 'system', text: cancelText, cls: 'status-warning', prefix: true });
+
+        terminalState = 'authorized';
+        setTerminalWasAuthorized(true);
+        const input = document.getElementById('terminal-input');
+        if (input) input.type = 'text';
+        return;
+
+      } else {
+        const invalidText = `Invalid response. Type 'yes' to proceed or 'no' to cancel.`;
+        await typeLineToTerminal(invalidText, 'status-warning', 25, true);
+        pushHistory({ type: 'system', text: invalidText, cls: 'status-warning', prefix: true });
+        return;
+      }
+    }
+
+    // === 3. ЖДЁМ ПОДТВЕРЖДЕНИЕ ВЫХОДА? ===
+    if (terminalState === 'awaiting_exit_confirm') {
+      const answer = cmd.toLowerCase();
+
+      if (answer === 'yes' || answer === 'да') {
+        const byeText = `${userCallsign}, terminal session closed. Data was not saved. Goodbye.`;
+        await typeLineToTerminal(byeText, 'status-dim', 25, true);
+        pushHistory({ type: 'system', text: byeText, cls: 'status-dim', prefix: true });
+        await sleep(800);
+        closeTerminalModal();
+        return;
+
+      } else if (answer === 'no' || answer === 'нет') {
+        terminalState = 'authorized';
+        return;
+
+      } else {
+        const invalidText = `Invalid response. Type 'yes' to exit or 'no' to stay.`;
+        await typeLineToTerminal(invalidText, 'status-warning', 25, true);
+        pushHistory({ type: 'system', text: invalidText, cls: 'status-warning', prefix: true });
+        return;
+      }
+    }
+
+    // === 4. АВТОРИЗОВАН — ОБРАБОТКА КОМАНД ===
+    const lower = cmd.toLowerCase();
+
+    if (lower === 'no' || lower === 'нет') {
+      const exitQuestion = `${userCallsign}, are you sure you want to exit? Type 'yes' to confirm or 'no' to stay.`;
+      await typeLineToTerminal(exitQuestion, 'status-warning', 25, true);
+      pushHistory({ type: 'system', text: exitQuestion, cls: 'status-warning', prefix: true });
+      terminalState = 'awaiting_exit_confirm';
+      return;
+    }
+
+    if (lower === 'help') {
+      const helpText = 'Available commands: help, status, clear, launch, exit';
+      await typeLineToTerminal(helpText, 'status-info', 25, true);
+      pushHistory({ type: 'system', text: helpText, cls: 'status-info', prefix: true });
+
+    } else if (lower === 'status') {
+      const statusText = 'Systems nominal. Mission parameters loaded. Ready for launch.';
+      await typeLineToTerminal(statusText, 'status-ok', 25, true);
+      pushHistory({ type: 'system', text: statusText, cls: 'status-ok', prefix: true });
+
+    } else if (lower === 'clear') {
+      const terminalOutput = document.getElementById('terminal-output');
+      if (terminalOutput) terminalOutput.innerHTML = '';
+      clearTerminalHistory();
+      return;
+
+    } else if (lower === 'launch') {
+      const launchText = 'Launch sequence initiated. All systems green. Preparing for departure...';
+      await typeLineToTerminal(launchText, 'status-warning', 25, true);
+      pushHistory({ type: 'system', text: launchText, cls: 'status-warning', prefix: true });
+
+    } else if (lower === 'exit') {
+      const exitText = `${userCallsign}, terminal will be closed and session data will not be saved. Are you sure you want to exit? Type 'yes' to confirm or 'no' to stay.`;
+      await typeLineToTerminal(exitText, 'status-warning', 25, true);
+      pushHistory({ type: 'system', text: exitText, cls: 'status-warning', prefix: true });
+      terminalState = 'awaiting_exit_confirm';
+
+    } else {
+      const errorText = `Unknown command: "${cmd}". Type "help" for available commands.`;
+      await typeLineToTerminal(errorText, 'status-warning', 25, true);
+      pushHistory({ type: 'system', text: errorText, cls: 'status-warning', prefix: true });
+    }
+  }
+
+  // === ДИНАМИЧЕСКИЙ ПРОМПТ ПО CALLSIGN ===
+  function updateTerminalPrompt() {
+    const prompt = document.getElementById('terminal-prompt');
+    if (!prompt) return;
+    let callsign = 'CASSANDRA';
+    try {
+      const user = JSON.parse(sessionStorage.getItem('currentUser'));
+      if (user && user.callsign) callsign = user.callsign.toUpperCase();
+    } catch (e) { }
+    prompt.textContent = `${callsign}:`;
+  }
+
+  // === ГЛАВНАЯ ФУНКЦИЯ ТЕРМИНАЛА ===
+  async function startTerminal() {
+    const terminalOutput = document.getElementById('terminal-output');
+    const input = document.getElementById('terminal-input');
+    if (terminalOutput) terminalOutput.innerHTML = '';
+    updateTerminalPrompt();
+
+    if (input && !input._terminalBound) {
+      input._terminalBound = true;
+
+      // Если был авторизован — поле сразу в режиме text
+      input.type = (terminalState === 'authorized' || isTerminalWasAuthorized()) ? 'text' : 'password';
+
+      input.addEventListener('input', function () {
+        if (this.type === 'text') {
+          this.value = this.value.replace(/[^a-zA-Z0-9\s\-_\/.@#$%^&*+=!?]/g, '');
+        }
+      });
+
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const cmd = this.value.trim();
+          if (cmd) {
+            this.value = '';
+            handleTerminalCommand(cmd);
+          }
+        }
+      });
+    }
+
+    const history = loadHistory();
+    if (history.length > 0 && isTerminalSessionActive()) {
+      console.log('🔄 Restoring terminal history:', history.length, 'entries');
+      history.forEach(entry => {
+        renderLineInstant(
+          entry.text,
+          entry.cls || 'status-info',
+          entry.prefix || false,
+          entry
+        );
+      });
+    } else {
+      await showTerminalWelcome();
+    }
+  }
+
+
+  // Обработчик кнопки запуска
+  document.addEventListener('DOMContentLoaded', () => {
+    const launchBtn = document.getElementById('launch-btn');
+    if (launchBtn) {
+      launchBtn.addEventListener('click', () => {
+        const telemetry = document.getElementById('terminal-telemetry');
+        if (telemetry) telemetry.textContent = '> LAUNCHING MISSION...';
+        launchBtn.disabled = true;
+        launchBtn.textContent = 'ЗАПУСК...';
+
+        setTimeout(() => {
+          alert('🚀 Миссия запущена! (Здесь будет переход к следующей карте)');
+        }, 1000);
+      });
+    }
+  });
+
+  // === ЧАСЫ ТЕРМИНАЛА ===
+  function updateTerminalClock() {
+    const clock = document.getElementById('terminal-clock');
+    if (clock) {
+      const now = new Date();
+      clock.textContent = now.toTimeString().split(' ')[0];
+    }
+  }
+  setInterval(updateTerminalClock, 1000);
+  updateTerminalClock();
 </script>
 
 </html>
