@@ -1235,10 +1235,38 @@
   }
 
   function handleLogout() {
+    let callsign = null;
+    try {
+      const userDataStr = sessionStorage.getItem('currentUser');
+      if (userDataStr) {
+        const userData = JSON.parse(userDataStr);
+        if (userData && userData.callsign) {
+          callsign = userData.callsign.toUpperCase();
+        }
+      }
+    } catch (e) {
+      console.warn('Не удалось прочитать currentUser при логауте', e);
+    }
 
     sessionStorage.removeItem('currentUser');
     sessionStorage.removeItem('uplinkCompleted');
     sessionStorage.removeItem('freshLogin');
+
+    const missionKeys = [
+      'DestinationCard1',
+      'DirectiveCard2',
+      'VesselCard3',
+      'ConfigurationCard4',
+      'TerminalCard5',
+      'terminalWasOpen',
+      'terminalWasAuthorized',
+      'terminalSessionActive'
+    ];
+    missionKeys.forEach(key => sessionStorage.removeItem(key));
+
+    if (callsign) {
+      sessionStorage.removeItem(`${callsign}TerminalHistory`);
+    }
 
     window.location.href = 'login.html';
   }
