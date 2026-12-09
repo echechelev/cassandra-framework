@@ -5,8 +5,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
   <title>Cassandra — Mission Control</title>
   <style>
+    :root {
+      --corner-btn-size: 10vmin;
+      --corner-btn-border: 0.2vmin;
+      --corner-btn-gap: 0.35vmin;
+      --corner-icon-size: 3vmin;
+      --corner-label-size: 1.1vmin;
+      --corner-btn-offset-v: 4vh;
+      --corner-btn-offset-h: 2vw;
+      --neon-blue: #4da6ff;
+      --neon-glow: rgba(77, 166, 255, 0.6);
+      --bg-dark: rgba(10, 15, 40, 0.85);
+      --text-main: #e8ecff;
+      --text-dim: #8a94b8;
+      --card-width: 18vmin;
+      --card-height: 28vmin;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -19,6 +37,7 @@
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
+      background-color: #050816;
     }
 
     .stars {
@@ -67,112 +86,14 @@
       filter: blur(1.5vmin);
     }
 
-    .reconstruction-card {
-      width: 90%;
-      max-width: 55vmin;
-      padding: 4vmin;
-      background: rgba(10, 15, 40, 0.75);
-      border: 0.1vmin solid rgba(77, 166, 255, 0.3);
-      border-radius: 1.5vmin;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 0 4vmin rgba(77, 166, 255, 0.15), inset 0 0 1.5vmin rgba(77, 166, 255, 0.05);
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .reconstruction-logo {
-      font-size: 3.5vmin;
-      font-weight: 800;
-      letter-spacing: 0.5vmin;
-      margin-bottom: 1vmin;
-    }
-
-    .reconstruction-logo .white-part {
-      color: #ffffff;
-    }
-
-    .reconstruction-logo .blue-part {
-      color: #4da6ff;
-      text-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.6);
-    }
-
-    .reconstruction-sub {
-      font-size: 1.5vmin;
-      color: #7a86b8;
-      margin-bottom: 3vmin;
-      letter-spacing: 0.1vmin;
-    }
-
-    .construction-icon {
-      font-size: 8vmin;
-      margin: 2vmin 0;
-      filter: drop-shadow(0 0 2vmin rgba(77, 166, 255, 0.5));
-      animation: pulse-icon 2s infinite ease-in-out;
-    }
-
-    @keyframes pulse-icon {
-      0%, 100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 2vmin rgba(77, 166, 255, 0.5));
-      }
-      50% {
-        transform: scale(1.1);
-        filter: drop-shadow(0 0 4vmin rgba(77, 166, 255, 0.9));
-      }
-    }
-
-    .reconstruction-title {
-      font-size: 2.5vmin;
-      font-weight: 700;
-      color: #4da6ff;
-      text-transform: uppercase;
-      letter-spacing: 0.3vmin;
-      margin-bottom: 2vmin;
-      text-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.6);
-    }
-
-    .reconstruction-description {
-      font-size: 1.6vmin;
-      color: #9fb0e8;
-      line-height: 1.6;
-      margin-bottom: 3vmin;
-    }
-
-    .reconstruction-stats {
-      display: flex;
-      justify-content: space-around;
-      margin: 3vmin 0;
-      padding: 2vmin;
-      background: rgba(5, 8, 22, 0.5);
-      border-radius: 0.8vmin;
-      border: 1px solid rgba(77, 166, 255, 0.2);
-    }
-
-    .stat-item {
-      text-align: center;
-    }
-
-    .stat-value {
-      font-size: 2.5vmin;
-      font-weight: 700;
-      color: #4da6ff;
-      text-shadow: 0 0 1vmin rgba(77, 166, 255, 0.6);
-    }
-
-    .stat-label {
-      font-size: 1.2vmin;
-      color: #7a86b8;
-      text-transform: uppercase;
-      letter-spacing: 0.1vmin;
-      margin-top: 0.5vmin;
-    }
-
-    .reconstruction-footer {
+    .login-footer {
       position: absolute;
       bottom: 0;
       width: 100%;
       text-align: center;
+      color: #4a5480;
+      font-size: 1.2vmin;
+      letter-spacing: 0.1vmin;
       padding-bottom: 2vmin;
     }
 
@@ -189,8 +110,18 @@
       margin-bottom: 0.8vmin;
       font-size: 1.3vmin;
       text-transform: uppercase;
-      letter-spacing: 0.2vmin;
+      letter-spacing: 0.1vmin;
       text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);
+      min-height: 2vmin;
+    }
+
+    .telemetry-cassan {
+      color: #ffffff !important;
+    }
+
+    .telemetry-dra {
+      color: #4da6ff !important;
+      text-shadow: 0 0 0.6vmin rgba(77, 166, 255, 0.6) !important;
     }
 
     .telemetry::after {
@@ -205,58 +136,32 @@
       }
     }
 
-    .reconstruction-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      width: 100%;
-      padding: 2vmin 0;
-      box-sizing: border-box;
-    }
-
-    .corner-nav {
+    .corner-circle-btn {
       position: fixed;
-      bottom: 3vmin;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: space-between;
-      padding: 0 4vmin;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .nav-circle-btn {
-      pointer-events: auto;
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      outline: none;
-      width: 10vmin;
-      height: 10vmin;
+      width: var(--corner-btn-size);
+      height: var(--corner-btn-size);
       border-radius: 50%;
-      border: 0.2vmin solid rgba(77, 166, 255, 0.6);
+      border: var(--corner-btn-border) solid rgba(77, 166, 255, 0.6);
       background: rgba(10, 15, 40, 0.7);
       backdrop-filter: blur(1vmin);
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.35vmin;
-      position: relative;
-      transition: all 0.3s ease;
+      gap: var(--corner-btn-gap);
+      z-index: 10;
       box-shadow:
         0 0 0.5vmin rgba(77, 166, 255, 0.3),
         inset 0 0 0.5vmin rgba(77, 166, 255, 0.2),
         0 0 1.5vmin rgba(77, 166, 255, 0.4);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      padding: 0;
+      text-align: center;
       text-decoration: none;
     }
 
-    .nav-circle-btn:hover {
-      transform: scale(1.15);
+    .corner-circle-btn:hover {
       border-color: rgba(77, 166, 255, 1);
       box-shadow:
         0 0 1vmin rgba(77, 166, 255, 0.6),
@@ -264,91 +169,4634 @@
         0 0 3vmin rgba(77, 166, 255, 0.8);
     }
 
-    .nav-circle-btn:active {
-      transform: scale(0.95);
+    .corner-circle-btn.bottom-left {
+      bottom: var(--corner-btn-offset-v);
+      left: var(--corner-btn-offset-h);
     }
 
-    .nav-icon {
-      font-size: 3vmin;
+    .corner-circle-btn.bottom-right {
+      bottom: var(--corner-btn-offset-v);
+      right: var(--corner-btn-offset-h);
+    }
+
+    .corner-circle-btn.top-left {
+      top: var(--corner-btn-offset-v);
+      left: var(--corner-btn-offset-h);
+    }
+
+    .corner-circle-btn.top-right {
+      top: var(--corner-btn-offset-v);
+      right: var(--corner-btn-offset-h);
+    }
+
+    .corner-icon {
+      font-size: var(--corner-icon-size);
       line-height: 1;
-      filter: drop-shadow(0 0 1vmin rgba(77, 166, 255, 0.5));
+      filter: drop-shadow(0 0 0.8vmin rgba(77, 166, 255, 0.5));
       margin-top: -1.3vmin;
-      margin-bottom: 0.7vmin;
+      margin-bottom: 0.4vmin;
     }
 
-    .nav-label {
-      font-size: 1.3vmin;
+    .corner-label {
+      font-size: var(--corner-label-size);
       font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
       color: #e8ecff;
       text-transform: uppercase;
       letter-spacing: 0.05vmin;
+      margin-top: 0.4vmin;
+    }
+
+    .top-right .corner-label {
+      color: #2ecc71 !important;
+      text-shadow: 0 0 0.8vmin rgba(46, 204, 113, 0.5) !important;
+      margin-top: 0vmin !important;
+    }
+
+    .top-left .corner-label,
+    .bottom-left .corner-label,
+    .bottom-right .corner-label {
+      color: #ffffff !important;
+      text-shadow: none !important;
+    }
+
+    .top-left,
+    .top-right {
+      cursor: default;
+    }
+
+    .info-tooltip {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(10, 15, 30, 0.95);
+      border: 0.1vmin solid #4da6ff;
+      border-radius: 0.5vmin;
+      padding: 1.2vmin 1.8vmin;
+      font-size: 1.2vmin;
+      color: #e8ecff;
+      min-width: 14vw;
+      max-width: 18vw;
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.5);
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .top-left .info-tooltip {
+      left: 115%;
+    }
+
+    .top-right .info-tooltip {
+      right: 115%;
+      left: auto;
+      text-align: right;
+    }
+
+    .top-left:hover .info-tooltip,
+    .top-right:hover .info-tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .info-tooltip .tooltip-title {
+      color: #4da6ff;
+      font-weight: bold;
+      margin-bottom: 0.5vmin;
+      border-bottom: 0.1vmin solid rgba(77, 166, 255, 0.3);
+      padding-bottom: 0.3vmin;
+      letter-spacing: 0.1vmin;
+    }
+
+    .page-header {
+      position: absolute;
+      top: 6vh;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-logo-main {
+      font-size: 5.5vmin;
+      font-weight: 800;
+      letter-spacing: 1.3vmin;
+      margin-bottom: 2vmin;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .page-logo-main .white-part {
+      color: #ffffff;
+    }
+
+    .page-logo-main .blue-part {
+      color: #4da6ff;
+      text-shadow: 0 0 3.8vmin rgba(77, 166, 255, 0.6);
+    }
+
+    .page-logo-sub {
+      font-size: 2.2vmin;
+      font-weight: 600;
+      letter-spacing: 1.5vmin;
+      color: #4da6ff;
+      text-transform: uppercase;
+      text-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.4);
+      user-select: none;
+    }
+
+    .mission-container {
+      position: absolute;
+      top: 62%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10vmin;
+      z-index: 5;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mission-welcome-text {
+      font-size: 2.8vmin;
+      color: #e8ecff;
+      text-align: center;
+      line-height: 1.6;
+      max-width: 40vw;
+      text-shadow: 0 0 1vmin rgba(77, 166, 255, 0.3);
+    }
+
+    .mission-welcome-text .highlight {
+      color: #4da6ff;
+      font-weight: 700;
+      text-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.6);
+    }
+
+    .plan-mission-btn {
+      width: var(--corner-btn-size);
+      height: var(--corner-btn-size);
+      border-radius: 50%;
+      border: var(--corner-btn-border) solid rgba(77, 166, 255, 0.6);
+      background: rgba(10, 15, 40, 0.7);
+      backdrop-filter: blur(1vmin);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--corner-btn-gap);
+      box-shadow:
+        0 0 0.5vmin rgba(77, 166, 255, 0.3),
+        inset 0 0 0.5vmin rgba(77, 166, 255, 0.2),
+        0 0 1.5vmin rgba(77, 166, 255, 0.4);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      padding: 0;
+      text-align: center;
+    }
+
+    .plan-mission-btn:hover {
+      border-color: rgba(77, 166, 255, 1);
+      box-shadow:
+        0 0 1vmin rgba(77, 166, 255, 0.6),
+        inset 0 0 1vmin rgba(77, 166, 255, 0.4),
+        0 0 3vmin rgba(77, 166, 255, 0.8);
+      transform: scale(1.15);
+    }
+
+    .plan-mission-btn:active {
+      transform: scale(1.1);
+    }
+
+    .plan-mission-icon {
+      font-size: var(--corner-icon-size);
+      line-height: 1;
+      filter: drop-shadow(0 0 0.8vmin rgba(77, 166, 255, 0.5));
+      margin-top: -1.3vmin;
+      margin-bottom: 0.4vmin;
+    }
+
+    .plan-mission-label {
+      font-size: var(--corner-label-size);
+      font-weight: 600;
       text-align: center;
       line-height: 1.2;
-      text-shadow: 0 0 1vmin rgba(0, 0, 0, 0.8);
+      color: #e8ecff;
+      text-transform: uppercase;
+      letter-spacing: 0.05vmin;
+      margin-top: 0.4vmin;
+    }
+
+    .cassandra-logo {
+      cursor: default !important;
+      pointer-events: none !important;
+      transform: none !important;
+      opacity: 0.55 !important;
+      filter: brightness(0.7) !important;
+    }
+
+    .cassandra-logo:hover,
+    .cassandra-logo:active {
+      transform: none !important;
+      opacity: 0.7 !important;
+      filter: brightness(0.7) !important;
+      border-color: rgba(77, 166, 255, 0.3) !important;
+      box-shadow:
+        0 0 0.3vmin rgba(77, 166, 255, 0.15),
+        inset 0 0 0.3vmin rgba(77, 166, 255, 0.1) !important;
+    }
+
+    .cassandra-label {
+      font-size: 1.2vmin !important;
+      letter-spacing: 0.03vmin;
+      display: flex;
+      gap: 0.1vmin;
+    }
+
+    .cassandra-label .cassan {
+      color: #ffffff !important;
+      text-shadow: 0 0 0.5vmin rgba(255, 255, 255, 0.5);
+    }
+
+    .cassandra-label .dra {
+      color: #4da6ff !important;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.8);
+    }
+
+    /* === АКТИВНАЯ КНОПКА CASSANDRA (ГОТОВА К ЗАПУСКУ) === */
+    .cassandra-logo.launch-ready {
+      opacity: 1 !important;
+      filter: brightness(1) !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
+      animation: cassandraPulse 2s ease-in-out infinite;
+    }
+
+    .cassandra-logo.launch-ready:hover {
+      border-color: rgba(46, 204, 113, 1) !important;
+      box-shadow:
+        0 0 1vmin rgba(46, 204, 113, 0.6),
+        inset 0 0 1vmin rgba(46, 204, 113, 0.4),
+        0 0 3vmin rgba(46, 204, 113, 0.8) !important;
+      transform: scale(1.1) !important;
+    }
+
+    @keyframes cassandraPulse {
+
+      0%,
+      100% {
+        box-shadow:
+          0 0 0.5vmin rgba(77, 166, 255, 0.3),
+          inset 0 0 0.5vmin rgba(77, 166, 255, 0.2),
+          0 0 1.5vmin rgba(77, 166, 255, 0.4);
+      }
+
+      50% {
+        box-shadow:
+          0 0 1vmin rgba(46, 204, 113, 0.6),
+          inset 0 0 1vmin rgba(46, 204, 113, 0.4),
+          0 0 3vmin rgba(46, 204, 113, 0.8);
+      }
+    }
+
+    @keyframes launchCardAppear {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* === WIZARD CARDS CONTAINER === */
+    .wizard-cards-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+      flex-direction: row;
+      gap: 3vmin;
+      align-items: flex-start;
+      justify-content: center;
+      z-index: 5;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .wizard-cards-container.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* === INDIVIDUAL CARD STYLES === */
+    .wizard-card {
+      width: var(--card-width);
+      height: var(--card-height);
+      background: rgba(10, 15, 40, 0.95);
+      border: 0.15vmin solid rgba(77, 166, 255, 0.5);
+      border-radius: 1vmin;
+      padding: 1vmin 2vmin;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5vmin;
+      box-shadow: 0 0 4vmin rgba(77, 166, 255, 0.3);
+      animation: cardAppear 0.5s ease-out;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wizard-card:hover {
+      transform: translateY(-1vmin);
+      box-shadow: 0 0 6vmin rgba(77, 166, 255, 0.5);
+    }
+
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(2vmin);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .wizard-card .card-title {
+      font-size: 1.4vmin;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.1vmin;
+      text-align: center;
+      margin-top: 0.5vmin;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wizard-card .card-content {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1vmin;
+    }
+
+    .planet-sphere {
+      width: 8vmin;
+      height: 8vmin;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(77, 166, 255, 0.3), rgba(10, 15, 40, 0.9));
+      border: 0.2vmin solid rgba(77, 166, 255, 0.5);
+      box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.4), inset 0 0 1.5vmin rgba(77, 166, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .planet-sphere img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .card-hint {
+      font-size: 0.9vmin;
+      color: rgba(232, 236, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08vmin;
+      margin-top: auto;
+      padding-bottom: 1.5vmin;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4vmin;
+    }
+
+    .card-lock-icon {
+      font-size: 1.8vmin;
+      opacity: 0.4;
+      margin-top: -1.8vmin;
+      padding-bottom: 1vmin;
+    }
+
+    .wizard-card.placeholder {
+      cursor: pointer;
+    }
+
+    .wizard-card.placeholder:hover {
+      transform: none !important;
+      box-shadow: 0 0 4vmin rgba(77, 166, 255, 0.3) !important;
+    }
+
+    /* === УНИВЕРСАЛЬНАЯ МОДАЛКА === */
+    .mission-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 22, 0.15);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mission-modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mission-modal-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mission-modal-container.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .mission-modal-content {
+      background: rgba(10, 15, 40, 0.95);
+      border: 0.15vmin solid rgba(77, 166, 255, 0.5);
+      border-radius: 1vmin;
+      padding: 3vmin;
+      width: 80vmin;
+      max-width: 90vmin;
+      min-height: 50vmin;
+      box-shadow: 0 0 4vmin rgba(77, 166, 255, 0.3);
+      position: relative;
+      color: #e8ecff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mission-modal-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2.5vmin;
+      padding-bottom: 1.5vmin;
+      border-bottom: 0.1vmin solid rgba(77, 166, 255, 0.3);
+    }
+
+    .mission-modal-title {
+      font-size: 1.8vmin;
+      color: #4da6ff;
+      letter-spacing: 0.15vmin;
+      text-transform: uppercase;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .mission-modal-close {
+      position: absolute;
+      top: 2vmin;
+      right: 2vmin;
+      font-size: 2.5vmin;
+      color: #8a94b8;
+      cursor: pointer;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+
+    .mission-modal-close:hover {
+      color: #4da6ff;
+    }
+
+    .mission-modal-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1vmin;
+      padding: 2vmin 0;
+    }
+
+    .mission-modal-actions {
+      display: flex;
+      gap: 2vmin;
+      margin-top: 2.5vmin;
+      justify-content: center;
+      margin-top: 1vmin;
+    }
+
+    .mission-modal-btn {
+      padding: 1vmin 3vmin;
+      border-radius: 0.5vmin;
+      font-size: 1.2vmin;
+      font-weight: 600;
+      letter-spacing: 0.1vmin;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .mission-modal-btn.primary {
+      background: transparent;
+      border: 0.1vmin solid rgba(77, 166, 255, 0.4);
+      color: white;
+      box-shadow: none;
+    }
+
+    .mission-modal-btn.primary:hover:not(:disabled) {
+      background: rgba(77, 166, 255, 0.9);
+      border-color: rgba(77, 166, 255, 1);
+      color: white;
+      box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.6);
+    }
+
+    .mission-modal-btn.primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: rgba(77, 166, 255, 0.2);
+      color: #8a94b8;
+    }
+
+    .mission-modal-btn.secondary {
+      background: transparent;
+      border: 0.1vmin solid rgba(77, 166, 255, 0.4);
+      color: white;
+    }
+
+    .mission-modal-btn.secondary:hover {
+      background: rgba(255, 77, 77, 0.9);
+      border-color: rgba(255, 77, 77, 1);
+      color: white;
+      box-shadow: 0 0 2vmin rgba(255, 77, 77, 0.6);
+    }
+
+    /* === СПЕЦИФИКА ДЛЯ КАРТЫ 1: ЗАГОЛОВОК И КРЕСТИК === */
+    .mission-modal-external-title-card-1 {
+      font-size: 2.2vmin;
+      color: #4da6ff;
+      text-transform: uppercase;
+      letter-spacing: 0.2vmin;
+      font-weight: 700;
+      text-shadow: 0 0 2vmin rgba(77, 166, 255, 0.6);
+      white-space: nowrap;
+      text-align: center;
+      margin-bottom: 3vmin;
+      padding-bottom: 1.5vmin;
+      border-bottom: 0.1vmin solid rgba(77, 166, 255, 0.3);
+    }
+
+    .mission-modal-container.no-close-btn-card-1 .mission-modal-close {
+      display: none !important;
+    }
+
+    .mission-modal-container.no-close-btn-card-1 .mission-modal-header {
+      display: none !important;
+    }
+
+    .mission-modal-container.no-close-btn-card-2 .mission-modal-close {
+      display: none !important;
+    }
+
+    .mission-modal-container.no-close-btn-card-3 .mission-modal-close {
+      display: none !important;
+    }
+
+    .mission-modal-container.no-close-btn-card-4 .mission-modal-close {
+      display: none !important;
+    }
+
+    .mission-modal-container.no-close-btn-card-5 .mission-modal-close {
+      display: none !important;
+    }
+
+    /* === ВНУТРЕННЕЕ СОДЕРЖИМОЕ МОДАЛКИ (КАРТА 1) === */
+    .mission-bottom-row-card-1 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4vmin;
+      width: 100%;
+      align-items: stretch;
+      margin-top: 3vmin;
+
+    }
+
+    .mission-selects-column-card-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3vmin;
+    }
+
+    .mission-input-group-card-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8vmin;
+    }
+
+    .mission-input-group-card-1 label {
+      font-size: 1.2vmin;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05vmin;
+    }
+
+    .cosmic-select-card-1 {
+      background: rgba(10, 15, 40, 0.8);
+      border: 1px solid rgba(77, 166, 255, 0.3);
+      border-radius: 0.7vmin;
+      padding: 0.9vmin 1vmin;
+      color: var(--text-main);
+      font-size: 1.3vmin;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%234da6ff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.3L148.8%20218.7%2023.4%2064.1a17.6%2017.6%200%200%200-26.1%2023.6l138.5%20170.3a17.6%2017.6%200%200%200%2026.1%200L299.7%2088.1a17.6%2017.6%200%200%200-12.7-18.7z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1vmin center;
+      background-size: 1.2vmin;
+    }
+
+    .cosmic-select-card-1:focus {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 1vmin rgba(77, 166, 255, 0.3);
+    }
+
+    .cosmic-select-card-1 option {
+      background: #0a0f28;
+      color: #e8ecff;
+    }
+
+    .cosmic-select-card-1:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .mission-info-block-card-1 {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2vmin;
+      padding: 1vmin;
+      background: rgba(5, 8, 22, 0.6);
+      border: 1px solid rgba(77, 166, 255, 0.2);
+      border-radius: 0.8vmin;
+      height: auto;
+      box-sizing: border-box;
+      margin-top: 2.3vmin;
+    }
+
+    .info-row-card-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5vmin;
+      flex: 1;
+      align-items: center;
+      text-align: center;
+    }
+
+    .info-label-card-1 {
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05vmin;
+      font-size: 1.1vmin;
+    }
+
+    .info-value-card-1 {
+      color: var(--text-main);
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+      font-size: 1.4vmin;
+    }
+
+    .cis-value-card-1 {
+      color: #4da6ff;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.5);
+    }
+
+    .mission-route-schema-card-1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2vmin;
+      margin: -3vmin 0 -1vmin;
+    }
+
+    .route-point-card-1 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8vmin;
+    }
+
+    .route-circle-card-1 {
+      width: 12vmin;
+      height: 12vmin;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 30%, rgba(77, 166, 255, 0.1), rgba(5, 8, 22, 0.8));
+      border: 2px solid rgba(77, 166, 255, 0.4);
+      box-shadow: 0 0 15px rgba(77, 166, 255, 0.3), inset 0 0 15px rgba(77, 166, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .route-circle-card-1:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(77, 166, 255, 0.5), inset 0 0 20px rgba(77, 166, 255, 0.2);
+    }
+
+    .route-circle-card-1 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .earth-circle-card-1 {
+      border-color: rgba(0, 255, 136, 0.4);
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.3), inset 0 0 15px rgba(0, 255, 136, 0.1);
+      background: radial-gradient(circle at 30% 30%, rgba(0, 255, 136, 0.1), rgba(5, 8, 22, 0.8));
+    }
+
+    .earth-circle-card-1:hover {
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.5), inset 0 0 20px rgba(0, 255, 136, 0.2);
+    }
+
+    .route-label-card-1 {
+      font-size: 1.1vmin;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1vmin;
+      font-weight: 600;
+    }
+
+    .route-arrow-card-1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+    }
+
+    /* === ПРЕДУПРЕЖДЕНИЕ ДЛЯ КАРТЫ 1 === */
+    .mission-warning-card-1-container {
+      position: relative;
+      width: 100%;
+      margin-top: 3vmin;
+      /* Потом подгоним руками */
+    }
+
+    .mission-warning-card-1-box {
+      background: rgba(5, 8, 22, 0.6);
+      border: 2px solid rgba(212, 160, 23, 0.5);
+      border-radius: 0.8vmin;
+      padding: 1.2vmin 1.5vmin;
+      display: flex;
+      align-items: flex-start;
+      gap: 1vmin;
+      box-shadow: 0 0 1vmin rgba(212, 160, 23, 0.1);
+    }
+
+    .mission-warning-card-1-icon {
+      background: rgba(212, 160, 23, 0.075);
+      border-radius: 0.5vmin;
+      padding: 0.8vmin 1vmin;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mission-warning-card-1-icon span {
+      font-size: 1.6vmin;
+    }
+
+    .mission-warning-card-1-text {
+      font-size: 1.5vmin;
+      color: #ffffff;
+      line-height: 1.5;
+      margin: 0;
+      text-align: left;
+    }
+
+    .mission-warning-card-1-text strong {
+      color: rgba(212, 160, 23, 0.5);
+    }
+
+    /* === МОДАЛКА ОШИБОК === */
+    .error-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 22, 0.85);
+      backdrop-filter: blur(0.5vmin);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .error-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .error-modal-content {
+      background: rgba(40, 10, 10, 0.95);
+      border: 0.2vmin solid rgba(255, 77, 77, 0.8);
+      border-radius: 1vmin;
+      padding: 4vmin 5vmin;
+      text-align: center;
+      box-shadow: 0 0 5vmin rgba(255, 77, 77, 0.6), inset 0 0 3vmin rgba(255, 77, 77, 0.2);
+      animation: errorModalAppear 0.3s ease-out;
+      position: relative;
+    }
+
+    @keyframes errorModalAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-2vmin);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .error-icon {
+      font-size: 5vmin;
+      margin-bottom: 2vmin;
+      filter: drop-shadow(0 0 1.5vmin rgba(255, 77, 77, 0.9));
+    }
+
+    .error-message {
+      font-size: 1.6vmin;
+      color: #ff6b6b;
+      line-height: 1.6;
+      font-weight: 600;
+      text-shadow: 0 0 1vmin rgba(255, 77, 77, 0.5);
+    }
+
+    .error-close-btn {
+      position: absolute;
+      top: 1vmin;
+      right: 1.5vmin;
+      background: transparent;
+      border: none;
+      color: #8a94b8;
+      font-size: 3vmin;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1;
+    }
+
+    .error-close-btn:hover {
+      color: #ff4d4d;
+      transform: scale(1.2);
+    }
+
+    /* === РАЗБЛОКИРОВКА КАРТЫ 2 === */
+    .wizard-card.card-2-unlocked {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+
+    .wizard-card.card-2-unlocked:hover {
+      transform: translateY(-1vmin);
+      box-shadow: 0 0 6vmin rgba(77, 166, 255, 0.5);
+    }
+
+    .wizard-card.card-2-unlocked .card-lock-icon {
+      display: none !important;
+    }
+
+    /* СТИЛИ ДЛЯ КАРТЫ 2 */
+    .directive-label {
+      margin-top: 5vmin !important;
+      font-size: 1.6vmin !important;
+      letter-spacing: 0.15vmin;
+      color: #e8ecff !important;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);
+    }
+
+    .directive-schema-flex {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2vmin;
+      margin: 2vmin 0 0 0;
+      transform: translateY(-3vmin);
+    }
+
+    .directive-schema-flex .directive-point {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2vmin;
+    }
+
+    .directive-schema-flex .directive-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4vmin;
+    }
+
+    .directive-schema-flex .directive-label {
+      font-size: 1.2vmin !important;
+      letter-spacing: 0.15vmin;
+      color: #e8ecff !important;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);
+      text-align: center;
+      font-weight: 600;
+      transform: translateY(-5vmin);
+    }
+
+    .directive-schema-flex .route-circle-card-1.directive-selected {
+      border-color: rgba(77, 166, 255, 1) !important;
+      box-shadow:
+        0 0 25px rgba(77, 166, 255, 0.8),
+        inset 0 0 20px rgba(77, 166, 255, 0.4) !important;
+      transform: scale(1.08);
+      transition: all 0.3s ease;
+    }
+
+    /* === СОСТОЯНИЕ КАРТ ПОСЛЕ ЗАПОЛНЕНИЯ === */
+    .wizard-card.card-destination.active,
+    .wizard-card[data-step="2"].active,
+    .wizard-card[data-step="3"].active,
+    .wizard-card[data-step="4"].active,
+    .wizard-card[data-step="5"].active {
+      cursor: pointer;
+    }
+
+    .wizard-card.card-destination.active .card-title,
+    .wizard-card[data-step="2"].active .card-title,
+    .wizard-card[data-step="3"].active .card-title,
+    .wizard-card[data-step="4"].active .card-title,
+    .wizard-card[data-step="5"].active .card-title {
+      font-size: 1.6vmin;
+      letter-spacing: 0.15vmin;
+    }
+
+    .wizard-card.card-destination.active .planet-name,
+    .wizard-card[data-step="2"].active .planet-name,
+    .wizard-card[data-step="3"].active .vessel-name,
+    .wizard-card[data-step="4"].active .planet-name,
+    .wizard-card[data-step="5"].active .planet-name {
+      font-size: 1.3vmin;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.1vmin;
+      text-shadow: 0 0 1vmin rgba(77, 166, 255, 0.5);
+      margin-top: 1vmin;
+    }
+
+    .wizard-card.card-destination.active .star-name,
+    .wizard-card[data-step="2"].active .directive-subtitle,
+    .wizard-card[data-step="3"].active .vessel-subtitle,
+    .wizard-card[data-step="4"].active .directive-subtitle,
+    .wizard-card[data-step="5"].active .directive-subtitle {
+      font-size: 1vmin;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08vmin;
+      margin-top: 0.3vmin;
+      text-align: center;
+    }
+
+    .wizard-card.card-destination.active .target-status,
+    .wizard-card[data-step="2"].active .target-status,
+    .wizard-card[data-step="3"].active .target-status,
+    .wizard-card[data-step="4"].active .target-status,
+    .wizard-card[data-step="5"].active .target-status {
+      font-size: 1.1vmin;
+      font-weight: 700;
+      color: #2ecc71;
+      text-transform: uppercase;
+      letter-spacing: 0.1vmin;
+      text-shadow: 0 0 0.8vmin rgba(46, 204, 113, 0.6);
+      margin-top: 1.5vmin;
+      display: flex;
+      align-items: center;
+      gap: 0.5vmin;
+    }
+
+    .wizard-card.card-destination.active .card-hint,
+    .wizard-card[data-step="2"].active .card-hint,
+    .wizard-card[data-step="3"].active .card-hint,
+    .wizard-card[data-step="4"].active .card-hint {
+      display: none !important;
+    }
+
+    /* === РАЗБЛОКИРОВКА КАРТЫ 3 === */
+    .wizard-card.card-3-unlocked {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+
+    .wizard-card.card-3-unlocked:hover {
+      transform: translateY(-1vmin);
+      box-shadow: 0 0 6vmin rgba(77, 166, 255, 0.5);
+    }
+
+    .wizard-card.card-3-unlocked .card-lock-icon {
+      display: none !important;
+    }
+
+    /* === РАЗБЛОКИРОВКА КАРТЫ 4 === */
+    .wizard-card.card-4-unlocked {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+
+    .wizard-card.card-4-unlocked:hover {
+      transform: translateY(-1vmin);
+      box-shadow: 0 0 6vmin rgba(77, 166, 255, 0.5);
+    }
+
+    .wizard-card.card-4-unlocked .card-lock-icon {
+      display: none !important;
+    }
+
+    /* === УВЕЛИЧЕННАЯ МОДАЛКА ДЛЯ КАРТЫ 4 === */
+    .mission-modal-content.card-4-modal {
+      width: 100vmin;
+      max-width: 110vmin;
+      min-height: 65vmin;
+      padding: 4vmin;
+    }
+
+    /* === СТИЛИ ДЛЯ КАРТОЧЕК КОНФИГУРАЦИИ (КАРТА 4) === */
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3vmin;
+      width: 100%;
+      max-width: 65vmin;
+      /* Оптимально для 3 шаров по 18vmin + отступы */
+      margin: 0 auto;
+      justify-items: center;
+      /* Центрируем шары внутри своих ячеек */
+    }
+
+    .config-category {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5vmin;
+      /* было 2vmin — теперь равно горизонтальному зазору */
+    }
+
+    .config-category-title {
+      font-size: 1.9vmin;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.12vmin;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 auto 3vmin;
+      /* Центрируем + отступ снизу */
+      border-bottom: 1px solid rgba(77, 166, 255, 0.3);
+      padding-bottom: 0.5vmin;
+      width: fit-content;
+    }
+
+    .config-card {
+      background: rgba(5, 8, 22, 0.6);
+      border: 1px solid rgba(77, 166, 255, 0.3);
+      border-radius: 0.6vmin;
+      padding: 2vmin 1.2vmin;
+      /* было 2.5vmin 1.5vmin — уменьшили на ~20% */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8vmin;
+      /* было 1vmin — уменьшили на 20% */
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      height: 100%;
+    }
+
+    .config-card:hover {
+      border-color: rgba(77, 166, 255, 0.6);
+      background: rgba(77, 166, 255, 0.05);
+    }
+
+    .config-card.active {
+      border-color: var(--neon-blue);
+      background: rgba(77, 166, 255, 0.1);
+      box-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.4);
+    }
+
+    .config-card-icon {
+      font-size: 2.5vmin;
+      line-height: 1;
+    }
+
+    .config-card-name {
+      font-size: 1.3vmin;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.05vmin;
+    }
+
+    .config-card-desc {
+      font-size: 1.3vmin;
+      color: var(--text-dim);
+      line-height: 1.3;
+    }
+
+    .config-card-mods {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3vmin;
+      width: 100%;
+      margin-top: 0.5vmin;
+      padding-top: 0.5vmin;
+      border-top: 1px solid rgba(77, 166, 255, 0.2);
+      font-size: 1.3vmin;
+      font-family: 'Courier New', monospace;
+    }
+
+    .mod-time {
+      color: #f1c40f;
+    }
+
+    .mod-success {
+      color: #2ecc71;
+    }
+
+    .mod-negative {
+      color: #e74c3c;
+    }
+
+    /* Поднимаем содержимое Карты 4 выше */
+    .mission-modal-content.card-4-modal .mission-modal-body {
+      padding-top: 0;
+    }
+
+    .mission-modal-content.card-4-modal .config-grid {
+      margin-top: 0;
+    }
+
+    #start-config-btn:hover {
+      background: rgba(77, 166, 255, 0.15);
+      border-color: rgba(77, 166, 255, 1);
+      color: #ffffff;
+      box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.4);
+    }
+
+    /* Анимация выезда первого столбца */
+    .config-category-slide-in {
+      animation: slideInFromLeft 0.6s ease-out;
+    }
+
+    @keyframes slideInFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-5vmin);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* === СЕТКА ШАРОВ ДЛЯ КАРТЫ 4 === */
+
+    /* Ряд с подписью типа корабля */
+    .config-row-label {
+      grid-column: 1 / -1;
+      /* На всю ширину */
+      text-align: center;
+      font-size: 1vmin;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.15vmin;
+      margin-top: 1vmin;
+      opacity: 0.6;
+    }
+
+    /* Контейнер одного шара с подписью */
+    .config-orb-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1vmin;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    /* Сам шар — увеличенный, с текстом внутри */
+    .config-orb {
+      width: 18vmin;
+      height: 18vmin;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(77, 166, 255, 0.15), rgba(5, 8, 22, 0.95));
+      border: 2px solid rgba(77, 166, 255, 0.4);
+      box-shadow: 0 0 15px rgba(77, 166, 255, 0.3), inset 0 0 15px rgba(77, 166, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5vmin;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      padding: 1.5vmin;
+      text-align: center;
+    }
+
+    .config-orb:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(77, 166, 255, 0.5), inset 0 0 20px rgba(77, 166, 255, 0.2);
+    }
+
+    .config-orb.active {
+      border-color: rgba(77, 166, 255, 1);
+      box-shadow: 0 0 30px rgba(77, 166, 255, 0.7), inset 0 0 25px rgba(77, 166, 255, 0.3);
+    }
+
+    .config-orb.disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+      border-color: rgba(138, 148, 184, 0.3);
+      box-shadow: none;
+    }
+
+    .config-orb.disabled:hover {
+      transform: none;
+    }
+
+    /* Иконка внутри шара */
+    .config-orb-icon {
+      font-size: 3.5vmin;
+      filter: drop-shadow(0 0 0.8vmin rgba(77, 166, 255, 0.5));
+      margin-bottom: 0.3vmin;
+    }
+
+    /* Название внутри шара */
+    .config-orb-name {
+      font-size: 1.5vmin;
+      /* было 1.1vmin */
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.05vmin;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Описание внутри шара */
+    .config-orb-desc {
+      font-size: 1.2vmin;
+      /* было 0.85vmin */
+      color: var(--text-dim);
+      line-height: 1.4;
+      max-width: 14vmin;
+    }
+
+    /* Модификаторы внутри шара */
+    .config-orb-mods {
+      font-size: 1.2vmin;
+      /* было 0.8vmin */
+      font-family: 'Courier New', monospace;
+      line-height: 1.4;
+      margin-top: 0.2vmin;
+    }
+
+    /* === РАЗБЛОКИРОВКА КАРТЫ 5 === */
+    .wizard-card.card-5-unlocked {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+
+    .wizard-card.card-5-unlocked:hover {
+      transform: translateY(-1vmin);
+      box-shadow: 0 0 6vmin rgba(77, 166, 255, 0.5);
+    }
+
+    .wizard-card.card-5-unlocked .card-lock-icon {
+      display: none !important;
+    }
+
+    /* === СТИЛИ ДЛЯ КНОПОК МОДАЛКИ СБРОСА === */
+    .reset-btn {
+      padding: 1.5vmin 4vmin;
+      background: transparent;
+      border-radius: 0.6vmin;
+      font-size: 1.4vmin;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1vmin;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    /* Кнопка Cancel (Красная) */
+    .reset-btn-cancel {
+      border: 0.15vmin solid rgba(255, 107, 107, 0.5);
+      color: #ff6b6b;
+    }
+
+    .reset-btn-cancel:hover {
+      background: rgba(255, 77, 77, 0.9);
+      border-color: rgba(255, 77, 77, 1);
+      color: #ffffff;
+      box-shadow: 0 0 2vmin rgba(255, 77, 77, 0.6);
+    }
+
+    /* Кнопка Confirm (Синяя, в стиле Кассандры) */
+    .reset-btn-confirm {
+      border: 0.15vmin solid rgba(77, 166, 255, 0.8);
+      background: rgba(77, 166, 255, 0.15);
+      color: #4da6ff;
+    }
+
+    .reset-btn-confirm:hover {
+      background: rgba(77, 166, 255, 0.9);
+      border-color: rgba(77, 166, 255, 1);
+      color: #ffffff;
+      box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.6);
     }
   </style>
 </head>
 
 <body>
 
+  <!-- === ФОН === -->
   <div class="stars"></div>
   <div class="milkyway">
     <div class="band"></div>
   </div>
 
-  <div class="reconstruction-wrapper">
+  <!-- === ШАПКА СТРАНИЦЫ === -->
+  <div class="page-header">
+    <div class="page-logo-main">
+      <span class="white-part">CASSAN</span><span class="blue-part">DRA</span>
+    </div>
+    <div class="page-logo-sub">MISSION CONTROL</div>
+  </div>
 
-    <div class="reconstruction-card">
-      <div class="reconstruction-logo">
-        <span class="white-part">CASSAN</span><span class="blue-part">DRA</span>
+  <!-- === ПРИВЕТСТВИЕ И КНОПКА ПЛАНИРОВАНИЯ === -->
+  <div class="mission-container" id="mission-container" style="display: none;">
+    <div class="mission-welcome-text">
+      Welcome to Mission Control.<br>
+      To begin planning your mission, press the <span class="highlight">"Plan Mission"</span> button.
+    </div>
+
+    <button class="plan-mission-btn" onclick="startMissionPlanning()">
+      <span class="plan-mission-icon">🗺️</span>
+      <span class="plan-mission-label">PLAN<br>MISSION</span>
+    </button>
+  </div>
+
+  <!-- === КОНТЕЙНЕР С 5 КАРТОЧКАМИ (WIZARD) === -->
+  <div class="wizard-cards-container" id="wizard-cards-container" style="display: none;">
+
+    <div class="wizard-card card-destination" data-step="1">
+      <div class="card-title" id="card-1-title">Mission Destination</div>
+      <div class="card-content" id="card-1-content">
+        <div class="planet-sphere" id="card-1-sphere">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Planet placeholder"
+            id="card-1-planet-img">
+        </div>
+        <div class="planet-name" id="card-1-planet-name" style="display: none;"></div>
+        <div class="star-name" id="card-1-star-name" style="display: none;"></div>
+        <div class="target-status" id="card-1-status" style="display: none;">
+          <span>✅</span>
+          <span>TARGET ACQUIRED</span>
+        </div>
+      </div>
+      <div class="card-hint" id="card-1-hint">👆 Tap to begin</div>
+    </div>
+
+    <div class="wizard-card placeholder" data-step="2">
+      <div class="card-title" id="card-2-title">CLASSIFIED</div>
+      <div class="card-content" id="card-2-content">
+        <div class="planet-sphere" id="card-2-sphere">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Planet placeholder"
+            id="card-2-planet-img">
+        </div>
+        <div class="planet-name" id="card-2-planet-name" style="display: none;"></div>
+        <div class="directive-subtitle" id="card-2-directive-subtitle" style="display: none;"></div>
+        <div class="target-status" id="card-2-status" style="display: none;">
+          <span>✅</span>
+          <span>TARGET ACQUIRED</span>
+        </div>
+      </div>
+      <div class="card-lock-icon">🔒</div>
+      <div class="card-hint" style="display: none;">Locked</div>
+    </div>
+
+    <div class="wizard-card placeholder" data-step="3">
+      <div class="card-title" id="card-3-title">CLASSIFIED</div>
+      <div class="card-content" id="card-3-content">
+        <div class="planet-sphere" id="card-3-sphere">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Planet placeholder">
+        </div>
+        <div class="vessel-name" id="card-3-vessel-name" style="display: none;"></div>
+        <div class="vessel-subtitle" id="card-3-vessel-subtitle" style="display: none;"></div>
+        <div class="target-status" id="card-3-status" style="display: none;">
+          <span>✅</span>
+          <span>TARGET ACQUIRED</span>
+        </div>
+      </div>
+      <div class="card-lock-icon">🔒</div>
+      <div class="card-hint" style="display: none;">Locked</div>
+    </div>
+
+    <div class="wizard-card placeholder" data-step="4">
+      <div class="card-title" id="card-4-title">CLASSIFIED</div>
+      <div class="card-content" id="card-4-content">
+        <div class="planet-sphere" id="card-4-sphere">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Planet placeholder"
+            id="card-4-planet-img">
+        </div>
+        <div class="planet-name" id="card-4-planet-name" style="display: none;"></div>
+        <div class="directive-subtitle" id="card-4-directive-subtitle" style="display: none;"></div>
+        <div class="target-status" id="card-4-status" style="display: none;">
+          <span>✅</span>
+          <span>TARGET ACQUIRED</span>
+        </div>
+      </div>
+      <div class="card-lock-icon">🔒</div>
+      <div class="card-hint" style="display: none;">Locked</div>
+    </div>
+
+    <div class="wizard-card placeholder" data-step="5">
+      <div class="card-title" id="card-5-title">CLASSIFIED</div>
+      <div class="card-content" id="card-5-content">
+        <div class="planet-sphere" id="card-5-sphere">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Planet placeholder"
+            id="card-5-planet-img">
+        </div>
+        <div class="planet-name" id="card-5-planet-name" style="display: none;"></div>
+        <div class="directive-subtitle" id="card-5-directive-subtitle" style="display: none;"></div>
+        <div class="target-status" id="card-5-status" style="display: none;">
+          <span>✅</span>
+          <span>TARGET ACQUIRED</span>
+        </div>
+      </div>
+      <div class="card-lock-icon">🔒</div>
+      <div class="card-hint" style="display: none;">Locked</div>
+    </div>
+
+  </div> <!-- ⚠️ ВОТ ЭТОТ ЗАКРЫВАЮЩИЙ ТЕГ БЫЛ ПРОПУЩЕН! ТЕПЕРЬ КОНТЕЙНЕР ЗАКРЫТ ЗДЕСЬ ⚠️ -->
+
+  <!-- === ВЕРХНИЕ ИНФО-ПАНЕЛИ === -->
+  <div class="corner-circle-btn top-left" data-wm-id="info-panel-role">
+    <span class="corner-icon" data-wm-id="role-icon">🛰️</span>
+    <span class="corner-label" data-wm-id="role-label">STANDBY</span>
+    <div class="info-tooltip">
+      <div class="tooltip-title">SYSTEM ROLE</div>
+      <div>Function: Comms & Diagnostics</div>
+      <div>Access: Level 2</div>
+      <div>Status: Active</div>
+    </div>
+  </div>
+
+  <div class="corner-circle-btn top-right" data-wm-id="info-panel-user">
+    <span class="corner-icon" data-wm-id="user-icon">👨‍🚀</span>
+    <span class="corner-label" data-wm-id="user-label">UNKNOWN</span>
+    <div class="info-tooltip">
+      <div class="tooltip-title">CREW MEMBER</div>
+      <div>Registered Callsign: AURORA</div>
+      <div>ID: 884-2A</div>
+      <div>Status: Online</div>
+    </div>
+  </div>
+
+  <!-- === НИЖНИЕ УГЛОВЫЕ КНОПКИ === -->
+  <button class="corner-circle-btn bottom-left" data-wm-id="nav-dashboard-btn"
+    onclick="window.location.href='dashboard.html'">
+    <span class="corner-icon">🕹️</span>
+    <span class="corner-label">DASHBOARD</span>
+  </button>
+
+  <button class="corner-circle-btn bottom-right cassandra-logo" data-wm-id="cassandra-btn" id="cassandra-launch-btn"
+    disabled>
+    <span class="corner-icon">🚀</span>
+    <div class="corner-label cassandra-label">
+      <span class="cassan">CASSAN</span><span class="dra">DRA</span>
+    </div>
+  </button>
+
+  <!-- === ФУТЕР === -->
+  <footer class="login-footer">
+    <div class="telemetry" id="dashboard-telemetry" data-wm-id="system-telemetry"></div>
+    <div class="copyright">Evknopia © 2026</div>
+  </footer>
+
+  <!-- Универсальная модалка -->
+  <div id="mission-modal-backdrop" class="mission-modal-backdrop" onclick="closeMissionModal()"></div>
+
+  <div id="mission-modal" class="mission-modal-container">
+    <div class="mission-modal-content">
+
+      <span class="mission-modal-close" onclick="closeMissionModal()">✕</span>
+
+      <!-- Заголовок (для карты 1) -->
+      <div id="mission-modal-external-title-card-1" class="mission-modal-external-title-card-1" style="display: none;">
+        SELECT MISSION DESTINATION
       </div>
 
-      <div class="reconstruction-sub">Colonization Assessment System</div>
-
-      <div class="construction-icon">🚧</div>
-
-      <div class="reconstruction-title">Mission Control Under Reconstruction</div>
-
-      <div class="reconstruction-description">
-        Mission Control Center is currently under reconstruction.<br>
-        Engineers are working on new monitoring and control modules.
+      <!-- Внутренний заголовок (для остальных карт) -->
+      <div class="mission-modal-header">
+        <h3 id="mission-modal-title" class="mission-modal-title"></h3>
       </div>
 
-      <div class="reconstruction-stats">
-        <div class="stat-item">
-          <div class="stat-value">250+</div>
-          <div class="stat-label">Tests</div>
+      <!-- ТЕЛО МОДАЛКИ -->
+      <div id="mission-modal-body" class="mission-modal-body">
+
+        <!-- Схема маршрута (Карта 1) -->
+        <div class="mission-route-schema-card-1">
+          <div class="route-point-card-1 departure-point">
+            <div class="route-circle-card-1 earth-circle-card-1">
+              <img src="assets/sun/earth-max.jpg" alt="Earth" class="planet-img">
+            </div>
+            <div class="route-label-card-1">EARTH</div>
+          </div>
+
+          <div class="route-arrow-card-1">
+            <svg width="8vmin" height="3vmin" viewBox="0 0 60 20">
+              <line x1="0" y1="10" x2="50" y2="10" stroke="#4da6ff" stroke-width="2" stroke-dasharray="4,2" />
+              <polygon points="50,5 60,10 50,15" fill="#4da6ff" />
+            </svg>
+          </div>
+
+          <div class="route-point-card-1 cassandra-point">
+            <div class="route-circle-card-1 cassandra-circle-card-1"
+              style="display: flex; align-items: center; justify-content: center; overflow: hidden;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+                <circle cx="12" cy="15" r="0.6" fill="#ffffff" opacity="0.8">
+                  <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="48" cy="12" r="0.5" fill="#ffffff" opacity="0.6">
+                  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2.5s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="52" cy="38" r="0.7" fill="#ffffff" opacity="0.7">
+                  <animate attributeName="opacity" values="0.7;0.3;0.7" dur="1.8s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="15" cy="48" r="0.5" fill="#ffffff" opacity="0.5">
+                  <animate attributeName="opacity" values="0.5;0.2;0.5" dur="2.2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="32" cy="8" r="0.6" fill="#ffffff" opacity="0.9">
+                  <animate attributeName="opacity" values="0.9;0.4;0.9" dur="1.5s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="8" cy="32" r="0.4" fill="#ffffff" opacity="0.6" />
+                <circle cx="56" cy="25" r="0.5" fill="#ffffff" opacity="0.7" />
+                <circle cx="28" cy="55" r="0.6" fill="#ffffff" opacity="0.8">
+                  <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2.3s" repeatCount="indefinite" />
+                </circle>
+
+                <text x="32" y="36" text-anchor="middle" font-family="'Segoe UI', 'Roboto', sans-serif" font-size="7"
+                  font-weight="800" letter-spacing="0.5">
+                  <tspan fill="#ffffff">CASSAN</tspan>
+                  <tspan fill="#4da6ff">DRA</tspan>
+                </text>
+              </svg>
+            </div>
+            <div class="route-label-card-1">CASSANDRA</div>
+          </div>
+
+          <div class="route-arrow-card-1">
+            <svg width="8vmin" height="3vmin" viewBox="0 0 60 20">
+              <line x1="0" y1="10" x2="50" y2="10" stroke="#4da6ff" stroke-width="2" stroke-dasharray="4,2" />
+              <polygon points="50,5 60,10 50,15" fill="#4da6ff" />
+            </svg>
+          </div>
+
+          <div class="route-point-card-1 arrival-point">
+            <div class="route-circle-card-1 arrival-circle-card-1" id="mission-arr-circle">
+              <img src="" alt="Target Planet" id="mission-arr-img" style="display: none;" class="planet-img">
+            </div>
+            <div class="route-label-card-1" id="mission-arr-label">TARGET</div>
+          </div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">×16</div>
-          <div class="stat-label">Speedup</div>
+
+        <!-- Две колонки: селекты и инфо (Карта 1) -->
+        <div class="mission-bottom-row-card-1">
+          <div class="mission-selects-column-card-1">
+            <div class="mission-input-group-card-1">
+              <label for="mission-sys-select">Arrival System</label>
+              <select class="cosmic-select-card-1" id="mission-sys-select">
+                <option value="">-- Select System --</option>
+              </select>
+            </div>
+
+            <div class="mission-input-group-card-1">
+              <label for="mission-planet-select">Arrival Planet</label>
+              <select class="cosmic-select-card-1" id="mission-planet-select" disabled>
+                <option value="">-- Select Planet --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mission-info-block-card-1">
+            <div class="info-row-card-1">
+              <span class="info-label-card-1">CIS Index:</span>
+              <span class="info-value-card-1 cis-value-card-1" id="mission-cis">--</span>
+            </div>
+            <div class="info-row-card-1">
+              <span class="info-label-card-1">Distance:</span>
+              <span class="info-value-card-1" id="mission-distance">--</span>
+            </div>
+            <div class="info-row-card-1">
+              <span class="info-label-card-1">Flight Time:</span>
+              <span class="info-value-card-1" id="mission-flight-time">--</span>
+            </div>
+          </div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">SDPO</div>
-          <div class="stat-label">Architecture</div>
+        <div class="mission-warning-card-1-container">
+          <div class="mission-warning-card-1-box">
+            <div class="mission-warning-card-1-icon">
+              <span>⚠️</span>
+            </div>
+            <p class="mission-warning-card-1-text">
+              <strong>Attention:</strong> The flight time shown is an approximate calculation based on an average speed
+              of 0.5c. The precise flight time will be available on the final Mission Calculation screen.
+            </p>
+          </div>
         </div>
+
+      </div>
+
+      <!-- Кнопки действий -->
+      <div class="mission-modal-actions" style="gap: 2vmin;">
+        <button class="mission-modal-btn secondary" id="mission-modal-cancel-btn"
+          onclick="closeMissionModal()">Cancel</button>
+        <button class="mission-modal-btn secondary" id="mission-modal-back-btn" style="display: none;">Back</button>
+        <button class="mission-modal-btn primary" id="mission-modal-next-btn">Next</button>
+        <button class="mission-modal-btn primary" id="mission-modal-accept-btn" style="display: none;"
+          onclick="handleAccept()">Accept</button>
       </div>
 
     </div>
+  </div>
 
-    <footer class="reconstruction-footer">
-      <div class="telemetry">> SYSTEM UNDER RECONSTRUCTION. STANDBY</div>
-      <div class="copyright">Evknopia © 2026</div>
-    </footer>
+  <div class="error-modal-overlay" id="error-modal-overlay">
+    <div class="error-modal-content">
+      <button class="error-close-btn" onclick="closeErrorModal()">&times;</button>
+      <div class="error-icon">⚠️</div>
+      <div class="error-message" id="error-message">Error</div>
+    </div>
+  </div>
 
-    <div class="corner-nav">
-      <a href="login.html" class="nav-circle-btn">
-        <span class="nav-icon">🔙</span>
-        <span class="nav-label">Login</span>
-      </a>
-      <a href="dashboard.html" class="nav-circle-btn">
-        <span class="nav-icon">📊</span>
-        <span class="nav-label">Dashboard</span>
-      </a>
+  <!-- МОДАЛКА ПОДТВЕРЖДЕНИЯ СБРОСА -->
+  <div id="reset-confirm-overlay" class="error-modal-overlay">
+    <div class="error-modal-content" style="max-width: 50vmin;
+background: rgba(10, 15, 40, 0.97);
+border: 0.2vmin solid rgba(77, 166, 255, 0.6);
+box-shadow: 0 0 4vmin rgba(77, 166, 255, 0.4), inset 0 0 2vmin rgba(77, 166, 255, 0.15);">
+      <div style="text-align: center; margin-bottom: 3vmin;">
+        <div style="font-size: 5vmin; filter: drop-shadow(0 0 1.5vmin rgba(77, 166, 255, 0.7));">⚠️</div>
+        <div style="font-size: 1.8vmin;
+color: #4da6ff;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.15vmin;
+text-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.5);">
+          Cascade Reset Required
+        </div>
+      </div>
+      <div style="font-size: 1.4vmin;
+color: #e8ecff;
+line-height: 1.8;
+text-align: center;
+margin-bottom: 4vmin;">
+        Changing mission destination will reset the following modules:<br>
+        <strong id="reset-modules-list" style="color: #4da6ff;
+text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);"></strong><br><br>
+        All progress in these modules will be lost. Continue?
+      </div>
+      <button id="reset-cancel-btn" class="reset-btn reset-btn-cancel">
+        Cancel
+      </button>
+      <button id="reset-confirm-btn" class="reset-btn reset-btn-confirm">
+        Confirm Reset
+      </button>
     </div>
 
   </div>
 
+
 </body>
+
+<script src="data.js"></script>
+<script>
+
+  // === ФОНОВАЯ ЗАГРУЗКА ВИДЕО LAUNCH ===
+  window.launchVideoReady = false;
+  (function preloadLaunchVideo() {
+    const video = document.createElement('video');
+    video.preload = 'auto';
+    video.muted = true;
+    video.src = 'assets/videos/launch.mp4';
+    video.addEventListener('canplaythrough', () => {
+      window.launchVideoReady = true;
+    });
+    video.addEventListener('error', () => {
+      window.launchVideoReady = false;
+    });
+    video.load();
+  })();
+
+  let editModeBackupCard1 = null;
+  let editModeBackupCard2 = null;
+  let originalModalBodyHTML = null;
+  let selectedVessel = null; // Глобальная переменная для выбранного корабля
+
+
+  // === ОБНОВЛЕНИЕ ОПИСАНИЯ ДИРЕКТИВЫ В ИНФО-БЛОКЕ ===
+  function updateDirectiveInfo(directiveName) {
+    const infoText = document.getElementById('card-2-info-text');
+    const infoContainer = document.getElementById('card-2-info-container');
+    if (!infoText || !infoContainer) return;
+
+    const descriptions = {
+      'orbital': "🛰️ <strong style='color: #4da6ff;'>ORBITAL RECON:</strong> Unmanned reconnaissance probe deployment. The vessel will achieve stable orbit and begin comprehensive atmospheric sampling, surface mapping, and climate data collection. High-resolution imaging systems will chart terrain features and identify resource deposits. No crew return required — this is a one-way data gathering mission.",
+      'expedition': "👨‍🚀 <strong style='color: #4da6ff;'>CREWED EXPEDITION:</strong> Crewed landing mission with full surface exploration capabilities. The team will conduct deep atmospheric analysis, soil composition studies, and long-term climate monitoring. Primary objective: assess planetary habitability and identify optimal sites for future colonization. Sample return capsule included for Earth-based research.",
+      'colonization': "🌱 <strong style='color: #4da6ff;'>COLONIZATION ARK:</strong> Permanent settlement mission — humanity's new home. Generation ship carrying colonists, life support systems, and terraforming equipment for long-term habitation. This is not exploration; this is relocation. The colony will establish self-sustaining infrastructure and begin adapting the environment for human life."
+    };
+
+    infoText.innerHTML = descriptions[directiveName] || "Please select Mission Directive";
+    infoContainer.style.transition = 'opacity 0.3s ease';
+    infoContainer.style.opacity = '0.5';
+    setTimeout(() => {
+      infoContainer.style.opacity = '1';
+    }, 50);
+  }
+
+  // === ОБНОВЛЕНИЕ ИНФОРМАЦИИ О ДВИГАТЕЛЕ (описание + цвет + спидометр) ===
+  function updateEngineInfo(selectedDriveName, vesselData) {
+    const infoText = document.getElementById('card-3-engine-info-text');
+    const infoContainer = document.getElementById('card-3-engine-info-container');
+    const needle = document.getElementById('speed-needle');
+
+    if (!selectedDriveName || !vesselData || !infoText || !infoContainer) return;
+
+    const selectedDrive = vesselData.driveType.find(d => d.name === selectedDriveName);
+    if (!selectedDrive) return;
+
+    infoText.style.opacity = '0.3';
+    setTimeout(() => {
+      infoText.textContent = selectedDrive.description;
+      infoText.style.opacity = '1';
+
+      // Цветовая индикация по скорости
+      let borderColor, outerShadow, innerShadow, bgColor;
+      if (selectedDrive.speed <= 0.5) {
+        borderColor = 'rgba(77, 166, 255, 0.8)';
+        outerShadow = 'rgba(77, 166, 255, 0.4)';
+        innerShadow = 'rgba(77, 166, 255, 0.15)';
+        bgColor = 'linear-gradient(135deg, rgba(5, 8, 22, 0.8), rgba(10, 20, 50, 0.9))';
+      } else if (selectedDrive.speed <= 0.8) {
+        borderColor = 'rgba(255, 215, 0, 0.8)';
+        outerShadow = 'rgba(255, 215, 0, 0.4)';
+        innerShadow = 'rgba(255, 215, 0, 0.15)';
+        bgColor = 'linear-gradient(135deg, rgba(22, 20, 5, 0.8), rgba(40, 35, 5, 0.9))';
+      } else {
+        borderColor = 'rgba(255, 77, 77, 0.8)';
+        outerShadow = 'rgba(255, 77, 77, 0.4)';
+        innerShadow = 'rgba(255, 77, 77, 0.15)';
+        bgColor = 'linear-gradient(135deg, rgba(22, 5, 5, 0.8), rgba(50, 10, 10, 0.9))';
+      }
+      infoContainer.style.borderColor = borderColor;
+      infoContainer.style.boxShadow = `0 0 1.5vmin ${outerShadow}, inset 0 0 1.5vmin ${innerShadow}`;
+      infoContainer.style.background = bgColor;
+
+      // Спидометр
+      if (needle && selectedDrive.needleAngle !== undefined) {
+        needle.style.transform = `rotate(${selectedDrive.needleAngle}deg)`;
+      }
+    }, 200);
+  }
+
+  // === ФУНКЦИЯ ЦВЕТОВОЙ ИНДИКАЦИИ МОДИФИКАТОРОВ ===
+  function getModColor(type, value) {
+    const num = parseInt(value, 10);
+
+    // 0% — нейтрально, белый
+    if (num === 0) return '#e8ecff';
+
+    if (type === 'time') {
+      if (num > 0) return '#2ecc71';   // прибавка скорости = зелёный
+      if (num >= -7) return '#f1c40f';  // потеря до 7% = жёлтый (предупреждение)
+      return '#e74c3c';                 // потеря больше 7% = красный (серьёзно)
+    }
+
+    if (type === 'success') {
+      if (num > 0) return '#2ecc71';   // прибавка успеха = зелёный
+      return '#e74c3c';                 // потеря успеха = красный
+    }
+
+    return '#e8ecff';
+  }
+
+  // === ПЕРЕСЧЁТ ИТОГОВЫХ СКОРОСТИ И УСПЕХА (с анимацией) ===
+  function recalcConfigTotals(selections) {
+    const speedEl = document.getElementById('config-total-speed');
+    const successEl = document.getElementById('config-total-success');
+    if (!speedEl || !successEl) return;
+
+    // Базовая скорость из Card 3
+    let baseSpeed = 0.5;
+    const vesselDataStr = sessionStorage.getItem('VesselCard3');
+    if (vesselDataStr) {
+      try {
+        baseSpeed = JSON.parse(vesselDataStr).speed || 0.5;
+      } catch (e) { baseSpeed = 0.5; }
+    }
+
+    // Используем переданные selections (для превью) ИЛИ сохранённые
+    const sel = selections || window._card4Selections || {};
+
+    // Сумма модификаторов по всем выбранным шагам
+    let totalSpeedMod = 0;
+    let totalSuccessMod = 0;
+    for (const step of [1, 2, 3]) {
+      if (sel[step]) {
+        totalSpeedMod += sel[step].time;
+        totalSuccessMod += sel[step].success;
+      }
+    }
+
+    // Формула
+    const finalSpeed = baseSpeed * (1 + totalSpeedMod / 100);
+    const finalSuccess = Math.max(0, Math.min(100, 50 + totalSuccessMod));
+
+    // === АНИМАЦИЯ SPEED ===
+    const currentSpeedMatch = speedEl.textContent.match(/([\d.]+)/);
+    const startSpeed = currentSpeedMatch ? parseFloat(currentSpeedMatch[1]) : baseSpeed;
+    animateValue(speedEl, startSpeed, finalSpeed, 400, 'c', 2);
+
+    // === АНИМАЦИЯ SUCCESS ===
+    const currentSuccessMatch = successEl.textContent.match(/(\d+)/);
+    const startSuccess = currentSuccessMatch ? parseInt(currentSuccessMatch[1], 10) : 50;
+    animateValue(successEl, startSuccess, finalSuccess, 400, '%', 0);
+
+    // Красим цвет по дельте
+    speedEl.style.color = totalSpeedMod === 0 ? '#4da6ff' : getModColor('time', totalSpeedMod);
+    successEl.style.color = totalSuccessMod === 0 ? '#2ecc71' : getModColor('success', totalSuccessMod);
+  }
+
+  // === ФУНКЦИЯ АНИМАЦИИ ЧИСЛА ===
+  function animateValue(el, start, end, duration, suffix, decimals) {
+    if (isNaN(start)) start = 0;
+    if (isNaN(end)) end = 0;
+
+    if (el._animFrame) cancelAnimationFrame(el._animFrame);
+
+    const startTime = performance.now();
+
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const current = start + (end - start) * eased;
+
+      el.textContent = current.toFixed(decimals) + suffix;
+
+      if (progress < 1) {
+        el._animFrame = requestAnimationFrame(update);
+      } else {
+        el.textContent = end.toFixed(decimals) + suffix;
+      }
+    }
+
+    el._animFrame = requestAnimationFrame(update);
+  }
+
+  // === ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ===
+  // === ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ===
+  function convertToCompactTime(longFormat) {
+    if (!longFormat || longFormat === '--') return '--';
+    const match = String(longFormat).match(/(\d+)\s*years?\s+(\d+)\s*months?\s+and\s+(\d+)\s*days?/i);
+    if (match) {
+      return `${match[1]}y ${match[2]}m ${match[3]}d`;
+    }
+    return longFormat;
+  }
+
+  function getCISColor(cisValue) {
+    if (!window.CIS_THRESHOLDS) return '#4da6ff';
+    for (const threshold of window.CIS_THRESHOLDS) {
+      if (cisValue >= threshold.min) {
+        return threshold.color;
+      }
+    }
+    return '#7f8c8d';
+  }
+
+  // === ЗАКРЫТИЕ МОДАЛКИ ===
+  function closeMissionModal() {
+    const modalBackdrop = document.getElementById('mission-modal-backdrop');
+    const modalContainer = document.getElementById('mission-modal');
+    const modalContent = modalContainer ? modalContainer.querySelector('.mission-modal-content') : null;
+
+    if (modalBackdrop) modalBackdrop.classList.remove('active');
+    if (modalContainer) modalContainer.classList.remove('active');
+    if (modalContent) modalContent.classList.remove('card-4-modal');
+  }
+
+  // === ФУНКЦИЯ ДЛЯ ПРИВЯЗКИ ОБРАБОТЧИКОВ ===
+  function attachSelectHandlers() {
+    const sysSelect = document.getElementById('mission-sys-select');
+    const planetSelect = document.getElementById('mission-planet-select');
+    const cisEl = document.getElementById('mission-cis');
+    const distEl = document.getElementById('mission-distance');
+    const timeEl = document.getElementById('mission-flight-time');
+    const arrImg = document.getElementById('mission-arr-img');
+    const arrLabel = document.getElementById('mission-arr-label');
+
+    if (sysSelect) {
+      sysSelect.onchange = function () {
+        const selectedStar = this.value;
+        if (planetSelect) {
+          planetSelect.innerHTML = '<option value="">-- Select Planet --</option>';
+          planetSelect.disabled = true;
+        }
+        if (cisEl) { cisEl.textContent = '--'; cisEl.style.color = '#4da6ff'; }
+        if (distEl) distEl.textContent = '--';
+        if (timeEl) timeEl.textContent = '--';
+        if (arrImg) { arrImg.style.display = 'none'; arrImg.src = ''; }
+        if (arrLabel) arrLabel.textContent = 'TARGET';
+
+        if (selectedStar && window.DestinationCard1 && planetSelect) {
+          const planetsInSystem = window.DestinationCard1.filter(p => p.star === selectedStar);
+          planetsInSystem.forEach(p => {
+            planetSelect.add(new Option(p.planet, p.planet));
+          });
+          planetSelect.disabled = false;
+        }
+      };
+    }
+
+    if (planetSelect) {
+      planetSelect.onchange = function () {
+        const selectedPlanetName = this.value;
+        const currentStar = sysSelect ? sysSelect.value : '';
+
+        if (selectedPlanetName && currentStar && window.DestinationCard1) {
+          const planetData = window.DestinationCard1.find(p => p.star === currentStar && p.planet === selectedPlanetName);
+          if (planetData) {
+            if (cisEl) {
+              cisEl.textContent = planetData.cis || 'N/A';
+              cisEl.style.color = getCISColor(planetData.cisValue);
+            }
+            if (distEl) distEl.textContent = planetData.distance || '--';
+            if (timeEl) timeEl.textContent = convertToCompactTime(planetData.flightTime);
+            if (arrLabel) arrLabel.textContent = planetData.planet.toUpperCase();
+            if (arrImg && planetData.img) {
+              arrImg.src = planetData.img;
+              arrImg.style.display = 'block';
+            }
+          }
+        } else {
+          if (cisEl) { cisEl.textContent = '--'; cisEl.style.color = '#4da6ff'; }
+          if (distEl) distEl.textContent = '--';
+          if (timeEl) timeEl.textContent = '--';
+          if (arrImg) { arrImg.style.display = 'none'; arrImg.src = ''; }
+          if (arrLabel) arrLabel.textContent = 'TARGET';
+        }
+      };
+    }
+  }
+
+  // === 1. ЛОГИКА АВТОРИЗАЦИИ И ПЕРЕАДРЕСАЦИИ ===
+  function initDashboard() {
+    let userDataStr = sessionStorage.getItem('currentUser');
+    if (!userDataStr) {
+      const telemetry = document.getElementById('dashboard-telemetry');
+      if (telemetry) {
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #e74c3c;">ACCESS DENIED. REDIRECTING...</span>`;
+      }
+      setTimeout(() => { window.location.href = 'login.html'; }, 2000);
+      return;
+    }
+
+    let user = {};
+    try { user = JSON.parse(userDataStr); }
+    catch (e) {
+      const telemetry = document.getElementById('dashboard-telemetry');
+      if (telemetry) {
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #e74c3c;">DATA CORRUPTED. REDIRECTING...</span>`;
+      }
+      setTimeout(() => {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }, 2000);
+      return;
+    }
+
+    const callsign = user.callsign ? user.callsign.toUpperCase() : 'UNKNOWN';
+    const fullName = user.fullName || 'Unknown Operator';
+    const role = user.role || 'OPERATOR';
+    const roleIcon = user.roleIcon || '👤';
+    const accessLevel = user.accessLevel || '?';
+    const func = user.function || 'General Duties';
+    const userId = user.id || 'UNKNOWN';
+
+    const roleIconEl = document.querySelector('.top-left .corner-icon');
+    const roleLabelEl = document.querySelector('.top-left .corner-label');
+    const roleTooltipEl = document.querySelector('.top-left .info-tooltip');
+    if (roleIconEl) roleIconEl.textContent = roleIcon;
+    if (roleLabelEl) roleLabelEl.textContent = role;
+    if (roleTooltipEl) {
+      roleTooltipEl.innerHTML = `<div class="tooltip-title">SYSTEM ROLE</div><div>Function: ${func}</div><div>Access: Level ${accessLevel}</div><div>Status: Active</div>`;
+    }
+
+    const userLabelEl = document.querySelector('.top-right .corner-label');
+    const userTooltipEl = document.querySelector('.top-right .info-tooltip');
+    if (userLabelEl) userLabelEl.textContent = fullName.toUpperCase();
+    if (userTooltipEl) {
+      userTooltipEl.innerHTML = `<div class="tooltip-title">CREW MEMBER</div><div>Registered Callsign: ${callsign}</div><div>ID: ${userId}</div><div>Status: Online</div>`;
+    }
+
+    const telemetry = document.getElementById('dashboard-telemetry');
+    if (telemetry) {
+      telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, SYSTEMS NOMINAL. STANDING BY.</span>`;
+    }
+  }
+
+  // === 2. ЗАПУСК ПЛАНИРОВАНИЯ ===
+  function startMissionPlanning() {
+    const missionContainer = document.getElementById('mission-container');
+    const wizardContainer = document.getElementById('wizard-cards-container');
+
+    if (missionContainer) missionContainer.style.display = 'none';
+    if (wizardContainer) {
+      wizardContainer.style.display = 'flex';
+      setTimeout(() => {
+        wizardContainer.classList.add('active');
+      }, 10);
+    }
+
+    let callsign = 'UNKNOWN';
+    try {
+      const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+      callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+    } catch (e) { }
+
+    const telemetry = document.getElementById('dashboard-telemetry');
+    if (telemetry) {
+      telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, FILL IN MISSION DESTINATION.</span>`;
+    }
+  }
+
+  // === 3. УНИВЕРСАЛЬНАЯ МОДАЛКА: ОТКРЫТИЕ ===
+  function openMissionModal(stepNumber, keepStep) {
+    if (!keepStep) window._card4Step = 1;
+    const currentStep = window._card4Step;
+
+    const modalBackdrop = document.getElementById('mission-modal-backdrop');
+    const modalContainer = document.getElementById('mission-modal');
+    const externalTitle = document.getElementById('mission-modal-external-title-card-1');
+    const internalHeader = document.querySelector('.mission-modal-header');
+    const internalTitle = document.getElementById('mission-modal-title');
+    const modalBody = document.getElementById('mission-modal-body');
+
+    // === ОБЪЯВЛЯЕМ ВСЕ КНОПКИ ЗДЕСЬ, ОДИН РАЗ ===
+    const cancelBtn = document.getElementById('mission-modal-cancel-btn');
+    const backBtn = document.getElementById('mission-modal-back-btn');
+    const nextBtn = document.getElementById('mission-modal-next-btn');
+    const acceptBtn = document.getElementById('mission-modal-accept-btn');
+
+    // Сброс состояния модалки
+    modalContainer.classList.remove('no-close-btn-card-1');
+    modalContainer.classList.remove('no-close-btn-card-2');
+    modalContainer.classList.remove('no-close-btn-card-3');
+    modalContainer.classList.remove('no-close-btn-card-4');
+    modalContainer.classList.remove('no-close-btn-card-5');
+
+    // Сброс кнопок по умолчанию
+    if (backBtn) backBtn.style.display = 'none';
+    if (nextBtn) {
+      nextBtn.style.display = 'none';
+      nextBtn.style.opacity = '0.4';
+      nextBtn.style.cursor = 'not-allowed';
+      nextBtn.disabled = true;
+      nextBtn.style.background = 'transparent';
+      nextBtn.style.borderColor = 'rgba(77, 166, 255, 0.4)';
+      nextBtn.style.color = 'white';
+      nextBtn.style.boxShadow = 'none';
+    }
+    if (acceptBtn) acceptBtn.style.display = 'block';
+    if (cancelBtn) cancelBtn.style.display = 'block';
+
+    if (externalTitle) externalTitle.style.display = 'none';
+    if (internalHeader) internalHeader.style.display = 'flex';
+    if (internalTitle) internalTitle.style.display = 'block';
+
+    // Сброс текста кнопки и бэкапов
+    if (acceptBtn) acceptBtn.textContent = 'Accept';
+    editModeBackupCard1 = null;
+    editModeBackupCard2 = null;
+    selectedVessel = null;
+
+    modalBackdrop.classList.add('active');
+    modalContainer.classList.add('active');
+
+    // === ЛОГИКА ДЛЯ КАРТЫ 1 ===
+    if (stepNumber === 1) {
+      if (externalTitle) externalTitle.style.display = 'block';
+      modalContainer.classList.add('no-close-btn-card-1');
+
+      // Восстанавливаем исходную структуру modalBody для карты 1
+      if (modalBody && originalModalBodyHTML) {
+        modalBody.innerHTML = originalModalBodyHTML;
+
+        // Заполняем список систем из данных
+        const sysSelect = document.getElementById('mission-sys-select');
+        if (sysSelect && window.DestinationCard1) {
+          sysSelect.innerHTML = '<option value="">-- Select System --</option>';
+          const uniqueStars = [...new Set(window.DestinationCard1.map(p => p.star))];
+          uniqueStars.forEach(star => {
+            sysSelect.add(new Option(star, star));
+          });
+        }
+
+        attachSelectHandlers();
+      }
+
+      const savedData = sessionStorage.getItem('DestinationCard1');
+      const isEditMode = savedData !== null;
+
+      if (isEditMode && acceptBtn) {
+        acceptBtn.textContent = 'Save';
+      }
+
+      if (isEditMode) {
+        const savedDataStr = sessionStorage.getItem('DestinationCard1');
+        if (savedDataStr) {
+          try {
+            const savedData = JSON.parse(savedDataStr);
+
+            setTimeout(() => {
+              const sysSelect = document.getElementById('mission-sys-select');
+              const planetSelect = document.getElementById('mission-planet-select');
+
+              if (sysSelect && savedData.star) {
+                sysSelect.value = savedData.star;
+                if (window.DestinationCard1 && planetSelect) {
+                  const planetsInSystem = window.DestinationCard1.filter(p => p.star === savedData.star);
+                  planetSelect.innerHTML = '<option value="">-- Select Planet --</option>';
+                  planetsInSystem.forEach(p => {
+                    planetSelect.add(new Option(p.planet, p.planet));
+                  });
+                  planetSelect.disabled = false;
+                }
+              }
+
+              if (planetSelect && savedData.planet) {
+                planetSelect.value = savedData.planet;
+              }
+
+              const cisEl = document.getElementById('mission-cis');
+              const distEl = document.getElementById('mission-distance');
+              const timeEl = document.getElementById('mission-flight-time');
+              const arrImg = document.getElementById('mission-arr-img');
+              const arrLabel = document.getElementById('mission-arr-label');
+
+              if (cisEl) {
+                cisEl.textContent = savedData.cis || '--';
+                cisEl.style.color = getCISColor(savedData.cisValue);
+              }
+              if (distEl) distEl.textContent = savedData.distance || '--';
+              if (timeEl) timeEl.textContent = convertToCompactTime(savedData.flightTime);
+              if (arrLabel) arrLabel.textContent = savedData.planet.toUpperCase();
+              if (arrImg && savedData.img) {
+                arrImg.src = savedData.img;
+                arrImg.style.display = 'block';
+              }
+            }, 100);
+
+          } catch (e) {
+            console.error('Failed to restore edit data', e);
+          }
+        }
+      }
+    }
+
+    // === ЛОГИКА ДЛЯ КАРТЫ 2 ===
+    else if (stepNumber === 2) {
+      if (internalTitle) internalTitle.textContent = 'Mission Directive';
+      modalContainer.classList.add('no-close-btn-card-2');
+
+      const savedDirectiveData = sessionStorage.getItem('DirectiveCard2');
+      const isEditMode = savedDirectiveData !== null;
+
+      if (isEditMode && acceptBtn) {
+        acceptBtn.textContent = 'Save';
+      }
+
+      if (modalBody) {
+        modalBody.innerHTML = `
+          <div class="directive-schema-flex">
+            <div class="directive-point">
+              <div class="route-circle-card-1 empty-sphere-blue">
+                <img src="assets/mission-control/orbital.svg" alt="Orbital" class="planet-img">
+              </div>
+              <div class="directive-label">ORBITAL</div>
+            </div>
+
+            <div class="directive-arrow">
+              <svg width="8vmin" height="3vmin" viewBox="0 0 60 20">
+                <line x1="0" y1="10" x2="50" y2="10" stroke="#4da6ff" stroke-width="2" stroke-dasharray="4,2" />
+                <polygon points="50,5 60,10 50,15" fill="#4da6ff" />
+              </svg>
+            </div>
+
+            <div class="directive-point">
+              <div class="route-circle-card-1 empty-sphere-blue">
+                <img src="assets/mission-control/expedition.svg" alt="Expedition" class="planet-img">
+              </div>
+              <div class="directive-label">EXPEDITION</div>
+            </div>
+
+            <div class="directive-arrow">
+              <svg width="8vmin" height="3vmin" viewBox="0 0 60 20">
+                <line x1="0" y1="10" x2="50" y2="10" stroke="#4da6ff" stroke-width="2" stroke-dasharray="4,2" />
+                <polygon points="50,5 60,10 50,15" fill="#4da6ff" />
+              </svg>
+            </div>
+
+            <div class="directive-point">
+              <div class="route-circle-card-1 empty-sphere-blue">
+                <img src="assets/mission-control/colonization.svg" alt="Colonization" class="planet-img">
+              </div>
+              <div class="directive-label">COLONIZATION</div>
+            </div>
+          </div>
+
+          <!-- ⬇️ НОВЫЙ ИНФО-КОНТЕЙНЕР ⬇️ -->
+          <div id="card-2-info-container" style="
+            width: 100%;
+            max-width: 65vmin;
+            margin: -6vmin auto 0;
+            background: rgba(5, 8, 22, 0.6);
+            border: 1px solid rgba(77, 166, 255, 0.3);
+            border-radius: 0.8vmin;
+            padding: 2vmin;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 17vmin;
+            box-sizing: border-box;
+            overflow: hidden;
+            box-shadow: inset 0 0 1vmin rgba(77, 166, 255, 0.1);
+          ">
+            <p id="card-2-info-text" style="
+              font-size: 1.4vmin;
+              color: #e8ecff;
+              margin: 0;
+              text-align: center;
+              letter-spacing: 0.05vmin;
+              line-height: 1.8;
+            ">
+              Please select Mission Directive
+            </p>
+          </div>
+          <!-- ⬆️ КОНЕЦ ИНФО-КОНТЕЙНЕРА ⬆️ -->
+        `;
+
+        // Дальше идет код с обработчиками кликов...
+        const directivePoints = modalBody.querySelectorAll('.directive-point');
+        let selectedDirective = null;
+
+        // ... и так далее
+
+        directivePoints.forEach(point => {
+          point.style.cursor = 'pointer';
+          point.addEventListener('click', function () {
+            directivePoints.forEach(p => {
+              const circle = p.querySelector('.route-circle-card-1');
+              if (circle) circle.classList.remove('directive-selected');
+            });
+
+            const circle = this.querySelector('.route-circle-card-1');
+            if (circle) circle.classList.add('directive-selected');
+
+            const label = this.querySelector('.directive-label');
+            selectedDirective = label ? label.textContent.toLowerCase() : null;
+
+            updateDirectiveInfo(selectedDirective);
+
+          });
+        });
+
+        if (isEditMode) {
+          try {
+            const parsedData = JSON.parse(savedDirectiveData);
+            const targetLabel = parsedData.directive.toUpperCase();
+
+            directivePoints.forEach(point => {
+              const label = point.querySelector('.directive-label');
+              if (label && label.textContent === targetLabel) {
+                const circle = point.querySelector('.route-circle-card-1');
+                if (circle) circle.classList.add('directive-selected');
+              }
+            });
+            updateDirectiveInfo(targetLabel.toLowerCase());
+          } catch (e) {
+            console.error('Failed to parse DirectiveCard2 for edit mode', e);
+          }
+        }
+      }
+    }
+
+    // === ЛОГИКА ДЛЯ КАРТЫ 3 ===
+    else if (stepNumber === 3) {
+      if (internalTitle) internalTitle.textContent = 'Mission Vessel';
+      modalContainer.classList.add('no-close-btn-card-3');
+
+      const savedVesselData = sessionStorage.getItem('VesselCard3');
+      const isEditMode = savedVesselData !== null;
+
+      if (isEditMode && acceptBtn) {
+        acceptBtn.textContent = 'Save';
+      }
+
+      if (modalBody) {
+        modalBody.innerHTML = `
+          <!-- КАРТА 3: ГЛАВНЫЙ КОНТЕЙНЕР (ПОЛЯ + ШАР КОРАБЛЯ) -->
+          <div class="mission-bottom-row-card-1" style="margin-top: 2vmin; align-items: flex-start;">
+
+            <!-- КАРТА 3: ЛЕВАЯ КОЛОНКА (Тип и Имя корабля) -->
+            <div class="mission-selects-column-card-1" style="flex: 1; margin-top: -4vmin;">
+              <div class="mission-input-group-card-1">
+                <label>Vessel Type</label>
+                <div class="cosmic-select-card-1" id="vessel-type-display" style="cursor: default; display: flex; align-items: center; min-height: 3.5vmin; background-image: none;"></div>
+              </div>
+
+              <div class="mission-input-group-card-1">
+                <label>Vessel Name</label>
+                <div class="cosmic-select-card-1" id="vessel-name-display" style="cursor: default; display: flex; align-items: center; min-height: 3.5vmin; background-image: none;"></div>
+              </div>
+            </div>
+
+            <!-- КАРТА 3: ПРАВАЯ КОЛОНКА (ШАР 12vmin, стиль взят от Карты 1) -->
+            <div style="display: flex; flex-direction: column; align-items: center; padding-top: 1vmin; margin-top: -4vmin;">
+              <div class="route-circle-card-1" id="vessel-sphere-photo">
+                <img src="" alt="Vessel Photo" id="vessel-photo-img" style="display: none;">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- КАРТА 3: ГОРИЗОНТАЛЬНАЯ ЛИНИЯ-РАЗДЕЛИТЕЛЬ -->
+          <div style="width: 100%; height: 0.1vmin; background: linear-gradient(90deg, transparent, rgba(77, 166, 255, 0.5), transparent); margin: 3vmin 0;"></div>
+
+          <!-- КАРТА 3: БЛОК ДВИГАТЕЛЕЙ (DRIVE SYSTEM) -->
+          <div class="mission-bottom-row-card-1" style="align-items: flex-start;">
+            
+            <!-- КАРТА 3: ЛЕВАЯ КОЛОНКА (Тип двигателя + описание) -->
+            <div class="mission-selects-column-card-1" style="flex: 1; margin-top: -5vmin;">
+              <div class="mission-input-group-card-1">
+                <label>Drive Type</label>
+                <select class="cosmic-select-card-1" id="engine-type-select">
+                  <option value="" disabled selected>-- Select Drive Type --</option>
+                </select>
+              </div>
+
+              <!-- КАРТА 3: ИНФО-БЛОК ОПИСАНИЯ ДВИГАТЕЛЯ -->
+              <div id="card-3-engine-info-container" style="
+                width: 100%;
+                max-width: 65vmin;
+                margin-top: 1vmin;
+                background: rgba(5, 8, 22, 0.6);
+                border: 1px solid rgba(77, 166, 255, 0.3);
+                border-radius: 0.8vmin;
+                padding: 2vmin;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 14vmin;
+                box-sizing: border-box;
+                overflow: hidden;
+                box-shadow: inset 0 0 1vmin rgba(77, 166, 255, 0.1);
+                transition: all 0.4s ease;
+              ">
+                <p id="card-3-engine-info-text" style="
+                  font-size: 1.3vmin;
+                  color: #e8ecff;
+                  margin: 0;
+                  text-align: center;
+                  letter-spacing: 0.05vmin;
+                  line-height: 1.8;
+                  transition: opacity 0.3s ease;
+                ">
+                  Please select Drive Type
+                </p>
+              </div>
+            </div>
+
+            <!-- КАРТА 3: ПРАВАЯ КОЛОНКА (Спидометр скорости света, шар 12vmin как верхний) -->
+            <div style="display: flex; flex-direction: column; align-items: center; margin-top: -1vmin;">
+              <div class="route-circle-card-1" id="engine-sphere-photo" style="width: 12vmin; height: 12vmin; position: relative; overflow: hidden;">
+                <svg viewBox="0 0 200 200" width="100%" height="100%">
+                  <!-- Цифры по дуге (увеличены пропорционально) -->
+                  <text x="47"    y="158"   font-size="24" fill="#e8ecff" text-anchor="middle" font-family="monospace">0</text>
+                  <text x="27.6"  y="124"   font-size="19" fill="#e8ecff" text-anchor="middle" font-family="monospace">0.1</text>
+                  <text x="27.6"  y="85"    font-size="19" fill="#e8ecff" text-anchor="middle" font-family="monospace">0.2</text>
+                  <text x="47"    y="52"    font-size="19" fill="#e8ecff" text-anchor="middle" font-family="monospace">0.3</text>
+                  <text x="80.6"  y="32"    font-size="19" fill="#e8ecff" text-anchor="middle" font-family="monospace">0.4</text>
+                  <text x="119.4" y="32"    font-size="19" fill="#e8ecff" text-anchor="middle" font-family="monospace">0.5</text>
+                  <text x="153"   y="52"    font-size="19" fill="#e8ecff" text-anchor="middle" font-family="monospace">0.6</text>
+                  <text x="172.4" y="85"    font-size="19" fill="#e8ecff" text-anchor="middle" font-family="monospace">0.7</text>
+                  <text x="172.4" y="124"   font-size="19" fill="#e8ecff" text-anchor="middle" font-family="monospace">0.8</text>
+                  <text x="153"   y="158"   font-size="24" fill="#ff4d4d" text-anchor="middle" font-family="monospace" font-weight="bold">0.9</text>
+
+                  <!-- Стрелка (сейчас указывает на 0) -->
+                  <line id="speed-needle" x1="100" y1="100" x2="64.6" y2="135.4" stroke="#4da6ff" stroke-width="3" stroke-linecap="round" style="transform-origin: 100px 100px; transition: transform 2.5s cubic-bezier(0.34, 1.56, 0.64, 1);"/>
+                  <circle cx="100" cy="100" r="5" fill="#0a0f28" stroke="#4da6ff" stroke-width="2"/>
+                </svg>
+              </div>
+              <!-- КАРТА 3: ПОДПИСЬ ПОД ШАРОМ СПИДОМЕТРА -->
+              <div class="route-label-card-1" style="margin-top: 3vmin; font-size: 1vmin; letter-spacing: 0.1vmin;">SPEED OF LIGHT</div>
+            </div>
+
+          </div>
+        `;
+
+        // === КАРТА 3: АВТОЗАПОЛНЕНИЕ ДАННЫХ О КОРАБЛЕ ИЗ КАРТЫ 2 ===
+        const directiveDataStr = sessionStorage.getItem('DirectiveCard2');
+        if (directiveDataStr && window.TypeVesselCard3) {
+          try {
+            const directiveData = JSON.parse(directiveDataStr);
+            const targetShipType = directiveData.directive.toUpperCase();
+
+            // Находим нужный корабль в нашей "БД"
+            const vesselData = window.TypeVesselCard3.find(v => v.shipType === targetShipType);
+
+            if (vesselData) {
+              // 1. Заполняем поле Тип корабля
+              const typeDisplay = document.getElementById('vessel-type-display');
+              if (typeDisplay) typeDisplay.textContent = vesselData.shipType;
+
+              // 2. Заполняем поле Имя корабля
+              const nameDisplay = document.getElementById('vessel-name-display');
+              if (nameDisplay) nameDisplay.textContent = vesselData.shipName;
+
+              // 3. Заполняем первый шар картинкой корабля
+              const vesselImg = document.getElementById('vessel-photo-img');
+              if (vesselImg && vesselData.img) {
+                vesselImg.src = vesselData.img;
+                vesselImg.style.display = 'block';
+              }
+
+              // 4. Заполняем селект доступными двигателями для этого корабля
+              const engineSelect = document.getElementById('engine-type-select');
+              if (engineSelect && vesselData.driveType) {
+                // Очищаем и оставляем только плейсхолдер
+                engineSelect.innerHTML = '<option value="" disabled selected>-- Select Drive Type --</option>';
+
+                // Добавляем опции из массива driveType
+                vesselData.driveType.forEach(drive => {
+                  const option = document.createElement('option');
+                  option.value = drive.name;
+                  option.textContent = drive.name;
+                  engineSelect.appendChild(option);
+                });
+
+                // 5. Обработчик выбора двигателя: подтягиваем описание + ЦВЕТОВАЯ ИНДИКАЦИЯ + СПИДОМЕТР
+                engineSelect.addEventListener('change', function () {
+                  updateEngineInfo(this.value, vesselData);
+                });
+
+                // === ВОССТАНОВЛЕНИЕ ВЫБОРА ДВИГАТЕЛЯ В РЕЖИМЕ РЕДАКТИРОВАНИЯ ===
+                if (isEditMode) {
+                  try {
+                    const parsedVesselData = JSON.parse(savedVesselData);
+                    if (parsedVesselData.driveName && engineSelect) {
+                      engineSelect.value = parsedVesselData.driveName;
+                      updateEngineInfo(parsedVesselData.driveName, vesselData);
+                    }
+
+                  } catch (e) {
+                    console.error('Failed to parse DirectiveCard2 for Card 3 auto-fill', e);
+                  }
+                }
+              }
+            }
+          } catch (e) {
+            console.error('Failed to parse DirectiveCard2 for Card 3 auto-fill', e);
+          }
+        }
+      }
+    }
+    // === ЛОГИКА ДЛЯ КАРТЫ 4 ===
+    else if (stepNumber === 4) {
+      if (internalTitle) internalTitle.textContent = 'Mission Configuration';
+      modalContainer.classList.add('no-close-btn-card-4');
+
+      const savedConfigData = sessionStorage.getItem('ConfigurationCard4');
+      const isEditMode = savedConfigData !== null;
+
+      if (isEditMode && acceptBtn) {
+        acceptBtn.textContent = 'Save';
+      }
+
+      // Применяем увеличенный размер модалки
+      const modalContent = modalContainer.querySelector('.mission-modal-content');
+      if (modalContent) modalContent.classList.add('card-4-modal');
+
+      if (modalBody) {
+        // Если это редактирование ИЛИ мы уже нажали кнопку старта
+        if (isEditMode || window._card4ConfigStarted) {
+
+          // Прячем "MISSION CONFIGURATION" — он дублирует "CREW COMPOSITION"
+          if (internalHeader) internalHeader.style.display = 'none';
+
+          // === ОПРЕДЕЛЯЕМ КОНТЕНТ В ЗАВИСИМОСТИ ОТ ШАГА ===
+          let categoryTitle = '';
+          let spheresHTML = '';
+
+          if (currentStep === 1) {
+            categoryTitle = '🎯 Sensor Array';
+            spheresHTML = `
+              <div class="config-orb-wrapper" data-step="1" data-option="comms-auto" data-time="0" data-success="-3">
+                <div class="config-orb">
+                  <span class="config-orb-icon">🔍</span>
+                  <div class="config-orb-name">Basic Sensors</div>
+                  <div class="config-orb-desc">Limited range</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', 0)};">Speed: 0%</div>
+                    <div style="color: ${getModColor('success', -3)};">Success: -3%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="config-orb-wrapper" data-step="1" data-option="comms-partial" data-time="-4" data-success="+7">
+                <div class="config-orb">
+                  <span class="config-orb-icon">🛰️</span>
+                  <div class="config-orb-name">Standard Array</div>
+                  <div class="config-orb-desc">Balanced scan</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', -4)};">Speed: -4%</div>
+                    <div style="color: ${getModColor('success', +7)};">Success: +7%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="config-orb-wrapper" data-step="1" data-option="comms-full" data-time="-8" data-success="+17">
+                <div class="config-orb">
+                  <span class="config-orb-icon">📡</span>
+                  <div class="config-orb-name">Deep Scan</div>
+                  <div class="config-orb-desc">Maximum data</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', -8)};">Speed: -8%</div>
+                    <div style="color: ${getModColor('success', +17)};">Success: +17%</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          else if (currentStep === 2) {
+            categoryTitle = '💎 Shield Systems';
+            spheresHTML = `
+              <div class="config-orb-wrapper" data-step="2" data-option="shields-minimal" data-time="0" data-success="-3">
+                <div class="config-orb">
+                  <span class="config-orb-icon">🔹</span>
+                  <div class="config-orb-name">Minimal Shields</div>
+                  <div class="config-orb-desc">Minimal protection</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', 0)};">Speed: 0%</div>
+                    <div style="color: ${getModColor('success', -3)};">Success: -3%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="config-orb-wrapper" data-step="2" data-option="shields-medium" data-time="-5" data-success="+7">
+                <div class="config-orb">
+                  <span class="config-orb-icon">💠</span>
+                  <div class="config-orb-name">Medium Shields</div>
+                  <div class="config-orb-desc">Medium protection</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', -5)};">Speed: -5%</div>
+                    <div style="color: ${getModColor('success', +7)};">Success: +7%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="config-orb-wrapper" data-step="2" data-option="shields-full" data-time="-12" data-success="+17">
+                <div class="config-orb">
+                  <span class="config-orb-icon">🛡️</span>
+                  <div class="config-orb-name">Full Shields</div>
+                  <div class="config-orb-desc">Maximum protection</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', -12)};">Speed: -12%</div>
+                    <div style="color: ${getModColor('success', +17)};">Success: +17%</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          else if (currentStep === 3) {
+            categoryTitle = '⚙️ Flight Control System';
+            spheresHTML = `
+              <div class="config-orb-wrapper" data-step="3" data-option="cmd-manual" data-time="0" data-success="-4">
+                <div class="config-orb">
+                  <span class="config-orb-icon">🕹️</span>
+                  <div class="config-orb-name">PROGRAMMED</div>
+                  <div class="config-orb-desc">Fixed path. No adaptation</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', 0)};">Speed: 0%</div>
+                    <div style="color: ${getModColor('success', -4)};">Success: -4%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="config-orb-wrapper" data-step="3" data-option="cmd-hybrid" data-time="-6" data-success="+6">
+                <div class="config-orb">
+                  <span class="config-orb-icon">🤝</span>
+                  <div class="config-orb-name">ADAPTIVE AI</div>
+                  <div class="config-orb-desc">AI adapts locally</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', -6)};">Speed: -6%</div>
+                    <div style="color: ${getModColor('success', +6)};">Success: +6%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="config-orb-wrapper" data-step="3" data-option="cmd-ai" data-time="-10" data-success="+16">
+                <div class="config-orb">
+                  <span class="config-orb-icon">🤖</span>
+                  <div class="config-orb-name">AI <span style="color: #ffffff;">CASSAN</span><span style="color: #4da6ff; text-shadow: 0 0 1vmin rgba(77, 166, 255, 0.8);">DRA</span></div>
+                  <div class="config-orb-desc">Full autonomy</div>
+                  <div class="config-orb-mods">
+                    <div style="color: ${getModColor('time', -10)};">Speed: -10%</div>
+                    <div style="color: ${getModColor('success', +16)};">Success: +16%</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          // 3. Рендерим модалку
+          modalBody.innerHTML = `
+            <!-- ЗАГОЛОВОК ПО ЦЕНТРУ -->
+            <div style="text-align: center; margin-bottom: 7vmin;">
+              <div class="config-category-title">${categoryTitle}</div>
+            </div>
+              ${''}
+            </div >
+
+            <!-- СЕТКА 3 ШАРОВ (строго по центру) -->
+            <div class="config-grid" style="grid-template-columns: repeat(3, 1fr); justify-items: center; max-width: 65vmin; margin: 0 auto;">
+              ${spheresHTML}
+            </div>
+
+             <!-- БЛОК ИТОГОВ -->
+            <div style="
+              margin-top: 6vmin;
+              padding: 2vmin 3vmin;
+              background: rgba(5, 8, 22, 0.6);
+              border: 1px solid rgba(77, 166, 255, 0.3);
+              border-radius: 0.8vmin;
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 4vmin;
+              max-width: 60vmin;
+              margin-left: auto;
+              margin-right: auto;
+            ">
+              <div style="text-align: center;">
+                <div style="font-size: 1vmin; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1vmin;">Speed</div>
+                <div style="font-size: 1.6vmin; color: #4da6ff; font-weight: 700; font-family: 'Courier New', monospace; margin-top: 0.5vmin;" id="config-total-speed">--</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 1vmin; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1vmin;">Success Rate</div>
+                <div style="font-size: 1.6vmin; color: #2ecc71; font-weight: 700; font-family: 'Courier New', monospace; margin-top: 0.5vmin;" id="config-total-success">50%</div>
+              </div>
+            </div>
+          `;
+
+          // === ПОДТЯГИВАЕМ БАЗОВУЮ СКОРОСТЬ ДВИГАТЕЛЯ ===
+          const vesselDataStr = sessionStorage.getItem('VesselCard3');
+          let baseSpeed = 0.5; // дефолт, если вдруг данных нет
+          if (vesselDataStr) {
+            try {
+              const vesselData = JSON.parse(vesselDataStr);
+              baseSpeed = vesselData.speed || 0.5;
+            } catch (e) {
+              console.error('Failed to parse VesselCard3 for speed', e);
+            }
+          }
+
+          const speedEl = document.getElementById('config-total-speed');
+          if (speedEl) {
+            speedEl.textContent = baseSpeed + 'c';
+          }
+
+          // === УПРАВЛЕНИЕ КНОПКАМИ НАВИГАЦИИ ДЛЯ ШАГОВ КАРТЫ 4 ===
+          if (currentStep === 1) {
+            if (backBtn) backBtn.style.display = 'none';
+            if (nextBtn) {
+              nextBtn.style.display = 'block';
+              nextBtn.disabled = true;        // ← кнопка некликабельна
+              nextBtn.style.opacity = '0.4';  // ← полупрозрачная
+            }
+            if (acceptBtn) acceptBtn.style.display = 'none';
+
+          } else if (currentStep === 2) {
+            if (backBtn) backBtn.style.display = 'block';
+            if (nextBtn) {
+              nextBtn.style.display = 'block';
+              nextBtn.disabled = true;        // ← снова спит, пока не выберут шар
+              nextBtn.style.opacity = '0.4';
+            }
+            if (acceptBtn) acceptBtn.style.display = 'none';
+
+          } else if (currentStep === 3) {
+            if (backBtn) backBtn.style.display = 'block';
+            if (nextBtn) nextBtn.style.display = 'none';
+            if (acceptBtn) {
+              acceptBtn.style.display = 'block';
+              acceptBtn.disabled = true;
+              acceptBtn.style.opacity = '0.4';
+              acceptBtn.style.background = 'transparent';
+              acceptBtn.style.borderColor = 'rgba(77, 166, 255, 0.4)';
+              acceptBtn.style.color = 'white';
+              acceptBtn.style.boxShadow = 'none';
+            }
+          }
+
+          // === ВОССТАНАВЛИВАЕМ СОХРАНЁННЫЙ ВЫБОР (если он есть) ===
+          if (window._card4Selections && window._card4Selections[currentStep]) {
+            const saved = window._card4Selections[currentStep];
+            console.log('🔍 Trying to restore step', currentStep, ':', saved);
+
+            // Ищем шар по уникальному data-option (надёжнее, чем по time/success)
+            const savedOrbWrapper = modalBody.querySelector(`.config-orb-wrapper[data-step="${currentStep}"][data-option="${saved.option}"]`);
+
+            if (savedOrbWrapper) {
+              savedOrbWrapper.querySelector('.config-orb').classList.add('active');
+              console.log('🔄 Restored selection for step', currentStep, '→', saved.option);
+
+              // 🎯 Будим кнопку сразу при восстановлении
+              const activeBtn = (currentStep === 3) ? acceptBtn : nextBtn;
+              if (activeBtn) {
+                activeBtn.disabled = false;
+                activeBtn.style.opacity = '1';
+                activeBtn.style.cursor = 'pointer';
+                activeBtn.style.background = 'rgba(77, 166, 255, 0.25)';
+                activeBtn.style.borderColor = 'rgba(77, 166, 255, 1)';
+                activeBtn.style.color = '#ffffff';
+                activeBtn.style.boxShadow = '0 0 1.5vmin rgba(77, 166, 255, 0.5)';
+              }
+            } else {
+              console.warn('⚠️ Could not find orb for step', currentStep, 'with option', saved.option);
+            }
+          } else {
+            console.log('ℹ️ No saved selection for step', currentStep);
+          }
+
+          // Пересчитываем таблицу с учётом сохранённых данных (или показываем базу, если ничего не выбрано)
+          recalcConfigTotals();
+
+          // === ОБРАБОТЧИК КЛИКОВ ДЛЯ ШАРОВ (только визуальный пересчёт) ===
+          const allOrbs = modalBody.querySelectorAll('.config-orb-wrapper:not(.disabled)');
+          allOrbs.forEach(orb => {
+            orb.addEventListener('click', function () {
+              modalBody.querySelectorAll('.config-orb').forEach(o => o.classList.remove('active'));
+              this.querySelector('.config-orb').classList.add('active');
+
+              // Временно запоминаем выбор для визуального пересчёта (не сохраняем)
+              const step = parseInt(this.getAttribute('data-step'), 10);
+              const timeMod = parseInt(this.getAttribute('data-time'), 10) || 0;
+              const successMod = parseInt(this.getAttribute('data-success'), 10) || 0;
+
+              // Создаём временный объект для пересчёта
+              const tempSelections = { ...window._card4Selections };
+              tempSelections[step] = { time: timeMod, success: successMod };
+
+              // Пересчитываем таблицу с учётом временного выбора
+              recalcConfigTotals(tempSelections);
+
+              console.log('Visual preview:', this.getAttribute('data-option'), '→', tempSelections);
+
+              // 🎯 Будим нужную кнопку
+              const activeBtn = (currentStep === 3) ? acceptBtn : nextBtn;
+              if (activeBtn) {
+                activeBtn.disabled = false;
+                activeBtn.style.opacity = '1';
+                activeBtn.style.cursor = 'pointer';
+                activeBtn.style.background = 'rgba(77, 166, 255, 0.25)';
+                activeBtn.style.borderColor = 'rgba(77, 166, 255, 1)';
+                activeBtn.style.color = '#ffffff';
+                activeBtn.style.boxShadow = '0 0 1.5vmin rgba(77, 166, 255, 0.5)';
+              }
+            });
+          });
+
+          // === ОБРАБОТЧИК NEXT (сохраняем полный выбор текущего шага) ===
+          if (nextBtn) {
+            nextBtn.onclick = function () {
+              const activeOrb = modalBody.querySelector('.config-orb.active');
+              if (activeOrb) {
+                const wrapper = activeOrb.closest('.config-orb-wrapper');
+                const step = parseInt(wrapper.getAttribute('data-step'), 10);
+
+                if (!window._card4Selections) window._card4Selections = {};
+                window._card4Selections[step] = {
+                  option: wrapper.getAttribute('data-option'),
+                  name: wrapper.querySelector('.config-orb-name').innerText.trim(),
+                  time: parseInt(wrapper.getAttribute('data-time'), 10) || 0,
+                  success: parseInt(wrapper.getAttribute('data-success'), 10) || 0
+                };
+                console.log('💾 Saved full selection for step', step, ':', window._card4Selections[step]);
+              }
+
+              // Переходим к следующему шагу (СТРОГО ОДИН РАЗ)
+              window._card4Step++;
+              openMissionModal(4, true);
+            };
+          }
+
+          // === ОБРАБОТЧИК BACK (возврат на предыдущий шаг) ===
+          if (backBtn) {
+            backBtn.onclick = function () {
+              window._card4Step--;
+              openMissionModal(4, true);
+            };
+          }
+
+        } else {
+          // ПЕРВЫЙ ВХОД: Показываем приветственный экран с кнопкой
+          modalBody.innerHTML = `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 40vmin; gap: 4vmin;">
+              <div style="font-size: 1.8vmin; color: var(--text-dim); text-align: center; max-width: 65vmin; line-height: 1.7;">
+                Your choices here directly shape the mission outcome. A lighter crew and aggressive cryo mode will cut transit time, but at the cost of reliability. Heavier armor and a full team increase your chances of success — but the journey will take longer.
+              </div>
+              <button id="start-config-btn" style="padding: 1.8vmin 5vmin; background: transparent; border: 0.15vmin solid rgba(77, 166, 255, 0.5); border-radius: 0.6vmin; color: #4da6ff; font-size: 1.6vmin; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1vmin; cursor: pointer; transition: all 0.3s ease; margin-top: 1vmin;">
+                Start Configuration
+              </button>
+            </div>
+          `;
+
+          const startBtn = document.getElementById('start-config-btn');
+          if (startBtn) {
+            startBtn.addEventListener('click', function () {
+              window._card4ConfigStarted = true;
+              openMissionModal(4);
+            });
+          }
+
+          if (cancelBtn) cancelBtn.style.display = 'none';
+          if (acceptBtn) acceptBtn.style.display = 'none';
+        }
+
+
+        // === ОБРАБОТЧИКИ КЛИКОВ ДЛЯ КАРТОЧЕК ЭКИПАЖА ===
+        const crewCards = modalBody.querySelectorAll('.config-card[data-category="crew"]');
+        crewCards.forEach(card => {
+          card.addEventListener('click', function () {
+            crewCards.forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+            console.log('Selected Crew:', this.getAttribute('data-option'));
+          });
+        });
+
+      }
+
+    }
+
+    // === ЛОГИКА ДЛЯ КАРТЫ 5 ===
+    else if (stepNumber === 5) {
+      if (internalTitle) internalTitle.textContent = 'Mission Trajectory';
+      modalContainer.classList.add('no-close-btn-card-5');
+
+      const savedTrajectoryData = sessionStorage.getItem('TrajectoryCard5');
+      const isEditMode = savedTrajectoryData !== null;
+      if (isEditMode && acceptBtn) acceptBtn.textContent = 'Save';
+
+      // === ДАННЫЕ ИЗ КАРТ ===
+      let planetName = 'UNKNOWN';
+      let planetImg = '';
+      try {
+        const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
+        if (dest) {
+          planetName = dest.planet.toUpperCase();
+          planetImg = dest.img || '';
+        }
+      } catch (e) { }
+
+      // === ИТОГОВАЯ СКОРОСТЬ ИЗ КАРТЫ 4 ===
+      let speed = 0.5;
+      let speedMod = 0, successMod = 0;
+      try {
+        const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
+        if (config) {
+          if (config.finalSpeed) {
+            speed = parseFloat(String(config.finalSpeed).replace(/[^0-9.]/g, '')) || 0.5;
+          }
+          speedMod = (config.sensors?.timeMod || 0) + (config.shields?.timeMod || 0) + (config.control?.timeMod || 0);
+          successMod = (config.sensors?.successMod || 0) + (config.shields?.successMod || 0) + (config.control?.successMod || 0);
+        }
+      } catch (e) { }
+
+      const success = Math.max(0, Math.min(100, 50 + successMod));
+
+      // === ПЕРЕСЧЁТ ВРЕМЕНИ ПОЛЁТА ===
+      let flightTime = '--';
+      try {
+        const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
+        const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
+        if (dest && config) {
+          const V0 = parseFloat(String(dest.speed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+          const V1 = parseFloat(String(config.finalSpeed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+          const match = String(dest.flightTime || '').match(/(\d+)\s*years?\s+(\d+)\s*months?\s+and\s+(\d+)\s*days?/i);
+          if (match && V1 > 0) {
+            const totalDays = parseInt(match[1], 10) * 365 + parseInt(match[2], 10) * 30 + parseInt(match[3], 10);
+            const adjustedDays = Math.floor(totalDays * (V0 / V1));
+            const y = Math.floor(adjustedDays / 365);
+            const rem = adjustedDays - y * 365;
+            const m = Math.floor(rem / 30);
+            const d = rem - m * 30;
+            if (y > 0) flightTime = `${y}y ${m}m ${d}d`;
+            else if (m > 0) flightTime = `${m}m ${d}d`;
+            else flightTime = `${d}d`;
+          }
+        }
+      } catch (e) {
+        console.error('Ошибка пересчёта времени:', e);
+      }
+
+      // Цвет для Success
+      function getSuccessColor(mod) {
+        if (mod > 0) return '#2ecc71';
+        if (mod >= -7) return '#f1c40f';
+        return '#e74c3c';
+      }
+      const successColor = getSuccessColor(successMod);
+
+      // === РЕЖИМ ПРОСМОТРА: подставляем финальные значения ===
+      let savedSpeed = speed, savedFlightTime = flightTime, savedSuccess = success;
+      let savedSuccessColor = successColor;
+      if (isEditMode) {
+        try {
+          const parsed = JSON.parse(savedTrajectoryData);
+          savedSpeed = parsed.speed ?? speed;
+          savedFlightTime = parsed.flightTime ?? flightTime;
+          savedSuccess = parsed.success ?? success;
+          savedSuccessColor = getSuccessColor(parsed.success - 50);
+        } catch (e) { }
+      }
+
+      // Сброс флага расчёта при каждом открытии
+      window._card5Calculated = isEditMode; // если редактируем — считаем уже рассчитанным
+
+      if (modalBody) {
+        modalBody.innerHTML = `
+            <!-- ОБЩИЙ КОНТЕЙНЕР -->
+            <div style="display: flex; flex-direction: column; align-items: center; margin-top: -4vmin;">
+
+                <!-- СЦЕНА: 2 ПЛАНЕТЫ + SVG МЕЖДУ НИМИ -->
+                <div id="route-scene" style="
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 2vmin;
+                    min-height: 18vmin;
+                    opacity: 1;
+                ">
+                    <!-- ЗЕМЛЯ (ЛЕВАЯ) -->
+                    <div id="route-planet-left" style="
+                        display: flex; flex-direction: column; align-items: center; gap: 1vmin;
+                        opacity: 1; transform: scale(1);
+                    ">
+                        <div class="route-circle-card-1 earth-circle-card-1" style="width:8vmin;height:8vmin;">
+                            <img src="assets/sun/earth-max.jpg" alt="Earth" class="planet-img">
+                        </div>
+                        <div class="route-label-card-1" style="font-size:1vmin;">EARTH</div>
+                    </div>
+
+                    <!-- SVG-ОБЛАСТЬ МЕЖДУ ПЛАНЕТАМИ -->
+                    <div style="flex:1; height:15vmin; margin:0 1vmin; position:relative;">
+                        <svg viewBox="0 0 1000 200" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible;">
+
+                            <!-- ЗВЁЗДЫ ФОНОМ -->
+                            <circle cx="150" cy="40" r="1.2" fill="#ffffff" opacity="0.5">
+                                <animate attributeName="opacity" values="0.5;0.15;0.5" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="320" cy="140" r="0.9" fill="#ffffff" opacity="0.4">
+                                <animate attributeName="opacity" values="0.4;0.1;0.4" dur="2.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="500" cy="50" r="1" fill="#ffffff" opacity="0.6">
+                                <animate attributeName="opacity" values="0.6;0.2;0.6" dur="1.8s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="680" cy="130" r="1.1" fill="#ffffff" opacity="0.45">
+                                <animate attributeName="opacity" values="0.45;0.15;0.45" dur="2.2s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="820" cy="60" r="0.8" fill="#ffffff" opacity="0.5">
+                                <animate attributeName="opacity" values="0.5;0.1;0.5" dur="1.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="450" cy="160" r="0.7" fill="#ffffff" opacity="0.35"/>
+                            <circle cx="750" cy="170" r="0.9" fill="#ffffff" opacity="0.4"/>
+
+                            <!-- НЕВИДИМЫЙ ТОЛСТЫЙ PATH ДЛЯ КЛИКА -->
+                            <path id="route-click-zone" d="M 50 100 Q 500 20 950 100"
+                                  fill="none" stroke="transparent" stroke-width="40"
+                                  style="cursor: pointer;"/>
+
+                            <!-- ПРИЗРАК МАРШРУТА (скрыт в режиме просмотра) -->
+                            <path id="route-ghost" d="M 50 100 Q 500 20 950 100"
+                                  fill="none" stroke="#4da6ff" stroke-width="2"
+                                  stroke-dasharray="8 12" opacity="${isEditMode ? '0' : '0.5'}"
+                                  style="pointer-events: none; transition: opacity .6s;"/>
+
+                            <!-- ПОДСКАЗКА (скрыта в режиме просмотра) -->
+                            <text id="route-click-hint" x="500" y="115" text-anchor="middle"
+                                  font-family="'Courier New', monospace" font-size="14"
+                                  fill="#4da6ff" opacity="${isEditMode ? '0' : '0.6'}" letter-spacing="2"
+                                  style="pointer-events: none; transition: opacity .3s;">
+                                CLICK TO CALCULATE
+                            </text>
+
+                            <!-- ЯРКАЯ ЛИНИЯ -->
+                            <path id="route-path" d="M 50 100 Q 500 20 950 100"
+                                  fill="none" stroke="#4da6ff" stroke-width="2.5"
+                                  stroke-dasharray="12 8" stroke-dashoffset="${isEditMode ? '0' : '2000'}"
+                                  style="filter:drop-shadow(0 0 4px rgba(77,166,255,0.8));opacity:${isEditMode ? '1' : '0'};pointer-events:none;"/>
+
+                            <!-- ЗОНД (в конце пути в режиме просмотра) -->
+                            <circle id="route-probe" r="4" fill="#ffffff"
+                                    ${isEditMode ? 'cx="950" cy="100"' : ''}
+                                    style="filter:drop-shadow(0 0 6px #4da6ff) drop-shadow(0 0 12px #4da6ff);opacity:${isEditMode ? '1' : '0'};pointer-events:none;">
+                                <animateMotion dur="5s" fill="freeze" begin="indefinite" id="probe-anim">
+                                    <mpath href="#route-path"/>
+                                </animateMotion>
+                            </circle>
+                        </svg>
+                    </div>
+
+                    <!-- ЦЕЛЬ (ПРАВАЯ) -->
+                    <div id="route-planet-right" style="
+                        display: flex; flex-direction: column; align-items: center; gap: 1vmin;
+                        opacity: 1; transform: scale(1);
+                    ">
+                        <div class="route-circle-card-1" style="width:8vmin;height:8vmin;">
+                            <img src="${planetImg}" alt="Target" class="planet-img"
+                                 onerror="this.style.display='none';this.parentElement.style.background='radial-gradient(circle at 30% 30%, #ff7b4d, #8b2a1a 50%, #3d0f0a)';">
+                        </div>
+                        <div class="route-label-card-1" style="font-size:1vmin;" id="route-target-label">${planetName}</div>
+                    </div>
+                </div>
+
+                <!-- БЛОК ДАННЫХ -->
+                <div id="route-data-block" style="
+                    width: 100%; max-width: 60vmin; margin: 2vmin auto 0;
+                    background: rgba(5, 8, 22, 0.6);
+                    border: 1px solid rgba(77,166,255,0.3);
+                    border-radius: 0.8vmin;
+                    padding: 2.5vmin 3vmin;
+                    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vmin;
+                    opacity: 1; transform: translateY(0); transition: all .6s;
+                ">
+                    <div style="text-align:center; border-right:1px solid rgba(77,166,255,0.2);">
+                        <div style="font-size:1.3vmin; color:#7a86b8; text-transform:uppercase; letter-spacing:0.15vmin; margin-bottom:0.8vmin; display:flex; align-items:center; justify-content:center; gap:0.6vmin;">
+                            <span style="font-size:1.6vmin;">🚀</span>
+                            <span>Total Speed</span>
+                        </div>
+                        <div id="route-speed-value" style="font-size:2vmin; color:#4da6ff; font-weight:700; font-family:'Courier New',monospace; text-shadow:0 0 0.5vmin rgba(77,166,255,0.5);">
+                            ${isEditMode ? savedSpeed + '<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">c</span>' : '--<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">c</span>'}
+                        </div>
+                    </div>
+                    <div style="text-align:center; border-right:1px solid rgba(77,166,255,0.2);">
+                        <div style="font-size:1.3vmin; color:#7a86b8; text-transform:uppercase; letter-spacing:0.15vmin; margin-bottom:0.8vmin; display:flex; align-items:center; justify-content:center; gap:0.6vmin;">
+                            <span style="font-size:1.6vmin;">⏱️</span>
+                            <span>Total Time</span>
+                        </div>
+                        <div id="route-time-value" style="font-size:2vmin; color:#4da6ff; font-weight:700; font-family:'Courier New',monospace; text-shadow:0 0 0.5vmin rgba(77,166,255,0.5);">
+                            ${isEditMode ? savedFlightTime : '--'}
+                        </div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="font-size:1.3vmin; color:#7a86b8; text-transform:uppercase; letter-spacing:0.15vmin; margin-bottom:0.8vmin; display:flex; align-items:center; justify-content:center; gap:0.6vmin;">
+                            <span style="font-size:1.6vmin;">🎲</span>
+                            <span>Total Success</span>
+                        </div>
+                        <div id="route-success-value" style="font-size:2vmin; color:${isEditMode ? savedSuccessColor : '#4da6ff'}; font-weight:700; font-family:'Courier New',monospace; text-shadow:0 0 0.5vmin rgba(77,166,255,0.5);">
+                            ${isEditMode ? savedSuccess + '<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">%</span>' : '--<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">%</span>'}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        `;
+
+        // === ЛОГИКА АНИМАЦИИ ===
+        const clickZone = document.getElementById('route-click-zone');
+        const routeGhost = document.getElementById('route-ghost');
+        const routePath = document.getElementById('route-path');
+        const routeProbe = document.getElementById('route-probe');
+        const probeAnim = document.getElementById('probe-anim');
+        const clickHint = document.getElementById('route-click-hint');
+
+        const speedEl = document.getElementById('route-speed-value');
+        const timeEl = document.getElementById('route-time-value');
+        const successEl = document.getElementById('route-success-value');
+
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+        // Блокируем клик в режиме просмотра
+        if (isEditMode) {
+          clickZone.style.pointerEvents = 'none';
+          clickZone.style.cursor = 'default';
+        }
+
+        // Функция анимации счётчиков
+        function animateCounters() {
+          const duration = 5000;
+          const interval = 50;
+          const steps = duration / interval;
+          let currentStep = 0;
+
+          const counterInterval = setInterval(() => {
+            currentStep++;
+            const progress = currentStep / steps;
+
+            const currentSpeed = (speed * progress).toFixed(2);
+            speedEl.innerHTML = `${currentSpeed}<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">c</span>`;
+
+            const currentSuccess = Math.floor(success * progress);
+            successEl.innerHTML = `${currentSuccess}<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">%</span>`;
+
+            try {
+              const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
+              const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
+              if (dest && config) {
+                const V0 = parseFloat(String(dest.speed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+                const V1 = parseFloat(String(config.finalSpeed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+                const match = String(dest.flightTime || '').match(/(\d+)\s*years?\s+(\d+)\s*months?\s+and\s+(\d+)\s*days?/i);
+                if (match && V1 > 0) {
+                  const totalDays = parseInt(match[1], 10) * 365 + parseInt(match[2], 10) * 30 + parseInt(match[3], 10);
+                  const adjustedDays = Math.floor(totalDays * (V0 / V1) * progress);
+                  const y = Math.floor(adjustedDays / 365);
+                  const rem = adjustedDays - y * 365;
+                  const m = Math.floor(rem / 30);
+                  const d = rem - m * 30;
+                  if (y > 0) timeEl.textContent = `${y}y ${m}m ${d}d`;
+                  else if (m > 0) timeEl.textContent = `${m}m ${d}d`;
+                  else timeEl.textContent = `${d}d`;
+                }
+              }
+            } catch (e) { }
+
+            if (currentStep >= steps) {
+              clearInterval(counterInterval);
+
+              speedEl.innerHTML = `${speed}<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">c</span>`;
+              successEl.innerHTML = `${success}<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">%</span>`;
+              successEl.style.color = successColor;
+
+              try {
+                const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
+                const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
+                if (dest && config) {
+                  const V0 = parseFloat(String(dest.speed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+                  const V1 = parseFloat(String(config.finalSpeed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+                  const match = String(dest.flightTime || '').match(/(\d+)\s*years?\s+(\d+)\s*months?\s+and\s+(\d+)\s*days?/i);
+                  if (match && V1 > 0) {
+                    const totalDays = parseInt(match[1], 10) * 365 + parseInt(match[2], 10) * 30 + parseInt(match[3], 10);
+                    const adjustedDays = Math.floor(totalDays * (V0 / V1));
+                    const y = Math.floor(adjustedDays / 365);
+                    const rem = adjustedDays - y * 365;
+                    const m = Math.floor(rem / 30);
+                    const d = rem - m * 30;
+                    if (y > 0) timeEl.textContent = `${y}y ${m}m ${d}d`;
+                    else if (m > 0) timeEl.textContent = `${m}m ${d}d`;
+                    else timeEl.textContent = `${d}d`;
+                  }
+                }
+              } catch (e) { }
+            }
+          }, interval);
+        }
+
+        // === ОБРАБОТЧИК КЛИКА ПО НЕВИДИМОЙ ЗОНЕ ===
+        let routeCalculated = isEditMode; // в режиме просмотра уже рассчитано
+        clickZone.addEventListener('click', async () => {
+          if (routeCalculated) return;
+          routeCalculated = true;
+
+          clickHint.style.opacity = '0';
+          clickZone.style.pointerEvents = 'none';
+          clickZone.style.cursor = 'default';
+          routeGhost.style.opacity = '0';
+
+          await sleep(400);
+
+          routePath.style.opacity = '1';
+          routePath.style.transition = 'stroke-dashoffset 5s linear';
+          routePath.style.strokeDashoffset = '0';
+          routeProbe.style.opacity = '1';
+          probeAnim.beginElement();
+
+          animateCounters();
+
+          await sleep(5000);
+          window._card5Calculated = true;
+        });
+      }
+
+      if (backBtn) backBtn.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+
+      return;
+    }
+  }
+
+
+  // === 6. ОБРАБОТКА КНОПКИ ACCEPT/SAVE ===
+  function handleAccept() {
+
+    if (window._acceptLock) return;
+    window._acceptLock = true;
+    setTimeout(() => { window._acceptLock = false; }, 400);
+
+    const acceptBtn = document.getElementById('mission-modal-accept-btn');
+    const modalContainer = document.getElementById('mission-modal');
+    const isSaveMode = acceptBtn && acceptBtn.textContent === 'Save';
+
+    // =========================================================================
+    // === ЛОГИКА ДЛЯ КАРТЫ 1 (Mission Destination) ===
+    // =========================================================================
+    if (modalContainer && modalContainer.classList.contains('no-close-btn-card-1')) {
+      const sysSelect = document.getElementById('mission-sys-select');
+      const planetSelect = document.getElementById('mission-planet-select');
+
+      const sys = sysSelect ? sysSelect.value : '';
+      const planet = planetSelect ? planetSelect.value : '';
+
+      if (!sys || !planet) {
+        showError('Mission parameters incomplete. Please select a destination planet.');
+        return;
+      }
+
+      const planetData = window.DestinationCard1.find(p => p.star === sys && p.planet === planet);
+
+      if (!planetData) {
+        showError('Planet data not found.');
+        return;
+      }
+
+      // === ПРОВЕРЯЕМ НАЛИЧИЕ КЛЮЧЕЙ 2-4 ===
+      const keysToReset = [];
+      if (sessionStorage.getItem('DirectiveCard2')) keysToReset.push('DirectiveCard2');
+      if (sessionStorage.getItem('VesselCard3')) keysToReset.push('VesselCard3');
+      if (sessionStorage.getItem('ConfigurationCard4')) keysToReset.push('ConfigurationCard4');
+      if (sessionStorage.getItem('TrajectoryCard5')) keysToReset.push('TrajectoryCard5');
+
+      // Если есть зависимые ключи — показываем модалку подтверждения
+      if (keysToReset.length > 0) {
+        const moduleNames = {
+          'DirectiveCard2': 'Module 2 (Mission Directive)',
+          'VesselCard3': 'Module 3 (Mission Vessel)',
+          'ConfigurationCard4': 'Module 4 (Mission Configuration)',
+          'TrajectoryCard5': 'Module 5 (Mission Trajectory)'
+        };
+
+        const modulesList = keysToReset.map(key => moduleNames[key]).join('<br>');
+        document.getElementById('reset-modules-list').innerHTML = modulesList;
+
+        const resetOverlay = document.getElementById('reset-confirm-overlay');
+        resetOverlay.classList.add('active');
+
+        // Обработчик отмены
+        document.getElementById('reset-cancel-btn').onclick = function () {
+          resetOverlay.classList.remove('active'); // ✅ СТАЛО ТАК
+          console.log('❌ Reset cancelled by user');
+        };
+
+
+        // Обработчик подтверждения
+        document.getElementById('reset-confirm-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+
+          // 1. Сохраняем новую планету
+          sessionStorage.setItem('DestinationCard1', JSON.stringify(planetData));
+          updateCard1(planetData);
+
+          // 2. Удаляем зависимые ключи
+          keysToReset.forEach(key => sessionStorage.removeItem(key));
+
+          // 3. Чистим память Карты 4
+          window._card4Selections = {};
+          window._card4ConfigStarted = false;
+
+          // 4. ВИЗУАЛЬНЫЙ СБРОС КАРТОЧЕК 2-5
+          for (let step = 2; step <= 5; step++) {
+            const card = document.querySelector(`.wizard-card[data-step="${step}"]`);
+            if (card) {
+              card.classList.remove('active');
+              // Скрываем названия и подзаголовки
+              const names = card.querySelectorAll('.planet-name, .vessel-name, .directive-subtitle, .vessel-subtitle');
+              names.forEach(el => el.style.display = 'none');
+
+              // Скрываем статус (TARGET ACQUIRED)
+              const status = card.querySelector('.target-status');
+              if (status) status.style.display = 'none';
+
+              // Сбрасываем картинку на пустую заглушку
+              const img = card.querySelector('img');
+              if (img) img.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E';
+            }
+          }
+
+          // Деактивируем кнопку CASSANDRA
+          const cassandraBtn = document.getElementById('cassandra-launch-btn');
+          if (cassandraBtn) {
+            cassandraBtn.disabled = true;
+            cassandraBtn.classList.remove('launch-ready');
+            cassandraBtn.onclick = null;
+          }
+
+          // 5. Обновляем замки и подсказки
+          checkCardsState();
+
+          // 6. Обновляем телеметрию
+          let callsign = 'UNKNOWN';
+          try {
+            const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+            callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+          } catch (e) { }
+          const telemetry = document.getElementById('dashboard-telemetry');
+          if (telemetry) {
+            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION DIRECTIVE.</span>`;
+          }
+
+          console.log('✅ Destination updated, modules reset:', keysToReset);
+          closeMissionModal();
+        };
+
+        return;
+      }
+
+      // Если зависимых ключей нет — просто сохраняем
+      sessionStorage.setItem('DestinationCard1', JSON.stringify(planetData));
+      updateCard1(planetData);
+      checkCardsState();
+
+      let callsign = 'UNKNOWN';
+      try {
+        const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+        callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+      } catch (e) { }
+
+      const telemetry = document.getElementById('dashboard-telemetry');
+      if (telemetry) {
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION DIRECTIVE.</span>`;
+      }
+
+      console.log(isSaveMode ? `✅ Mission Updated: ${planet}` : `✅ Mission Accepted: ${planet}`);
+      closeMissionModal();
+      return;
+    }
+
+    // =========================================================================
+    // === ЛОГИКА ДЛЯ КАРТЫ 2 (Mission Directive) ===
+    // =========================================================================
+    if (modalContainer && modalContainer.classList.contains('no-close-btn-card-2')) {
+      const selectedCircle = document.querySelector('.directive-selected');
+      if (!selectedCircle) {
+        showError('Please select a mission directive.');
+        return;
+      }
+      const selectedLabel = selectedCircle.closest('.directive-point').querySelector('.directive-label');
+      const directive = selectedLabel ? selectedLabel.textContent.toLowerCase() : null;
+
+      // === ПРОВЕРЯЕМ НАЛИЧИЕ КЛЮЧЕЙ 3-4 ===
+      const keysToReset = [];
+      if (sessionStorage.getItem('VesselCard3')) keysToReset.push('VesselCard3');
+      if (sessionStorage.getItem('ConfigurationCard4')) keysToReset.push('ConfigurationCard4');
+      if (sessionStorage.getItem('TrajectoryCard5')) keysToReset.push('TrajectoryCard5');
+
+      // Если есть зависимые ключи — показываем модалку подтверждения
+      if (keysToReset.length > 0) {
+        const moduleNames = {
+          'VesselCard3': 'Module 3 (Mission Vessel)',
+          'ConfigurationCard4': 'Module 4 (Mission Configuration)',
+          'TrajectoryCard5': 'Module 5 (Mission Trajectory)'
+        };
+
+
+        const modulesList = keysToReset.map(key => moduleNames[key]).join('<br>');
+        document.getElementById('reset-modules-list').innerHTML = modulesList;
+        const resetOverlay = document.getElementById('reset-confirm-overlay');
+        resetOverlay.classList.add('active');
+
+        // Обработчик отмены
+        document.getElementById('reset-cancel-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+          console.log('❌ Reset cancelled by user');
+        };
+
+        // Обработчик подтверждения
+        document.getElementById('reset-confirm-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+
+          // 1. Сохраняем новую директиву
+          sessionStorage.setItem('DirectiveCard2', JSON.stringify({ directive }));
+          updateCard2(directive);
+
+          // 2. Удаляем зависимые ключи
+          keysToReset.forEach(key => sessionStorage.removeItem(key));
+
+          // 3. Чистим память Карты 4
+          window._card4Selections = {};
+          window._card4ConfigStarted = false;
+
+          // 4. ВИЗУАЛЬНЫЙ СБРОС КАРТОЧЕК 3-5
+          for (let step = 3; step <= 5; step++) {
+            const card = document.querySelector(`.wizard-card[data-step="${step}"]`);
+            if (card) {
+              card.classList.remove('active');
+              const names = card.querySelectorAll('.vessel-name, .vessel-subtitle, .planet-name, .directive-subtitle');
+              names.forEach(el => el.style.display = 'none');
+
+              const status = card.querySelector('.target-status');
+              if (status) status.style.display = 'none';
+              const img = card.querySelector('img');
+              if (img) img.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E';
+            }
+          }
+
+          // 5. Обновляем замки и подсказки
+          checkCardsState();
+
+          const cassandraBtn = document.getElementById('cassandra-launch-btn');
+          if (cassandraBtn) {
+            cassandraBtn.disabled = true;
+            cassandraBtn.classList.remove('launch-ready');
+            cassandraBtn.onclick = null;
+          }
+
+          // 6. Обновляем телеметрию
+          let callsign = 'UNKNOWN';
+          try {
+            const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+            callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+          } catch (e) { }
+          const telemetry = document.getElementById('dashboard-telemetry');
+          if (telemetry) {
+            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION VESSEL.</span>`;
+          }
+
+          console.log('✅ Directive updated, modules reset:', keysToReset);
+          closeMissionModal();
+        };
+        return;
+      }
+
+      // Если зависимых ключей нет — просто сохраняем
+      sessionStorage.setItem('DirectiveCard2', JSON.stringify({ directive }));
+      updateCard2(directive);
+      checkCardsState();
+
+      let callsign = 'UNKNOWN';
+      try {
+        const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+        callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+      } catch (e) { }
+      const telemetry = document.getElementById('dashboard-telemetry');
+      if (telemetry) {
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION VESSEL.</span>`;
+      }
+
+      console.log('✅ Directive Saved:', directive);
+      closeMissionModal();
+      return;
+    }
+
+    // =========================================================================
+    // === ЛОГИКА ДЛЯ КАРТЫ 3 (Mission Vessel) ===
+    // =========================================================================
+    if (modalContainer && modalContainer.classList.contains('no-close-btn-card-3')) {
+      const engineSelect = document.getElementById('engine-type-select');
+      const selectedDriveName = engineSelect ? engineSelect.value : '';
+
+      if (!selectedDriveName) {
+        showError('Please select a Drive Type.');
+        return;
+      }
+
+      const shipType = document.getElementById('vessel-type-display')?.textContent || '';
+      const shipName = document.getElementById('vessel-name-display')?.textContent || '';
+
+      let driveSpeed = 0;
+      const directiveDataStr = sessionStorage.getItem('DirectiveCard2');
+      if (directiveDataStr && window.TypeVesselCard3) {
+        try {
+          const directiveData = JSON.parse(directiveDataStr);
+          const targetShipType = directiveData.directive.toUpperCase();
+          const vesselData = window.TypeVesselCard3.find(v => v.shipType === targetShipType);
+
+          if (vesselData) {
+            const drive = vesselData.driveType.find(d => d.name === selectedDriveName);
+            if (drive) driveSpeed = drive.speed;
+          }
+        } catch (e) {
+          console.error('Error finding drive speed for save', e);
+        }
+      }
+
+      const vesselDataToSave = {
+        shipType: shipType,
+        shipName: shipName,
+        driveName: selectedDriveName,
+        speed: driveSpeed
+      };
+
+      // === ПРОВЕРЯЕМ НАЛИЧИЕ ЗАВИСИМЫХ КЛЮЧЕЙ 4-5 ===
+      const keysToReset = [];
+      if (sessionStorage.getItem('ConfigurationCard4')) keysToReset.push('ConfigurationCard4');
+      if (sessionStorage.getItem('TrajectoryCard5')) keysToReset.push('TrajectoryCard5');
+
+      // Если есть зависимые ключи — показываем модалку подтверждения
+      if (keysToReset.length > 0) {
+        const moduleNames = {
+          'ConfigurationCard4': 'Module 4 (Mission Configuration)',
+          'TrajectoryCard5': 'Module 5 (Mission Trajectory)'
+        };
+
+        const modulesList = keysToReset.map(key => moduleNames[key]).join('<br>');
+        document.getElementById('reset-modules-list').innerHTML = modulesList;
+
+        const resetOverlay = document.getElementById('reset-confirm-overlay');
+        resetOverlay.classList.add('active');
+
+        // Обработчик отмены
+        document.getElementById('reset-cancel-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+          console.log('❌ Reset cancelled by user');
+        };
+
+        // Обработчик подтверждения
+        document.getElementById('reset-confirm-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+
+          // 1. Сохраняем новый корабль/двигатель
+          sessionStorage.setItem('VesselCard3', JSON.stringify(vesselDataToSave));
+          updateCard3(vesselDataToSave);
+
+          // 2. Удаляем зависимые ключи
+          keysToReset.forEach(key => sessionStorage.removeItem(key));
+
+          // 3. Чистим память Карты 4
+          window._card4Selections = {};
+          window._card4ConfigStarted = false;
+
+          // 4. ВИЗУАЛЬНЫЙ СБРОС КАРТОЧЕК 4-5
+          for (let step = 4; step <= 5; step++) {
+            const card = document.querySelector(`.wizard-card[data-step="${step}"]`);
+            if (card) {
+              // ✅ Снимаем класс active — иначе CSS скрывает хинт
+              card.classList.remove('active');
+
+              const names = card.querySelectorAll('.planet-name, .vessel-name, .directive-subtitle, .vessel-subtitle');
+              names.forEach(el => el.style.display = 'none');
+
+              const status = card.querySelector('.target-status');
+              if (status) status.style.display = 'none';
+
+              const img = card.querySelector('img');
+              if (img) img.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E';
+            }
+          }
+
+          // ✅ Деактивируем кнопку CASSANDRA
+          const cassandraBtn = document.getElementById('cassandra-launch-btn');
+          if (cassandraBtn) {
+            cassandraBtn.disabled = true;
+            cassandraBtn.classList.remove('launch-ready');
+            cassandraBtn.onclick = null;
+          }
+
+          // 5. Обновляем замки и подсказки
+          checkCardsState();
+
+          // 6. Обновляем телеметрию
+          let callsign = 'UNKNOWN';
+          try {
+            const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+            callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+          } catch (e) { }
+          const telemetry = document.getElementById('dashboard-telemetry');
+          if (telemetry) {
+            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION CONFIGURATION.</span>`;
+          }
+
+          console.log('✅ Vessel updated, modules reset:', keysToReset);
+          closeMissionModal();
+        };
+
+        return;
+      }
+
+      // Если зависимых ключей нет — просто сохраняем
+      sessionStorage.setItem('VesselCard3', JSON.stringify(vesselDataToSave));
+      updateCard3(vesselDataToSave);
+      checkCardsState();
+
+      let callsign = 'UNKNOWN';
+      try {
+        const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+        callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+      } catch (e) { }
+
+      const telemetry = document.getElementById('dashboard-telemetry');
+      if (telemetry) {
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION CONFIGURATION.</span>`;
+      }
+
+      console.log('✅ Vessel Saved:', vesselDataToSave);
+      closeMissionModal();
+      return;
+    }
+
+    // =========================================================================
+    // === ЛОГИКА ДЛЯ КАРТЫ 4 (Mission Configuration) ===
+    // =========================================================================
+    if (modalContainer && modalContainer.classList.contains('no-close-btn-card-4')) {
+
+      // 1. Сохраняем выбор 3-го шага, если он еще не сохранен
+      const activeOrb3 = modalContainer.querySelector('.config-orb-wrapper[data-step="3"] .config-orb.active');
+      if (activeOrb3) {
+        const wrapper3 = activeOrb3.closest('.config-orb-wrapper');
+        if (!window._card4Selections) window._card4Selections = {};
+        window._card4Selections[3] = {
+          option: wrapper3.getAttribute('data-option'),
+          name: wrapper3.querySelector('.config-orb-name').innerText.trim(),
+          time: parseInt(wrapper3.getAttribute('data-time'), 10) || 0,
+          success: parseInt(wrapper3.getAttribute('data-success'), 10) || 0
+        };
+      }
+
+      const sel = window._card4Selections || {};
+
+      if (!sel[1] || !sel[2] || !sel[3]) {
+        showError('Please complete all 3 configuration steps.');
+        return;
+      }
+
+      // 2. Формируем детальный объект конфигурации
+      const configData = {
+        sensors: {
+          option: sel[1].option,
+          name: sel[1].name,
+          timeMod: sel[1].time,
+          successMod: sel[1].success
+        },
+        shields: {
+          option: sel[2].option,
+          name: sel[2].name,
+          timeMod: sel[2].time,
+          successMod: sel[2].success
+        },
+        control: {
+          option: sel[3].option,
+          name: sel[3].name,
+          timeMod: sel[3].time,
+          successMod: sel[3].success
+        },
+        finalSpeed: document.getElementById('config-total-speed')?.textContent || '0.5c',
+        finalSuccess: parseInt(document.getElementById('config-total-success')?.textContent || '50', 10)
+      };
+
+      // === ПРОВЕРЯЕМ НАЛИЧИЕ ЗАВИСИМОГО КЛЮЧА 5 ===
+      const hasTrajectory = sessionStorage.getItem('TrajectoryCard5');
+
+      if (hasTrajectory) {
+        // Показываем модалку подтверждения
+        document.getElementById('reset-modules-list').innerHTML = 'Module 5 (Mission Trajectory)';
+        const resetOverlay = document.getElementById('reset-confirm-overlay');
+        resetOverlay.classList.add('active');
+
+        // Обработчик отмены
+        document.getElementById('reset-cancel-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+          console.log('❌ Reset cancelled by user');
+        };
+
+        // Обработчик подтверждения
+        document.getElementById('reset-confirm-btn').onclick = function () {
+          resetOverlay.classList.remove('active');
+
+          // 1. Сохраняем новую конфигурацию
+          sessionStorage.setItem('ConfigurationCard4', JSON.stringify(configData));
+
+          // 2. Удаляем карту 5
+          sessionStorage.removeItem('TrajectoryCard5');
+
+          // 3. Визуальный сброс карты 5
+          const card5 = document.querySelector('.wizard-card[data-step="5"]');
+          if (card5) {
+            card5.classList.remove('active');
+            const names = card5.querySelectorAll('.planet-name, .directive-subtitle');
+            names.forEach(el => el.style.display = 'none');
+            const status = card5.querySelector('.target-status');
+            if (status) status.style.display = 'none';
+            const img = card5.querySelector('img');
+            if (img) img.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E';
+          }
+
+          // 4. Деактивируем кнопку CASSANDRA
+          const cassandraBtn = document.getElementById('cassandra-launch-btn');
+          if (cassandraBtn) {
+            cassandraBtn.disabled = true;
+            cassandraBtn.classList.remove('launch-ready');
+            cassandraBtn.onclick = null;
+          }
+
+          // 5. Обновляем вид карты 4 и замки
+          updateCard4();
+          checkCardsState();
+
+          // 6. Телеметрия
+          let callsign = 'UNKNOWN';
+          try {
+            const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+            callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+          } catch (e) { }
+          const telemetry = document.getElementById('dashboard-telemetry');
+          if (telemetry) {
+            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, PROCEED TO TRAJECTORY CALCULATION.</span>`;
+          }
+
+          console.log('✅ Configuration updated, Trajectory reset');
+          closeMissionModal();
+        };
+
+        return;
+      }
+
+      // Если карты 5 нет — просто сохраняем
+      sessionStorage.setItem('ConfigurationCard4', JSON.stringify(configData));
+      updateCard4();
+      checkCardsState();
+
+      let callsign = 'UNKNOWN';
+      try {
+        const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+        callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+      } catch (e) { }
+
+      const telemetry = document.getElementById('dashboard-telemetry');
+      if (telemetry) {
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, PROCEED TO TRAJECTORY CALCULATION.</span>`;
+      }
+
+      console.log('✅ Configuration Saved:', configData);
+      closeMissionModal();
+      return;
+    }
+
+    // =========================================================================
+    // === ЛОГИКА ДЛЯ КАРТЫ 5 (Mission Trajectory) ===
+    // =========================================================================
+    if (modalContainer && modalContainer.classList.contains('no-close-btn-card-5')) {
+
+      // === ПРОВЕРКА: был ли выполнен расчёт? ===
+      const hasExistingData = sessionStorage.getItem('TrajectoryCard5');
+      if (!hasExistingData && !window._card5Calculated) {
+        showError('Trajectory calculation required. Click on the route to begin.');
+        return;
+      }
+
+      // === Собираем итоговые данные ===
+      let speed = 0.5, flightTime = '--', success = 50;
+
+      try {
+        const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
+        const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
+
+        if (dest && config) {
+          // Скорость
+          speed = parseFloat(String(config.finalSpeed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+
+          // Успех
+          const successMod = (config.sensors?.successMod || 0) + (config.shields?.successMod || 0) + (config.control?.successMod || 0);
+          success = Math.max(0, Math.min(100, 50 + successMod));
+
+          // Время полёта
+          const V0 = parseFloat(String(dest.speed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+          const V1 = speed;
+          const match = String(dest.flightTime || '').match(/(\d+)\s*years?\s+(\d+)\s*months?\s+and\s+(\d+)\s*days?/i);
+          if (match && V1 > 0) {
+            const totalDays = parseInt(match[1], 10) * 365 + parseInt(match[2], 10) * 30 + parseInt(match[3], 10);
+            const adjustedDays = Math.floor(totalDays * (V0 / V1));
+            const y = Math.floor(adjustedDays / 365);
+            const rem = adjustedDays - y * 365;
+            const m = Math.floor(rem / 30);
+            const d = rem - m * 30;
+
+            if (y > 0) flightTime = `${y}y ${m}m ${d}d`;
+            else if (m > 0) flightTime = `${m}m ${d}d`;
+            else flightTime = `${d}d`;
+          }
+        }
+      } catch (e) {
+        console.error('Ошибка сбора данных для TerminalCard5:', e);
+      }
+
+      // === Сохраняем расширенный объект ===
+      sessionStorage.setItem('TrajectoryCard5', JSON.stringify({
+        status: 'locked',
+        speed: speed,
+        flightTime: flightTime,
+        success: success
+      }));
+
+      // === Обновляем вид карты 5 ===
+      updateCard5Filled();
+      checkCardsState();
+
+      // === Телеметрия ===
+      let callsign = 'UNKNOWN';
+      try {
+        const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+        callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+      } catch (e) { }
+
+      const telemetry = document.getElementById('dashboard-telemetry');
+      if (telemetry) {
+        telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, ALL SYSTEMS READY. PRESS CASSANDRA TO LAUNCH.</span>`;
+      }
+
+      console.log('✅ Terminal Card 5 Saved:', { speed, flightTime, success });
+
+      // ✅ closeMissionModal() и return — ВНУТРИ блока, где все переменные видны
+      closeMissionModal();
+      return;
+    }
+  }
+
+
+  // === 7. ТРАНСФОРМАЦИЯ КАРТОЧЕК ПОСЛЕ ВЫБОРА ===
+  function updateCard1(planetData) {
+    const card = document.querySelector('.wizard-card.card-destination');
+    const title = document.getElementById('card-1-title');
+    const planetImg = document.getElementById('card-1-planet-img');
+    const planetName = document.getElementById('card-1-planet-name');
+    const starName = document.getElementById('card-1-star-name');
+    const status = document.getElementById('card-1-status');
+    const hint = document.getElementById('card-1-hint');
+
+    if (card) card.classList.add('active');
+    if (title) title.textContent = 'Mission Destination';
+    if (planetImg && planetData.img) planetImg.src = planetData.img;
+
+    if (planetName) {
+      planetName.textContent = planetData.planet.toUpperCase();
+      planetName.style.display = 'block';
+    }
+
+    if (starName) {
+      const starDisplay = planetData.star === 'Proxima Centauri' ? 'ALPHA CENTAURI A' : planetData.star.toUpperCase();
+      starName.textContent = starDisplay;
+      starName.style.display = 'block';
+    }
+
+    if (status) status.style.display = 'flex';
+    if (hint) hint.style.display = 'none';
+  }
+
+  function updateCard2(directive) {
+    const card = document.querySelector('.wizard-card[data-step="2"]');
+    const title = document.getElementById('card-2-title');
+    const planetImg = document.getElementById('card-2-planet-img');
+    const planetName = document.getElementById('card-2-planet-name');
+    const directiveSubtitle = document.getElementById('card-2-directive-subtitle');
+    const status = document.getElementById('card-2-status');
+    const hint = card?.querySelector('.card-hint');
+
+    if (card) card.classList.add('active');
+    if (title) title.textContent = 'Mission Directive';
+
+    const iconMap = {
+      'orbital': 'assets/mission-control/orbital.svg',
+      'expedition': 'assets/mission-control/expedition.svg',
+      'colonization': 'assets/mission-control/colonization.svg'
+    };
+
+    if (planetImg && iconMap[directive]) {
+      planetImg.src = iconMap[directive];
+    }
+
+    if (planetName) {
+      planetName.textContent = directive.toUpperCase();
+      planetName.style.display = 'block';
+    }
+
+    const subtitleMap = {
+      'orbital': 'ORBITAL RECON',
+      'expedition': 'CREWED EXPEDITION',
+      'colonization': 'COLONIZATION ARK'
+    };
+
+    if (directiveSubtitle) {
+      directiveSubtitle.textContent = subtitleMap[directive] || '';
+      directiveSubtitle.style.display = 'block';
+    }
+
+    if (status) status.style.display = 'flex';
+    if (hint) hint.style.display = 'none';
+  }
+
+  function updateCard3(vesselDataObj) {
+    const card = document.querySelector('.wizard-card[data-step="3"]');
+    const title = document.getElementById('card-3-title');
+    const vesselImg = document.getElementById('card-3-sphere')?.querySelector('img');
+    const vesselName = document.getElementById('card-3-vessel-name');
+    const vesselSubtitle = document.getElementById('card-3-vessel-subtitle');
+    const status = document.getElementById('card-3-status');
+    const hint = card?.querySelector('.card-hint');
+
+    if (card) card.classList.add('active');
+    if (title) title.textContent = 'Mission Vessel';
+
+    // Находим полные данные корабля в БД по shipType, чтобы взять правильную картинку
+    let fullVesselData = null;
+    if (window.TypeVesselCard3 && vesselDataObj.shipType) {
+      fullVesselData = window.TypeVesselCard3.find(v => v.shipType === vesselDataObj.shipType);
+    }
+
+    if (vesselImg && fullVesselData && fullVesselData.img) {
+      vesselImg.src = fullVesselData.img;
+    }
+
+    if (vesselName) {
+      vesselName.textContent = vesselDataObj.shipName || '';
+      vesselName.style.display = 'block';
+    }
+
+    if (vesselSubtitle) {
+      // Показываем выбранный двигатель и его скорость
+      vesselSubtitle.textContent = vesselDataObj.driveName || '';
+      vesselSubtitle.style.display = 'block';
+    }
+
+    if (status) status.style.display = 'flex';
+    if (hint) hint.style.display = 'none';
+  }
+
+  function updateCard4() {
+    const card = document.querySelector('.wizard-card[data-step="4"]');
+    const title = document.getElementById('card-4-title');
+    const planetImg = document.getElementById('card-4-planet-img');
+    const planetName = document.getElementById('card-4-planet-name');
+    const directiveSubtitle = document.getElementById('card-4-directive-subtitle');
+    const status = document.getElementById('card-4-status');
+    const hint = card?.querySelector('.card-hint');
+
+    if (card) card.classList.add('active');
+    if (title) title.textContent = 'Mission Configuration';
+
+    // Подставляем иконку процессора в круг карточки 4
+    if (planetImg) {
+      planetImg.src = 'assets/mission-control/configuration.svg';
+      planetImg.style.display = 'block';
+    }
+
+    if (planetName) {
+      planetName.textContent = 'CONFIGURATION';
+      planetName.style.display = 'block';
+    }
+
+    if (directiveSubtitle) {
+      directiveSubtitle.textContent = 'SYSTEM READY';
+      directiveSubtitle.style.display = 'block';
+    }
+
+    if (status) status.style.display = 'flex';
+    if (hint) hint.style.display = 'none';
+  }
+
+  // === ЗАПУСК МИССИИ (кнопка CASSANDRA) ===
+  // === ЗАПУСК МИССИИ (кнопка CASSANDRA) ===
+  function launchMission() {
+    const cassandraBtn = document.getElementById('cassandra-launch-btn');
+    if (!cassandraBtn || cassandraBtn.disabled) return;
+    cassandraBtn.disabled = true;
+    cassandraBtn.classList.remove('launch-ready');
+    const telemetry = document.getElementById('dashboard-telemetry');
+    if (telemetry) {
+      telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #f1c40f;">⚡ INITIATING LAUNCH SEQUENCE...</span>`;
+    }
+    collapseCardsToLaunch();
+  }
+
+  // === АНИМАЦИЯ СХЛОПЫВАНИЯ КАРТ ===
+  function collapseCardsToLaunch() {
+    const cards = document.querySelectorAll('.wizard-card');
+    const container = document.getElementById('wizard-cards-container');
+    if (!container || cards.length === 0) return;
+    let currentCard = 0;
+    const highlightInterval = setInterval(() => {
+      if (currentCard < cards.length) {
+        cards[currentCard].style.transition = 'all 1s ease';
+        cards[currentCard].style.boxShadow = '0 0 8vmin rgba(46, 204, 113, 0.8)';
+        cards[currentCard].style.borderColor = 'rgba(46, 204, 113, 1)';
+        currentCard++;
+      } else {
+        clearInterval(highlightInterval);
+        setTimeout(() => {
+          const centerX = window.innerWidth / 2;
+          const centerY = window.innerHeight / 2;
+          cards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const deltaX = centerX - (rect.left + rect.width / 2);
+            const deltaY = centerY - (rect.top + rect.height / 2);
+            card.style.transition = 'all 3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            card.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.1)`;
+            card.style.opacity = '0';
+          });
+          setTimeout(() => { showLaunchButton(); }, 3000);
+        }, 1000);
+      }
+    }, 1000);
+  }
+
+  // === ПОКАЗАТЬ КАРТУ LAUNCH ===
+  function showLaunchButton() {
+    const launchCard = document.createElement('div');
+    launchCard.id = 'launch-card';
+    launchCard.className = 'wizard-card';
+    launchCard.style.cssText = `position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);z-index:10000;cursor:pointer;animation:launchCardAppear 1s cubic-bezier(0.34,1.56,0.64,1) forwards;`;
+    launchCard.innerHTML = `
+        <div class="card-title" style="font-size:1.6vmin;letter-spacing:0.15vmin;">LAUNCH</div>
+        <div class="card-content">
+            <div class="planet-sphere" style="border-color:rgba(46,204,113,0.5);box-shadow:0 0 2vmin rgba(46,204,113,0.4),inset 0 0 1.5vmin rgba(46,204,113,0.2);">
+                <div style="font-size:4vmin;filter:drop-shadow(0 0 1vmin rgba(46,204,113,0.6));">🚀</div>
+            </div>
+            <div class="planet-name" style="display:block;font-size:1.3vmin;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:0.1vmin;text-shadow:0 0 1vmin rgba(77,166,255,0.5);margin-top:1vmin;">MISSION</div>
+            <div class="target-status" style="display:flex;font-size:1.1vmin;font-weight:700;color:#2ecc71;text-transform:uppercase;letter-spacing:0.1vmin;text-shadow:0 0 0.8vmin rgba(46,204,113,0.6);margin-top:1.5vmin;align-items:center;gap:0.5vmin;">
+                <span>✅</span><span>READY TO LAUNCH</span>
+            </div>
+        </div>`;
+    launchCard.addEventListener('mouseenter', () => {
+      launchCard.style.transform = 'translate(-50%,-50%) translateY(-1vmin)';
+      launchCard.style.boxShadow = '0 0 6vmin rgba(46,204,113,0.5)';
+    });
+    launchCard.addEventListener('mouseleave', () => {
+      launchCard.style.transform = 'translate(-50%,-50%)';
+      launchCard.style.boxShadow = '0 0 4vmin rgba(77,166,255,0.3)';
+    });
+    launchCard.addEventListener('click', () => {
+      launchCard.style.pointerEvents = 'none';
+      launchCard.style.opacity = '0.5';
+      startCountdown();
+    });
+    document.body.appendChild(launchCard);
+  }
+
+  // === ЭФФЕКТ ПЕЧАТНОЙ МАШИНКИ ДЛЯ ТЕЛЕМЕТРИИ ===
+  let _typeInterval = null;
+  function typeTelemetry(message, color = '#f1c40f') {
+    const telemetry = document.getElementById('dashboard-telemetry');
+    if (!telemetry) return;
+
+    // Очищаем предыдущую анимацию печати
+    if (_typeInterval) clearInterval(_typeInterval);
+
+    // Устанавливаем базовую структуру с пустым текстом
+    telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: ${color};"></span>`;
+    const textSpan = telemetry.querySelector('span:last-child');
+
+    let i = 0;
+    const speed = 40; // Скорость печати (мс на символ)
+
+    _typeInterval = setInterval(() => {
+      if (i < message.length) {
+        textSpan.textContent += message.charAt(i);
+        i++;
+      } else {
+        clearInterval(_typeInterval);
+      }
+    }, speed);
+  }
+
+  // === ЗАПУСК ВИДЕО ПОСЛЕ ОТТСЧЁТА ===
+  function playLaunchVideo() {
+    const oldVideo = document.getElementById('launch-video-overlay');
+    if (oldVideo) oldVideo.remove();
+
+    const launchVideo = document.createElement('video');
+    launchVideo.id = 'launch-video-overlay';
+    launchVideo.src = 'assets/videos/launch.mp4';
+    launchVideo.muted = true;
+    launchVideo.playsInline = true;
+    launchVideo.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:99999;background:#000;';
+
+    launchVideo.addEventListener('playing', () => console.log('🎬 Видео запуска играет'));
+    launchVideo.addEventListener('ended', () => {
+      console.log('🎬 Видео закончилось');
+      launchVideo.remove();
+    });
+    launchVideo.addEventListener('error', () => console.error('❌ Видео ошибка'));
+
+    document.body.appendChild(launchVideo);
+    launchVideo.play().catch(err => console.warn('⚠️ Автоплей заблокирован:', err));
+  }
+
+  // === ЭФФЕКТ ПЕЧАТНОЙ МАШИНКИ ДЛЯ ТЕЛЕМЕТРИИ ===
+function typeTelemetry(message, color = '#f1c40f') {
+    const telemetry = document.getElementById('dashboard-telemetry');
+    if (!telemetry) return;
+
+    // Очищаем предыдущую анимацию печати
+    if (_typeInterval) clearInterval(_typeInterval);
+
+    // Устанавливаем базовую структуру с пустым текстом
+    telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: ${color};"></span>`;
+    const textSpan = telemetry.querySelector('span:last-child');
+
+    let i = 0;
+    const speed = 40; // Скорость печати (мс на символ)
+
+    _typeInterval = setInterval(() => {
+        if (i < message.length) {
+            textSpan.textContent += message.charAt(i);
+            i++;
+        } else {
+            clearInterval(_typeInterval);
+        }
+    }, speed);
+}
+
+// === ОТСЧЁТ ПЕРЕД ЗАПУСКОМ ===
+function startCountdown() {
+    let count = 10;
+
+    // Вводная фраза
+    typeTelemetry('⚡ INITIATING LAUNCH SEQUENCE...', '#f1c40f');
+
+    const countdownInterval = setInterval(() => {
+        if (count > 0) {
+            // Каждая фраза печатается с нуля
+            typeTelemetry(`⚡ ${count} SECONDS TO LAUNCH`, '#f1c40f');
+            count--;
+        } else {
+            clearInterval(countdownInterval);
+            typeTelemetry('🚀 LAUNCH!', '#2ecc71');
+
+            // Через 2 секунды запускаем видео
+            setTimeout(() => {
+                playLaunchVideo();
+            }, 2000);
+        }
+    }, 3000); // 3 секунды на каждую фразу
+}
+
+  function updateCard5Filled() {
+    const card = document.querySelector('.wizard-card[data-step="5"]');
+    const title = document.getElementById('card-5-title');
+    const planetImg = document.getElementById('card-5-planet-img');
+    const planetName = document.getElementById('card-5-planet-name');
+    const directiveSubtitle = document.getElementById('card-5-directive-subtitle');
+    const status = document.getElementById('card-5-status');
+    const hint = card?.querySelector('.card-hint');
+
+    if (card) card.classList.add('active');
+    if (title) title.textContent = 'Mission Trajectory';
+
+    if (planetImg) {
+      planetImg.src = 'assets/mission-control/trajectory.svg';
+      planetImg.style.display = 'block';
+    }
+
+    if (planetName) {
+      planetName.textContent = 'TRAJECTORY LOCK';
+      planetName.style.display = 'block';
+    }
+
+    if (directiveSubtitle) {
+      directiveSubtitle.textContent = 'COURSE LOCKED';
+      directiveSubtitle.style.display = 'block';
+    }
+
+    if (status) {
+      status.innerHTML = '<span>✅</span><span>TARGET ACQUIRED</span>';
+      status.style.display = 'flex';
+    }
+
+    if (hint) hint.style.display = 'none';
+
+    // ✅ Активируем кнопку CASSANDRA (работает и при F5)
+    const cassandraBtn = document.getElementById('cassandra-launch-btn');
+    if (cassandraBtn) {
+      cassandraBtn.disabled = false;
+      cassandraBtn.classList.add('launch-ready');
+      cassandraBtn.onclick = launchMission;
+    }
+  }
+
+  // === ЗАПУСК ВИДЕО ===
+  function playLaunchVideo() {
+    const oldVideo = document.getElementById('launch-video-overlay');
+    if (oldVideo) oldVideo.remove();
+    const launchVideo = document.createElement('video');
+    launchVideo.id = 'launch-video-overlay';
+    launchVideo.src = 'assets/videos/launch.mp4';
+    launchVideo.muted = true;
+    launchVideo.playsInline = true;
+    launchVideo.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:99999;background:#000;';
+    launchVideo.addEventListener('playing', () => console.log('🎬 Видео запуска играет'));
+    launchVideo.addEventListener('ended', () => {
+      console.log('🎬 Видео закончилось');
+      launchVideo.remove();
+    });
+    launchVideo.addEventListener('error', () => console.error('❌ Видео ошибка'));
+    document.body.appendChild(launchVideo);
+    launchVideo.play().catch(err => console.warn('⚠️ Автоплей заблокирован:', err));
+  }
+
+  function updateCard5() {
+    const card = document.querySelector('.wizard-card[data-step="5"]');
+    const title = document.getElementById('card-5-title');
+    const planetImg = document.getElementById('card-5-planet-img');
+    const planetName = document.getElementById('card-5-planet-name');
+    const directiveSubtitle = document.getElementById('card-5-directive-subtitle');
+    const status = document.getElementById('card-5-status');
+    const hint = card?.querySelector('.card-hint');
+
+    if (card) card.classList.add('active');
+    if (title) title.textContent = 'Mission Trajectory';
+
+    if (planetImg) {
+      planetImg.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E';
+      planetImg.style.display = 'block';
+    }
+
+    if (planetName) {
+      planetName.textContent = '';
+      planetName.style.display = 'none';
+    }
+
+    if (directiveSubtitle) {
+      directiveSubtitle.textContent = '';
+      directiveSubtitle.style.display = 'none';
+    }
+
+    // ✅ "TAP TO BEGIN" в hint (как на картах 1-4)
+    if (hint) {
+      hint.innerHTML = '<span>👆</span><span>TAP TO BEGIN</span>';
+      hint.style.display = 'flex';
+    }
+
+    // Скрываем status
+    if (status) status.style.display = 'none';
+  }
+
+  // === 8. ВОССТАНОВЛЕНИЕ СОСТОЯНИЯ ПРИ ЗАГРУЗКЕ ===
+  function restorePageState() {
+    const card1Data = sessionStorage.getItem('DestinationCard1');
+    const card2Data = sessionStorage.getItem('DirectiveCard2');
+    const card3Data = sessionStorage.getItem('VesselCard3');
+    const missionContainer = document.getElementById('mission-container');
+    const wizardContainer = document.getElementById('wizard-cards-container');
+
+    if (card1Data) {
+      try {
+        const savedData = JSON.parse(card1Data);
+        if (missionContainer) missionContainer.style.display = 'none';
+        if (wizardContainer) {
+          wizardContainer.style.display = 'flex';
+          setTimeout(() => {
+            wizardContainer.classList.add('active');
+          }, 10);
+        }
+        updateCard1(savedData);
+        checkCardsState();
+
+        // === КАРТА 2 НЕ ЗАПОЛНЕНА ===
+        if (!card2Data) {
+          let callsign = 'UNKNOWN';
+          try {
+            const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+            callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+          } catch (e) { }
+          const telemetry = document.getElementById('dashboard-telemetry');
+          if (telemetry) {
+            telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION DIRECTIVE.</span>`;
+          }
+        }
+
+        // === КАРТА 2 ЗАПОЛНЕНА ===
+        if (card2Data) {
+          try {
+            const directiveData = JSON.parse(card2Data);
+            updateCard2(directiveData.directive);
+            checkCardsState();
+            let callsign = 'UNKNOWN';
+            try {
+              const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+              callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+            } catch (e) { }
+            const telemetry = document.getElementById('dashboard-telemetry');
+            if (telemetry) {
+              telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION VESSEL.</span>`;
+            }
+          } catch (e) {
+            console.error('Failed to parse DirectiveCard2', e);
+            sessionStorage.removeItem('DirectiveCard2');
+          }
+        }
+
+        // === КАРТА 3 ЗАПОЛНЕНА ===
+        if (card3Data) {
+          try {
+            const vesselData = JSON.parse(card3Data);
+            updateCard3(vesselData);
+            checkCardsState();
+            let callsign = 'UNKNOWN';
+            try {
+              const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+              callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+            } catch (e) { }
+            const telemetry = document.getElementById('dashboard-telemetry');
+            if (telemetry) {
+              telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, CHOOSE YOUR MISSION CONFIGURATION.</span>`;
+            }
+          } catch (e) {
+            console.error('Failed to parse VesselCard3', e);
+            sessionStorage.removeItem('VesselCard3');
+          }
+        }
+
+        // === КАРТА 4 ЗАПОЛНЕНА ===
+        if (sessionStorage.getItem('ConfigurationCard4')) {
+          updateCard4();
+          checkCardsState();
+
+          let callsign = 'UNKNOWN';
+          try {
+            const userData = JSON.parse(sessionStorage.getItem('currentUser'));
+            callsign = userData.callsign ? userData.callsign.toUpperCase() : 'UNKNOWN';
+          } catch (e) { }
+
+          const telemetry = document.getElementById('dashboard-telemetry');
+          const isTrajectoryDone = sessionStorage.getItem('TrajectoryCard5');
+
+          if (isTrajectoryDone) {
+            // === КАРТА 5 ТОЖЕ ЗАПОЛНЕНА ===
+            updateCard5Filled();
+
+            if (telemetry) {
+              telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, ALL SYSTEMS READY. PRESS CASSANDRA TO LAUNCH.</span>`;
+            }
+          } else {
+            // === КАРТА 5 ЕЩЁ НЕ ЗАПОЛНЕНА ===
+            if (telemetry) {
+              telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${callsign}, PROCEED TO TRAJECTORY CALCULATION.</span>`;
+            }
+          }
+        }
+
+        console.log('✅ Page state restored from sessionStorage');
+      } catch (e) {
+        console.error('Failed to parse DestinationCard1', e);
+        sessionStorage.removeItem('DestinationCard1');
+        if (missionContainer) missionContainer.style.display = 'flex';
+      }
+    } else {
+      if (missionContainer) missionContainer.style.display = 'flex';
+      if (wizardContainer) {
+        wizardContainer.style.display = 'none';
+        wizardContainer.classList.remove('active');
+      }
+    }
+  }
+
+
+  // === ПРОВЕРКА СОСТОЯНИЯ КАРТ (РАЗБЛОКИРОВКА) ===
+  function checkCardsState() {
+    const card2 = document.querySelector('.wizard-card[data-step="2"]');
+    const card2Title = document.getElementById('card-2-title');
+
+    const card3 = document.querySelector('.wizard-card[data-step="3"]');
+    const card3Title = document.getElementById('card-3-title');
+
+    const card4 = document.querySelector('.wizard-card[data-step="4"]');
+    const card4Title = document.getElementById('card-4-title');
+
+    const card1Data = sessionStorage.getItem('DestinationCard1');
+    const card2Data = sessionStorage.getItem('DirectiveCard2');
+    const card3Data = sessionStorage.getItem('VesselCard3');
+
+    // === ЛОГИКА ДЛЯ КАРТЫ 2 ===
+    if (card1Data && card2) {
+      card2.classList.remove('placeholder');
+      card2.classList.add('card-2-unlocked');
+      if (card2Title) card2Title.textContent = 'Mission Directive';
+
+      if (!card2Data) {
+        const hint = card2.querySelector('.card-hint');
+        if (hint) {
+          hint.textContent = '👆 Tap to begin';
+          hint.style.display = 'flex';
+        }
+      }
+    } else {
+      if (card2) {
+        card2.classList.add('placeholder');
+        card2.classList.remove('card-2-unlocked');
+      }
+      if (card2Title) card2Title.textContent = 'CLASSIFIED';
+      const hint = card2?.querySelector('.card-hint');
+      const lockIcon = card2?.querySelector('.card-lock-icon');
+      if (hint) { hint.textContent = 'Locked'; hint.style.display = 'none'; }
+      if (lockIcon) lockIcon.style.display = 'block';
+    }
+
+    // === ЛОГИКА ДЛЯ КАРТЫ 3 ===
+    if (card2Data && card3) {
+      card3.classList.remove('placeholder');
+      card3.classList.add('card-3-unlocked');
+      if (card3Title) card3Title.textContent = 'Mission Vessel';
+
+      if (!card3Data) {
+        const hint = card3.querySelector('.card-hint');
+        if (hint) {
+          hint.textContent = '👆 Tap to begin';
+          hint.style.display = 'flex';
+        }
+      }
+    } else {
+      if (card3) {
+        card3.classList.add('placeholder');
+        card3.classList.remove('card-3-unlocked');
+      }
+      if (card3Title) card3Title.textContent = 'CLASSIFIED';
+
+      const hint = card3?.querySelector('.card-hint');
+      const lockIcon = card3?.querySelector('.card-lock-icon');
+      if (hint) { hint.textContent = 'Locked'; hint.style.display = 'none'; }
+      if (lockIcon) lockIcon.style.display = 'block';
+    }
+
+    // === ЛОГИКА ДЛЯ КАРТЫ 4 ===
+    if (card3Data && card4) {
+      card4.classList.remove('placeholder');
+      card4.classList.add('card-4-unlocked');
+
+      // Переименовываем карту после разблокировки
+      if (card4Title) card4Title.textContent = 'Mission Configuration';
+
+      if (!sessionStorage.getItem('ConfigurationCard4')) {
+        const hint = card4.querySelector('.card-hint');
+        if (hint) {
+          hint.textContent = '👆 Tap to begin';
+          hint.style.display = 'flex';
+        }
+      }
+    } else {
+      if (card4) {
+        card4.classList.add('placeholder');
+        card4.classList.remove('card-4-unlocked');
+      }
+      if (card4Title) card4Title.textContent = 'CLASSIFIED';
+
+      const hint = card4?.querySelector('.card-hint');
+      const lockIcon = card4?.querySelector('.card-lock-icon');
+      if (hint) { hint.textContent = 'Locked'; hint.style.display = 'none'; }
+      if (lockIcon) lockIcon.style.display = 'block';
+    }
+
+    // === ЛОГИКА ДЛЯ КАРТЫ 5 ===
+    const card5 = document.querySelector('.wizard-card[data-step="5"]');
+    const card5Title = document.getElementById('card-5-title');
+    const configData = sessionStorage.getItem('ConfigurationCard4');
+
+    if (configData && card5) {
+      card5.classList.remove('placeholder');
+      card5.classList.add('card-5-unlocked');
+      if (card5Title) card5Title.textContent = 'Mission Trajectory';
+
+      // ✅ Условный рендер: заполнена → результат, не заполнена → заглушка
+      if (sessionStorage.getItem('TrajectoryCard5')) {
+        updateCard5Filled();
+      } else {
+        updateCard5();
+      }
+    } else {
+      if (card5) {
+        card5.classList.add('placeholder');
+        card5.classList.remove('card-5-unlocked');
+      }
+      if (card5Title) card5Title.textContent = 'CLASSIFIED';
+      const hint = card5?.querySelector('.card-hint');
+      const lockIcon = card5?.querySelector('.card-lock-icon');
+      if (hint) { hint.textContent = 'Locked'; hint.style.display = 'none'; }
+      if (lockIcon) lockIcon.style.display = 'block';
+    }
+  }
+
+  // === 9. МОДАЛКА ОШИБОК ===
+  function showError(message) {
+    const errorModal = document.getElementById('error-modal-overlay');
+    const errorMessage = document.getElementById('error-message');
+    if (errorMessage) errorMessage.textContent = message;
+    if (errorModal) errorModal.classList.add('active');
+  }
+
+  function closeErrorModal() {
+    const errorModal = document.getElementById('error-modal-overlay');
+    if (errorModal) errorModal.classList.remove('active');
+  }
+
+  // === 10. ИНИЦИАЛИЗАЦИЯ СОБЫТИЙ ПРИ ЗАГРУЗКЕ ===
+  document.addEventListener('DOMContentLoaded', () => {
+    // === ПРОВЕРКА F5 ===
+    const bioScanPassed = sessionStorage.getItem('bioScanPassed') === 'true';
+    if (bioScanPassed) {
+      console.log('⚠️ F5 detected — bio scan was passed, restoring terminal');
+      try {
+        const user = JSON.parse(sessionStorage.getItem('currentUser'));
+        if (user && user.callsign) {
+          terminalUserCallsign = user.callsign.toUpperCase();
+        }
+      } catch (e) { }
+    } else {
+      // Новая сессия — чистим историю на всякий случай
+      try {
+        const user = JSON.parse(sessionStorage.getItem('currentUser'));
+        if (user && user.callsign) {
+          terminalUserCallsign = user.callsign.toUpperCase();
+          clearTerminalHistory();
+        }
+      } catch (e) { }
+    }
+
+    const modalBody = document.getElementById('mission-modal-body');
+    if (modalBody) {
+      originalModalBodyHTML = modalBody.innerHTML;
+    }
+    initDashboard();
+    restorePageState();
+
+    // === ОБРАБОТЧИК КНОПКИ ACCEPT (ровно один раз) ===
+    const acceptBtn = document.getElementById('mission-modal-accept-btn');
+    if (acceptBtn) {
+      acceptBtn.onclick = handleAccept;
+    }
+
+    const missionCards = document.querySelectorAll('.wizard-card');
+
+    missionCards.forEach(card => {
+      card.addEventListener('click', function () {
+        if (this.classList.contains('placeholder')) return;
+        const step = parseInt(this.getAttribute('data-step'), 10);
+        // 🚀 Все карты — через универсальную модалку
+        openMissionModal(step);
+      });
+    });
+
+    const errorOverlay = document.getElementById('error-modal-overlay');
+    if (errorOverlay) {
+      errorOverlay.addEventListener('click', function (e) {
+        if (e.target === this) closeErrorModal();
+      });
+    }
+
+    attachSelectHandlers();
+  });
+</script>
 
 </html>
