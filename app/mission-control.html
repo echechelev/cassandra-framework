@@ -1557,6 +1557,289 @@
       color: #ffffff;
       box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.6);
     }
+
+    /* === ГОЛОГРАФИЧЕСКИЙ КОРАБЛЬ (СБОРКА) === */
+    #ship-assembly-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50vmin;
+      height: 50vmin;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease;
+    }
+
+    #ship-assembly-container.active {
+      opacity: 1;
+    }
+
+    #ship-assembly-container svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Базовое состояние частей корабля (тёмный силуэт) */
+    .ship-part {
+      fill: rgba(10, 15, 40, 0.9);
+      stroke: rgba(77, 166, 255, 0.15);
+      stroke-width: 1;
+      transition: all 1.5s ease;
+    }
+
+    /* Состояние "Включено" — заполнение цветом */
+    .ship-part.lit {
+      stroke-width: 2;
+    }
+
+    /* 1, 4, 5: Нос, Корпус, Крылья — СИНИЙ */
+    .ship-part.lit.nose,
+    .ship-part.lit.hull,
+    .ship-part.lit.wings {
+      fill: rgba(77, 166, 255, 0.35);
+      stroke: #4da6ff;
+      filter: drop-shadow(0 0 6px rgba(77, 166, 255, 0.8));
+    }
+
+    /* 2: Ядро — ЗЕЛЁНЫЙ */
+    .ship-part.lit.core {
+      fill: rgba(46, 204, 113, 0.35);
+      stroke: #2ecc71;
+      filter: drop-shadow(0 0 6px rgba(46, 204, 113, 0.8));
+    }
+
+    /* 3: Двигатели — КРАСНЫЙ */
+    .ship-part.lit.engine {
+      fill: rgba(255, 77, 77, 0.35);
+      stroke: #ff4d4d;
+      filter: drop-shadow(0 0 6px rgba(255, 77, 77, 0.8));
+    }
+
+    /* Свечение выхлопа двигателей */
+    #ship-engine-glow {
+      opacity: 0;
+      transition: opacity 1s ease;
+      transform-origin: 100px 155px;
+    }
+
+    #ship-engine-glow.active {
+      opacity: 1;
+      animation: enginePulse 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes enginePulse {
+      0% {
+        opacity: 0.6;
+        transform: scale(0.9);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    /* === КИНЕМАТОГРАФИЧНЫЙ ОТСЧЁТ === */
+    #launch-countdown-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #launch-countdown-container.active {
+      opacity: 1;
+    }
+
+    /* Вращающееся кольцо вокруг цифр */
+    .countdown-ring {
+      position: absolute;
+      width: 45vmin;
+      height: 45vmin;
+      border-radius: 50%;
+      border: 0.4vmin solid rgba(77, 166, 255, 0.2);
+      border-top-color: #4da6ff;
+      border-right-color: rgba(77, 166, 255, 0.5);
+      animation: countdownSpin 1s linear infinite;
+    }
+
+    @keyframes countdownSpin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Сама цифра */
+    .countdown-number {
+      font-size: 35vmin;
+      font-weight: 900;
+      color: #ffffff;
+      font-family: 'Courier New', monospace;
+      text-shadow: 0 0 5vmin rgba(77, 166, 255, 0.8), 0 0 10vmin rgba(77, 166, 255, 0.4);
+      animation: countdownPulse 1s ease-in-out;
+      z-index: 10001;
+    }
+
+    @keyframes countdownPulse {
+      0% {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+
+      20% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      80% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    /* === ФИНАЛЬНЫЙ ЭКРАН ПОСЛЕ ЗАПУСКА === */
+    #post-launch-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(ellipse at center, #0a0f28 0%, #050816 100%);
+      z-index: 99998;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4vmin;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    #post-launch-screen.active {
+      opacity: 1;
+    }
+
+    /* Блок с данными миссии */
+    .mission-data-block {
+      background: rgba(10, 15, 40, 0.95);
+      border: 0.2vmin solid rgba(77, 166, 255, 0.6);
+      border-radius: 1.5vmin;
+      padding: 4vmin 6vmin;
+      box-shadow: 0 0 4vmin rgba(77, 166, 255, 0.4), inset 0 0 2vmin rgba(77, 166, 255, 0.15);
+      text-align: center;
+      min-width: 50vmin;
+    }
+
+    .mission-data-title {
+      font-size: 2.5vmin;
+      font-weight: 800;
+      color: #2ecc71;
+      text-transform: uppercase;
+      letter-spacing: 0.3vmin;
+      text-shadow: 0 0 1.5vmin rgba(46, 204, 113, 0.6);
+      margin-bottom: 3vmin;
+    }
+
+    .mission-data-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3vmin;
+      margin-bottom: 2vmin;
+    }
+
+    .mission-data-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8vmin;
+    }
+
+    .mission-data-label {
+      font-size: 1vmin;
+      color: #8a94b8;
+      text-transform: uppercase;
+      letter-spacing: 0.15vmin;
+    }
+
+    .mission-data-value {
+      font-size: 2vmin;
+      color: #4da6ff;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.5);
+    }
+
+    /* Текст Кассандры */
+    .cassandra-message {
+      max-width: 60vmin;
+      text-align: center;
+      font-size: 1.4vmin;
+      color: #e8ecff;
+      line-height: 1.8;
+      font-style: italic;
+      letter-spacing: 0.05vmin;
+      margin-top: 2vmin;
+    }
+
+    .cassandra-message .cassan {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .cassandra-message .dra {
+      color: #4da6ff;
+      font-weight: 700;
+      text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.6);
+    }
+
+    /* Кнопка "О Кассандре" */
+    .about-cassandra-btn {
+      padding: 1.5vmin 4vmin;
+      background: transparent;
+      border: 0.15vmin solid rgba(77, 166, 255, 0.6);
+      border-radius: 0.8vmin;
+      color: #4da6ff;
+      font-size: 1.3vmin;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15vmin;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1vmin;
+    }
+
+    .about-cassandra-btn:hover {
+      background: rgba(77, 166, 255, 0.2);
+      border-color: rgba(77, 166, 255, 1);
+      box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.6);
+      transform: translateY(-0.5vmin);
+    }
+
+    /* Заблокированная кнопка Dashboard */
+    .corner-circle-btn.bottom-left.disabled {
+      opacity: 0.3 !important;
+      pointer-events: none !important;
+      cursor: not-allowed !important;
+      filter: grayscale(0.8);
+    }
   </style>
 </head>
 
@@ -1916,6 +2199,43 @@ text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);"></strong><br><br>
       </button>
     </div>
 
+  </div>
+
+  <!-- === ГОЛОГРАФИЧЕСКИЙ КОРАБЛЬ === -->
+  <div id="ship-assembly-container">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Фоновая сетка (схема) -->
+      <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(77,166,255,0.05)" stroke-width="1" />
+      <circle cx="100" cy="100" r="60" fill="none" stroke="rgba(77,166,255,0.05)" stroke-width="1" />
+      <line x1="100" y1="10" x2="100" y2="190" stroke="rgba(77,166,255,0.05)" stroke-width="1" />
+      <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(77,166,255,0.05)" stroke-width="1" />
+
+      <!-- Часть 4: Корпус (Hull) — Конфигурация/Броня -->
+      <path id="ship-hull" class="ship-part hull" d="M 85 60 L 115 60 L 120 120 L 80 120 Z" />
+
+      <!-- Часть 5: Крылья (Wings) — Траектория/Стабилизаторы -->
+      <path id="ship-wings" class="ship-part wings"
+        d="M 85 90 L 40 130 L 50 140 L 85 110 Z M 115 90 L 160 130 L 150 140 L 115 110 Z" />
+
+      <!-- Часть 2: Ядро миссии (Core) — Директива/Цель -->
+      <rect id="ship-core" class="ship-part core" x="90" y="65" width="20" height="25" rx="2" />
+
+      <!-- Часть 1: Нос / Навигация (Nose) — Destination -->
+      <path id="ship-nose" class="ship-part nose" d="M 100 20 L 115 60 L 85 60 Z" />
+
+      <!-- Часть 3: Двигатели (Engines) — Vessel/Тяга -->
+      <path id="ship-engines" class="ship-part engine"
+        d="M 90 120 L 100 120 L 95 150 Z M 100 120 L 110 120 L 105 150 Z" />
+
+      <!-- Свечение выхлопа -->
+      <circle id="ship-engine-glow" cx="100" cy="155" r="10" fill="#ff4d4d" filter="blur(6px)" />
+    </svg>
+  </div>
+
+  <!-- === КИНЕМАТОГРАФИЧНЫЙ ОТСЧЁТ === -->
+  <div id="launch-countdown-container">
+    <div class="countdown-ring"></div>
+    <div id="countdown-number" class="countdown-number">5</div>
   </div>
 
 
@@ -4000,13 +4320,13 @@ text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);"></strong><br><br>
       }
 
       // === Собираем итоговые данные ===
-      let speed = 0.5, flightTime = '--', success = 50;
-
+      // === Собираем итоговые данные ===
+      let speed = 0.5, flightTime = '--', success = 50, planetName = 'UNKNOWN';
       try {
         const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
         const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
-
         if (dest && config) {
+          planetName = dest.planet || 'UNKNOWN';
           // Скорость
           speed = parseFloat(String(config.finalSpeed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
 
@@ -4038,6 +4358,7 @@ text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);"></strong><br><br>
       // === Сохраняем расширенный объект ===
       sessionStorage.setItem('TrajectoryCard5', JSON.stringify({
         status: 'locked',
+        planet: planetName,
         speed: speed,
         flightTime: flightTime,
         success: success
@@ -4208,7 +4529,182 @@ text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);"></strong><br><br>
     if (hint) hint.style.display = 'none';
   }
 
-  // === ЗАПУСК МИССИИ (кнопка CASSANDRA) ===
+  // === ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ ЗАДЕРЖКИ ===
+  function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  // === СБОРКА КОРАБЛЯ ПО СЦЕНАРИЮ ===
+  async function collapseCardsToLaunch() {
+    const wizardContainer = document.getElementById('wizard-cards-container');
+    const shipContainer = document.getElementById('ship-assembly-container');
+    const countdownContainer = document.getElementById('launch-countdown-container');
+    const countdownNumber = document.getElementById('countdown-number');
+
+    // 1. Кассандра пишет "Начинаем предстартовую подготовку" (висит 3 сек) → Карты исчезают
+    typeTelemetry('⚡ INITIATING PRE-LAUNCH PREPARATION...', '#f1c40f');
+    await sleep(3000);
+
+    wizardContainer.style.transition = 'opacity 1s ease';
+    wizardContainer.style.opacity = '0';
+    await sleep(2000);
+    wizardContainer.style.visibility = 'hidden';
+
+    // 2. Появляется силуэт корабля (висит 3 сек)
+    shipContainer.classList.add('active');
+    await sleep(3000);
+
+    // 3. Карта 1: Навигация → Нос заполняется синим (висит 3 сек)
+    typeTelemetry('⚡ ACTIVATING NAVIGATION SYSTEMS... CARD 1', '#4da6ff');
+    document.getElementById('ship-nose').classList.add('lit');
+    await sleep(5000);
+
+    // 4. Карта 2: Цель миссии → Ядро заполняется зелёным (висит 3 сек)
+    typeTelemetry('⚡ ACTIVATING MISSION TARGET... CARD 2', '#2ecc71');
+    document.getElementById('ship-core').classList.add('lit');
+    await sleep(5000);
+
+    // 5. Карта 3: Двигатели → Двигатели становятся красными (висит 3 сек)
+    typeTelemetry('⚡ ACTIVATING MAIN ENGINES... CARD 3', '#ff4d4d');
+    document.getElementById('ship-engines').classList.add('lit');
+    await sleep(5000);
+
+    // 6. Карта 4: Системы корабля → Корпус становится синим (висит 3 сек)
+    typeTelemetry('⚡ ACTIVATING SHIP SYSTEMS... CARD 4', '#4da6ff');
+    document.getElementById('ship-hull').classList.add('lit');
+    await sleep(5000);
+
+    // 7. Карта 5: Траектория → Крылья становятся синими (висит 3 сек)
+    typeTelemetry('⚡ ACTIVATING TRAJECTORY... CARD 5', '#4da6ff');
+    document.getElementById('ship-wings').classList.add('lit');
+    await sleep(5000);
+
+    // 8. Финальный статус (2 сек любуемся кораблём)
+    typeTelemetry('⚡ SHIP SYSTEMS ACTIVATED. VESSEL READY FOR LAUNCH.', '#2ecc71');
+    const glow = document.getElementById('ship-engine-glow');
+    if (glow) glow.classList.add('active');
+    await sleep(3000);
+
+    // === 9. КИНЕМАТОГРАФИЧНЫЙ ОТСЧЁТ 5-4-3-2-1 ===
+    // Затемняем корабль на фоне, чтобы цифры выделялись
+    shipContainer.style.opacity = '0.2';
+    shipContainer.style.transition = 'opacity 1s ease';
+    countdownContainer.classList.add('active');
+
+    for (let i = 10; i >= 1; i--) {
+      countdownNumber.textContent = i;
+      // Сбрасываем анимацию для каждого числа
+      countdownNumber.style.animation = 'none';
+      countdownNumber.offsetHeight; /* трик для перезапуска CSS анимации */
+      countdownNumber.style.animation = 'countdownPulse 1s ease-in-out';
+      await sleep(1000);
+    }
+
+    // === 10. ЗАПУСК! ===
+    countdownNumber.textContent = '0'; // Или можно написать 'GO'
+    countdownNumber.style.color = '#2ecc71';
+    countdownNumber.style.textShadow = '0 0 5vmin rgba(46, 204, 113, 0.8)';
+    countdownNumber.style.animation = 'none';
+    countdownNumber.offsetHeight;
+    countdownNumber.style.animation = 'countdownPulse 1s ease-in-out';
+
+    typeTelemetry('🚀 LAUNCH!', '#2ecc71');
+    await sleep(1000);
+
+    // Скрываем отсчёт и корабль, запускаем видео
+    countdownContainer.classList.remove('active');
+    shipContainer.classList.remove('active');
+    playLaunchVideo();
+  }
+
+  // === ФИНАЛЬНЫЙ ЭКРАН ПОСЛЕ ЗАПУСКА ===
+  function showPostLaunchScreen() {
+    // 1. Сохраняем ключ блокировки возврата
+    sessionStorage.setItem('missionLaunched', 'true');
+
+    // 2. Блокируем кнопку Dashboard
+    const dashboardBtn = document.querySelector('.corner-circle-btn.bottom-left');
+    if (dashboardBtn) dashboardBtn.classList.add('disabled');
+
+    // 3. Скрываем корабль (если он ещё виден)
+    const shipContainer = document.getElementById('ship-assembly-container');
+    if (shipContainer) shipContainer.classList.remove('active');
+
+    // 4. Получаем данные из TrajectoryCard5
+    let planetName = 'UNKNOWN', speed = '--', flightTime = '--', success = '--';
+    try {
+      const trajectory = JSON.parse(sessionStorage.getItem('TrajectoryCard5'));
+      if (trajectory) {
+        // Планету берём из DestinationCard1
+        const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
+        planetName = dest ? dest.planet.toUpperCase() : 'UNKNOWN';
+        speed = trajectory.speed ? trajectory.speed + 'c' : '--';
+        flightTime = trajectory.flightTime || '--';
+        success = trajectory.success ? trajectory.success + '%' : '--';
+      }
+    } catch (e) {
+      console.error('Failed to load trajectory data:', e);
+    }
+
+    // 5. Создаём финальный экран
+    const screen = document.createElement('div');
+    screen.id = 'post-launch-screen';
+    screen.innerHTML = `
+        <div class="mission-data-block">
+            <div class="mission-data-title">🚀 Mission Launched</div>
+            <div class="mission-data-grid">
+                <div class="mission-data-item">
+                    <div class="mission-data-label">Destination</div>
+                    <div class="mission-data-value">${planetName}</div>
+                </div>
+                <div class="mission-data-item">
+                    <div class="mission-data-label">Speed</div>
+                    <div class="mission-data-value">${speed}</div>
+                </div>
+                <div class="mission-data-item">
+                    <div class="mission-data-label">Flight Time</div>
+                    <div class="mission-data-value">${flightTime}</div>
+                </div>
+            </div>
+            <div class="mission-data-item" style="margin-top: 1.5vmin;">
+                <div class="mission-data-label">Success Probability</div>
+                <div class="mission-data-value" style="color: #2ecc71;">${success}</div>
+            </div>
+        </div>
+        
+        <div class="cassandra-message">
+            "The stars await. This mission was crafted with code, passion, and countless cups of coffee. 
+            Built from scratch — no shortcuts, no compromises." 
+            <br><br>
+            — <span class="cassan">CASSAN</span><span class="dra">DRA</span>
+        </div>
+        
+        <button class="about-cassandra-btn" onclick="showAboutCassandra()">
+            About Cassandra
+        </button>
+    `;
+
+    document.body.appendChild(screen);
+
+    // Плавное появление
+    setTimeout(() => {
+      screen.classList.add('active');
+    }, 100);
+
+    // Обновляем телеметрию
+    const telemetry = document.getElementById('dashboard-telemetry');
+    if (telemetry) {
+      telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">MISSION IN PROGRESS. GODSPEED, AURORA.</span>`;
+    }
+  }
+
+  // === ЗАГЛУШКА ДЛЯ КНОПКИ "О КАССАНДРЕ" (потом допишем) ===
+  function showAboutCassandra() {
+    console.log('📖 About Cassandra — страница в разработке');
+    // Пока просто алерт, потом сделаем красивую модалку или отдельную страницу
+    alert('About Cassandra page — coming soon!');
+  }
+
   // === ЗАПУСК МИССИИ (кнопка CASSANDRA) ===
   function launchMission() {
     const cassandraBtn = document.getElementById('cassandra-launch-btn');
@@ -4217,40 +4713,9 @@ text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);"></strong><br><br>
     cassandraBtn.classList.remove('launch-ready');
     const telemetry = document.getElementById('dashboard-telemetry');
     if (telemetry) {
-      telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #f1c40f;">⚡ INITIATING LAUNCH SEQUENCE...</span>`;
+      telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #f1c40f;">⚡ INITIATING PRE-LAUNCH PREPARATION...</span>`;
     }
     collapseCardsToLaunch();
-  }
-
-  // === АНИМАЦИЯ СХЛОПЫВАНИЯ КАРТ ===
-  function collapseCardsToLaunch() {
-    const cards = document.querySelectorAll('.wizard-card');
-    const container = document.getElementById('wizard-cards-container');
-    if (!container || cards.length === 0) return;
-    let currentCard = 0;
-    const highlightInterval = setInterval(() => {
-      if (currentCard < cards.length) {
-        cards[currentCard].style.transition = 'all 1s ease';
-        cards[currentCard].style.boxShadow = '0 0 8vmin rgba(46, 204, 113, 0.8)';
-        cards[currentCard].style.borderColor = 'rgba(46, 204, 113, 1)';
-        currentCard++;
-      } else {
-        clearInterval(highlightInterval);
-        setTimeout(() => {
-          const centerX = window.innerWidth / 2;
-          const centerY = window.innerHeight / 2;
-          cards.forEach((card) => {
-            const rect = card.getBoundingClientRect();
-            const deltaX = centerX - (rect.left + rect.width / 2);
-            const deltaY = centerY - (rect.top + rect.height / 2);
-            card.style.transition = 'all 3s cubic-bezier(0.34, 1.56, 0.64, 1)';
-            card.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.1)`;
-            card.style.opacity = '0';
-          });
-          setTimeout(() => { showLaunchButton(); }, 3000);
-        }, 1000);
-      }
-    }, 1000);
   }
 
   // === ПОКАЗАТЬ КАРТУ LAUNCH ===
@@ -4316,73 +4781,54 @@ text-shadow: 0 0 0.8vmin rgba(77, 166, 255, 0.4);"></strong><br><br>
   function playLaunchVideo() {
     const oldVideo = document.getElementById('launch-video-overlay');
     if (oldVideo) oldVideo.remove();
-
     const launchVideo = document.createElement('video');
     launchVideo.id = 'launch-video-overlay';
     launchVideo.src = 'assets/videos/launch.mp4';
     launchVideo.muted = true;
     launchVideo.playsInline = true;
     launchVideo.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:99999;background:#000;';
-
     launchVideo.addEventListener('playing', () => console.log('🎬 Видео запуска играет'));
+
+    // ✅ НОВОЕ: когда видео закончится — показываем финальный экран
     launchVideo.addEventListener('ended', () => {
       console.log('🎬 Видео закончилось');
       launchVideo.remove();
+      showPostLaunchScreen();
     });
-    launchVideo.addEventListener('error', () => console.error('❌ Видео ошибка'));
+
+    launchVideo.addEventListener('error', () => {
+      console.error('❌ Видео ошибка');
+      // Если видео не загрузилось — всё равно показываем финал
+      showPostLaunchScreen();
+    });
 
     document.body.appendChild(launchVideo);
     launchVideo.play().catch(err => console.warn('⚠️ Автоплей заблокирован:', err));
   }
 
-  // === ЭФФЕКТ ПЕЧАТНОЙ МАШИНКИ ДЛЯ ТЕЛЕМЕТРИИ ===
-function typeTelemetry(message, color = '#f1c40f') {
-    const telemetry = document.getElementById('dashboard-telemetry');
-    if (!telemetry) return;
-
-    // Очищаем предыдущую анимацию печати
-    if (_typeInterval) clearInterval(_typeInterval);
-
-    // Устанавливаем базовую структуру с пустым текстом
-    telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: ${color};"></span>`;
-    const textSpan = telemetry.querySelector('span:last-child');
-
-    let i = 0;
-    const speed = 40; // Скорость печати (мс на символ)
-
-    _typeInterval = setInterval(() => {
-        if (i < message.length) {
-            textSpan.textContent += message.charAt(i);
-            i++;
-        } else {
-            clearInterval(_typeInterval);
-        }
-    }, speed);
-}
-
-// === ОТСЧЁТ ПЕРЕД ЗАПУСКОМ ===
-function startCountdown() {
+  // === ОТСЧЁТ ПЕРЕД ЗАПУСКОМ ===
+  function startCountdown() {
     let count = 10;
 
     // Вводная фраза
     typeTelemetry('⚡ INITIATING LAUNCH SEQUENCE...', '#f1c40f');
 
     const countdownInterval = setInterval(() => {
-        if (count > 0) {
-            // Каждая фраза печатается с нуля
-            typeTelemetry(`⚡ ${count} SECONDS TO LAUNCH`, '#f1c40f');
-            count--;
-        } else {
-            clearInterval(countdownInterval);
-            typeTelemetry('🚀 LAUNCH!', '#2ecc71');
+      if (count > 0) {
+        // Каждая фраза печатается с нуля
+        typeTelemetry(`⚡ ${count} SECONDS TO LAUNCH`, '#f1c40f');
+        count--;
+      } else {
+        clearInterval(countdownInterval);
+        typeTelemetry('🚀 LAUNCH!', '#2ecc71');
 
-            // Через 2 секунды запускаем видео
-            setTimeout(() => {
-                playLaunchVideo();
-            }, 2000);
-        }
+        // Через 2 секунды запускаем видео
+        setTimeout(() => {
+          playLaunchVideo();
+        }, 2000);
+      }
     }, 3000); // 3 секунды на каждую фразу
-}
+  }
 
   function updateCard5Filled() {
     const card = document.querySelector('.wizard-card[data-step="5"]');
@@ -4427,26 +4873,6 @@ function startCountdown() {
     }
   }
 
-  // === ЗАПУСК ВИДЕО ===
-  function playLaunchVideo() {
-    const oldVideo = document.getElementById('launch-video-overlay');
-    if (oldVideo) oldVideo.remove();
-    const launchVideo = document.createElement('video');
-    launchVideo.id = 'launch-video-overlay';
-    launchVideo.src = 'assets/videos/launch.mp4';
-    launchVideo.muted = true;
-    launchVideo.playsInline = true;
-    launchVideo.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:99999;background:#000;';
-    launchVideo.addEventListener('playing', () => console.log('🎬 Видео запуска играет'));
-    launchVideo.addEventListener('ended', () => {
-      console.log('🎬 Видео закончилось');
-      launchVideo.remove();
-    });
-    launchVideo.addEventListener('error', () => console.error('❌ Видео ошибка'));
-    document.body.appendChild(launchVideo);
-    launchVideo.play().catch(err => console.warn('⚠️ Автоплей заблокирован:', err));
-  }
-
   function updateCard5() {
     const card = document.querySelector('.wizard-card[data-step="5"]');
     const title = document.getElementById('card-5-title');
@@ -4486,6 +4912,18 @@ function startCountdown() {
 
   // === 8. ВОССТАНОВЛЕНИЕ СОСТОЯНИЯ ПРИ ЗАГРУЗКЕ ===
   function restorePageState() {
+
+    // === ПРОВЕРКА: МИССИЯ УЖЕ ЗАПУЩЕНА ===
+    if (sessionStorage.getItem('missionLaunched') === 'true') {
+      console.log('🔒 Mission already launched — showing final screen');
+      // Блокируем Dashboard
+      const dashboardBtn = document.querySelector('.corner-circle-btn.bottom-left');
+      if (dashboardBtn) dashboardBtn.classList.add('disabled');
+      // Показываем финальный экран
+      setTimeout(() => showPostLaunchScreen(), 500);
+      return; // Выходим — дальше ничего не восстанавливаем
+    }
+
     const card1Data = sessionStorage.getItem('DestinationCard1');
     const card2Data = sessionStorage.getItem('DirectiveCard2');
     const card3Data = sessionStorage.getItem('VesselCard3');
