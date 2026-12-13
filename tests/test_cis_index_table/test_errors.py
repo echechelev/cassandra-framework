@@ -31,6 +31,39 @@ def test_access_denied_redirect_on_empty_storage():
 
 
 @allure.id("CAS-02")
+@allure.title("💥  Обработка поврежденных данных в 'sessionStorage'")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "cis-index-table")
+@pytest.mark.regress
+@pytest.mark.cis_index_table
+@pytest.mark.errors_ui
+def test_redirect_corrupted_session(login_page):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Login Page'.
+    2. Установить в sessionStorage невалидный JSON под ключом 'currentUser'.
+    3. Перейти на страницу 'Cis index table Page'.
+    4. Проверить: телеметрия отображает красным цветом '> DATA CORRUPTED. REDIRECTING...'.
+    5. Проверить: через 1.5 сек происходит редирект на login.html.
+    6. Проверить: ключ 'currentUser' удалён из 'sessionStorage'.
+    """
+
+    # ⚡ ACT
+    login_page.set_corrupted_user_data(check_session=True)
+    
+    cis_index = CisIndexTablePage()
+    cis_index.open()
+    
+    # ✅ ASSERT
+    cis_index.verify_telemetry_text(
+        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
+    )
+    cis_index.verify_telemetry_color_with_cassandra(red=True)
+    cis_index.wait_for_url(data.LOGIN_URL)
+    cis_index.verify_user_data_in_storage(check_session=True, should_exist=False)
+
+
+@allure.id("CAS-03")
 @allure.title("🚫 Попытка запуска сканирования без выбранной планеты")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
@@ -55,7 +88,7 @@ def test_attempt_to_scan_without_selected_planet(cis_index):
     )
 
 
-@allure.id("CAS-03")
+@allure.id("CAS-04")
 @allure.title("⚠️ Попытка добавления дубликата планеты в архив")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
@@ -89,7 +122,7 @@ def test_attempt_to_add_duplicate_planet_to_archive(cis_index):
     )
 
 
-@allure.id("CAS-04")
+@allure.id("CAS-05")
 @allure.title("⚠️ Попытка очистки пустого архива")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")

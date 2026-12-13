@@ -114,7 +114,15 @@ PlanetMetricsAlphaCentauriA, window.PlanetMetricsTauCeti, window.PlanetMetricsEp
 
     - Ожидаемый результат: Автоматический редирект на login.html.
 
-- **CAS-02: Обработка отсутствующего параметра планеты**
+- **CAS-02: Обработка поврежденных данных в sessionStorage**
+
+    - Переход: Открыть страницу Login Page.
+
+    - Действие: Вручную установить в sessionStorage ключ currentUser со значением невалидной JSON-строки (например, broken). Перейти на страницу Planet Page.
+
+    - Ожидаемый результат: Текст телеметрии становится красным и содержит > DATA CORRUPTED. REDIRECTING.... Через 2.0 сек ключ currentUser удаляется из sessionStorage, происходит редирект на login.html.
+
+- **CAS-03: Обработка отсутствующего параметра планеты**
 
     - Переход: Перейти на страницу planet.html?star=sun (без &planet=).
 
