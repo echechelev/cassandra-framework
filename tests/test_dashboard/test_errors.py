@@ -1,6 +1,7 @@
 import allure
 import pytest
 
+from pages.dashboard import DashboardPage
 from tests import data
 
 
@@ -31,7 +32,7 @@ def test_access_denied_redirect_on_empty_storage(dashboard_page):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.errors_ui
-def test_redirect_corrupted_session(login_page, dashboard_page):
+def test_redirect_corrupted_session(login_page):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -44,6 +45,9 @@ def test_redirect_corrupted_session(login_page, dashboard_page):
 
     # ⚡ ACT
     login_page.set_corrupted_user_data(check_session=True)
+
+    dashboard_page = DashboardPage()
+    dashboard_page.open()
 
     # ✅ ASSERT
     dashboard_page.verify_telemetry_text(

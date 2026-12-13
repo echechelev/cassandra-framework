@@ -1698,9 +1698,15 @@
             try {
                 user = JSON.parse(userDataStr);
             } catch (e) {
-                sessionStorage.removeItem('currentUser');
-                window.location.href = 'login.html';
-                return;
+                const telemetry = document.getElementById('dashboard-telemetry');
+                if (telemetry) {
+                    telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span data-wm-id="telemetry-message" style="color: #e74c3c;">DATA CORRUPTED. REDIRECTING...</span>`;
+                }
+                setTimeout(() => {
+                    sessionStorage.removeItem('currentUser');
+                    window.location.href = 'login.html';
+                }, 1500);
+                return false;
             }
 
             const callsign = user.callsign ? user.callsign.toUpperCase() : 'UNKNOWN';

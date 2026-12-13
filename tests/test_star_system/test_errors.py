@@ -31,6 +31,39 @@ def test_access_denied_redirect_on_empty_storage():
 
 
 @allure.id("CAS-02")
+@allure.title("💥  Обработка поврежденных данных в 'sessionStorage'")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "star-system")
+@pytest.mark.regress
+@pytest.mark.star_system
+@pytest.mark.errors_ui
+def test_redirect_corrupted_session_mission_control(login_page):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Login Page'.
+    2. Установить в sessionStorage невалидный JSON под ключом 'currentUser'.
+    3. Перейти на страницу 'Star system Page'.
+    4. Проверить: телеметрия отображает красным цветом '> DATA CORRUPTED. REDIRECTING...'.
+    5. Проверить: через 2.0 сек происходит редирект на login.html.
+    6. Проверить: ключ 'currentUser' удалён из 'sessionStorage'.
+    """
+
+    # ⚡ ACT
+    login_page.set_corrupted_user_data(check_session=True)
+    
+    star_page = StarSystemPage()
+    star_page.open()
+    
+    # ✅ ASSERT
+    star_page.verify_telemetry_text(
+        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
+    )
+    star_page.verify_telemetry_color_with_cassandra(red=True)
+    star_page.wait_for_url(data.LOGIN_URL)
+    star_page.verify_user_data_in_storage(check_session=True, should_exist=False)
+
+
+@allure.id("CAS-03")
 @allure.title("🌌 Обработка отсутствующего параметра звезды")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")

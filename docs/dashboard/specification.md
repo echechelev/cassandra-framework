@@ -199,9 +199,9 @@
 
 - **CAS-02: Обработка поврежденных данных в sessionStorage**
 
-    - Переход: Открыть страницу Dashboard Page.
+    - Переход: Открыть страницу Login page
 
-    - Действие: Вручную установить в sessionStorage ключ currentUser со значением невалидной JSON-строки (например, broken). Обновить страницу.
+    - Действие: Вручную установить в sessionStorage ключ currentUser со значением невалидной JSON-строки (например, broken). Перейти на страницу Dashboard Page.
 
     - Ожидаемый результат: Текст телеметрии становится красным и содержит > DATA CORRUPTED. REDIRECTING.... Через 2.0 сек ключ currentUser удаляется из sessionStorage, происходит редирект на login.html.
 

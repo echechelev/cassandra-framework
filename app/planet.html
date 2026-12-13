@@ -1232,7 +1232,8 @@
         }
 
         .info-panel-left {
-            left: 20vmin;;
+            left: 20vmin;
+            ;
         }
 
         .info-panel-left::before,
@@ -1259,7 +1260,8 @@
         }
 
         .info-panel-right {
-            right: 20vmin;;
+            right: 20vmin;
+            ;
         }
 
         .info-panel-right::before,
@@ -1673,9 +1675,15 @@
             try {
                 user = JSON.parse(userDataStr);
             } catch (e) {
-                sessionStorage.removeItem('currentUser');
-                window.location.href = 'login.html';
-                return false; 
+                const telemetry = document.getElementById('dashboard-telemetry');
+                if (telemetry) {
+                    telemetry.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span data-wm-id="telemetry-message" style="color: #e74c3c;">DATA CORRUPTED. REDIRECTING...</span>`;
+                }
+                setTimeout(() => {
+                    sessionStorage.removeItem('currentUser');
+                    window.location.href = 'login.html';
+                }, 1500);
+                return false;
             }
 
             const callsign = user.callsign ? user.callsign.toUpperCase() : 'UNKNOWN';
@@ -1712,7 +1720,7 @@
                 <div>Status: Online</div>`;
             }
 
-            return true; 
+            return true;
         }
 
         function getPlanetMetricsByStar(starKey) {
