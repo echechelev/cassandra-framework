@@ -99,53 +99,87 @@
 
 - **Карточка 1 — Destination:**
 
-    - Выбор звезды (Arrival System) → разблокировка списка планет (Arrival Planet)
+  - Выбор звезды (Arrival System) → разблокировка списка планет (Arrival Planet)
 
-    - Автозаполнение CIS Index, Distance, Flight Time (конвертация в формат Xy Xm Xd)
+  - Автозаполнение CIS Index, Distance, Flight Time (конвертация в формат Xy Xm Xd)
 
-    - Отображение схемы маршрута: Earth → Cassandra → Target Planet
+  - Отображение схемы маршрута: Earth → Cassandra → Target Planet
 
-    - Предупреждение: "Flight time shown is approximate based on 0.5c. Precise time available on final screen."
+  - Предупреждение: "Flight time shown is approximate based on 0.5c. Precise time available on final screen."
 
 - **Карточка 2 — Directive:**
 
-    - Выбор из 3 директив: Orbital (🛰️), Expedition (👨‍🚀), Colonization (🌱)
+  - Выбор из 3 директив: Orbital (🛰️), Expedition (👨‍🚀), Colonization (🌱)
 
-    - Автозаполнение описания выбранной директивы в инфо-блоке
+  - Автозаполнение описания выбранной директивы в инфо-блоке
 
-    - Тип корабля для Карточки 3 определяется директивой (через window.TypeVesselCard3)
+  - Тип корабля для Карточки 3 определяется директивой (через window.TypeVesselCard3)
 
 - **Карточка 3 — Vessel:**
 
-    - Автозаполнение Vessel Type и Vessel Name из Card 2
+  - Автозаполнение Vessel Type и Vessel Name из Card 2
 
-    - Выбор Drive Type из доступных для данного корабля
+  - Выбор Drive Type из доступных для данного корабля
 
-    - Цветовая индикация двигателя: синий (≤0.5c), жёлтый (≤0.8c), красный (>0.8c)
+  - Цветовая индикация двигателя: синий (≤0.5c), жёлтый (≤0.8c), красный (>0.8c)
 
-    - Спидометр скорости света с анимированной стрелкой
+  - Спидометр скорости света с анимированной стрелкой
 
 - **Карточка 4 — Configuration (3 шага):**
 
-    - Шаг 1: Sensor Array (Basic / Standard / Deep Scan)
+  - Шаг 1: Sensor Array (Basic / Standard / Deep Scan)
 
-    - Шаг 2: Shield Systems (Minimal / Medium / Full)
+  - Шаг 2: Shield Systems (Minimal / Medium / Full)
 
-    - Шаг 3: Flight Control System (Programmed / Adaptive AI / AI CASSANDRA)
+  - Шаг 3: Flight Control System (Programmed / Adaptive AI / AI CASSANDRA)
 
-    - Каждый шаг имеет модификаторы Speed и Success
+  - Каждый шаг имеет модификаторы Speed и Success
 
-    - Итоговые Speed и Success анимируются при выборе
+  - Итоговые Speed и Success анимируются при выборе
 
-    - Кнопки Next/Back для навигации между шагами, Accept на последнем шаге
+  - Кнопки Next/Back для навигации между шагами, Accept на последнем шаге
+
+После заполнения Карточки 4: поле mc-card-4-configuration отображает сокращённые названия выбранных модулей через / (например, DEEP / FULL / AI). Маппинг полных названий → сокращённых: BASIC SENSORS→BASIC, STANDARD ARRAY→STANDARD, DEEP SCAN→DEEP, MINIMAL SHIELDS→MINIMAL, MEDIUM SHIELDS→MEDIUM, FULL SHIELDS→FULL, PROGRAMMED→PROG, ADAPTIVE AI→ADAPTIVE, AI CASSANDRA→AI. Поле mc-card-4-subtitle отображает SYSTEM READY.
 
 - **Карточка 5 — Trajectory:**
 
-    - Сцена: Земля (слева) + SVG-маршрут + целевая планета (справа)
+  - Сцена: Земля (слева) + SVG-маршрут + целевая планета (справа)
 
-    - Клик по невидимой зоне маршрута запускает анимацию: зонд летит по пути, счётчики Speed/Time/Success анимируются 5 секунд
+  - Клик по невидимой зоне маршрута запускает анимацию: зонд летит по пути, счётчики Speed/Time/Success анимируются 5 секунд
 
-    - Итоговые значения: Speed (из Card 3 + модификаторы Card 4), Success (50% + модификаторы), Flight Time (пересчёт с учётом финальной скорости)
+  - Итоговые значения: Speed (из Card 3 + модификаторы Card 4), Success (50% + модификаторы), Flight Time (пересчёт с учётом финальной скорости)
+
+После заполнения Карточки 5: поле mc-card-5-planet-name отображает имя целевой планеты (из TrajectoryCard5.planet, с фолбэком на DestinationCard1.planet в верхнем регистре). Поле mc-card-5-subtitle отображает COURSE LOCKED. Если данные недоступны — TRAJECTORY LOCK.
+
+### 4.2 Редактирование заполненных карточек
+
+- **Edit mode (редактирование заполненных карточек):**
+
+  - При клике на заполненную карточку N открывается модалка с восстановленными данными из sessionStorage
+
+  - Кнопка mc-modal-accept-btn скрыта (display: none), показывается mc-modal-save-btn (display: block)
+
+  - Для Карточки 4 в edit mode: _card4Selections загружается из ConfigurationCard4 в sessionStorage, если window._card4Selections пуст
+
+  - Для Карточки 5 в edit mode: зона клика маршрута (mc-modal-card5-click-zone) блокируется (pointer-events: none), данные отображаются сразу
+
+  - При сохранении через Save: если есть зависимые карточки N+1...5 — показывается Reset Confirm Modal
+
+- **Состояния кнопок в модалке Card 4 при создании по шагам:**
+
+  - Шаг 1: Cancel видима, Back скрыта, Next активна, Accept скрыта, Save скрыта.
+
+  - Шаг 2: Cancel видима, Back активна, Next активна, Accept скрыта, Save скрыта.
+
+  - Шаг 3: Cancel видима, Back активна, Next скрыта, Accept активна, Save скрыта.
+
+- **Состояния кнопок в модалке Card 4 при редактировании по шагам:**
+
+  - Шаг 1: Cancel видима, Back скрыта, Next активна, Accept скрыта, Save скрыта.
+
+  - Шаг 2: Cancel видима, Back активна, Next активна, Accept скрыта, Save скрыта.
+
+  - Шаг 3: Cancel видима, Back активна, Next скрыта, Accept скрыта, Save активна.
 
 ### 4.2 Формула пересчёта времени полёта
 
@@ -247,8 +281,6 @@ finalSpeed = baseSpeed × (1 + totalSpeedMod / 100)
 
 - **Особенности:**
 
-    - При star === 'Proxima Centauri' на Карточке 1 отображается как ALPHA CENTAURI A
-
     - cisValue используется функцией getCISColor() для определения цвета CIS-индекса по порогам window.CIS_THRESHOLDS
 
     - flightTime хранится в длинном формате, конвертируется в компактный (Xy Xm Xd) функцией convertToCompactTime()
@@ -345,6 +377,8 @@ finalSpeed = baseSpeed × (1 + totalSpeedMod / 100)
 
 Сохраняется в sessionStorage: ключ TrajectoryCard5
 
+Поле planet заполняется из DestinationCard1.planet на момент расчёта траектории. При отображении на карточке 5 используется фолбэк: сначала TrajectoryCard5.planet, затем DestinationCard1.planet, иначе TRAJECTORY LOCK.
+
 ### 5.6 Сводная таблица ключей sessionStorage
 
 - **Основные данные миссии:**
@@ -391,45 +425,104 @@ finalSpeed = baseSpeed × (1 + totalSpeedMod / 100)
 
 - **CAS-02: Обработка поврежденных данных в sessionStorage**
 
-    - Переход: Открыть страницу Login Page.
+  - Переход: Открыть страницу Login Page.
 
-    - Действие: Вручную установить в sessionStorage ключ currentUser со значением невалидной JSON-строки (например, broken). Перейти на страницу Mission Control Page.
+  - Действие: Вручную установить в sessionStorage ключ currentUser со значением невалидной JSON-строки (например, broken). Перейти на страницу Mission Control Page.
 
-    - Ожидаемый результат: Текст телеметрии становится красным и содержит > DATA CORRUPTED. REDIRECTING.... Через 2.0 сек ключ currentUser удаляется из sessionStorage, происходит редирект на login.html.
+  - Ожидаемый результат: Текст телеметрии становится красным и содержит > DATA CORRUPTED. REDIRECTING.... Через 2.0 сек ключ currentUser удаляется из sessionStorage, происходит редирект на login.html.
 
 
-CAS-03: Попытка сохранить Карту 1 без выбора планеты
-Переход: Перейти на страницу mission-control.html.
-Действие: Нажать "Plan Mission", кликнуть по Карточке 1, нажать "Accept" без выбора системы и планеты.
-Ожидаемый результат: Открывается Error Modal с текстом "Mission parameters incomplete. Please select a destination planet."
-CAS-04: Попытка сохранить Карту 2 без выбора директивы
-Переход: Перейти на страницу mission-control.html.
-Действие: Заполнить Карту 1, открыть Карту 2, нажать "Accept" без выбора директивы.
-Ожидаемый результат: Открывается Error Modal с текстом "Please select a mission directive."
-CAS-05: Попытка сохранить Карту 3 без выбора двигателя
-Переход: Перейти на страницу mission-control.html.
-Действие: Заполнить Карты 1-2, открыть Карту 3, нажать "Accept" без выбора Drive Type.
-Ожидаемый результат: Открывается Error Modal с текстом "Please select a Drive Type."
-CAS-06: Попытка сохранить Карту 4 без прохождения всех шагов
-Переход: Перейти на страницу mission-control.html.
-Действие: Заполнить Карты 1-3, открыть Карту 4, нажать "Start Configuration", пройти только 1 шаг, нажать "Accept".
-Ожидаемый результат: Открывается Error Modal с текстом "Please complete all 3 configuration steps."
-CAS-07: Попытка сохранить Карту 5 без расчёта траектории
-Переход: Перейти на страницу mission-control.html.
-Действие: Заполнить Карты 1-4, открыть Карту 5, нажать "Accept" без клика по маршруту.
-Ожидаемый результат: Открывается Error Modal с текстом "Trajectory calculation required. Click on the route to begin."
-CAS-08: Попытка кликнуть по заблокированной карточке
-Переход: Перейти на страницу mission-control.html.
-Действие: Нажать "Plan Mission", попытаться кликнуть по Карточке 2 (заблокирована, класс placeholder).
-Ожидаемый результат: Клик не обрабатывается, модалка не открывается, карточка остаётся в состоянии placeholder с заголовком "CLASSIFIED".
-CAS-09: Попытка кликнуть по CASSANDRA до заполнения всех карточек
-Переход: Перейти на страницу mission-control.html.
-Действие: Нажать "Plan Mission", заполнить только Карту 1, попытаться кликнуть по CASSANDRA.
-Ожидаемый результат: Кнопка CASSANDRA имеет атрибут disabled, класс cassandra-logo без launch-ready, клик не обрабатывается.
-CAS-10: Отмена каскадного сброса
-Переход: Перейти на страницу mission-control.html.
-Действие: Заполнить все 5 карточек, открыть Карту 1, изменить планету, в Reset Confirm Modal нажать "Cancel".
-Ожидаемый результат: Модалка закрывается, данные Карты 1 не изменяются, зависимые карточки 2-5 сохраняют данные, кнопка CASSANDRA остаётся активной.
+- **CAS-03: Попытка сохранить Карту 1 без выбора планеты**
+
+  - Переход: Перейти на страницу mission-control.html.
+
+  - Действие: Нажать "Plan Mission", кликнуть по Карточке 1, нажать "Accept" без выбора системы и планеты.
+
+  - Ожидаемый результат: Открывается Error Modal с текстом "Mission parameters incomplete. Please select a destination planet."
+
+- **CAS-04: Попытка сохранить Карту 2 без выбора директивы**
+
+  - Переход: Перейти на страницу mission-control.html.
+
+  - Действие: Заполнить Карту 1, открыть Карту 2, нажать "Accept" без выбора директивы.
+
+  - Ожидаемый результат: Открывается Error Modal с текстом "Please select a mission directive."
+
+- **CAS-05: Попытка сохранить Карту 3 без выбора двигателя**
+
+  - Переход: Перейти на страницу mission-control.html.
+
+  - Действие: Заполнить Карты 1-2, открыть Карту 3, нажать "Accept" без выбора Drive Type.
+
+  - Ожидаемый результат: Открывается Error Modal с текстом "Please select a Drive Type."
+
+- **CAS-06: Проверка Error Modal при попытке перехода между шагами Карты 4 без выбора конфигурации**
+
+  - Переход: Перейти на страницу mission-control.html.
+
+  - Действие:
+
+    - Заполнить Карты 1-3.
+
+    - Открыть Карту 4.
+
+    - Нажать "Start Configuration".
+
+    - На шаге 1 (Sensor Array) кликнуть "Next" без выбора значения.
+
+    - Закрыть Error Modal.
+
+    - Выбрать любе значение на шаге 1, нажать "Next" для перехода к шагу 2.
+
+    - На шаге 2 (Shield Systems) кликнуть "Next" без выбора значения.
+
+    - Закрыть Error Modal.
+
+    - Выбрать любое значение на шаге 2, нажать "Next" для перехода к шагу 3.
+
+    - На шаге 3 (Flight Control System) кликнуть "Accept" без выбора значения.
+
+  - Ожидаемый результат:
+
+    - На шаге 1 открывается Error Modal с текстом "Please select a Sensor Array configuration.".
+
+    - На шаге 2 открывается Error Modal с текстом "Please select a Shield System configuration.".
+
+    - На шаге 3 открывается Error Modal с текстом "Please select a Flight Control System configuration.".
+
+
+- **CAS-07: Попытка сохранить Карту 5 без расчёта траектории**
+
+  - Переход: Перейти на страницу mission-control.html.
+
+  - Действие: Заполнить Карты 1-4, открыть Карту 5, нажать "Accept" без клика по маршруту.
+
+  - Ожидаемый результат: Открывается Error Modal с текстом "Trajectory calculation required. Click on the route to begin."
+
+- **CAS-08: Попытка кликнуть по заблокированной карточке**
+
+  - Переход: Перейти на страницу mission-control.html.
+
+  - Действие: Нажать "Plan Mission", кликнуть по Карточке 2.
+
+  - Ожидаемый результат: Клик не обрабатывается, модалка не открывается, карточка остаётся в состоянии lock с заголовком "CLASSIFIED".
+
+- **CAS-09: Попытка кликнуть по CASSANDRA до заполнения всех карточек**
+
+  - Переход: Перейти на страницу mission-control.html.
+
+  - Действие: Нажать "Plan Mission", кнопка CASSANDRA заблокирована.
+
+  - Ожидаемый результат: Кнопка CASSANDRA имеет атрибут disabled.
+  
+- **CAS-10: Отмена каскадного сброса карточек**
+
+  - Переход: Перейти на страницу mission-control.html.
+
+  - Действие: Заполнить все 5 карточек, открыть Карту 1, изменить планету, в Reset Confirm Modal нажать "Cancel", нажать "Cancel" на форме заполнения Карты 1.
+
+  - Ожидаемый результат: Модалка закрывается, форма Карты 1 закрывается, данные Карты 1 не изменяются, зависимые карточки 2-5 сохраняют данные, кнопка CASSANDRA остаётся активной.
+
 CAS-11: Закрытие Error Modal по клику на backdrop
 Переход: Перейти на страницу mission-control.html.
 Действие: Вызвать ошибку валидации (например, CAS-03), кликнуть по затемнённой области вне Error Modal.
@@ -813,7 +906,7 @@ CAS-25: Обработка ошибки загрузки видео
 | Контент Карточки| `mc-card-2-content`|
 | Сфера Карточки| `mc-card-2-sphere`|
 | Изображение Карточки| `mc-card-2-planet-img`|
-| Название Карточки| `mc-card-2-planet-name`|
+| Название Карточки| `mc-card-2-directive-name`|
 | Подзаголовок Карточки| `mc-card-2-subtitle`|
 | Статус Карточки| `mc-card-2-status`|
 | Замок Карточки| `mc-card-2-lock`|
@@ -843,7 +936,7 @@ CAS-25: Обработка ошибки загрузки видео
 | Контент Карточки| `mc-card-4-content`|
 | Сфера Карточки| `mc-card-4-sphere`|
 | Изображение Карточки| `mc-card-4-planet-img`|
-| Название Карточки| `mc-card-4-planet-name`|
+| Название Карточки| `mc-card-4-configuration`|
 | Подзаголовок Карточки| `mc-card-4-subtitle`|
 | Статус Карточки| `mc-card-4-status`|
 | Замок Карточки| `mc-card-4-lock`|
@@ -876,7 +969,8 @@ CAS-25: Обработка ошибки загрузки видео
 | Кнопка Cancel| `mc-modal-cancel-btn`|
 | Кнопка Back| `mc-modal-back-btn`|
 | Кнопка Next| `mc-modal-next-btn`|
-| Кнопка Accept/Save| `mc-modal-accept-btn`|
+| Кнопка Accept | mc-modal-accept-btn |
+| Кнопка Save | mc-modal-save-btn |
 
 🗺️ Схема маршрута (Карта 1)
 
@@ -907,7 +1001,9 @@ CAS-25: Обработка ошибки загрузки видео
 
 🎯 Содержимое модалки Карты 2
 
-| Точка директивы| `mc-modal-card2-directive-point`|
+| Тип директивы орбита| `mc-modal-card2-directive-orbital`|
+| Тип директивы экспедиция| `mc-modal-card2-directive-expedition`|
+| Тип директивы колонизация| `mc-modal-card2-directive-colonization`|
 | Лейбл директивы| `mc-modal-card2-directive-label`|
 | Инфо-контейнер директивы| `mc-modal-card2-info-container`|
 | Текст инфо директивы| `mc-modal-card2-info-text`|
@@ -932,6 +1028,15 @@ CAS-25: Обработка ошибки загрузки видео
 | Итоговая Speed| `mc-modal-card4-total-speed`|
 | Итоговый Success| `mc-modal-card4-total-success`|
 | Кнопка Start Configuration| `mc-modal-card4-start-config-btn`|
+| Орб: Basic Sensors| `mc-modal-card4-orb-sensors-basic`|
+| Орб: Standard Array| `mc-modal-card4-orb-sensors-standard`|
+| Орб: Deep Scan| `mc-modal-card4-orb-sensors-deep`|
+| Орб: Minimal Shields| `mc-modal-card4-orb-shields-minimal`|
+| Орб: Medium Shields| `mc-modal-card4-orb-shields-medium`|
+| Орб: Full Shields| `mc-modal-card4-orb-shields-full`|
+| Орб: Programmed| `mc-modal-card4-orb-control-programmed`|
+| Орб: Adaptive Ai| `mc-modal-card4-orb-control-adaptive`|
+| Орб: Ai Cassandra| `mc-modal-card4-orb-control-ai`|
 
 🛸 Содержимое модалки Карты 5
 
@@ -997,9 +1102,3 @@ Local Base URL (Локальная разработка и тесты):
 >Страница не требует query-параметров для загрузки, но требует наличия валидного объекта currentUser в sessionStorage для прохождения проверки авторизации (функция initDashboard()). Ключ missionLaunched в sessionStorage блокирует повторный запуск миссии и защищает от F5 после запуска..
 
 *Версия ТЗ: 1.0 | Создано: 12.12.2026 | Автор: Evknopia*
-
-
-
-
-
-
