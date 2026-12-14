@@ -1700,7 +1700,7 @@
           <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Planet placeholder"
             id="card-2-planet-img" data-wm-id="mc-card-2-planet-img">
         </div>
-        <div class="planet-name" id="card-2-planet-name" data-wm-id="mc-card-2-planet-name" style="display: none;">
+        <div class="planet-name" id="card-2-planet-name" data-wm-id="mc-card-2-directive-name" style="display: none;">
         </div>
         <div class="directive-subtitle" id="card-2-directive-subtitle" data-wm-id="mc-card-2-subtitle"
           style="display: none;"></div>
@@ -1740,7 +1740,7 @@
           <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Planet placeholder"
             id="card-4-planet-img" data-wm-id="mc-card-4-planet-img">
         </div>
-        <div class="planet-name" id="card-4-planet-name" data-wm-id="mc-card-4-planet-name" style="display: none;">
+        <div class="planet-name" id="card-4-planet-name" data-wm-id="mc-card-4-configuration" style="display: none;">
         </div>
         <div class="directive-subtitle" id="card-4-directive-subtitle" data-wm-id="mc-card-4-subtitle"
           style="display: none;"></div>
@@ -1773,7 +1773,7 @@
       <div class="card-hint" data-wm-id="mc-card-5-hint" style="display: none;">Locked</div>
     </div>
 
-  </div> 
+  </div>
 
   <div class="corner-circle-btn top-left" data-wm-id="info-panel-role">
     <span class="corner-icon" data-wm-id="role-icon">🛰️</span>
@@ -1949,7 +1949,7 @@
           </div>
         </div>
 
-      </div> 
+      </div>
 
       <div class="mission-modal-actions" data-wm-id="mc-modal-actions" style="gap: 2vmin; margin-top: 2vmin;">
         <button class="mission-modal-btn secondary" id="mission-modal-cancel-btn" data-wm-id="mc-modal-cancel-btn"
@@ -1960,10 +1960,12 @@
           data-wm-id="mc-modal-next-btn">Next</button>
         <button class="mission-modal-btn primary" id="mission-modal-accept-btn" data-wm-id="mc-modal-accept-btn"
           style="display: none;" onclick="handleAccept()">Accept</button>
+        <button class="mission-modal-btn primary" id="mission-modal-save-btn" data-wm-id="mc-modal-save-btn"
+          style="display: none;" onclick="handleAccept()">Save</button>
       </div>
 
-    </div> 
-  </div> 
+    </div>
+  </div>
 
   <div class="error-modal-overlay" id="error-modal-overlay" data-wm-id="mc-error-modal-overlay">
     <div class="error-modal-content" data-wm-id="mc-error-modal-content">
@@ -2105,15 +2107,15 @@
     if (num === 0) return '#e8ecff';
 
     if (type === 'time') {
-      if (num > 0) return '#2ecc71';  
-      if (num >= -7) return '#f1c40f';  
-      return '#e74c3c';                 
+      if (num > 0) return '#2ecc71';
+      if (num >= -7) return '#f1c40f';
+      return '#e74c3c';
     }
 
     if (type === 'success') {
-      if (num > 0) return '#2ecc71'; 
-      if (num >= -7) return '#f1c40f';  
-      return '#e74c3c';                 
+      if (num > 0) return '#2ecc71';
+      if (num >= -7) return '#f1c40f';
+      return '#e74c3c';
     }
 
     return '#e8ecff';
@@ -2410,7 +2412,9 @@
       nextBtn.style.color = 'white';
       nextBtn.style.boxShadow = 'none';
     }
+    const saveBtn = document.getElementById('mission-modal-save-btn');
     if (acceptBtn) acceptBtn.style.display = 'block';
+    if (saveBtn) saveBtn.style.display = 'none';
     if (cancelBtn) cancelBtn.style.display = 'block';
 
     if (externalTitle) externalTitle.style.display = 'none';
@@ -2424,6 +2428,7 @@
 
     if (stepNumber === 1) {
       if (externalTitle) externalTitle.style.display = 'block';
+      if (internalHeader) internalHeader.style.display = 'none';
       modalContainer.classList.add('no-close-btn-card-1');
 
       if (modalBody && originalModalBodyHTML) {
@@ -2444,8 +2449,9 @@
       const savedData = sessionStorage.getItem('DestinationCard1');
       const isEditMode = savedData !== null;
 
-      if (isEditMode && acceptBtn) {
-        acceptBtn.textContent = 'Save';
+      if (isEditMode) {
+        if (acceptBtn) acceptBtn.style.display = 'none';
+        if (saveBtn) saveBtn.style.display = 'block';
       }
 
       if (isEditMode) {
@@ -2507,14 +2513,15 @@
       const savedDirectiveData = sessionStorage.getItem('DirectiveCard2');
       const isEditMode = savedDirectiveData !== null;
 
-      if (isEditMode && acceptBtn) {
-        acceptBtn.textContent = 'Save';
+      if (isEditMode) {
+        if (acceptBtn) acceptBtn.style.display = 'none';
+        if (saveBtn) saveBtn.style.display = 'block';
       }
 
       if (modalBody) {
         modalBody.innerHTML = `
           <div class="directive-schema-flex">
-            <div class="directive-point" data-wm-id="mc-modal-card2-directive-point">
+            <div class="directive-point" data-wm-id="mc-modal-card2-directive-orbital">
               <div class="route-circle-card-1 empty-sphere-blue">
                 <img src="assets/mission-control/orbital.svg" alt="Orbital" class="planet-img">
               </div>
@@ -2528,7 +2535,7 @@
               </svg>
             </div>
 
-            <div class="directive-point" data-wm-id="mc-modal-card2-directive-point">
+            <div class="directive-point" data-wm-id="mc-modal-card2-directive-expedition">
               <div class="route-circle-card-1 empty-sphere-blue">
                 <img src="assets/mission-control/expedition.svg" alt="Expedition" class="planet-img">
               </div>
@@ -2542,7 +2549,7 @@
               </svg>
             </div>
 
-            <div class="directive-point" data-wm-id="mc-modal-card2-directive-point">
+            <div class="directive-point" data-wm-id="mc-modal-card2-directive-colonization">
               <div class="route-circle-card-1 empty-sphere-blue">
                 <img src="assets/mission-control/colonization.svg" alt="Colonization" class="planet-img">
               </div>
@@ -2630,8 +2637,9 @@
       const savedVesselData = sessionStorage.getItem('VesselCard3');
       const isEditMode = savedVesselData !== null;
 
-      if (isEditMode && acceptBtn) {
-        acceptBtn.textContent = 'Save';
+      if (isEditMode) {
+        if (acceptBtn) acceptBtn.style.display = 'none';
+        if (saveBtn) saveBtn.style.display = 'block';
       }
 
       if (modalBody) {
@@ -2745,7 +2753,7 @@
             const vesselData = window.TypeVesselCard3.find(v => v.shipType === targetShipType);
 
             if (vesselData) {
-  
+
               const typeDisplay = document.getElementById('vessel-type-display');
               if (typeDisplay) typeDisplay.textContent = vesselData.shipType;
 
@@ -2760,7 +2768,7 @@
 
               const engineSelect = document.getElementById('engine-type-select');
               if (engineSelect && vesselData.driveType) {
-       
+
                 engineSelect.innerHTML = '<option value="" disabled selected>-- Select Drive Type --</option>';
 
                 vesselData.driveType.forEach(drive => {
@@ -2802,8 +2810,9 @@
       const savedConfigData = sessionStorage.getItem('ConfigurationCard4');
       const isEditMode = savedConfigData !== null;
 
-      if (isEditMode && acceptBtn) {
-        acceptBtn.textContent = 'Save';
+      if (isEditMode) {
+        if (acceptBtn) acceptBtn.style.display = 'none';
+        if (saveBtn) saveBtn.style.display = 'block';
       }
 
       const modalContent = modalContainer.querySelector('.mission-modal-content');
@@ -2815,6 +2824,22 @@
 
           if (internalHeader) internalHeader.style.display = 'none';
 
+          if (isEditMode && (!window._card4Selections || Object.keys(window._card4Selections).length === 0)) {
+            try {
+              const savedConfig = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
+              if (savedConfig) {
+                window._card4Selections = {
+                  1: { option: savedConfig.sensors.option, name: savedConfig.sensors.name, time: savedConfig.sensors.timeMod, success: savedConfig.sensors.successMod },
+                  2: { option: savedConfig.shields.option, name: savedConfig.shields.name, time: savedConfig.shields.timeMod, success: savedConfig.shields.successMod },
+                  3: { option: savedConfig.control.option, name: savedConfig.control.name, time: savedConfig.control.timeMod, success: savedConfig.control.successMod }
+                };
+                console.log('🔄 Loaded _card4Selections from sessionStorage:', window._card4Selections);
+              }
+            } catch (e) {
+              console.error('Failed to load ConfigurationCard4 for edit mode', e);
+            }
+          }
+
           let categoryTitle = '';
           let spheresHTML = '';
 
@@ -2824,7 +2849,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="1" data-option="comms-auto" data-time="0" data-success="-3">
                 <div class="config-orb">
                   <span class="config-orb-icon">🔍</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">Basic Sensors</div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-sensors-basic">Basic Sensors</div>
                   <div class="config-orb-desc">Limited range</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', 0)};">Speed: 0%</div>
@@ -2835,7 +2860,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="1" data-option="comms-partial" data-time="-4" data-success="+7">
                 <div class="config-orb">
                   <span class="config-orb-icon">🛰️</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">Standard Array</div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-sensors-standard">Standard Array</div>
                   <div class="config-orb-desc">Balanced scan</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', -4)};">Speed: -4%</div>
@@ -2846,7 +2871,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="1" data-option="comms-full" data-time="-8" data-success="+17">
                 <div class="config-orb">
                   <span class="config-orb-icon">📡</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">Deep Scan</div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-sensors-deep">Deep Scan</div>
                   <div class="config-orb-desc">Maximum data</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', -8)};">Speed: -8%</div>
@@ -2862,7 +2887,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="2" data-option="shields-minimal" data-time="0" data-success="-3">
                 <div class="config-orb">
                   <span class="config-orb-icon">🔹</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">Minimal Shields</div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-shields-minimal">Minimal Shields</div>
                   <div class="config-orb-desc">Minimal protection</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', 0)};">Speed: 0%</div>
@@ -2873,7 +2898,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="2" data-option="shields-medium" data-time="-5" data-success="+7">
                 <div class="config-orb">
                   <span class="config-orb-icon">💠</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">Medium Shields</div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-shields-medium">Medium Shields</div>
                   <div class="config-orb-desc">Medium protection</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', -5)};">Speed: -5%</div>
@@ -2884,7 +2909,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="2" data-option="shields-full" data-time="-12" data-success="+17">
                 <div class="config-orb">
                   <span class="config-orb-icon">🛡️</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">Full Shields</div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-shields-full">Full Shields</div>
                   <div class="config-orb-desc">Maximum protection</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', -12)};">Speed: -12%</div>
@@ -2900,7 +2925,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="3" data-option="cmd-manual" data-time="0" data-success="-4">
                 <div class="config-orb">
                   <span class="config-orb-icon">🕹️</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">PROGRAMMED</div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-control-programmed">PROGRAMMED</div>
                   <div class="config-orb-desc">Fixed path. No adaptation</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', 0)};">Speed: 0%</div>
@@ -2911,7 +2936,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="3" data-option="cmd-hybrid" data-time="-6" data-success="+6">
                 <div class="config-orb">
                   <span class="config-orb-icon">🤝</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">ADAPTIVE AI</div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-control-adaptive">ADAPTIVE AI</div>
                   <div class="config-orb-desc">AI adapts locally</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', -6)};">Speed: -6%</div>
@@ -2922,7 +2947,7 @@
               <div class="config-orb-wrapper" data-wm-id="mc-modal-card4-orb" data-step="3" data-option="cmd-ai" data-time="-10" data-success="+16">
                 <div class="config-orb">
                   <span class="config-orb-icon">🤖</span>
-                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-name">AI <span data-wm-id="telemetry-message" style="color: #ffffff;">CASSAN</span><span data-wm-id="telemetry-message" style="color: #4da6ff; text-shadow: 0 0 1vmin rgba(77, 166, 255, 0.8);">DRA</span></div>
+                  <div class="config-orb-name" data-wm-id="mc-modal-card4-orb-control-ai">AI <span data-wm-id="telemetry-message" style="color: #ffffff;">CASSAN</span><span data-wm-id="telemetry-message" style="color: #4da6ff; text-shadow: 0 0 1vmin rgba(77, 166, 255, 0.8);">DRA</span></div>
                   <div class="config-orb-desc">Full autonomy</div>
                   <div class="config-orb-mods">
                     <div style="color: ${getModColor('time', -10)};">Speed: -10%</div>
@@ -2970,7 +2995,7 @@
 `;
 
           const vesselDataStr = sessionStorage.getItem('VesselCard3');
-          let baseSpeed = 0.5; 
+          let baseSpeed = 0.5;
           if (vesselDataStr) {
             try {
               const vesselData = JSON.parse(vesselDataStr);
@@ -2989,31 +3014,56 @@
             if (backBtn) backBtn.style.display = 'none';
             if (nextBtn) {
               nextBtn.style.display = 'block';
-              nextBtn.disabled = true;      
-              nextBtn.style.opacity = '0.4';  
+              nextBtn.disabled = false;
+              nextBtn.style.opacity = '1';
+              nextBtn.style.cursor = 'pointer';
+              nextBtn.style.background = 'rgba(77, 166, 255, 0.25)';
+              nextBtn.style.borderColor = 'rgba(77, 166, 255, 1)';
+              nextBtn.style.color = '#ffffff';
+              nextBtn.style.boxShadow = '0 0 1.5vmin rgba(77, 166, 255, 0.5)';
             }
             if (acceptBtn) acceptBtn.style.display = 'none';
-
+            if (saveBtn) saveBtn.style.display = 'none';
           } else if (currentStep === 2) {
             if (backBtn) backBtn.style.display = 'block';
             if (nextBtn) {
               nextBtn.style.display = 'block';
-              nextBtn.disabled = true;       
-              nextBtn.style.opacity = '0.4';
+              nextBtn.disabled = false;
+              nextBtn.style.opacity = '1';
+              nextBtn.style.cursor = 'pointer';
+              nextBtn.style.background = 'rgba(77, 166, 255, 0.25)';
+              nextBtn.style.borderColor = 'rgba(77, 166, 255, 1)';
+              nextBtn.style.color = '#ffffff';
+              nextBtn.style.boxShadow = '0 0 1.5vmin rgba(77, 166, 255, 0.5)';
             }
             if (acceptBtn) acceptBtn.style.display = 'none';
-
+            if (saveBtn) saveBtn.style.display = 'none';
           } else if (currentStep === 3) {
             if (backBtn) backBtn.style.display = 'block';
             if (nextBtn) nextBtn.style.display = 'none';
-            if (acceptBtn) {
-              acceptBtn.style.display = 'block';
-              acceptBtn.disabled = true;
-              acceptBtn.style.opacity = '0.4';
-              acceptBtn.style.background = 'transparent';
-              acceptBtn.style.borderColor = 'rgba(77, 166, 255, 0.4)';
-              acceptBtn.style.color = 'white';
-              acceptBtn.style.boxShadow = 'none';
+            if (isEditMode) {
+              if (acceptBtn) acceptBtn.style.display = 'none';
+              if (saveBtn) {
+                saveBtn.style.display = 'block';
+                saveBtn.disabled = false;
+                saveBtn.style.opacity = '1';
+                saveBtn.style.cursor = 'pointer';
+                saveBtn.style.background = 'rgba(77, 166, 255, 0.25)';
+                saveBtn.style.borderColor = 'rgba(77, 166, 255, 1)';
+                saveBtn.style.color = '#ffffff';
+                saveBtn.style.boxShadow = '0 0 1.5vmin rgba(77, 166, 255, 0.5)';
+              }
+            } else {
+              if (acceptBtn) {
+                acceptBtn.style.display = 'block';
+                acceptBtn.disabled = false;
+                acceptBtn.style.opacity = '1';
+                acceptBtn.style.cursor = 'pointer';
+                acceptBtn.style.background = 'rgba(77, 166, 255, 0.25)';
+                acceptBtn.style.borderColor = 'rgba(77, 166, 255, 1)';
+                acceptBtn.style.color = '#ffffff';
+                acceptBtn.style.boxShadow = '0 0 1.5vmin rgba(77, 166, 255, 0.5)';
+              }
             }
           }
 
@@ -3027,7 +3077,7 @@
               savedOrbWrapper.querySelector('.config-orb').classList.add('active');
               console.log('🔄 Restored selection for step', currentStep, '→', saved.option);
 
-              const activeBtn = (currentStep === 3) ? acceptBtn : nextBtn;
+              const activeBtn = (currentStep === 3) ? (isEditMode ? saveBtn : acceptBtn) : nextBtn;
               if (activeBtn) {
                 activeBtn.disabled = false;
                 activeBtn.style.opacity = '1';
@@ -3063,7 +3113,7 @@
 
               console.log('Visual preview:', this.getAttribute('data-option'), '→', tempSelections);
 
-              const activeBtn = (currentStep === 3) ? acceptBtn : nextBtn;
+              const activeBtn = (currentStep === 3) ? (isEditMode ? saveBtn : acceptBtn) : nextBtn;
               if (activeBtn) {
                 activeBtn.disabled = false;
                 activeBtn.style.opacity = '1';
@@ -3079,19 +3129,27 @@
           if (nextBtn) {
             nextBtn.onclick = function () {
               const activeOrb = modalBody.querySelector('.config-orb.active');
-              if (activeOrb) {
-                const wrapper = activeOrb.closest('.config-orb-wrapper');
-                const step = parseInt(wrapper.getAttribute('data-step'), 10);
 
-                if (!window._card4Selections) window._card4Selections = {};
-                window._card4Selections[step] = {
-                  option: wrapper.getAttribute('data-option'),
-                  name: wrapper.querySelector('.config-orb-name').innerText.trim(),
-                  time: parseInt(wrapper.getAttribute('data-time'), 10) || 0,
-                  success: parseInt(wrapper.getAttribute('data-success'), 10) || 0
-                };
-                console.log('💾 Saved full selection for step', step, ':', window._card4Selections[step]);
+              if (!activeOrb) {
+                const currentStepNum = window._card4Step;
+                if (currentStepNum === 1) {
+                  showError('Please select a Sensor Array configuration.');
+                } else if (currentStepNum === 2) {
+                  showError('Please select a Shield System configuration.');
+                }
+                return;
               }
+
+              const wrapper = activeOrb.closest('.config-orb-wrapper');
+              const step = parseInt(wrapper.getAttribute('data-step'), 10);
+              if (!window._card4Selections) window._card4Selections = {};
+              window._card4Selections[step] = {
+                option: wrapper.getAttribute('data-option'),
+                name: wrapper.querySelector('.config-orb-name').innerText.trim(),
+                time: parseInt(wrapper.getAttribute('data-time'), 10) || 0,
+                success: parseInt(wrapper.getAttribute('data-success'), 10) || 0
+              };
+              console.log('💾 Saved full selection for step', step, ':', window._card4Selections[step]);
 
               window._card4Step++;
               openMissionModal(4, true);
@@ -3106,7 +3164,7 @@
           }
 
         } else {
-   
+
           modalBody.innerHTML = `
   <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 40vmin; gap: 4vmin;">
     <div style="font-size: 1.8vmin; color: var(--text-dim); text-align: center; max-width: 65vmin; line-height: 1.7;">
@@ -3147,7 +3205,10 @@
 
       const savedTrajectoryData = sessionStorage.getItem('TrajectoryCard5');
       const isEditMode = savedTrajectoryData !== null;
-      if (isEditMode && acceptBtn) acceptBtn.textContent = 'Save';
+      if (isEditMode) {
+        if (acceptBtn) acceptBtn.style.display = 'none';
+        if (saveBtn) saveBtn.style.display = 'block';
+      }
 
       let planetName = 'UNKNOWN';
       let planetImg = '';
@@ -3193,11 +3254,11 @@
           savedSpeed = parsed.speed ?? speed;
           savedFlightTime = parsed.flightTime ?? flightTime;
           savedSuccess = parsed.success ?? success;
-          savedSuccessColor = getSuccessColor(parsed.success - 50);
+          savedSuccessColor = getModColor('success', parsed.success - 50);
         } catch (e) { }
       }
 
-      window._card5Calculated = isEditMode; 
+      window._card5Calculated = isEditMode;
 
       if (modalBody) {
         modalBody.innerHTML = `
@@ -3354,11 +3415,38 @@
           clickZone.style.cursor = 'default';
         }
 
+        function formatDaysToCompact(totalDays) {
+          if (!totalDays || totalDays <= 0) return '0d';
+          const y = Math.floor(totalDays / 365);
+          const rem = totalDays - y * 365;
+          const m = Math.floor(rem / 30);
+          const d = rem - m * 30;
+          if (y > 0) return `${y}y ${m}m ${d}d`;
+          if (m > 0) return `${m}m ${d}d`;
+          return `${d}d`;
+        }
+
         function animateCounters() {
           const duration = 5000;
           const interval = 50;
           const steps = duration / interval;
           let currentStep = 0;
+
+          // Считаем финальное время в днях ОДИН раз до интервала
+          let totalAdjustedDays = 0;
+          try {
+            const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
+            const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
+            if (dest && config) {
+              const V0 = parseFloat(String(dest.speed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+              const V1 = parseFloat(String(config.finalSpeed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
+              const match = String(dest.flightTime || '').match(/(\d+)\s*years?\s+(\d+)\s*months?\s+and\s+(\d+)\s*days?/i);
+              if (match && V1 > 0) {
+                const totalDays = parseInt(match[1], 10) * 365 + parseInt(match[2], 10) * 30 + parseInt(match[3], 10);
+                totalAdjustedDays = Math.floor(totalDays * (V0 / V1));
+              }
+            }
+          } catch (e) { }
 
           const counterInterval = setInterval(() => {
             currentStep++;
@@ -3370,45 +3458,25 @@
             const currentSuccess = Math.floor(success * progress);
             successEl.innerHTML = `${currentSuccess}<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">%</span>`;
 
-            try {
-              const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
-              const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
-              const finalTime = calculateFlightTime(dest, config);
-              if (finalTime !== '--') timeEl.textContent = finalTime;
-            } catch (e) { }
+            if (totalAdjustedDays > 0) {
+              const currentDays = Math.floor(totalAdjustedDays * progress);
+              timeEl.textContent = formatDaysToCompact(currentDays);
+            }
 
             if (currentStep >= steps) {
               clearInterval(counterInterval);
-
               speedEl.innerHTML = `${speed}<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">c</span>`;
               successEl.innerHTML = `${success}<span style="font-size:1.2vmin; color:#7a86b8; margin-left:0.3vmin;">%</span>`;
               successEl.style.color = successColor;
 
-              try {
-                const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
-                const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
-                if (dest && config) {
-                  const V0 = parseFloat(String(dest.speed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
-                  const V1 = parseFloat(String(config.finalSpeed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
-                  const match = String(dest.flightTime || '').match(/(\d+)\s*years?\s+(\d+)\s*months?\s+and\s+(\d+)\s*days?/i);
-                  if (match && V1 > 0) {
-                    const totalDays = parseInt(match[1], 10) * 365 + parseInt(match[2], 10) * 30 + parseInt(match[3], 10);
-                    const adjustedDays = Math.floor(totalDays * (V0 / V1));
-                    const y = Math.floor(adjustedDays / 365);
-                    const rem = adjustedDays - y * 365;
-                    const m = Math.floor(rem / 30);
-                    const d = rem - m * 30;
-                    if (y > 0) timeEl.textContent = `${y}y ${m}m ${d}d`;
-                    else if (m > 0) timeEl.textContent = `${m}m ${d}d`;
-                    else timeEl.textContent = `${d}d`;
-                  }
-                }
-              } catch (e) { }
+              if (totalAdjustedDays > 0) {
+                timeEl.textContent = formatDaysToCompact(totalAdjustedDays);
+              }
             }
           }, interval);
         }
 
-        let routeCalculated = isEditMode; 
+        let routeCalculated = isEditMode;
         clickZone.addEventListener('click', async () => {
           if (routeCalculated) return;
           routeCalculated = true;
@@ -3447,8 +3515,9 @@
     setTimeout(() => { window._acceptLock = false; }, 400);
 
     const acceptBtn = document.getElementById('mission-modal-accept-btn');
+    const saveBtn = document.getElementById('mission-modal-save-btn');
+    const isSaveMode = saveBtn && saveBtn.style.display !== 'none';
     const modalContainer = document.getElementById('mission-modal');
-    const isSaveMode = acceptBtn && acceptBtn.textContent === 'Save';
 
     if (modalContainer && modalContainer.classList.contains('no-close-btn-card-1')) {
       const sysSelect = document.getElementById('mission-sys-select');
@@ -3490,7 +3559,7 @@
         resetOverlay.classList.add('active');
 
         document.getElementById('reset-cancel-btn').onclick = function () {
-          resetOverlay.classList.remove('active'); 
+          resetOverlay.classList.remove('active');
           console.log('❌ Reset cancelled by user');
         };
 
@@ -3717,22 +3786,24 @@
     }
 
     if (modalContainer && modalContainer.classList.contains('no-close-btn-card-4')) {
-
       const activeOrb3 = modalContainer.querySelector('.config-orb-wrapper[data-step="3"] .config-orb.active');
-      if (activeOrb3) {
-        const wrapper3 = activeOrb3.closest('.config-orb-wrapper');
-        if (!window._card4Selections) window._card4Selections = {};
-        window._card4Selections[3] = {
-          option: wrapper3.getAttribute('data-option'),
-          name: wrapper3.querySelector('.config-orb-name').innerText.trim(),
-          time: parseInt(wrapper3.getAttribute('data-time'), 10) || 0,
-          success: parseInt(wrapper3.getAttribute('data-success'), 10) || 0
-        };
+
+      if (!activeOrb3) {
+        showError('Please select a Flight Control System configuration.');
+        return;
       }
 
-      const sel = window._card4Selections || {};
+      const wrapper3 = activeOrb3.closest('.config-orb-wrapper');
+      if (!window._card4Selections) window._card4Selections = {};
+      window._card4Selections[3] = {
+        option: wrapper3.getAttribute('data-option'),
+        name: wrapper3.querySelector('.config-orb-name').innerText.trim(),
+        time: parseInt(wrapper3.getAttribute('data-time'), 10) || 0,
+        success: parseInt(wrapper3.getAttribute('data-success'), 10) || 0
+      };
 
-      if (!sel[1] || !sel[2] || !sel[3]) {
+      const sel = window._card4Selections || {};
+      if (!sel[1] || !sel[2]) {
         showError('Please complete all 3 configuration steps.');
         return;
       }
@@ -3827,7 +3898,7 @@
         const config = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
         if (dest && config) {
           planetName = dest.planet || 'UNKNOWN';
-   
+
           speed = parseFloat(String(config.finalSpeed || '0.5c').replace(/[^0-9.]/g, '')) || 0.5;
 
           const successMod = (config.sensors?.successMod || 0) + (config.shields?.successMod || 0) + (config.control?.successMod || 0);
@@ -3883,8 +3954,7 @@
     }
 
     if (starName) {
-      const starDisplay = planetData.star === 'Proxima Centauri' ? 'ALPHA CENTAURI A' : planetData.star.toUpperCase();
-      starName.textContent = starDisplay;
+      starName.textContent = planetData.star.toUpperCase();
       starName.style.display = 'block';
     }
 
@@ -3979,6 +4049,19 @@
     const status = document.getElementById('card-4-status');
     const hint = card?.querySelector('.card-hint');
 
+    // Маппинг полных названий модулей → короткие теги
+    const shortNames = {
+      'BASIC SENSORS': 'BASIC',
+      'STANDARD ARRAY': 'STD',
+      'DEEP SCAN': 'DEEP',
+      'MINIMAL SHIELDS': 'MIN',
+      'MEDIUM SHIELDS': 'MEDIUM',
+      'FULL SHIELDS': 'FULL',
+      'PROGRAMMED': 'PROG',
+      'ADAPTIVE AI': 'ADAPT',
+      'AI CASSANDRA': 'AI'
+    };
+
     if (card) card.classList.add('active');
     if (title) title.textContent = 'Mission Configuration';
 
@@ -3987,8 +4070,26 @@
       planetImg.style.display = 'block';
     }
 
+    let configData = null;
+    try {
+      const raw = sessionStorage.getItem('ConfigurationCard4');
+      if (raw) configData = JSON.parse(raw);
+    } catch (e) {
+      console.error('Failed to parse ConfigurationCard4 for card display', e);
+    }
+
     if (planetName) {
-      planetName.textContent = 'CONFIGURATION';
+      if (configData && configData.sensors && configData.shields && configData.control) {
+        const norm = (s) => (s || '').replace(/\s+/g, ' ').trim().toUpperCase();
+        const parts = [
+          shortNames[norm(configData.sensors.name)] || norm(configData.sensors.name).slice(0, 8),
+          shortNames[norm(configData.shields.name)] || norm(configData.shields.name).slice(0, 8),
+          shortNames[norm(configData.control.name)] || norm(configData.control.name).slice(0, 8)
+        ];
+        planetName.textContent = parts.join('/');
+      } else {
+        planetName.textContent = 'CONFIGURATION';
+      }
       planetName.style.display = 'block';
     }
 
@@ -4084,12 +4185,12 @@
     for (let i = 10; i >= 1; i--) {
       countdownNumber.textContent = i;
       countdownNumber.style.animation = 'none';
-      countdownNumber.offsetHeight; 
+      countdownNumber.offsetHeight;
       countdownNumber.style.animation = 'countdownPulse 1s ease-in-out';
       await sleep(1000);
     }
 
-    countdownNumber.textContent = '0'; 
+    countdownNumber.textContent = '0';
     countdownNumber.style.color = '#2ecc71';
     countdownNumber.style.textShadow = '0 0 5vmin rgba(46, 204, 113, 0.8)';
     countdownNumber.style.animation = 'none';
@@ -4233,7 +4334,7 @@
     const textSpan = telemetry.querySelector('span:last-child');
 
     let i = 0;
-    const speed = 40; 
+    const speed = 40;
 
     _typeInterval = setInterval(() => {
       if (i < message.length) {
@@ -4251,13 +4352,13 @@
 
     const launchVideo = document.createElement('video');
     launchVideo.id = 'launch-video-overlay';
-    launchVideo.setAttribute('data-wm-id', 'mc-launch-video-overlay'); 
+    launchVideo.setAttribute('data-wm-id', 'mc-launch-video-overlay');
     launchVideo.src = 'assets/videos/launch.mp4';
     launchVideo.muted = true;
     launchVideo.playsInline = true;
     launchVideo.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:99999;background:#000;';
 
-  
+
     launchVideo.addEventListener('ended', () => {
       console.log('🎬 Видео закончилось');
       launchVideo.remove();
@@ -4266,7 +4367,7 @@
 
     launchVideo.addEventListener('error', () => {
       console.error('❌ Видео ошибка');
-      launchVideo.remove(); 
+      launchVideo.remove();
       showPostLaunchScreen();
     });
 
@@ -4293,7 +4394,20 @@
     }
 
     if (planetName) {
-      planetName.textContent = 'TRAJECTORY LOCK';
+      let destPlanet = '';
+
+      try {
+        const traj = JSON.parse(sessionStorage.getItem('TrajectoryCard5'));
+        if (traj && traj.planet) destPlanet = traj.planet;
+      } catch (e) { }
+
+      if (!destPlanet) {
+        try {
+          const dest = JSON.parse(sessionStorage.getItem('DestinationCard1'));
+          if (dest && dest.planet) destPlanet = dest.planet;
+        } catch (e) { }
+      }
+      planetName.textContent = destPlanet ? destPlanet.toUpperCase() : 'TRAJECTORY LOCK';
       planetName.style.display = 'block';
     }
 
@@ -4603,7 +4717,7 @@
       card.addEventListener('click', function () {
         if (this.classList.contains('placeholder')) return;
         const step = parseInt(this.getAttribute('data-step'), 10);
-  
+
         openMissionModal(step);
       });
     });
