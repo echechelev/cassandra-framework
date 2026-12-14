@@ -12,6 +12,7 @@ from pages.flight_calc import FlightCalcPage
 from pages.galaxy_map import GalaxyMapPage
 from pages.index import IndexPage
 from pages.login import LoginPage
+from pages.mission_control import MissionControlPage
 from pages.planet import PlanetPage
 from pages.signup import SignupPage
 from pages.star_info import StarInfoPage
@@ -155,6 +156,20 @@ def cis_index(dashboard_page_aurora):
     dashboard_page_aurora.click_refresh_page()
    
     page = CisIndexTablePage()
+
+    page.open()
+    yield page
+
+    page.clear_all_storages()
+
+@pytest.fixture(scope="function")
+def mission_control(dashboard_page_aurora):
+    """🔓 Открывает страницу без ожидания аплинка и очищает Storage после теста."""
+
+    dashboard_page_aurora.fast_forward_uplink()
+    dashboard_page_aurora.click_refresh_page()
+   
+    page = MissionControlPage()
 
     page.open()
     yield page
