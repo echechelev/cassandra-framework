@@ -995,8 +995,8 @@ window.DestinationCard1 = [
 
   // --- PROXIMA CENTAURI SYSTEM ---
   {
-    planet: "PROXIMA B",
-    star: "Proxima Centauri",
+    planet: "Proxima b",
+    star: "Alpha Centauri A",
     cis: "50.6%",
     cisValue: 50.6,
     distance: "4.24 ly",
@@ -1006,8 +1006,8 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "PROXIMA C",
-    star: "Proxima Centauri",
+    planet: "Proxima c",
+    star: "Alpha Centauri A",
     cis: "39.4%",
     cisValue: 39.4,
     distance: "4.24 ly",
@@ -1017,8 +1017,8 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "PROXIMA D",
-    star: "Proxima Centauri",
+    planet: "Proxima d",
+    star: "Alpha Centauri A",
     cis: "31.1%",
     cisValue: 31.1,
     distance: "4.24 ly",
@@ -1030,7 +1030,7 @@ window.DestinationCard1 = [
 
   // --- EPSILON ERIDANI SYSTEM ---
   {
-    planet: "EPSILON ERIDANI C",
+    planet: "Epsilon Eridani c",
     star: "Epsilon Eridani",
     cis: "23.8%",
     cisValue: 23.8,
@@ -1043,7 +1043,7 @@ window.DestinationCard1 = [
 
   // --- TAU CETI SYSTEM ---
   {
-    planet: "TAU CETI E",
+    planet: "Tau Ceti e",
     star: "Tau Ceti",
     cis: "65.0%",
     cisValue: 65.0,
@@ -1054,7 +1054,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TAU CETI F",
+    planet: "Tau Ceti f",
     star: "Tau Ceti",
     cis: "78.8%",
     cisValue: 78.8,
@@ -1065,7 +1065,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TAU CETI G",
+    planet: "Tau Ceti g",
     star: "Tau Ceti",
     cis: "51.5%",
     cisValue: 51.5,
@@ -1076,7 +1076,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TAU CETI H",
+    planet: "Tau Ceti h",
     star: "Tau Ceti",
     cis: "62.8%",
     cisValue: 62.8,
@@ -1089,7 +1089,7 @@ window.DestinationCard1 = [
 
   // --- TEEGARDEN'S STAR SYSTEM ---
   {
-    planet: "TEEGARDEN B",
+    planet: "Teegarden b",
     star: "Teegarden's Star",
     cis: "55.6%",
     cisValue: 55.6,
@@ -1100,7 +1100,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TEEGARDEN C",
+    planet: "Teegarden c",
     star: "Teegarden's Star",
     cis: "46.6%",
     cisValue: 46.6,
@@ -1113,7 +1113,7 @@ window.DestinationCard1 = [
 
   // --- TRAPPIST-1 SYSTEM ---
   {
-    planet: "TRAPPIST-1 B",
+    planet: "TRAPPIST-1b",
     star: "TRAPPIST-1",
     cis: "36.6%",
     cisValue: 36.6,
@@ -1124,7 +1124,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TRAPPIST-1 C",
+    planet: "TRAPPIST-1c",
     star: "TRAPPIST-1",
     cis: "42.4%",
     cisValue: 42.4,
@@ -1135,7 +1135,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TRAPPIST-1 D",
+    planet: "TRAPPIST-1d",
     star: "TRAPPIST-1",
     cis: "57.2%",
     cisValue: 57.2,
@@ -1146,7 +1146,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TRAPPIST-1 E",
+    planet: "TRAPPIST-1e",
     star: "TRAPPIST-1",
     cis: "77.0%",
     cisValue: 77.0,
@@ -1157,7 +1157,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TRAPPIST-1 F",
+    planet: "TRAPPIST-1f",
     star: "TRAPPIST-1",
     cis: "70.5%",
     cisValue: 70.5,
@@ -1168,7 +1168,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TRAPPIST-1 G",
+    planet: "TRAPPIST-1g",
     star: "TRAPPIST-1",
     cis: "62.5%",
     cisValue: 62.5,
@@ -1179,7 +1179,7 @@ window.DestinationCard1 = [
     scanned: false
   },
   {
-    planet: "TRAPPIST-1 H",
+    planet: "TRAPPIST-1h",
     star: "TRAPPIST-1",
     cis: "43.0%",
     cisValue: 43.0,

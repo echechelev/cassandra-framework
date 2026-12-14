@@ -288,6 +288,7 @@ NEPTUNE_NAME = 'NEPTUNE'
 PROXIMA_B_ID = 'planet-proxima-b-btn'
 PROXIMA_B_CALC_SELECT = 'proxima-b'
 PROXIMA_B_NAME = 'PROXIMA B'
+PROXIMA_B_NAME_MC = 'Proxima b'
 PROXIMA_B_MASS = '~1.2 M⊕'
 PROXIMA_B_PLANETARY_PROFILE = 'The closest known exoplanet'
 
@@ -295,12 +296,14 @@ PROXIMA_B_PLANETARY_PROFILE = 'The closest known exoplanet'
 PROXIMA_C_ID = 'planet-proxima-c-btn'
 PROXIMA_C_CALC_SELECT = 'proxima-c'
 PROXIMA_C_NAME = 'PROXIMA C'
+PROXIMA_C_NAME_MC = 'Proxima c'
 
 
 # 🌑 Проксима D
 PROXIMA_D_ID = 'planet-proxima-d-btn'
 PROXIMA_D_CALC_SELECT = 'proxima-d'
 PROXIMA_D_NAME = 'PROXIMA D'
+PROXIMA_D_NAME_MC = 'Proxima d'
 
 # ==========================================
 # 🟠 ПЛАНЕТЫ ЭПСИЛОН ЭРИДАНА (Epsilon Eridani Planets)
@@ -310,6 +313,7 @@ PROXIMA_D_NAME = 'PROXIMA D'
 EPSILON_ERIDANI_C_ID = 'planet-epsilon-eridani-c-btn'
 EPSILON_ERIDANI_C_CALC_SELECT = 'epsilon-eridani-c'
 EPSILON_ERIDANI_C_NAME = 'EPSILON ERIDANI C'
+EPSILON_ERIDANI_C_NAME_MC = 'Epsilon Eridani c'
 EPSILON_ERIDANI_C_MASS = '~248 M⊕'
 EPSILON_ERIDANI_C_PLANETARY_PROFILE = 'A massive gas giant orbiting Epsilon Eridani'
 
@@ -321,6 +325,7 @@ EPSILON_ERIDANI_C_PLANETARY_PROFILE = 'A massive gas giant orbiting Epsilon Erid
 TAU_CETI_E_ID = 'planet-tau-ceti-e-btn'
 TAU_CETI_E_CALC_SELECT = 'tau-ceti-e'
 TAU_CETI_E_NAME = 'TAU CETI E'
+TAU_CETI_E_NAME_MC = 'Tau Ceti e'
 TAU_CETI_E_MASS = '~4.29 M⊕'
 TAU_CETI_E_PLANETARY_PROFILE = 'A super-Earth located in the habitable zone'
 
@@ -329,16 +334,19 @@ TAU_CETI_E_PLANETARY_PROFILE = 'A super-Earth located in the habitable zone'
 TAU_CETI_F_ID = 'planet-tau-ceti-f-btn'
 TAU_CETI_F_CALC_SELECT = 'tau-ceti-f'
 TAU_CETI_F_NAME = 'TAU CETI F'
+TAU_CETI_F_NAME_MC = 'Tau Ceti f'
 
 # 🧊 Тау Кита g
 TAU_CETI_G_ID = 'planet-tau-ceti-g-btn'
 TAU_CETI_G_CALC_SELECT = 'tau-ceti-g'
 TAU_CETI_G_NAME = 'TAU CETI G'
+TAU_CETI_G_NAME_MC = 'Tau Ceti g'
 
 # ❄️ Тау Кита h
 TAU_CETI_H_ID = 'planet-tau-ceti-h-btn'
 TAU_CETI_H_CALC_SELECT = 'tau-ceti-h'
 TAU_CETI_H_NAME = 'TAU CETI H'
+TAU_CETI_H_NAME_MC = 'Tau Ceti h'
 
 # ==========================================
 # 🔴 ПЛАНЕТЫ ТИГАРДЕН (Teegarden Planets)
@@ -348,6 +356,7 @@ TAU_CETI_H_NAME = 'TAU CETI H'
 TEEGARDEN_B_ID = 'planet-teegarden-b-btn'
 TEEGARDEN_B_CALC_SELECT = 'teegarden-b'
 TEEGARDEN_B_NAME = 'TEEGARDEN B'
+TEEGARDEN_B_NAME_MC = 'Teegarden b'
 TEEGARDEN_B_MASS = '~1.05 M⊕'
 TEEGARDEN_B_PLANETARY_PROFILE = 'One of the most Earth-like exoplanets'
 
@@ -355,6 +364,7 @@ TEEGARDEN_B_PLANETARY_PROFILE = 'One of the most Earth-like exoplanets'
 TEEGARDEN_C_ID = 'planet-teegarden-c-btn'
 TEEGARDEN_C_CALC_SELECT = 'teegarden-c'
 TEEGARDEN_C_NAME = 'TEEGARDEN C'
+TEEGARDEN_C_NAME_MC = 'Teegarden c'
 
 # ==========================================
 #  ПЛАНЕТЫ TRAPPIST-1 (TRAPPIST-1 Planets)
@@ -364,6 +374,7 @@ TEEGARDEN_C_NAME = 'TEEGARDEN C'
 TRAPPIST_1B_ID = 'planet-trappist-1b-btn'
 TRAPPIST_1B_CALC_SELECT = 'trappist-1b'
 TRAPPIST_1B_NAME = 'TRAPPIST-1B'
+TRAPPIST_1B_NAME_MC = 'TRAPPIST-1 b'
 TRAPPIST_1B_MASS = '~1.02 M⊕'
 TRAPPIST_1B_PLANETARY_PROFILE = 'The innermost known planet'
 
@@ -371,31 +382,37 @@ TRAPPIST_1B_PLANETARY_PROFILE = 'The innermost known planet'
 TRAPPIST_1C_ID = 'planet-trappist-1c-btn'
 TRAPPIST_1C_CALC_SELECT = 'trappist-1c'
 TRAPPIST_1C_NAME = 'TRAPPIST-1C'
+TRAPPIST_1C_NAME_MC = 'TRAPPIST-1c'
 
 #  TRAPPIST-1 d
 TRAPPIST_1D_ID = 'planet-trappist-1d-btn'
 TRAPPIST_1D_CALC_SELECT = 'trappist-1d'
 TRAPPIST_1D_NAME = 'TRAPPIST-1D'
+TRAPPIST_1D_NAME_MC = 'TRAPPIST-1d'
 
 # 🌍 TRAPPIST-1 e
 TRAPPIST_1E_ID = 'planet-trappist-1e-btn'
 TRAPPIST_1E_CALC_SELECT = 'trappist-1e'
 TRAPPIST_1E_NAME = 'TRAPPIST-1E'
+TRAPPIST_1E_NAME_MC = 'TRAPPIST-1e'
 
 # 🔵 TRAPPIST-1 f
 TRAPPIST_1F_ID = 'planet-trappist-1f-btn'
 TRAPPIST_1F_CALC_SELECT = 'trappist-1f'
 TRAPPIST_1F_NAME = 'TRAPPIST-1F'
+TRAPPIST_1F_NAME_MC = 'TRAPPIST-1f'
 
 # 🧊 TRAPPIST-1 g
 TRAPPIST_1G_ID = 'planet-trappist-1g-btn'
 TRAPPIST_1G_CALC_SELECT = 'trappist-1g'
 TRAPPIST_1G_NAME = 'TRAPPIST-1G'
+TRAPPIST_1G_NAME_MC = 'TRAPPIST-1g'
 
 # ⚪ TRAPPIST-1 h
 TRAPPIST_1H_ID = 'planet-trappist-1h-btn'
 TRAPPIST_1H_CALC_SELECT = 'trappist-1h'
 TRAPPIST_1H_NAME = 'TRAPPIST-1H'
+TRAPPIST_1H_NAME_MC = 'TRAPPIST-1h'
 
 # ==============================================================
 #  ДАННЫЕ ЗВЁЗД И ОБЪЕКТОВ (CSS Classes & Text & Classification)
@@ -422,6 +439,7 @@ ALPHA_CENTAURI_CALC_ID_SYSTEM = 'alpha'
 ALPHA_CENTAURI_CALC_SELECT = 'alpha-centauri-a'
 ALPHA_CENTAURI_CLASS = 'alpha'
 ALPHA_CENTAURI_NAME = 'ALPHA CENTAURI A'
+ALPHA_CENTAURI_NAME_MC = 'Alpha Centauri A'
 ALPHA_CENTAURI_TYPE = 'STAR SYSTEM'
 ALPHA_CENTAURI_CLASSIFICATION = 'Triple Star System' 
 ALPHA_CENTAURI_DESCRIPTION = 'The closest star system to our Solar System'
@@ -431,6 +449,7 @@ EPSILON_ERIDANI_CALC_ID_SYSTEM = 'epsilon'
 EPSILON_ERIDANI_CALC_SELECT = 'epsilon-eridani'
 EPSILON_ERIDANI_CLASS = 'epsilon'
 EPSILON_ERIDANI_NAME = 'EPSILON ERIDANI'
+EPSILON_ERIDANI_NAME_MC = 'Epsilon Eridani'
 EPSILON_ERIDANI_TYPE = 'STAR'
 EPSILON_ERIDANI_CLASSIFICATION = 'K-type Orange Dwarf' 
 EPSILON_ERIDANI_DESCRIPTION = 'A young orange dwarf star located'
@@ -440,6 +459,7 @@ TAU_CETI_CALC_ID_SYSTEM = 'tau'
 TAU_CETI_CALC_SELECT = 'tau_ceti'
 TAU_CETI_CLASS = 'tau'
 TAU_CETI_NAME = 'TAU CETI'
+TAU_CETI_NAME_MC = 'Tau Ceti'
 TAU_CETI_TYPE = 'STAR'
 TAU_CETI_CLASSIFICATION = 'G-type Yellow Dwarf' 
 TAU_CETI_DESCRIPTION = 'A stable, metal-poor yellow dwarf remarkably similar to our Sun'
@@ -449,6 +469,7 @@ TEEGARDEN_CALC_ID_SYSTEM = 'teegarden'
 TEEGARDEN_CALC_SELECT = 'teegarden-star'
 TEEGARDEN_CLASS = 'teegarden'
 TEEGARDEN_NAME = "TEEGARDEN'S"
+TEEGARDEN_NAME_MC = "Teegarden's Star"
 TEEGARDEN_TYPE = 'STAR'
 TEEGARDEN_CLASSIFICATION = 'M-type Ultra-Cool Dwarf' 
 TEEGARDEN_DESCRIPTION = 'An extremely faint ultra-cool red dwarf, one of the'
@@ -458,6 +479,7 @@ TRAPPIST_1_CALC_ID_SYSTEM = 'trappist'
 TRAPPIST_1_CALC_SELECT = 'trappist-1'
 TRAPPIST_1_CLASS = 'trappist'
 TRAPPIST_1_NAME = 'TRAPPIST-1'
+TRAPPIST_1_NAME_MC = 'TRAPPIST-1'
 TRAPPIST_1_TYPE = 'STAR'
 TRAPPIST_1_CLASSIFICATION = 'Ultra-Cool Planetary Dwarf' 
 TRAPPIST_1_DESCRIPTION = 'An extraordinary ultra-cool red dwarf hosting seven Earth-sized'
@@ -484,6 +506,19 @@ CALC_MODAL_SELECT_PLANETS = "Please select both Departure and Arrival planets."
 CALC_MODAL_SELECT_VESSEL = "Please select a Vessel Class."
 CALC_MODAL_INFO = "Flight Calculation Methodology"
 CALC_MODAL_WARNING_EARTH_MARS = "Distance: 0.000031 light-years (minimum required: 1.0 ly)"
+
+# Модалки и тексты на странице "Контроль миссии"
+DIRECTIVE_ORBITAL = "ORBITAL"
+DIRECTIVE_EXPEDITION = "EXPEDITION"
+DIRECTIVE_COLONIZATION = "COLONIZATION"
+VESSEL_ORBITAL = "HORIZON"
+VESSEL_EXPEDITION = "POLARIS"
+VESSEL_COLONIZATION = "PANGAEA"
+ION_DRIVE = "ION DRIVE"
+PLASMA_DRIVE = "PLASMA DRIVE"
+ANTIMATTER_PULSE = "ANTIMATTER PULSE"
+GENESIS_CORE = "GENESIS CORE"
+CLASSIFIED = "CLASSIFIED"
 
 # Модалки и тексты на странице "Расчета индекса КИС"
 CASSANDRA_INDEX_TEXT = "CASSANDRA INDEX OF SUITABILITY"
@@ -581,6 +616,14 @@ RED_ERROR_ALREADY_RESTORED = "⚠️ Operator 'KNOPA' has already been restored.
 
 RED_ERROR_SECURITY_FAILED = "️ Security protocol failed. Invalid credentials provided."
 RED_ERROR_ACCESS_RECOVERY = 'Restoration unavailable. Only operator KNOPA is eligible for access recovery.'
+
+RED_ERROR_DESTINATION_PLANET = 'Mission parameters incomplete. Please select a destination planet.'
+RED_ERROR_DIRECTIVE = 'Please select a mission directive.'
+RED_ERROR_DRIVE_TYPE = 'Please select a Drive Type.'
+RED_ERROR_SENSOR = 'Please select a Sensor Array configuration.'
+RED_ERROR_SHIELD = 'Please select a Shield System configuration.'
+RED_ERROR_SYSTEM = 'Please select a Flight Control System configuration.'
+RED_ERROR_TRAJECTORY = 'Trajectory calculation required. Click on the route to begin.'
 
 
 # ==========================================
