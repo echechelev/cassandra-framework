@@ -41,7 +41,7 @@ class IndexPage(CorePage):
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
 
-                self.wait_for_url(expected_url_part=data.INDEX_URL)
+                self.wait_for_url(data.INDEX_URL)
 
                 self.log_in_btn.should(be.visible)
 

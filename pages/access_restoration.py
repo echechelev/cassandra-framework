@@ -53,7 +53,7 @@ class AccessRestorationPage(CorePage):
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
 
-                self.wait_for_url(expected_url_part=data.ACCESS_RESTORATION_URL)    
+                self.wait_for_url(data.ACCESS_RESTORATION_URL)    
 
                 self.callsign_input.should(be.visible)
 
@@ -255,13 +255,4 @@ class AccessRestorationPage(CorePage):
                 "   Condition: Specified summary fields must match expected values"
             )
         return self
-
-    @allure.step("Проверка состояния кнопки Restore Access")
-    def should_be_restore_access_btn(self, is_enabled: bool = False):
-        """
-        Проверяет состояние кнопки Restore Access.
-        """
-        self.verify_button_state(self.restore_access_btn, is_enabled=is_enabled)
-        return self
-
     # endregion

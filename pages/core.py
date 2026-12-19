@@ -2,12 +2,14 @@ import json
 import logging
 import re
 import time
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
 import allure
 from selene import be, browser, have, query
 from selene.core.entity import Element
+from selene.core.exceptions import ConditionNotMatchedError
 from selenium.common.exceptions import TimeoutException, WebDriverException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -408,27 +410,101 @@ class CorePage:
                 ) from e
         return self
 
-    @allure.step("Проверка текста элемента")
-    def verify_text(self, element, expected_text: str):
+
+    @allure.step("Проверка содержимого элемента (текст или value)")
+    def verify_text(
+        self,
+        element_or_dict: dict[Any, str] | Any,
+        expected_text: str | None = None,
+    ):
         """
-        Проверяет, что текст элемента содержит ожидаемую подстроку.
-        (Используется для любых элементов на странице).
+        Универсальная проверка содержимого элемента.
+        Автоматически определяет тип элемента:
+        - Для <input> и <textarea> проверяет атрибут value.
+        - Для остальных (div, span, p, button) проверяет внутренний текст.
         """
-        with allure.step(f"Проверяем текст элемента: '{expected_text}'"):
+        if isinstance(element_or_dict, dict):
+            for el, text in element_or_dict.items():
+                self.verify_text(el, text)
+            return self
+
+        if expected_text is None:
+            raise ValueError("Для одиночного элемента аргумент expected_text обязателен!")
+
+        tag_name = element_or_dict().tag_name.lower()
+        is_input = tag_name in ("input", "textarea")
+    
+        check_type = "value" if is_input else "text"
+        expected = expected_text.strip()
+
+        with allure.step(f"Проверяем {check_type} элемента: '{expected}'"):
             try:
-                element.should(have.text(expected_text.strip()))
+                
+                element_or_dict.should(be.visible)
+            
+                if is_input:
+                    element_or_dict.should(have.value(expected))
+                else:
+                    element_or_dict.should(have.text(expected))
+                
             except TimeoutException:
+                actual = element_or_dict().get_attribute("value") if is_input else element_or_dict().text
                 raise AssertionError(
-                    f"❌ Element not found or text does not contain expected substring!\n"
-                    f"   Expected: '{expected_text}'\n"
-                    f"   Timeout: element did not appear in time"
+                    f"❌ Element {check_type} mismatch!\n"
+                    f"   Expected: '{expected}'\n"
+                    f"   Actual: '{actual}'"
                 )
             except Exception as e:
                 raise AssertionError(
-                    f"❌ Error while verifying element text!\n"
-                    f"   Expected: '{expected_text}'\n"
+                    f"❌ Error while verifying element {check_type}!\n"
+                    f"   Expected: '{expected}'\n"
                     f"   Error: {e}"
                 ) from e
+
+        return self
+
+    @allure.step("Проверка нескольких текстов в одном элементе")
+    def verify_text_list(
+        self,
+        element: Any,
+        expected_texts: list[str],
+    ):
+        """
+        Проверяет, что один элемент содержит несколько текстов.
+        Автоматически определяет: input (value) или div/span (text).
+        :param element: Selene элемент
+        :param expected_texts: Список ожидаемых текстов
+        """
+        if not isinstance(expected_texts, list):
+            raise TypeError("Аргумент expected_texts должен быть списком!")
+
+        tag_name = element().tag_name.lower()
+        is_input = tag_name in ("input", "textarea")
+        check_type = "value" if is_input else "text"
+
+        for expected in expected_texts:
+            expected = expected.strip()
+            with allure.step(f"Проверяем {check_type} элемента: '{expected}'"):
+                try:
+                    element.should(be.visible)
+                    if is_input:
+                        element.should(have.value(expected))
+                    else:
+                        element.should(have.text(expected))
+                except TimeoutException:
+                    actual = element().get_attribute("value") if is_input else element().text
+                    raise AssertionError(
+                        f"❌ Element {check_type} mismatch!\n"
+                        f"   Expected: '{expected}'\n"
+                        f"   Actual: '{actual}'"
+                    )
+                except Exception as e:
+                    raise AssertionError(
+                        f"❌ Error while verifying element {check_type}!\n"
+                        f"   Expected: '{expected}'\n"
+                        f"   Error: {e}"
+                    ) from e
+
         return self
 
     @allure.step("Проверка цвета телеметрии (NOT Cassandra)")
@@ -542,6 +618,165 @@ class CorePage:
                     f"   Error: {e}"
                 ) from e
 
+        return self
+
+    @allure.step("Проверка CSS цвета элемента: {color_name}")
+    def verify_element_color(
+        self,
+        element,
+        color_name: str,
+        check_color: bool = False,
+        check_border: bool = False,
+        check_background: bool = False,
+    ):
+        """
+        Универсальная проверка CSS цвета элемента.
+        Все три флага по умолчанию False — нужно явно передать хотя бы один True.
+
+        :param element: Selene элемент (локатор)
+        :param color_name: Название цвета ('green', 'yellow', 'red', 'gray', 'gold', 'blue')
+        :param check_color: Проверять свойство 'color' (текст)
+        :param check_border: Проверять свойство 'border-color' (рамка)
+        :param check_background: Проверять свойство 'background-color' (фон)
+        """
+        color_map = {
+            "green":  "rgba(46, 204, 113, 1)",    # #2ecc71
+            "yellow": "rgba(241, 196, 15, 1)",    # #f1c40f
+            "red":    "rgba(231, 76, 60, 1)",     # #e74c3c
+            "gray":   "rgba(127, 140, 141, 1)",   # #7f8c8d
+            "gold":   "rgba(255, 215, 0, 0.8)",   # жёлтая рамка двигателя 0.5-0.8c
+            "blue":   "rgba(77, 166, 255, 0.8)",  # синяя рамка двигателя ≤0.5c
+        }
+
+        expected_rgb = color_map.get(color_name.lower())
+        assert expected_rgb is not None, (
+            f"❌ Неизвестный цвет: '{color_name}'. "
+            f"Допустимые значения: {', '.join(color_map.keys())}."
+        )
+
+        assert any([check_color, check_border, check_background]), (
+            "❌ Ошибка вызова метода: все флаги проверки равны False. "
+            "Передайте хотя бы один: check_color=True, check_border=True или check_background=True."
+        )
+
+        if check_color:
+            element.should(have.css_property("color", expected_rgb))
+
+        if check_border:
+            element.should(have.css_property("border-color", expected_rgb))
+
+        if check_background:
+            element.should(have.css_property("background-color", expected_rgb))
+
+        return self
+
+    @allure.step("Проверка видимости и интерактивного состояния элемента или группы элементов")
+    def verify_element_state(
+        self,
+        element_or_dict: dict[Any, str] | Any,
+        expected_state: str | None = None,
+    ):
+        """
+        Проверяет, что элемент виден и имеет заданное интерактивное состояние (enabled/disabled).
+        Работает с кнопками, инпутами, селектами, чекбоксами.
+        :param element_or_dict: Selene элемент ИЛИ словарь {локатор: состояние}
+        :param expected_state: 'enabled' или 'disabled' (по умолчанию 'enabled')
+        """
+        if isinstance(element_or_dict, dict):
+            for el, state in element_or_dict.items():
+                self.verify_element_state(el, state)
+            return self
+
+        if expected_state is None:
+            expected_state = "enabled"
+
+        state_lower = expected_state.lower()
+
+        with allure.step(f"Проверяем видимость и состояние элемента: {state_lower}"):
+            try:
+
+                element_or_dict.should(be.visible)
+            
+                if state_lower == "enabled":
+                    element_or_dict.should(be.enabled)
+                elif state_lower == "disabled":
+                    element_or_dict.should(be.disabled)
+                else:
+                    raise ValueError(
+                        f"❌ Неизвестное состояние: '{expected_state}'. "
+                        f"Используйте: enabled, disabled"
+                    )
+            except (TimeoutException, ConditionNotMatchedError):
+                raise AssertionError(
+                    f"❌ Element state/visibility verification failed!\n"
+                    f"   Expected: visible and {state_lower}\n"
+                    f"   Timeout: element did not reach expected state in time"
+                )
+            except Exception as e:
+                raise AssertionError(
+                    f"❌ Error while verifying element state!\n"
+                    f"   Expected: {state_lower}\n"
+                    f"   Error: {e}"
+                ) from e
+
+        return self
+    
+    @allure.step("Проверка видимости элемента или группы элементов")
+    def verify_element_visibility(
+        self,
+        element_or_dict: dict[Any, str] | Any,
+        expected_state: str | None = None,
+    ):
+        """
+        Проверяет, виден элемент или скрыт.
+        Поддерживаемые состояния: 'visible', 'hidden'.
+        :param element_or_dict: Selene элемент ИЛИ словарь {локатор: состояние}
+        :param expected_state: 'visible' или 'hidden' (по умолчанию 'visible')
+        """
+        if isinstance(element_or_dict, dict):
+            for el, state in element_or_dict.items():
+                self.verify_element_visibility(el, state)
+            return self
+
+        if expected_state is None:
+            expected_state = "visible"
+
+        state_lower = expected_state.lower()
+
+        with allure.step(f"Проверяем видимость элемента: {state_lower}"):
+            try:
+                if state_lower == "visible":
+                    element_or_dict.should(be.visible)
+                elif state_lower == "hidden":
+                    element_or_dict.should(be.hidden)
+                else:
+                    raise ValueError(
+                        f"❌ Неизвестное состояние: '{expected_state}'. "
+                        f"Используйте: visible, hidden"
+                    )
+            except TimeoutException:
+                raise AssertionError(
+                    f"❌ Element visibility verification failed!\n"
+                    f"   Expected: {state_lower}\n"
+                    f"   Timeout: element did not reach expected state in time"
+                )
+            except Exception as e:
+                raise AssertionError(
+                    f"❌ Error while verifying element visibility!\n"
+                    f"   Expected: {state_lower}\n"
+                    f"   Error: {e}"
+                ) from e
+
+        return self
+
+    @allure.step("Проверка наличия опций в селекте")
+    def verify_select_options(self, select_element, expected_options: list[str]):
+        """
+        Проверяет, что в выпадающем списке есть все ожидаемые опции.
+        """
+        with allure.step(f"Ожидаемые опции: {expected_options}"):
+            for option in expected_options:
+                select_element.should(have.text(option))
         return self
 
     # endregion
@@ -736,6 +971,42 @@ class CorePage:
 
         return self
 
+    @allure.step("Проверка ключа в sessionStorage: '{key}' (ожидается: {expected_present})")
+    def verify_session_storage_key(self, key: str, expected_present: bool = True):
+        """
+        Универсальная проверка наличия/отсутствия ключа в sessionStorage.
+        
+        :param key: Имя ключа, например 'DestinationCard1' или 'DirectiveCard2'.
+        :param expected_present: 
+            True  — ключ должен присутствовать и содержать валидный JSON.
+            False — ключ должен отсутствовать (проверка каскадного сброса).
+        """
+        import json
+        
+
+        value = browser.execute_script(f"return sessionStorage.getItem('{key}');")
+        
+        if expected_present:
+      
+            assert value is not None, (
+                f"❌ Key '{key}' is expected to be present in sessionStorage, but was not found."
+            )
+            
+            # 2. Проверяем, что значение является валидным JSON
+            try:
+                json.loads(value)
+            except (json.JSONDecodeError, TypeError):
+                raise AssertionError(
+                    f"❌ Key '{key}' was found, but contains invalid JSON: {value}"
+                )
+        else:
+            # Проверяем, что ключ отсутствует (для тестов на сброс)
+            assert value is None, (
+                f"❌ Key '{key}' is expected to be absent from sessionStorage, but was found: {value}"
+            )
+        
+        return self
+
     # endregion
 
     # ========================================================================
@@ -767,23 +1038,39 @@ class CorePage:
     # region 6️⃣ ✅ ПРОВЕРКИ СОСТОЯНИЙ
     # ========================================================================
     @allure.step("Проверка содержимого кнопок навигации")
-    def check_button_content(self, button_id: str, expected_text: str):
-        """Проверяет наличие и текстовое содержимое кнопки навигации."""
-        with allure.step(f"Проверяем кнопку {button_id}"):
+    def check_button_content(
+        self,
+        button_id_or_dict: dict[str, str] | str,
+        expected_text: str | None = None,
+    ):
+        """
+        Проверяет наличие и текстовое содержимое кнопки навигации.
+        :param button_id_or_dict: ID кнопки (str) ИЛИ словарь {id: текст}
+        :param expected_text: Ожидаемый текст (обязателен, если передан один ID)
+        """
+        if isinstance(button_id_or_dict, dict):
+            for btn_id, text in button_id_or_dict.items():
+                self.check_button_content(btn_id, text)
+            return self
+
+        if expected_text is None:
+            raise ValueError("Для одиночной кнопки аргумент expected_text обязателен!")
+
+        with allure.step(f"Проверяем кнопку {button_id_or_dict}"):
             try:
-                btn = browser.element(f'[data-wm-id="{button_id}"]')
+                btn = browser.element(f'[data-wm-id="{button_id_or_dict}"]')
                 btn.should(be.visible).should(be.enabled)
 
                 actual_text = btn.get(query.text)
 
                 assert expected_text in actual_text, (
-                    f"❌ Text of button {button_id} does not match!\n"
+                    f"❌ Text of button {button_id_or_dict} does not match!\n"
                     f"   Expected substring: '{expected_text}'\n"
                     f"   Actual text: '{actual_text}'"
                 )
-            except TimeoutError:
+            except TimeoutException: 
                 raise AssertionError(
-                    f"❌ Button {button_id} not found or not visible!\n"
+                    f"❌ Button {button_id_or_dict} not found or not visible!\n"
                     f"   Expected text: {expected_text}\n"
                     f"   Timeout: element did not appear in time"
                 )
@@ -791,22 +1078,39 @@ class CorePage:
                 raise
             except Exception as e:
                 raise AssertionError(
-                    f"❌ Unexpected error while checking button {button_id}!\n"
+                    f"❌ Unexpected error while checking button {button_id_or_dict}!\n"
                     f"   Error: {e}"
                 ) from e
         return self
 
     @allure.step("Проверка атрибута href кнопки навигации")
-    def check_button_href(self, button_id: str, expected_href: str):
-        """Проверяет, что атрибут href кнопки заканчивается на ожидаемое значение."""
-        with allure.step(f"Проверяем href кнопки {button_id}"):
-            btn = browser.element(f'[data-wm-id="{button_id}"]')
+    def check_button_href(
+        self,
+        button_id_or_dict: dict[str, str] | str,
+        expected_href: str | None = None,
+    ):
+        """
+        Проверяет, что атрибут href кнопки заканчивается на ожидаемое значение.
+        :param button_id_or_dict: ID кнопки (str) ИЛИ словарь {id: href}
+        :param expected_href: Ожидаемое окончание href (обязателен, если передан один ID)
+        """
+
+        if isinstance(button_id_or_dict, dict):
+            for btn_id, href in button_id_or_dict.items():
+                self.check_button_href(btn_id, href)
+            return self
+
+        if expected_href is None:
+            raise ValueError("Для одиночной кнопки аргумент expected_href обязателен!")
+
+        with allure.step(f"Проверяем href кнопки {button_id_or_dict}"):
+            btn = browser.element(f'[data-wm-id="{button_id_or_dict}"]')
             btn.should(be.visible)
 
             actual_href = btn.get(query.attribute('href'))
 
             assert actual_href.endswith(expected_href), (
-                f"❌ Invalid href for button {button_id}!\n"
+                f"❌ Invalid href for button {button_id_or_dict}!\n"
                 f"   Expected to end with: {expected_href}\n"
                 f"   Actual value: {actual_href}"
             )
@@ -868,32 +1172,54 @@ class CorePage:
         return self
 
     @allure.step("Проверяем состояние поля: пустое и (только для чтения / редактируемое)")
-    def verify_empty_field_state(self, element, is_readonly: bool = True):
-        """Проверяет, что поле ввода пустое и имеет (или не имеет) атрибут readonly."""
-        try:
-            element.should(have.value(""))
-        except TimeoutException:
-            actual_value = element().get_attribute("value")
-            raise AssertionError(
-                f"❌ Field is not empty!\n"
-                f"   Expected value: ''\n"
-                f"   Actual value: '{actual_value}'"
-            )
+    def verify_empty_field_state(
+        self,
+        element_or_dict: dict[Any, bool] | Any,
+        is_readonly: bool | None = None,
+    ):
+        """
+        Проверяет, что поле ввода пустое и имеет (или не имеет) атрибут readonly.
+        :param element_or_dict: Selene элемент ИЛИ словарь {локатор: is_readonly}
+        :param is_readonly: True — поле readonly, False — редактируемое.
+                            Обязателен, если передан один элемент.
+        """
+
+        if isinstance(element_or_dict, dict):
+            for el, readonly_flag in element_or_dict.items():
+                self.verify_empty_field_state(el, readonly_flag)
+            return self
+
+        # Проверка аргументов для одиночного элемента
+        if is_readonly is None:
+            raise ValueError("Для одиночного элемента аргумент is_readonly обязателен!")
 
         state_desc = "readonly" if is_readonly else "editable"
 
-        try:
-            if is_readonly:
-                element.should(have.attribute("readonly"))
-            else:
-                element.should(have.no.attribute("readonly"))
-        except TimeoutException:
-            actual_readonly_val = element().get_attribute("readonly")
-            raise AssertionError(
-                f"❌ Field is not {state_desc}!\n"
-                f"   Expected: attribute 'readonly' to be {'present' if is_readonly else 'absent'}\n"
-                f"   Actual readonly attribute value: '{actual_readonly_val}'"
-            )
+        with allure.step(f"Поле должно быть пустым и {state_desc}"):
+            try:
+                element_or_dict.should(have.value(""))
+            except TimeoutException:
+                actual_value = element_or_dict().get_attribute("value")
+                raise AssertionError(
+                    f"❌ Field is not empty!\n"
+                    f"   Expected value: ''\n"
+                    f"   Actual value: '{actual_value}'"
+                )
+
+            try:
+                if is_readonly:
+                    element_or_dict.should(have.attribute("readonly"))
+                else:
+                    element_or_dict.should(have.no.attribute("readonly"))
+            except TimeoutException:
+                actual_readonly_val = element_or_dict().get_attribute("readonly")
+                raise AssertionError(
+                    f"❌ Field is not {state_desc}!\n"
+                    f"   Expected: attribute 'readonly' to be "
+                    f"{'present' if is_readonly else 'absent'}\n"
+                    f"   Actual readonly attribute value: '{actual_readonly_val}'"
+                )
+
         return self
 
     @allure.step("Проверка появления контейнера ошибки")
@@ -916,39 +1242,47 @@ class CorePage:
                 ) from e
         return self
 
-    @allure.step("Проверяем состояние кнопки")
-    def verify_button_state(self, element, is_enabled: bool = True):
-        """Проверяет состояние кнопки (активна или неактивна)."""
-        try:
-            if is_enabled:
-                element.should(be.enabled)
-            else:
-                element.should(be.disabled)
-        except TimeoutException:
-            expected_state = "ENABLED" if is_enabled else "DISABLED"
-            is_actually_disabled = element.get_attribute("disabled")
-            actual_state = "DISABLED" if is_actually_disabled else "ENABLED"
-            
-            raise AssertionError(
-                f"❌ Button state mismatch!\n"
-                f"   Expected state: {expected_state}\n"
-                f"   Actual state: {actual_state}"
-            )
-        return self
+    @allure.step("Проверка атрибута элемента или группы элементов")
+    def verify_attribute(
+        self,
+        element_or_dict: dict[Any, str] | Any,
+        attr_name: str,
+        expected_value: str | None = None,
+    ):
+        """
+        Универсальная проверка атрибута элемента.
+        :param element_or_dict: Selene элемент ИЛИ словарь {локатор: ожидаемое значение}
+        :param attr_name: Имя атрибута (например, 'class', 'href', 'data-state')
+        :param expected_value: Ожидаемое значение атрибута.
+        """
 
-    @allure.step("Проверка атрибута элемента")
-    def verify_attribute(self, element, attr_name: str, expected_value: str):
-        """
-        Универсальная проверка любого атрибута элемента.
-        """
-        try:
-            element.should(have.attribute(attr_name).value(expected_value))  # type: ignore
-        except TimeoutException:
-            raise AssertionError(
-                f" Attribute verification failed!\n"
-                f"   Expected attribute '{attr_name}' to be '{expected_value}'\n"
-                f"   Element: {element}"
-            )
+        if isinstance(element_or_dict, dict):
+            for el, value in element_or_dict.items():
+                self.verify_attribute(el, attr_name, value)
+            return self
+
+        if expected_value is None:
+            raise ValueError("Для одиночного элемента аргумент expected_value обязателен!")
+
+        with allure.step(f"Проверяем атрибут '{attr_name}' == '{expected_value}'"):
+            try:
+                element_or_dict.should(have.attribute(attr_name).value(expected_value))  # type: ignore
+            except TimeoutException:
+    
+                actual_value = element_or_dict().get_attribute(attr_name)
+                raise AssertionError(
+                    f"❌ Attribute verification failed!\n"
+                    f"   Expected attribute '{attr_name}' to be '{expected_value}'\n"
+                    f"   Actual value: '{actual_value}'"
+                )
+            except Exception as e:
+                raise AssertionError(
+                    f"❌ Error while verifying attribute!\n"
+                    f"   Attribute: '{attr_name}'\n"
+                    f"   Expected: '{expected_value}'\n"
+                    f"   Error: {e}"
+                ) from e
+
         return self
     
     @allure.step("✨ Проверка CSS-эффектов при ховере")

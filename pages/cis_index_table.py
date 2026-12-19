@@ -86,7 +86,7 @@ class CisIndexTablePage(CorePage):
 
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
-                self.wait_for_url(expected_url_part=data.CIS_INDEX_TABLE_URL)
+                self.wait_for_url(data.CIS_INDEX_TABLE_URL)
 
                 self.add_planet_btn.should(be.visible)
 
@@ -176,9 +176,8 @@ class CisIndexTablePage(CorePage):
         if wait_for_completion:
             with allure.step("Ожидаем завершения расчета (появление CIS Result)"):
                 try:
-                    # Ждем до 10 секунд, пока блок не станет видимым и не будет содержать нужный текст
                     self.cis_result.with_(timeout=10).should(be.visible).should(
-                        have.text(data.CASSANDRA_INDEX_TEXT)
+                        have.text(data.CIS_INDEX_TEXT)
                     )
                 except TimeoutException:
                     raise AssertionError(
@@ -582,61 +581,76 @@ class CisIndexTablePage(CorePage):
     # ========================================================================
 
     @allure.step("Verify planet visibility in modal")
-    def verify_planet_visible_in_modal(self, planet_name: str):
+    def verify_planet_visible_in_modal(
+        self,
+        planets: list[str] | str,
+    ):
         """
-        Checks that a specific planet (by its name from constants)
-        is displayed in the selection modal.
+        Проверяет, что планеты отображаются в модалке выбора.
+        :param planets: Имя планеты (str) или список имен (list[str])
         """
+        # Нормализуем вход: если пришла строка — оборачиваем в список
+        if isinstance(planets, str):
+            planets = [planets]
 
-        target_label = self.planet_labels.element_by(have.text(planet_name))
+        for planet_name in planets:
+            target_label = self.planet_labels.element_by(have.text(planet_name))
 
-        try:
-            with allure.step(f"Check that planet label '{planet_name}' is visible in modal"):
-                target_label.should(be.visible)
-        except TimeoutException:
-            raise AssertionError(
-                f"❌ Planet '{planet_name}' is not found or not visible in the modal."
-            )
+            try:
+                with allure.step(f"Check that planet label '{planet_name}' is visible in modal"):
+                    target_label.should(be.visible)
+            except TimeoutException:
+                raise AssertionError(
+                    f"❌ Planet '{planet_name}' is not found or not visible in the modal."
+                )
 
         return self
 
     @allure.step("Проверка наличия или отсутствия планеты в архиве")
-    def verify_planet_in_archive(self, planet_name: str, should_exist: bool = True):
+    def verify_planet_in_archive(
+        self,
+        planet_name_or_list: list[str] | str,
+        should_exist: bool = True,
+    ):
         """
-        Проверяет, что планета с заданным именем есть (или нет) в архиве.
-        
+        Проверяет, что планета (или список планет) есть или нет в архиве.
+    
         Args:
-            planet_name: Имя планеты для поиска.
+            planet_name_or_list: Имя планеты (str) или список имен (list[str]).
             should_exist: Если True - проверяет наличие (по умолчанию). 
-                          Если False - проверяет отсутствие.
+                        Если False - проверяет отсутствие.
         """
+        # Если пришел список — рекурсивно проверяем каждую планету
+        if isinstance(planet_name_or_list, list):
+            for name in planet_name_or_list:
+                self.verify_planet_in_archive(name, should_exist)
+            return self
+
         state_word = "наличия" if should_exist else "отсутствия"
-        
-        with allure.step(f"Проверяем {state_word} планеты '{planet_name}' в архиве"):
-           
-            target_planet = self.archive_planet_names.element_by(have.text(planet_name))
+    
+        with allure.step(f"Проверяем {state_word} планеты '{planet_name_or_list}' в архиве"):
+            target_planet = self.archive_planet_names.element_by(have.text(planet_name_or_list))
 
             try:
                 if should_exist:
                     target_planet.should(be.visible)
                 else:
-                    
                     target_planet.should(be.hidden) 
-                    
+                
             except TimeoutException:
                 if should_exist:
                     raise AssertionError(
-                        f"❌ Planet '{planet_name}' not found in archive!\n"
+                        f"❌ Planet '{planet_name_or_list}' not found in archive!\n"
                         f"   Timeout: planet did not appear in archive list"
                     )
                 else:
                     raise AssertionError(
-                        f"❌ Planet '{planet_name}' is still present in archive!\n"
+                        f"❌ Planet '{planet_name_or_list}' is still present in archive!\n"
                         f"   Expected: planet should be absent"
                     )
             except Exception as e:
                 raise AssertionError(
-                    f"❌ Failed to verify planet '{planet_name}' in archive!\n"
+                    f"❌ Failed to verify planet '{planet_name_or_list}' in archive!\n"
                     f"   Error: {e}"
                 ) from e
 
@@ -706,14 +720,41 @@ class CisIndexTablePage(CorePage):
         return self
 
     @allure.step("Проверка цвета полосы параметра (solid color)")
-    def verify_param_bar_color(self, param_name: str, expected_rgb: str):
+    def verify_param_bar_color(
+        self,
+        param_name_or_dict: dict[str, str] | str,
+        expected_rgb: str | None = None,
+    ):
         """
         Проверяет цвет полосы .param-bar через JS.
         Учитывает, что цвет может быть задан через background-image (градиент), 
         box-shadow или background-color.
+        :param param_name_or_dict: Имя параметра (str) ИЛИ словарь {имя: rgb}
+        :param expected_rgb: Ожидаемый RGB цвет (обязателен, если передано одно имя)
         """
-        param_key = param_name.lower().replace(" ", "_")
+        # Если пришел словарь — рекурсивно проверяем каждый параметр
+        if isinstance(param_name_or_dict, dict):
+            for name, rgb in param_name_or_dict.items():
+                self.verify_param_bar_color(name, rgb)
+            return self
+
+        if expected_rgb is None:
+            raise ValueError("Для одиночного параметра аргумент expected_rgb обязателен!")
+
+        param_key = param_name_or_dict.lower().replace(" ", "_")
         
+        # Находим элемент через Selene и проверяем видимость
+        param_bar = browser.element(f"div[data-param-key='{param_key}'] .param-bar")
+        
+        try:
+            param_bar.should(be.visible)
+        except TimeoutException:
+            raise AssertionError(
+                f"❌ Parameter bar for '{param_name_or_dict}' is not visible!\n"
+                f"   Selector: div[data-param-key='{param_key}'] .param-bar"
+            )
+        
+        # Проверяем цвет через JS
         script = f"""
             const el = document.querySelector("div[data-param-key='{param_key}'] .param-bar");
             if (!el) return 'ELEMENT_NOT_FOUND';
@@ -742,7 +783,7 @@ class CisIndexTablePage(CorePage):
         actual_color = browser.driver.execute_script(script)
         
         assert expected_rgb in actual_color, (
-            f"❌ Parameter bar color for '{param_name}' does not match!\n"
+            f"❌ Parameter bar color for '{param_name_or_dict}' does not match!\n"
             f"   Expected to contain: {expected_rgb}\n"
             f"   Actual:   {actual_color}"
         )
@@ -752,22 +793,37 @@ class CisIndexTablePage(CorePage):
     def verify_param_bar_is_striped(self, param_name: str, stripe_rgb: str):
         """
         Проверяет background-image (градиент) у .param-bar через JS.
+        Сначала проверяет видимость элемента через Selene.
         """
         param_key = param_name.lower().replace(" ", "_")
-        
+    
+        # Находим элемент через Selene и проверяем видимость
+        param_bar = browser.element(f"div[data-param-key='{param_key}'] .param-bar")
+    
+        try:
+            param_bar.should(be.visible)
+        except TimeoutException:
+            raise AssertionError(
+                f"❌ Parameter bar for '{param_name}' is not visible!\n"
+                f"   Selector: div[data-param-key='{param_key}'] .param-bar"
+            )
+    
+        # Проверяем градиент через JS
         script = (
             f"return window.getComputedStyle("
             f"document.querySelector(\"div[data-param-key='{param_key}'] .param-bar\")"
             f").getPropertyValue('background-image')"
         )
-        
+    
         actual_bg_image = browser.driver.execute_script(script)
-        
+    
         assert stripe_rgb in actual_bg_image, (
             f"❌ Striped gradient for '{param_name}' does not contain the expected color!\n"
             f"   Expected to contain: {stripe_rgb}\n"
             f"   Actual: {actual_bg_image}"
         )
+    
+        return self
 
     @allure.step("Проверка цвета бейджа статуса CIS")
     def verify_cis_status_badge_color(self, color_name: str):

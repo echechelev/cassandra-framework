@@ -60,7 +60,7 @@ class FlightCalcPage(CorePage):
 
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
-                self.wait_for_url(expected_url_part=data.FLIGHT_CALC_URL)
+                self.wait_for_url(data.FLIGHT_CALC_URL)
 
                 self.start_btn.should(be.visible)
 

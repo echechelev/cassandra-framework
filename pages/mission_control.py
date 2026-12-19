@@ -13,63 +13,205 @@ class MissionControlPage(CorePage):
     # URL
     PATH = data.MISSION_CONTROL_URL
 
-    # Экран приветствия
+    # ═══════════════════════════════════════════════════
+    # region 🗺️ ЭКРАН ПРИВЕТСТВИЯ (до нажатия "Plan Mission")
+    # ═══════════════════════════════════════════════════
     plan_mission_btn = browser.element('[data-wm-id="mc-plan-mission-btn"]')
+    welcome_text = browser.element('[data-wm-id="mc-welcome-text"]')
+    wizard_cards = browser.element('[data-wm-id="mc-wizard-cards-container"]')
 
-    # Карты
-    card_1 = browser.element('[data-wm-id="mc-card-1"]')
-    card_2 = browser.element('[data-wm-id="mc-card-2"]')
-    card_3 = browser.element('[data-wm-id="mc-card-3"]')
-    card_4 = browser.element('[data-wm-id="mc-card-4"]')
-    card_5 = browser.element('[data-wm-id="mc-card-5"]')
+    # endregion
 
-    # Универсальные элементы
+    # ═══════════════════════════════════════════════════
+    # region 🧩 УНИВЕРСАЛЬНЫЕ ЭЛЕМЕНТЫ
+    # ═══════════════════════════════════════════════════
+
+    # -- Кнопки действий --
     cancel_btn = browser.element('[data-wm-id="mc-modal-cancel-btn"]')
     accept_btn = browser.element('[data-wm-id="mc-modal-accept-btn"]')
     save_btn = browser.element('[data-wm-id="mc-modal-save-btn"]')
     next_btn = browser.element('[data-wm-id="mc-modal-next-btn"]')
+
+    # -- Кнопки сброса --
     reset_cancel_btn = browser.element('[data-wm-id="mc-reset-cancel-btn"]')
     reset_confirm_btn = browser.element('[data-wm-id="mc-reset-confirm-btn"]')
+
+    # -- Кнопка CASSANDRA --
     cassandra_launch_btn = browser.element('[data-wm-id="cassandra-btn"]')
+
+    # -- Элементы модалки ошибок --
     close_modal_error_btn = browser.element('[data-wm-id="mc-error-close-btn"]')
     error_message_modal = browser.element('[data-wm-id="mc-error-message"]')
     error_modal_overlay = browser.element('[data-wm-id="mc-error-modal-overlay"]')
+
+    # -- Общие контейнеры модалок --
     modal_body = browser.element('[data-wm-id="mc-modal-body"]')
+    card_modal_container = browser.element('[data-wm-id="mc-modal-container"]')
 
-    # Поля и кнопки Карты 1
-    arrival_system = browser.element('[data-wm-id="mc-modal-card1-sys-select"]')
-    arrival_planet = browser.element('[data-wm-id="mc-modal-card1-planet-select"]')
+    # endregion
+
+    # ═══════════════════════════════════════════════════
+    # region 🎯 КАРТА 1: MISSION DESTINATION
+    # ═══════════════════════════════════════════════════
+
+    # -- Элементы самой карточки (видны в визарде) --
+    card_1 = browser.element('[data-wm-id="mc-card-1"]')
+    card_1_lock = browser.element('[data-wm-id="mc-card-1-lock"]')
+    card_1_title = browser.element('[data-wm-id="mc-card-1-title"]')
+    card_1_status = browser.element('[data-wm-id="mc-card-1-status"]')
+    
+    card_1_star_name = browser.element('[data-wm-id="mc-card-1-star-name"]')
     card_1_planet_name = browser.element('[data-wm-id="mc-card-1-planet-name"]')
+    
 
-    # Поля и кнопки Карты 2
-    type_orbital = browser.element('[data-wm-id="mc-modal-card2-directive-orbital"]')
-    type_expedition = browser.element('[data-wm-id="mc-modal-card2-directive-expedition"]')
-    type_colonization = browser.element('[data-wm-id="mc-modal-card2-directive-colonization"]')
-    card_2_directive_name = browser.element('[data-wm-id="mc-card-2-directive-name"]')
+    # -- Элементы модалки Карты 1 (видны только при открытии) --
+    modal_card_1_title = browser.element('[data-wm-id="mc-modal-external-title"]')
+    modal_card_1_warning_text = browser.element('[data-wm-id="mc-modal-card1-warning-text"]')
+
+    # Подписи кругов маршрута
+    modal_card_1_circle_earth_label = browser.element('[data-wm-id="mc-route-earth-label"]')
+    modal_card_1_circle_cassandra_label = browser.element('[data-wm-id="mc-route-cassandra-label"]')
+    modal_card_1_circle_target_label = browser.element('[data-wm-id="mc-route-target-label"]')
+    
+    # Селекты
+    modal_card_1_system_select = browser.element('[data-wm-id="mc-modal-card1-sys-select"]')
+    modal_card_1_planet_select = browser.element('[data-wm-id="mc-modal-card1-planet-select"]')
+    
+    # Метрики
+    modal_card_1_cis_value = browser.element('[data-wm-id="mc-modal-card1-cis-value"]')
+    modal_card_1_distance_value = browser.element('[data-wm-id="mc-modal-card1-distance-value"]')
+    modal_card_1_flight_time_value = browser.element('[data-wm-id="mc-modal-card1-flight-time-value"]')
+
+    # endregion
+
+    # ═══════════════════════════════════════════════════
+    # region 📋 КАРТА 2: MISSION DIRECTIVE
+    # ═══════════════════════════════════════════════════
+
+    # -- Элементы самой карточки (видны в визарде) --
+    card_2 = browser.element('[data-wm-id="mc-card-2"]')
     card_2_lock = browser.element('[data-wm-id="mc-card-2-lock"]')
     card_2_title = browser.element('[data-wm-id="mc-card-2-title"]')
+    card_2_status = browser.element('[data-wm-id="mc-card-2-status"]')
+    
+    card_2_directive_name = browser.element('[data-wm-id="mc-card-2-directive-name"]')
+    card_2_tap_hint = browser.element('[data-wm-id="mc-card-2-hint"]')
 
+    # -- Элементы модалки Карты 2 (видны только при открытии) --
+    modal_card_2_title = browser.element('[data-wm-id="mc-modal-title"]')
+    modal_card_2_info_text = browser.element('[data-wm-id="mc-modal-card2-info-text"]')
+    
+    # Директивы (кнопки выбора)
+    modal_card_2_type_orbital = browser.element('[data-wm-id="mc-modal-card2-directive-orbital"]')
+    modal_card_2_type_expedition = browser.element('[data-wm-id="mc-modal-card2-directive-expedition"]')
+    modal_card_2_type_colonization = browser.element('[data-wm-id="mc-modal-card2-directive-colonization"]')
+    
+    # Круги маршрута для каждой директивы
+    modal_card_2_directive_orbital_circle = browser.element('[data-wm-id="mc-modal-card2-directive-orbital"] .route-circle-card-1')
+    modal_card_2_directive_expedition_circle = browser.element('[data-wm-id="mc-modal-card2-directive-expedition"] .route-circle-card-1')
+    modal_card_2_directive_colonization_circle = browser.element('[data-wm-id="mc-modal-card2-directive-colonization"] .route-circle-card-1')
+    
 
-    # Поля и кнопки Карты 3
-    type_drive = browser.element('[data-wm-id="mc-modal-card3-engine-select"]')
+    # endregion
+
+    # ═══════════════════════════════════════════════════
+    # region 🚀 КАРТА 3: VESSEL & ENGINE
+    # ═══════════════════════════════════════════════════
+
+    # -- Элементы самой карточки (видны в визарде) --
+    card_3 = browser.element('[data-wm-id="mc-card-3"]')
+    card_3_lock = browser.element('[data-wm-id="mc-card-3-lock"]')
+    card_3_title = browser.element('[data-wm-id="mc-card-3-title"]')
+    card_3_status = browser.element('[data-wm-id="mc-card-3-status"]')
+    
     card_3_vessel_name = browser.element('[data-wm-id="mc-card-3-vessel-name"]')
+    card_3_tap_hint = browser.element('[data-wm-id="mc-card-3-hint"]')
 
-    # Поля и кнопки Карты 4
-    start_config_btn = browser.element('[data-wm-id="mc-modal-card4-start-config-btn"]')
-    sensors_basic = browser.element('[data-wm-id="mc-modal-card4-orb-sensors-basic"]')
-    sensors_standard = browser.element('[data-wm-id="mc-modal-card4-orb-sensors-standard"]')
-    sensors_deep = browser.element('[data-wm-id="mc-modal-card4-orb-sensors-deep"]')
-    shields_minimal = browser.element('[data-wm-id="mc-modal-card4-orb-shields-minimal"]')
-    shields_medium = browser.element('[data-wm-id="mc-modal-card4-orb-shields-medium"]')
-    shields_full = browser.element('[data-wm-id="mc-modal-card4-orb-shields-full"]')
-    control_programmed = browser.element('[data-wm-id="mc-modal-card4-orb-control-programmed"]')
-    control_adaptive = browser.element('[data-wm-id="mc-modal-card4-orb-control-adaptive"]')
-    control_ai = browser.element('[data-wm-id="mc-modal-card4-orb-control-ai"]')
+    # -- Элементы модалки Карты 3 (видны только при открытии) --
+    
+    # Информация о корабле
+    modal_card_3_vessel_type = browser.element('[data-wm-id="mc-modal-card3-vessel-type"]')
+    modal_card_3_vessel_name = browser.element('[data-wm-id="mc-modal-card3-vessel-name"]')
+    modal_card_3_vessel_img = browser.element('[data-wm-id="mc-modal-card3-vessel-img"]')
+    
+    # Выбор двигателя
+    modal_card_3_engine_select = browser.element('[data-wm-id="mc-modal-card3-engine-select"]')
+    
+    # Спидометр
+    modal_card_3_speed_needle = browser.element('[data-wm-id="mc-modal-card3-speed-needle"]')
+    
+    # Инфо-блок двигателя
+    modal_card_3_engine_info_text = browser.element('[data-wm-id="mc-modal-card3-engine-info-text"]')
+    modal_card_3_engine_info_container = browser.element('[data-wm-id="mc-modal-card3-engine-info-container"]')
+
+    # endregion
+
+    # ═══════════════════════════════════════════════════
+    # region ⚙️ КАРТА 4: CONFIGURATION (MODIFIERS)
+    # ═══════════════════════════════════════════════════
+
+    # -- Элементы самой карточки (видны в визарде) --
+    card_4 = browser.element('[data-wm-id="mc-card-4"]')
+    card_4_lock = browser.element('[data-wm-id="mc-card-4-lock"]')
+    card_4_title = browser.element('[data-wm-id="mc-card-4-title"]')
+    card_4_status = browser.element('[data-wm-id="mc-card-4-status"]')
+    
     card_4_configuration = browser.element('[data-wm-id="mc-card-4-configuration"]')
+    card_4_tap_hint = browser.element('[data-wm-id="mc-card-4-hint"]')
 
-    # Поля и кнопки Карты 5
-    trajectory_zone = browser.element('[data-wm-id="mc-modal-card5-click-zone"]')
+    # -- Элементы модалки Карты 4 (видны только при открытии) --
+    
+    # Кнопка начала конфигурации
+    modal_card_4_start_config_btn = browser.element('[data-wm-id="mc-modal-card4-start-config-btn"]')
+    
+    # Сенсоры (Sensor Array)
+    modal_card_4_sensors_basic = browser.element('[data-wm-id="mc-modal-card4-orb-sensors-basic"]')
+    modal_card_4_sensors_standard = browser.element('[data-wm-id="mc-modal-card4-orb-sensors-standard"]')
+    modal_card_4_sensors_deep = browser.element('[data-wm-id="mc-modal-card4-orb-sensors-deep"]')
+    
+    # Щиты (Shield System)
+    modal_card_4_shields_minimal = browser.element('[data-wm-id="mc-modal-card4-orb-shields-minimal"]')
+    modal_card_4_shields_medium = browser.element('[data-wm-id="mc-modal-card4-orb-shields-medium"]')
+    modal_card_4_shields_full = browser.element('[data-wm-id="mc-modal-card4-orb-shields-full"]')
+    
+    # Управление (Flight Control System)
+    modal_card_4_control_programmed = browser.element('[data-wm-id="mc-modal-card4-orb-control-programmed"]')
+    modal_card_4_control_adaptive = browser.element('[data-wm-id="mc-modal-card4-orb-control-adaptive"]')
+    modal_card_4_control_ai = browser.element('[data-wm-id="mc-modal-card4-orb-control-ai"]')
+
+    # endregion
+
+    # ═══════════════════════════════════════════════════
+    # # endregion 🌀 КАРТА 5: TRAJECTORY
+    # ═══════════════════════════════════════════════════
+
+    # -- Элементы самой карточки (видны в визарде) --
+    card_5 = browser.element('[data-wm-id="mc-card-5"]')
+    card_5_lock = browser.element('[data-wm-id="mc-card-5-lock"]')
+    card_5_title = browser.element('[data-wm-id="mc-card-5-title"]')
+    card_5_status = browser.element('[data-wm-id="mc-card-5-status"]')
+    
     card_5_planet_name = browser.element('[data-wm-id="mc-card-5-planet-name"]')
+    card_5_tap_hint = browser.element('[data-wm-id="mc-card-5-hint"]')
+
+    # -- Элементы модалки Карты 5 (видны только при открытии) --
+    
+    # Зона клика для расчета траектории
+    modal_card_5_trajectory_zone = browser.element('[data-wm-id="mc-modal-card5-click-zone"]')
+
+    # endregion
+ 
+
+   
+   
+
+
+
+
+    
+ 
+      
+        
 
     
 
@@ -97,7 +239,7 @@ class MissionControlPage(CorePage):
 
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
-                self.wait_for_url(expected_url_part=data.MISSION_CONTROL_URL)
+                self.wait_for_url(data.MISSION_CONTROL_URL)
 
                 self.plan_mission_btn.should(be.visible)
 
@@ -345,33 +487,30 @@ class MissionControlPage(CorePage):
 
         return self
 
-    @allure.step("Нажатие на выбранные карточки")
-    def click_cards(
-        self,
-        card_1: bool = False,
-        card_2: bool = False,
-        card_3: bool = False,
-        card_4: bool = False,
-        card_5: bool = False,
-    ):
+    @allure.step("Нажатие на карточку {card_number}")
+    def click_card(self, card_number: int):
         """
-        Кликает по выбранным карточкам и проверяет появление ожидаемой кнопки.
-        Для карт 1, 2, 3, 5 — проверяет кнопку Cancel.
-        Для карты 4 — проверяет кнопку Start Configuration.
+        Кликает по выбранной карточке и проверяет появление ожидаемой кнопки.
+        Логика кнопок зашита внутри метода.
         """
-        if card_1:
-            self._click_and_verify_card(self.card_1, "Card 1")
-        if card_2:
-            self._click_and_verify_card(self.card_2, "Card 2")
-        if card_3:
-            self._click_and_verify_card(self.card_3, "Card 3")
-        if card_4:
-            self._click_and_verify_card(
-                self.card_4, "Card 4", expected_button="start_config_btn"
-            )
-        if card_5:
-            self._click_and_verify_card(self.card_5, "Card 5")
-
+        cards_config = {
+            1: {"locator": self.card_1, "expected_button": "cancel_btn"},
+            2: {"locator": self.card_2, "expected_button": "cancel_btn"},
+            3: {"locator": self.card_3, "expected_button": "cancel_btn"},
+            4: {"locator": self.card_4, "expected_button": "start_config_btn"},
+            5: {"locator": self.card_5, "expected_button": "cancel_btn"},
+        }
+    
+        if card_number not in cards_config:
+            raise ValueError(f"Неверный номер карты: {card_number}. Ожидается 1-5")
+    
+        config = cards_config[card_number]
+        self._click_and_verify_card(
+            config["locator"], 
+            f"Card {card_number}", 
+            config["expected_button"]
+        )
+    
         return self
 
     # endregion
@@ -381,27 +520,32 @@ class MissionControlPage(CorePage):
     # ========================================================================
 
     @allure.step("Заполнение поля Arrival System")
-    def fill_arrival_system(self, planet_name: str):
+    def fill_arrival_system(self, system_name: str):
         """
-        Открывает селект-поле Arrival System и выбирает планету по тексту.
+        Открывает селект-поле Arrival System и выбирает звезду по значению.
+        Использует CSS-селектор по value — устойчив к апострофам в названиях
+        (например, "Teegarden's Star").
         """
         with allure.step("Кликаем по полю Arrival System"):
             try:
-                self.arrival_system.click()
+                self.modal_card_1_system_select.click()
             except Exception as e:
                 raise AssertionError(
                     "❌ Failed to click the Arrival System field!\n"
                     "   Custom error: field not found or not clickable"
                 ) from e
 
-        with allure.step(f"Выбираем планету '{planet_name}' из списка"):
+        with allure.step(f"Выбираем звезду '{system_name}' из списка"):
             try:
-                browser.element(f"//option[text()='{planet_name}']").click()
+        
+                self.modal_card_1_system_select.element(
+                    f'option[value="{system_name}"]'
+                ).click()
                 self.modal_body.click()
             except Exception as e:
                 raise AssertionError(
-                    f"❌ Failed to select planet '{planet_name}'!\n"
-                    "   Custom error: planet not found in the dropdown list"
+                    f"❌ Failed to select star '{system_name}'!\n"
+                    "   Custom error: star not found in the dropdown list"
                 ) from e
 
         return self
@@ -413,7 +557,7 @@ class MissionControlPage(CorePage):
         """
         with allure.step("Кликаем по полю Arrival Planet"):
             try:
-                self.arrival_planet.click()
+                self.modal_card_1_planet_select.click()
                 self.modal_body.click()
             except Exception as e:
                 raise AssertionError(
@@ -439,7 +583,7 @@ class MissionControlPage(CorePage):
     # ========================================================================
 
     @allure.step("Выбор директивы миссии")
-    def select_directive(
+    def fill_directive(
         self,
         orbital: bool = False,
         expedition: bool = False,
@@ -449,11 +593,11 @@ class MissionControlPage(CorePage):
         Кликает по выбранной директиве и проверяет её выделение.
         """
         if orbital:
-            self._click_and_verify_directive(self.type_orbital, "ORBITAL")
+            self._click_and_verify_directive(self.modal_card_2_type_orbital, "ORBITAL")
         if expedition:
-            self._click_and_verify_directive(self.type_expedition, "EXPEDITION")
+            self._click_and_verify_directive(self.modal_card_2_type_expedition, "EXPEDITION")
         if colonization:
-            self._click_and_verify_directive(self.type_colonization, "COLONIZATION")
+            self._click_and_verify_directive(self.modal_card_2_type_colonization, "COLONIZATION")
 
         return self
 
@@ -470,7 +614,7 @@ class MissionControlPage(CorePage):
         """
         with allure.step("Кликаем по полю Drive Type"):
             try:
-                self.type_drive.click()
+                self.modal_card_3_engine_select.click()
             except Exception as e:
                 raise AssertionError(
                     "❌ Failed to click the Drive Type field!\n"
@@ -502,7 +646,7 @@ class MissionControlPage(CorePage):
         """
         with allure.step("Кликаем по кнопке Start Configuration"):
             try:
-                self.start_config_btn.click()
+                self.modal_card_4_start_config_btn.click()
             except Exception as e:
                 raise AssertionError(
                     "❌ Failed to click the Start Configuration button!\n"
@@ -563,7 +707,7 @@ class MissionControlPage(CorePage):
         """
         with allure.step("Кликаем по зоне расчёта траектории"):
             try:
-                self.trajectory_zone.click()
+                self.modal_card_5_trajectory_zone.click()
             except Exception as e:
                 raise AssertionError(
                     "❌ Failed to click the Trajectory Zone!\n"
@@ -581,6 +725,84 @@ class MissionControlPage(CorePage):
     # region 3️⃣ ✅ ПРОВЕРКИ СОСТОЯНИЙ
     # ========================================================================
 
+    @allure.step("Проверка наличия CSS класса у элемента")
+    def verify_element_has_class(self, element, expected_class: str):
+        """
+        Универсальная проверка наличия CSS класса у элемента.
+        Использует нативный Selene have.css_class со Smart Waits.
+        :param element: Selene элемент
+        :param expected_class: Имя класса, например 'directive-selected'
+        """
+        element.should(have.css_class(expected_class))
+
+        return self
+
+    @allure.step("Проверка стрелки спидометра: ожидается {speed}c")
+    def verify_speed_needle_by_speed(
+        self,
+        speed: float,
+        tolerance: float = 5.0,
+        timeout: float = 5.0,
+    ):
+        """
+        Проверяет угол стрелки спидометра по переданной скорости.
+        Использует polling — сам ждёт завершения CSS-анимации (2.5s + overshoot).
+
+        :param speed: Скорость двигателя в долях c (например, 0.3, 0.5, 0.8).
+        :param tolerance: Допуск в градусах (по умолчанию ±5°).
+        :param timeout: Максимальное время ожидания (по умолчанию 5 сек).
+        """
+        import math
+        import time
+
+        SPEEDOMETER_MAX_SPEED = 0.9
+        SPEEDOMETER_MAX_ANGLE = 270
+
+        speed = float(speed)
+        expected_angle = speed * (SPEEDOMETER_MAX_ANGLE / SPEEDOMETER_MAX_SPEED)
+
+        deadline = time.time() + timeout
+        last_transform = None
+        last_actual_angle = None
+
+        while time.time() < deadline:
+            # Получаем актуальный transform напрямую через JS
+            transform = browser.driver.execute_script(
+                "const el = document.querySelector("
+                "  '[data-wm-id=\"mc-modal-card3-speed-needle\"]');"
+                "return el ? window.getComputedStyle(el).transform : null;"
+            )
+            last_transform = transform
+
+            if transform and transform != "none":
+                try:
+                    values = transform.replace("matrix(", "").replace(")", "").split(",")
+                    a = float(values[0].strip())
+                    b = float(values[1].strip())
+                    actual_angle = math.degrees(math.atan2(b, a))
+                    if actual_angle < 0:
+                        actual_angle += 360
+                    last_actual_angle = actual_angle
+
+                    # Разница с учётом цикличности (0-360)
+                    diff = abs(actual_angle - expected_angle)
+                    if diff > 180:
+                        diff = 360 - diff
+
+                    if diff <= tolerance:
+                        return self  # ✅ Стрелка на месте
+                except (ValueError, IndexError):
+                    pass
+
+            time.sleep(0.2)  # Polling каждые 200мс
+
+        raise AssertionError(
+            f"❌ Speed needle did not reach expected angle within {timeout}s.\n"
+            f"   Expected: {expected_angle}° (for {speed}c)\n"
+            f"   Actual:   {last_actual_angle}\n"
+            f"   Transform: {last_transform}"
+        )
+
 
     # endregion
 
@@ -595,7 +817,7 @@ class MissionControlPage(CorePage):
         Включает нажатие Plan Mission, выбор карточки, заполнение полей и Accept.
         """
         self.click_plan_mission_btn()
-        self.click_cards(card_1=True)
+        self.click_card(1)
         self.fill_arrival_system(system_name)
         self.fill_arrival_planet(planet_name)
         self.click_accept_btn()
@@ -605,15 +827,15 @@ class MissionControlPage(CorePage):
         """
         Полностью заполняет Карточку 2 (позитивный сценарий):
         """
-        self.click_cards(card_2=True)
+        self.click_card(2)
 
         directive = directive.lower()
         if directive == "orbital":
-            self.select_directive(orbital=True)
+            self.fill_directive(orbital=True)
         elif directive == "expedition":
-            self.select_directive(expedition=True)
+            self.fill_directive(expedition=True)
         elif directive == "colonization":
-            self.select_directive(colonization=True)
+            self.fill_directive(colonization=True)
         else:
             raise ValueError(
                 f"❌ Unknown directive: '{directive}'!\n"
@@ -628,7 +850,7 @@ class MissionControlPage(CorePage):
         Полностью заполняет Карточку 3 (позитивный сценарий).
         Включает нажатие на карточку, выбор двигателя и Accept.
         """
-        self.click_cards(card_3=True)
+        self.click_card(3)
         self.fill_drive_type(drive_name)
         self.click_accept_btn()
         return self
@@ -649,7 +871,7 @@ class MissionControlPage(CorePage):
             shields: shields_minimal | shields_medium | shields_full
             control: control_programmed | control_adaptive | control_ai
         """
-        self.click_cards(card_4=True)
+        self.click_card(4)
         self.click_start_config_btn()
 
         self.select_config_orb(sensors)
@@ -668,7 +890,7 @@ class MissionControlPage(CorePage):
         Полностью заполняет Карту 5 (позитивный сценарий).
         Включает нажатие на карточку, расчёт траектории и Accept.
         """
-        self.click_cards(card_5=True)
+        self.click_card(5)
         self.click_trajectory_zone()
         self.click_accept_btn()
         return self
@@ -699,7 +921,7 @@ class MissionControlPage(CorePage):
             card_element.click()
 
         if expected_button == "start_config_btn":
-            button_element = self.start_config_btn
+            button_element = self.modal_card_4_start_config_btn
             button_name = "Start Configuration"
         else:
             button_element = self.cancel_btn
