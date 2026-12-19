@@ -30,18 +30,17 @@ def test_invalid_new_access_code(restore_page):
     restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
     restore_page.enter_new_access_code(data.ACCESS_CODE_WRONG)
     restore_page.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
-    
 
     # ⚡ ACT
     restore_page.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
     restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.should_show_error_container(
-        restore_page.error_message, expected_text=data.RED_ERROR_SECURITY_FAILED
-    )
-    restore_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_RESTORATION_ABORTED
+    restore_page.verify_text(
+        {
+            restore_page.error_message: data.RED_ERROR_SECURITY_FAILED,
+            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+        }
     )
 
 
@@ -77,11 +76,11 @@ def test_access_codes_mismatch(restore_page):
 
     # ✅ ASSERT
     restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.should_show_error_container(
-        restore_page.error_message, expected_text=data.RED_ERROR_SECURITY_FAILED
-    )
-    restore_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_RESTORATION_ABORTED
+    restore_page.verify_text(
+        {
+            restore_page.error_message: data.RED_ERROR_SECURITY_FAILED,
+            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+        }
     )
 
 
@@ -117,11 +116,11 @@ def test_invalid_recovery_cipher(restore_page):
 
     # ✅ ASSERT
     restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.should_show_error_container(
-        restore_page.error_message, expected_text=data.RED_ERROR_SECURITY_FAILED
-    )
-    restore_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_RESTORATION_ABORTED
+    restore_page.verify_text(
+        {
+            restore_page.error_message: data.RED_ERROR_SECURITY_FAILED,
+            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+        }
     )
 
 
@@ -173,11 +172,11 @@ def test_user_already_restored(restore_page):
 
     # ✅ ASSERT
     restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.should_show_error_container(
-        restore_page.error_message, expected_text=data.RED_ERROR_ALREADY_RESTORED
-    )
-    restore_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_OPERATOR_RESTORED
+    restore_page.verify_text(
+        {
+            restore_page.error_message: data.RED_ERROR_ALREADY_RESTORED,
+            restore_page.system_telemetry: data.RED_TELEMETRY_OPERATOR_RESTORED,
+        }
     )
 
 
@@ -213,9 +212,9 @@ def test_access_restoration_unknown_callsign(restore_page):
 
     # ✅ ASSERT
     restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.should_show_error_container(
-        restore_page.error_message, expected_text=data.RED_ERROR_ACCESS_RECOVERY
-    )
-    restore_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_RESTORATION_ABORTED
+    restore_page.verify_text(
+        {
+            restore_page.error_message: data.RED_ERROR_ACCESS_RECOVERY,
+            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED
+        }
     )

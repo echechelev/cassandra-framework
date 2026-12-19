@@ -25,7 +25,9 @@ def test_access_denied_redirect_on_empty_storage():
     galaxy_map_page.open_unauthenticated(data.GALAXY_MAP_URL)
 
     # ✅ ASSERT
-    galaxy_map_page.verify_telemetry_text(data.RED_TELEMETRY_ACCESS_DENIED)
+    galaxy_map_page.verify_text(
+        galaxy_map_page.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
+    )
     galaxy_map_page.verify_telemetry_color_with_cassandra(red=True)
     galaxy_map_page.wait_for_url(data.LOGIN_URL)
 
@@ -50,13 +52,13 @@ def test_redirect_corrupted_session_mission_control(login_page):
 
     # ⚡ ACT
     login_page.set_corrupted_user_data(check_session=True)
-    
+
     galaxy_map_page = GalaxyMapPage()
     galaxy_map_page.open()
-    
+
     # ✅ ASSERT
-    galaxy_map_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
+    galaxy_map_page.verify_text(
+        galaxy_map_page.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
     )
     galaxy_map_page.verify_telemetry_color_with_cassandra(red=True)
     galaxy_map_page.wait_for_url(data.LOGIN_URL)

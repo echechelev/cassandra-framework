@@ -34,8 +34,9 @@ def test_full_uplink_activation_sequence(dashboard_page_aurora):
     dashboard_page_aurora.verify_uplink_button_disabled()
     dashboard_page_aurora.verify_uplink_buttons_activated()
     dashboard_page_aurora.verify_telemetry_color_with_cassandra(green=True)
-    dashboard_page_aurora.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_SYSTEM_READY_AURORA
+    dashboard_page_aurora.verify_text(
+        dashboard_page_aurora.system_telemetry,
+        data.GREEN_TELEMETRY_SYSTEM_READY_FOR_WORK,
     )
 
 
@@ -210,6 +211,7 @@ def test_bfcache_restore_reinitialization(dashboard_page_aurora):
         expected_callsign=data.CALLSIGN_AURORA, check_session=True, should_exist=True
     )
     dashboard_page_aurora.verify_uplink_buttons_activated()
-    dashboard_page_aurora.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_SYSTEM_READY_AURORA
+    dashboard_page_aurora.verify_text(
+        dashboard_page_aurora.system_telemetry,
+        data.GREEN_TELEMETRY_SYSTEM_READY_FOR_WORK,
     )

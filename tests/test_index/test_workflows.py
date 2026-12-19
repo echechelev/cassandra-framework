@@ -26,36 +26,32 @@ def test_full_navigation_cycle_with_return_to_index(index_page):
 
     # ⚡ ACT
     index_page.click_log_in()
-    index_page.wait_for_url(expected_url_part=data.LOGIN_URL)
+    index_page.wait_for_url(data.LOGIN_URL)
     index_page.click_browser_back()
-    index_page.wait_for_url(expected_url_part=data.INDEX_URL)
+    index_page.wait_for_url(data.INDEX_URL)
 
     index_page.click_sign_up()
-    index_page.wait_for_url(expected_url_part=data.SIGNUP_URL)
+    index_page.wait_for_url(data.SIGNUP_URL)
     index_page.click_browser_back()
-    index_page.wait_for_url(expected_url_part=data.INDEX_URL)
+    index_page.wait_for_url(data.INDEX_URL)
 
     index_page.click_restore()
-    index_page.wait_for_url(expected_url_part=data.ACCESS_RESTORATION_URL)
+    index_page.wait_for_url(data.ACCESS_RESTORATION_URL)
     index_page.click_browser_back()
-    index_page.wait_for_url(expected_url_part=data.INDEX_URL)
+    index_page.wait_for_url(data.INDEX_URL)
 
     # ✅ ASSERT
     index_page.verify_ecg_animation_in_dom()
-    index_page.verify_text(
-        element=index_page.logo_cassan, expected_text=data.LOGO_CASSAN
+    index_page.verify_text(index_page.logo_cassan, data.LOGO_CASSAN)
+    index_page.verify_text(index_page.logo_dra, data.LOGO_DRA)
+    index_page.verify_text(index_page.project_title, data.PROJECT_TITLE)
+    index_page.verify_text(index_page.project_slogan, data.PROJECT_SLOGAN)
+    index_page.verify_text(index_page.footer_copyright, data.COPYRIGHT_TEXT)
+    
+    index_page.check_button_content(
+        {
+            "nav-login-btn": "LOG IN",
+            "nav-signup-btn": "SIGN UP",
+            "nav-restore-btn": "RESTORE",
+        }
     )
-    index_page.verify_text(element=index_page.logo_dra, expected_text=data.LOGO_DRA)
-    index_page.verify_text(
-        element=index_page.project_title, expected_text=data.PROJECT_TITLE
-    )
-    index_page.verify_text(
-        element=index_page.project_slogan, expected_text=data.PROJECT_SLOGAN
-    )
-    index_page.verify_text(
-        element=index_page.footer_copyright, expected_text=data.COPYRIGHT_TEXT
-    )
-
-    index_page.check_button_content(button_id="nav-login-btn", expected_text="LOG IN")
-    index_page.check_button_content(button_id="nav-signup-btn", expected_text="SIGN UP")
-    index_page.check_button_content(button_id="nav-restore-btn", expected_text="RESTORE")

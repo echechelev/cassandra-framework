@@ -30,15 +30,13 @@ def test_successful_sagittarius_a_loading(star_info_page):
     # ✅ ASSERT
     star_page.verify_visual_class(data.SAGITTARIUS_A_CLASS)
     star_page.verify_text(
-        star_page.tech_panel_type, expected_text=data.SAGITTARIUS_A_TYPE
+        {
+            star_page.tech_panel_type: data.SAGITTARIUS_A_TYPE,
+            star_page.tech_panel_name: data.SAGITTARIUS_A_NAME,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SAGITTARIUS_A,
+        }
     )
-    star_page.verify_text(
-        star_page.tech_panel_name, expected_text=data.SAGITTARIUS_A_NAME
-    )
-    star_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_STAR_INFO_SAGITTARIUS_A
-    )
-    star_page.galaxy_map_btn.should(be.visible)
+    star_page.verify_element_visibility(star_page.galaxy_map_btn, "visible")
 
 
 @allure.id("CAS-02")
@@ -63,12 +61,16 @@ def test_successful_sun_loading(star_info_page):
     star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sun"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-info.html?star=sun")
+    star_page.wait_for_url_strict(data.STAR_INFO_URL["sun"])
     star_page.verify_visual_class(data.SUN_CLASS)
-    star_page.verify_text(star_page.tech_panel_type, expected_text=data.SUN_TYPE)
-    star_page.verify_text(star_page.tech_panel_name, expected_text=data.SUN_NAME)
-    star_page.verify_telemetry_text(expected_text=data.GREEN_TELEMETRY_STAR_INFO_SUN)
-    star_page.star_system_btn.should(be.visible)
+    star_page.verify_text(
+        {
+            star_page.tech_panel_type: data.SUN_TYPE,
+            star_page.tech_panel_name: data.SUN_NAME,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SUN,
+        }
+    )
+    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
 
 
 @allure.id("CAS-03")
@@ -92,18 +94,16 @@ def test_successful_alpha_centauri_a_loading(star_info_page):
     star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["alpha-centauri-a"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-info.html?star=alpha-centauri-a")
+    star_page.wait_for_url_strict(data.STAR_INFO_URL["alpha-centauri-a"])
     star_page.verify_visual_class(data.ALPHA_CENTAURI_CLASS)
     star_page.verify_text(
-        star_page.tech_panel_type, expected_text=data.ALPHA_CENTAURI_TYPE
+        {
+            star_page.tech_panel_type: data.ALPHA_CENTAURI_TYPE,
+            star_page.tech_panel_name: data.ALPHA_CENTAURI_NAME,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_ALPHA_CENTAURI,
+        }
     )
-    star_page.verify_text(
-        star_page.tech_panel_name, expected_text=data.ALPHA_CENTAURI_NAME
-    )
-    star_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_STAR_INFO_ALPHA_CENTAURI
-    )
-    star_page.star_system_btn.should(be.visible)
+    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
 
 
 @allure.id("CAS-04")
@@ -128,18 +128,16 @@ def test_successful_epsilon_eridani_loading(star_info_page):
     star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["epsilon-eridani"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-info.html?star=epsilon-eridani")
+    star_page.wait_for_url_strict(data.STAR_INFO_URL["epsilon-eridani"])
     star_page.verify_visual_class(data.EPSILON_ERIDANI_CLASS)
     star_page.verify_text(
-        star_page.tech_panel_type, expected_text=data.EPSILON_ERIDANI_TYPE
+        {
+            star_page.tech_panel_type: data.EPSILON_ERIDANI_TYPE,
+            star_page.tech_panel_name: data.EPSILON_ERIDANI_NAME,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_EPSILON_ERIDANI,
+        }
     )
-    star_page.verify_text(
-        star_page.tech_panel_name, expected_text=data.EPSILON_ERIDANI_NAME
-    )
-    star_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_STAR_INFO_EPSILON_ERIDANI
-    )
-    star_page.star_system_btn.should(be.visible)
+    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
 
 
 @allure.id("CAS-05")
@@ -164,14 +162,16 @@ def test_successful_tau_ceti_loading(star_info_page):
     star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["tau-ceti"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-info.html?star=tau-ceti")
+    star_page.wait_for_url_strict(data.STAR_INFO_URL["tau-ceti"])
     star_page.verify_visual_class(data.TAU_CETI_CLASS)
-    star_page.verify_text(star_page.tech_panel_type, expected_text=data.TAU_CETI_TYPE)
-    star_page.verify_text(star_page.tech_panel_name, expected_text=data.TAU_CETI_NAME)
-    star_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_STAR_INFO_TAU_CETI
+    star_page.verify_text(
+        {
+            star_page.tech_panel_type: data.TAU_CETI_TYPE,
+            star_page.tech_panel_name: data.TAU_CETI_NAME,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TAU_CETI,
+        }
     )
-    star_page.star_system_btn.should(be.visible)
+    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
 
 
 @allure.id("CAS-06")
@@ -196,14 +196,16 @@ def test_successful_teegarden_loading(star_info_page):
     star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["teegarden"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-info.html?star=teegarden")
+    star_page.wait_for_url_strict(data.STAR_INFO_URL["teegarden"])
     star_page.verify_visual_class(data.TEEGARDEN_CLASS)
-    star_page.verify_text(star_page.tech_panel_type, expected_text=data.TEEGARDEN_TYPE)
-    star_page.verify_text(star_page.tech_panel_name, expected_text=data.TEEGARDEN_NAME)
-    star_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_STAR_INFO_TEEGARDEN
+    star_page.verify_text(
+        {
+            star_page.tech_panel_type: data.TEEGARDEN_TYPE,
+            star_page.tech_panel_name: data.TEEGARDEN_NAME,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TEEGARDEN,
+        }
     )
-    star_page.star_system_btn.should(be.visible)
+    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
 
 
 @allure.id("CAS-07")
@@ -228,15 +230,17 @@ def test_successful_trappist_1_loading(star_info_page):
     star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["trappist-1"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-info.html?star=trappist-1")
+    star_page.wait_for_url_strict(data.STAR_INFO_URL["trappist-1"])
     star_page.verify_visual_class(data.TRAPPIST_1_CLASS)
-    star_page.verify_text(star_page.tech_panel_type, expected_text=data.TRAPPIST_1_TYPE)
-    star_page.verify_text(star_page.tech_panel_name, expected_text=data.TRAPPIST_1_NAME)
-    star_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_STAR_INFO_TRAPPIST_1
+    star_page.verify_text(
+        {
+            star_page.tech_panel_type: data.TRAPPIST_1_TYPE,
+            star_page.tech_panel_name: data.TRAPPIST_1_NAME,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TRAPPIST_1,
+        }
     )
-    star_page.star_system_btn.should(be.visible)
-    
+    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
+
 
 @allure.id("CAS-08")
 @allure.title("🌌 Навигация на Карту Галактики (для черной дыры)")
@@ -281,7 +285,7 @@ def test_successful_navigation_to_star_system_from_sun(star_info_page):
     star_page.click_star_system()
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict('star-system.html?star=sun')
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL['sun'])
 
 
 @allure.id("CAS-10")
@@ -303,4 +307,6 @@ def test_star_system_button_hover_effect_validation(star_info_page):
     star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sun"])
 
     # ✅ ASSERT
-    star_page.verify_hover_effects(star_page.star_system_btn, 'Star System', expected_scale=1.10)
+    star_page.verify_hover_effects(
+        star_page.star_system_btn, "Star System", expected_scale=1.10
+    )

@@ -25,29 +25,23 @@ def test_successful_navigation_to_the_sun_and_planets(star_system):
     star_page: StarSystemPage = star_system("sun")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-system.html?star=sun")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
     star_page.check_button_content(
-        button_id=data.MERCURY_ID, expected_text=data.MERCURY_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.VENUS_ID, expected_text=data.VENUS_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.EARTH_ID, expected_text=data.EARTH_NAME
-    )
-    star_page.check_button_content(button_id=data.MARS_ID, expected_text=data.MARS_NAME)
-    star_page.check_button_content(
-        button_id=data.URANUS_ID, expected_text=data.URANUS_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.NEPTUNE_ID, expected_text=data.NEPTUNE_NAME
+        {
+            data.MERCURY_ID: data.MERCURY_NAME,
+            data.VENUS_ID: data.VENUS_NAME,
+            data.EARTH_ID: data.EARTH_NAME,
+            data.MARS_ID: data.MARS_NAME,
+            data.URANUS_ID: data.URANUS_NAME,
+            data.NEPTUNE_ID: data.NEPTUNE_NAME,
+        }
     )
 
     # ⚡ ACT
     star_page.click_planet(star_page.mercury_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("planet.html?star=sun&planet=mercury")
+    star_page.wait_for_url_strict(data.PLANET_URL_SUN["mercury"])
 
 
 @allure.id("CAS-02")
@@ -70,22 +64,20 @@ def test_successful_navigation_to_alpha_centauri_and_planets(star_system):
     star_page: StarSystemPage = star_system("alpha-centauri-a")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-system.html?star=alpha-centauri-a")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["alpha-centauri-a"])
     star_page.check_button_content(
-        button_id=data.PROXIMA_B_ID, expected_text=data.PROXIMA_B_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.PROXIMA_C_ID, expected_text=data.PROXIMA_C_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.PROXIMA_D_ID, expected_text=data.PROXIMA_D_NAME
+        {
+            data.PROXIMA_B_ID: data.PROXIMA_B_NAME,
+            data.PROXIMA_C_ID: data.PROXIMA_C_NAME,
+            data.PROXIMA_D_ID: data.PROXIMA_D_NAME,
+        }
     )
 
     # ⚡ ACT
     star_page.click_planet(star_page.proxima_b_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("planet.html?star=alpha-centauri-a&planet=proxima-b")
+    star_page.wait_for_url_strict(data.PLANET_URL_ALPHA_CENTAURI_A["proxima-b"])
 
 
 @allure.id("CAS-03")
@@ -108,18 +100,16 @@ def test_successful_navigation_to_epsilon_eridani_and_planets(star_system):
     star_page: StarSystemPage = star_system("epsilon-eridani")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-system.html?star=epsilon-eridani")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["epsilon-eridani"])
     star_page.check_button_content(
-        button_id=data.EPSILON_ERIDANI_C_ID, expected_text=data.EPSILON_ERIDANI_C_NAME
+        data.EPSILON_ERIDANI_C_ID, data.EPSILON_ERIDANI_C_NAME
     )
 
     # ⚡ ACT
     star_page.click_planet(star_page.epsilon_eridani_c_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(
-        "planet.html?star=epsilon-eridani&planet=epsilon-eridani-c"
-    )
+    star_page.wait_for_url_strict(data.PLANET_URL_EPSILON_ERIDANI["epsilon-eridani-c"])
 
 
 @allure.id("CAS-04")
@@ -142,25 +132,21 @@ def test_successful_navigation_to_tau_ceti_and_planets(star_system):
     star_page: StarSystemPage = star_system("tau-ceti")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-system.html?star=tau-ceti")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["tau-ceti"])
     star_page.check_button_content(
-        button_id=data.TAU_CETI_E_ID, expected_text=data.TAU_CETI_E_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TAU_CETI_F_ID, expected_text=data.TAU_CETI_F_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TAU_CETI_G_ID, expected_text=data.TAU_CETI_G_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TAU_CETI_H_ID, expected_text=data.TAU_CETI_H_NAME
+        {
+            data.TAU_CETI_E_ID: data.TAU_CETI_E_NAME,
+            data.TAU_CETI_F_ID: data.TAU_CETI_F_NAME,
+            data.TAU_CETI_G_ID: data.TAU_CETI_G_NAME,
+            data.TAU_CETI_H_ID: data.TAU_CETI_H_NAME,
+        }
     )
 
     # ⚡ ACT
     star_page.click_planet(star_page.tau_ceti_e_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("planet.html?star=tau-ceti&planet=tau-ceti-e")
+    star_page.wait_for_url_strict(data.PLANET_URL_TAU_CETI["tau-ceti-e"])
 
 
 @allure.id("CAS-05")
@@ -183,19 +169,19 @@ def test_successful_navigation_to_teegarden_and_planets(star_system):
     star_page: StarSystemPage = star_system("teegarden")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-system.html?star=teegarden")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["teegarden"])
     star_page.check_button_content(
-        button_id=data.TEEGARDEN_B_ID, expected_text=data.TEEGARDEN_B_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TEEGARDEN_C_ID, expected_text=data.TEEGARDEN_C_NAME
+        {
+            data.TEEGARDEN_B_ID: data.TEEGARDEN_B_NAME,
+            data.TEEGARDEN_C_ID: data.TEEGARDEN_C_NAME,
+        }
     )
 
     # ⚡ ACT
     star_page.click_planet(star_page.teegarden_b_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("planet.html?star=teegarden&planet=teegarden-b")
+    star_page.wait_for_url_strict(data.PLANET_URL_TEEGARDEN["teegarden-b"])
 
 
 @allure.id("CAS-06")
@@ -218,34 +204,24 @@ def test_successful_navigation_to_trappist_1_and_planets(star_system):
     star_page: StarSystemPage = star_system("trappist-1")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-system.html?star=trappist-1")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["trappist-1"])
     star_page.check_button_content(
-        button_id=data.TRAPPIST_1B_ID, expected_text=data.TRAPPIST_1B_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TRAPPIST_1C_ID, expected_text=data.TRAPPIST_1C_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TRAPPIST_1D_ID, expected_text=data.TRAPPIST_1D_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TRAPPIST_1E_ID, expected_text=data.TRAPPIST_1E_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TRAPPIST_1F_ID, expected_text=data.TRAPPIST_1F_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TRAPPIST_1G_ID, expected_text=data.TRAPPIST_1G_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.TRAPPIST_1H_ID, expected_text=data.TRAPPIST_1H_NAME
+        {
+            data.TRAPPIST_1B_ID: data.TRAPPIST_1B_NAME,
+            data.TRAPPIST_1C_ID: data.TRAPPIST_1C_NAME,
+            data.TRAPPIST_1D_ID: data.TRAPPIST_1D_NAME,
+            data.TRAPPIST_1E_ID: data.TRAPPIST_1E_NAME,
+            data.TRAPPIST_1F_ID: data.TRAPPIST_1F_NAME,
+            data.TRAPPIST_1G_ID: data.TRAPPIST_1G_NAME,
+            data.TRAPPIST_1H_ID: data.TRAPPIST_1H_NAME,
+        }
     )
 
     # ⚡ ACT
     star_page.click_planet(star_page.trappist_1b_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("planet.html?star=trappist-1&planet=trappist-1b")
+    star_page.wait_for_url_strict(data.PLANET_URL_TRAPPIST_1["trappist-1b"])
 
 
 @allure.id("CAS-07")
@@ -290,6 +266,4 @@ def test_planet_button_hover_effect_validation(star_system):
     star_page: StarSystemPage = star_system("sun")
 
     # ✅ ASSERT
-    star_page.verify_hover_effects(star_page.earth_btn, 'earth', expected_scale=1.15)
-
-   
+    star_page.verify_hover_effects(star_page.earth_btn, "earth", expected_scale=1.15)

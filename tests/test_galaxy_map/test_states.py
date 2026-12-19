@@ -19,9 +19,7 @@ def test_galaxy_title_validation(galaxy_map_page):
     """
 
     # ✅ ASSERT
-    galaxy_map_page.verify_text(
-        element=galaxy_map_page.galaxy_title, expected_text=data.GALAXY_TITLE
-    )
+    galaxy_map_page.verify_text(galaxy_map_page.galaxy_title, data.GALAXY_TITLE)
 
 
 @allure.id("CAS-02")
@@ -39,7 +37,6 @@ def test_telemetry_string_validation(galaxy_map_page):
     """
 
     # ✅ ASSERT
-    galaxy_map_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_AURORA
+    galaxy_map_page.verify_text(
+        galaxy_map_page.system_telemetry, data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_AURORA
     )
-

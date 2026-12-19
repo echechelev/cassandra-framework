@@ -25,7 +25,7 @@ def test_access_denied_redirect_on_empty_storage():
     planet.open_unauthenticated(data.PLANET_URL_SUN["earth"])
 
     # ✅ ASSERT
-    planet.verify_telemetry_text(data.RED_TELEMETRY_ACCESS_DENIED)
+    planet.verify_text(planet.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
     planet.verify_telemetry_color_with_cassandra(red=True)
     planet.wait_for_url(data.LOGIN_URL)
 
@@ -53,9 +53,9 @@ def test_redirect_corrupted_session_mission_control(login_page):
 
     planet = PlanetPage()
     planet.open(data.PLANET_URL_SUN["mercury"], expect_redirect=True)
-    
+
     # ✅ ASSERT
-    planet.verify_telemetry_text(expected_text=data.RED_TELEMETRY_DATA_CORRUPTED)
+    planet.verify_text(planet.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
     planet.verify_telemetry_color_with_cassandra(red=True)
     planet.wait_for_url(data.LOGIN_URL)
     planet.verify_user_data_in_storage(check_session=True, should_exist=False)
@@ -77,7 +77,7 @@ def test_redirect_on_missing_planet_parameter(planet_page):
     """
     # ⚡ ACT
     planet: PlanetPage = planet_page(
-        data.PLANET_URL_SUN["no-planet"], expect_redirect=True
+        data.PLANET_URL_INVALID["no-planet"], expect_redirect=True
     )
 
     # ✅ ASSERT

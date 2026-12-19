@@ -30,36 +30,27 @@ def test_full_planet_exploration_cycle_with_return(star_system):
     star_page.click_planet(star_page.earth_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("planet.html?star=sun&planet=earth")
+    star_page.wait_for_url_strict(data.PLANET_URL_SUN["earth"])
 
     # ⚡ ACT
     star_page.click_browser_back()
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-system.html?star=sun")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
     star_page.verify_text(
-        element=star_page.star_system_title,
-        expected_text=data.STAR_SYSTEM_SUN,
+        {
+            star_page.star_system_title: data.STAR_SYSTEM_SUN,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_SOL_AURORA,
+        }
     )
-    star_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_SOL_AURORA
-    )
-    star_page.wait_for_url_strict("star-system.html?star=sun")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
     star_page.check_button_content(
-        button_id=data.MERCURY_ID, expected_text=data.MERCURY_NAME
+        {
+            data.MERCURY_ID: data.MERCURY_NAME,
+            data.VENUS_ID: data.VENUS_NAME,
+            data.EARTH_ID: data.EARTH_NAME,
+            data.MARS_ID: data.MARS_NAME,
+            data.URANUS_ID: data.URANUS_NAME,
+            data.NEPTUNE_ID: data.NEPTUNE_NAME,
+        }
     )
-    star_page.check_button_content(
-        button_id=data.VENUS_ID, expected_text=data.VENUS_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.EARTH_ID, expected_text=data.EARTH_NAME
-    )
-    star_page.check_button_content(button_id=data.MARS_ID, expected_text=data.MARS_NAME)
-    star_page.check_button_content(
-        button_id=data.URANUS_ID, expected_text=data.URANUS_NAME
-    )
-    star_page.check_button_content(
-        button_id=data.NEPTUNE_ID, expected_text=data.NEPTUNE_NAME
-    )
-    
-    

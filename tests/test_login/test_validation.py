@@ -21,11 +21,11 @@ def test_callsign_less_than_min_length(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_TOO_SHORT_3_CHARS)
+    login_page.enter_callsign(data.CALLSIGN_TOO_SHORT)
     login_page.enter_access_code(data.ACCESS_CODE_AURORA)
 
     # ✅ ASSERT
-    login_page.should_be_establish_connect_btn(is_enabled=False)
+    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
 
 
 @allure.id("CAS-02")
@@ -46,10 +46,10 @@ def test_access_code_less_than_min_length(login_page):
 
     # 🎬 ARRANGE
     login_page.enter_callsign(data.CALLSIGN_AURORA)
-    login_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT_3_CHARS)
+    login_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
 
     # ✅ ASSERT
-    login_page.should_be_establish_connect_btn(is_enabled=False)
+    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
 
 
 @allure.id("CAS-03")
@@ -72,7 +72,7 @@ def test_empty_callsign_with_valid_code(login_page):
     login_page.enter_access_code(data.ACCESS_CODE_AURORA)
 
     # ✅ ASSERT
-    login_page.should_be_establish_connect_btn(is_enabled=False)
+    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
 
 
 @allure.id("CAS-04")
@@ -95,7 +95,7 @@ def test_empty_access_code_with_valid_callsign(login_page):
     login_page.enter_callsign(data.CALLSIGN_AURORA)
 
     # ✅ ASSERT
-    login_page.should_be_establish_connect_btn(is_enabled=False)
+    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
 
 
 @allure.id("CAS-05")
@@ -164,13 +164,13 @@ def test_input_sanitization_callsign(login_page):
     login_page.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_field_value(
-        element=login_page.callsign_input, expected_value="OR11"
-    )
     login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.should_show_error_container(
-        element=login_page.auth_error_message, expected_text=data.RED_ERROR_AUTH_INVALID
+    login_page.verify_text(
+        {
+            login_page.callsign_input: "OR11",
+            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+        }
     )
-    login_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SYSTEM_FAILURE)
 
     login_page.verify_user_data_in_storage(check_session=True, should_exist=False)

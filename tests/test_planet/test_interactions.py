@@ -1,6 +1,5 @@
 import allure
 import pytest
-from selene import be
 
 from pages.planet import PlanetPage
 from tests import data
@@ -29,12 +28,12 @@ def test_mercury_page_loads_successfully(planet_page):
     )
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("planet.html?star=sun&planet=mercury")
+    planet.wait_for_url_strict(data.PLANET_URL_SUN["mercury"])
     planet.check_planet_name(data.MERCURY_NAME)
-    planet.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_PLANET_MERCURY_METRICS
+    planet.verify_text(
+        planet.system_telemetry, data.GREEN_TELEMETRY_PLANET_MERCURY_METRICS
     )
-    planet.star_system_btn.should(be.visible)
+    planet.verify_element_visibility(planet.star_system_btn, "visible")
 
 
 @allure.id("CAS-02")
@@ -60,12 +59,12 @@ def test_proxima_b_page_loads_successfully(planet_page):
     )
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("planet.html?star=alpha-centauri-a&planet=proxima-b")
+    planet.wait_for_url_strict(data.PLANET_URL_ALPHA_CENTAURI_A["proxima-b"])
     planet.check_planet_name(data.PROXIMA_B_NAME)
-    planet.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_PLANET_PROXIMA_B_METRICS
+    planet.verify_text(
+        planet.system_telemetry, data.GREEN_TELEMETRY_PLANET_PROXIMA_B_METRICS
     )
-    planet.star_system_btn.should(be.visible)
+    planet.verify_element_visibility(planet.star_system_btn, "visible")
 
 
 @allure.id("CAS-03")
@@ -91,12 +90,12 @@ def test_tau_ceti_e_page_loads_successfully(planet_page):
     )
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("planet.html?star=tau-ceti&planet=tau-ceti-e")
+    planet.wait_for_url_strict(data.PLANET_URL_TAU_CETI["tau-ceti-e"])
     planet.check_planet_name(data.TAU_CETI_E_NAME)
-    planet.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_PLANET_TAU_CETI_E_METRICS
+    planet.verify_text(
+        planet.system_telemetry, data.GREEN_TELEMETRY_PLANET_TAU_CETI_E_METRICS
     )
-    planet.star_system_btn.should(be.visible)
+    planet.verify_element_visibility(planet.star_system_btn, "visible")
 
 
 @allure.id("CAS-04")
@@ -122,12 +121,12 @@ def test_epsilon_eridani_c_page_loads_successfully(planet_page):
     )
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("planet.html?star=epsilon-eridani&planet=epsilon-eridani-c")
+    planet.wait_for_url_strict(data.PLANET_URL_EPSILON_ERIDANI["epsilon-eridani-c"])
     planet.check_planet_name(data.EPSILON_ERIDANI_C_NAME)
-    planet.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_PLANET_EPSILON_ERIDANI_C_METRICS
+    planet.verify_text(
+        planet.system_telemetry, data.GREEN_TELEMETRY_PLANET_EPSILON_ERIDANI_C_METRICS
     )
-    planet.star_system_btn.should(be.visible)
+    planet.verify_element_visibility(planet.star_system_btn, "visible")
 
 
 @allure.id("CAS-05")
@@ -153,12 +152,12 @@ def test_teegarden_b_page_loads_successfully(planet_page):
     )
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("planet.html?star=teegarden&planet=teegarden-b")
+    planet.wait_for_url_strict(data.PLANET_URL_TEEGARDEN["teegarden-b"])
     planet.check_planet_name(data.TEEGARDEN_B_NAME)
-    planet.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_PLANET_TEEGARDEN_B_METRICS
+    planet.verify_text(
+        planet.system_telemetry, data.GREEN_TELEMETRY_PLANET_TEEGARDEN_B_METRICS
     )
-    planet.star_system_btn.should(be.visible)
+    planet.verify_element_visibility(planet.star_system_btn, "visible")
 
 
 @allure.id("CAS-06")
@@ -184,12 +183,12 @@ def test_trappist_1b_page_loads_successfully(planet_page):
     )
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("planet.html?star=trappist-1&planet=trappist-1b")
+    planet.wait_for_url_strict(data.PLANET_URL_TRAPPIST_1["trappist-1b"])
     planet.check_planet_name(data.TRAPPIST_1B_NAME)
-    planet.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_PLANET_TRAPPIST_1B_METRICS
+    planet.verify_text(
+        planet.system_telemetry, data.GREEN_TELEMETRY_PLANET_TRAPPIST_1B_METRICS
     )
-    planet.star_system_btn.should(be.visible)
+    planet.verify_element_visibility(planet.star_system_btn, "visible")
 
 
 @allure.id("CAS-07")
@@ -214,7 +213,7 @@ def test_navigate_to_sun_system_from_mercury(planet_page):
     planet.click_star_system()
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("star-system.html?star=sun")
+    planet.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
 
 
 @allure.id("CAS-08")
@@ -239,9 +238,4 @@ def test_navigate_to_alpha_centauri_a_from_proxima_b(planet_page):
     planet.click_star_system()
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("star-system.html?star=alpha-centauri-a")
-
-
-
-   
-   
+    planet.wait_for_url_strict(data.STAR_SYSTEM_URL['alpha-centauri-a'])

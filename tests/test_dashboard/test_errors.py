@@ -20,7 +20,9 @@ def test_access_denied_redirect_on_empty_storage(dashboard_page):
     3. Проверить: через 1.5 сек происходит автоматический редирект на 'login.html'.
     """
     # ✅ ASSERT
-    dashboard_page.verify_telemetry_text(data.RED_TELEMETRY_ACCESS_DENIED)
+    dashboard_page.verify_text(
+        dashboard_page.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
+    )
     dashboard_page.verify_telemetry_color_with_cassandra(red=True)
     dashboard_page.wait_for_url(data.LOGIN_URL)
 
@@ -50,8 +52,8 @@ def test_redirect_corrupted_session(login_page):
     dashboard_page.open()
 
     # ✅ ASSERT
-    dashboard_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
+    dashboard_page.verify_text(
+        dashboard_page.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
     )
     dashboard_page.verify_telemetry_color_with_cassandra(red=True)
     dashboard_page.wait_for_url(data.LOGIN_URL)

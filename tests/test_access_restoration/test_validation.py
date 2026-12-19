@@ -23,13 +23,13 @@ def test_callsign_less_than_min_length(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_TOO_SHORT_3_CHARS)
+    restore_page.enter_callsign(data.CALLSIGN_TOO_SHORT)
     restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
     restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
     restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ✅ ASSERT
-    restore_page.should_be_restore_access_btn(is_enabled=False)
+    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
 
 
 @allure.id("CAS-02")
@@ -52,12 +52,12 @@ def test_recovery_cipher_less_than_min_length(restore_page):
 
     # 🎬 ARRANGE
     restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT_3_CHARS)
+    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
     restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
     restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ✅ ASSERT
-    restore_page.should_be_restore_access_btn(is_enabled=False)
+    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
 
 
 @allure.id("CAS-03")
@@ -81,11 +81,11 @@ def test_new_access_code_less_than_min_length(restore_page):
     # 🎬 ARRANGE
     restore_page.enter_callsign(data.CALLSIGN_KNOPA)
     restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_TOO_SHORT_3_CHARS)
+    restore_page.enter_new_access_code(data.ACCESS_CODE_TOO_SHORT)
     restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ✅ ASSERT
-    restore_page.should_be_restore_access_btn(is_enabled=False)
+    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
 
 
 @allure.id("CAS-04")
@@ -110,10 +110,10 @@ def test_confirm_access_code_less_than_min_length(restore_page):
     restore_page.enter_callsign(data.CALLSIGN_KNOPA)
     restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
     restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT_3_CHARS)
+    restore_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
 
     # ✅ ASSERT
-    restore_page.should_be_restore_access_btn(is_enabled=False)
+    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
 
 
 @allure.id("CAS-05")
@@ -230,16 +230,14 @@ def test_sql_injection_in_callsign(restore_page):
     restore_page.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore_page.verify_field_value(
-        element=restore_page.callsign_input, expected_value="OR11"
+    restore_page.verify_text(
+        {
+            restore_page.callsign_input: "OR11",
+            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+            restore_page.error_message: data.RED_ERROR_ACCESS_RECOVERY,
+        }
     )
     restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.should_show_error_container(
-        element=restore_page.error_message, expected_text=data.RED_ERROR_ACCESS_RECOVERY
-    )
-    restore_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_RESTORATION_ABORTED
-    )
     restore_page.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=False
     )
@@ -260,10 +258,9 @@ def test_sql_injection_in_recovery_cipher(restore_page):
     3. Ввести SQL-инъекцию "' OR '1'='1" в поле 'Recovery Cipher'.
     4. Ввести валидный код доступа 'AERO_99' в поле 'New Access Code'.
     5. Ввести валидный код доступа 'AERO_99' в поле 'Confirm Access Code'.
-    6. Проверить: фронтенд автоматически отсекает спецсимволы и цифры — в поле остаётся только 'OR' (2 символа).
-    7. Проверить: кнопка 'RESTORE ACCESS' остаётся неактивной 'disabled' (длина Recovery Cipher < 4 символов).
-    8. Проверить: отправка формы не происходит.
-    9. Проверить: данные не сохраняются в localStorage.
+    6. Проверить: фронтенд автоматически отсекает спецсимволы и цифры — в поле остаётся только 'OR'.
+    7. Проверить: кнопка 'RESTORE ACCESS' остаётся неактивной 'disabled'.
+    8. Проверить: данные не сохраняются в localStorage.
     """
 
     # 🎬 ARRANGE
@@ -273,12 +270,8 @@ def test_sql_injection_in_recovery_cipher(restore_page):
     restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ✅ ASSERT
-    restore_page.verify_field_value(
-        element=restore_page.recovery_cipher_input, expected_value="OR"
-    )
-
-    restore_page.should_be_restore_access_btn(is_enabled=False)
-    
+    restore_page.verify_text(restore_page.recovery_cipher_input, "OR")
+    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
     restore_page.verify_user_data_in_storage(
-        expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=False
-    )
+           expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=False
+    )   

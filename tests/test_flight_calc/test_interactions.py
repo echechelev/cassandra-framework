@@ -113,6 +113,4 @@ def test_opening_info_modal(flight_calc_page):
     flight_calc_page.click_info()
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(
-        flight_calc_page.info_modal, expected_text=data.CALC_MODAL_INFO
-    )
+    flight_calc_page.verify_text(flight_calc_page.info_modal, data.CALC_MODAL_INFO)

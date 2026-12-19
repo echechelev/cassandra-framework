@@ -215,8 +215,9 @@ def test_dashboard_state_restore_after_browser_back(dashboard_page_aurora):
     dashboard_page_aurora.verify_uplink_button_disabled()
     dashboard_page_aurora.verify_uplink_buttons_activated()
     dashboard_page_aurora.verify_telemetry_color_with_cassandra(green=True)
-    dashboard_page_aurora.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_SYSTEM_READY_AURORA
+    dashboard_page_aurora.verify_text(
+        dashboard_page_aurora.system_telemetry,
+        data.GREEN_TELEMETRY_SYSTEM_READY_FOR_WORK,
     )
     dashboard_page_aurora.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_AURORA,

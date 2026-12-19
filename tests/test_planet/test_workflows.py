@@ -30,13 +30,13 @@ def test_full_planet_exploration_cycle_with_return(planet_page):
     planet.click_star_system()
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("star-system.html?star=sun")
+    planet.wait_for_url_strict(data.STAR_SYSTEM_URL['sun'])
 
     # ⚡ ACT
     planet.click_browser_back()
 
     # ✅ ASSERT
-    planet.wait_for_url_strict("planet.html?star=sun&planet=mercury")
+    planet.wait_for_url_strict(data.PLANET_URL_SUN["mercury"])
     planet.verify_tech_mass(data.MERCURY_MASS)
     planet.verify_info_description(data.MERCURY_PLANETARY_PROFILE)
     planet.verify_mission_status(data.MERCURY_EXPLORATION_STATUS)
