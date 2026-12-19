@@ -44,7 +44,7 @@ class GalaxyMapPage(CorePage):
 
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
-                self.wait_for_url(expected_url_part=data.GALAXY_MAP_URL)
+                self.wait_for_url(data.GALAXY_MAP_URL)
 
                 self.dashboard_btn.should(be.visible)
 
@@ -67,7 +67,7 @@ class GalaxyMapPage(CorePage):
     def click_star_button(self, star_key: str):
         browser.element(f"[data-wm-id='star-{star_key}-btn']").should(be.visible).click()
         
-        self.wait_for_url(expected_url_part=f"star-system.html?star={star_key}")
+        self.wait_for_url(f"star-system.html?star={star_key}")
 
     # endregion
 

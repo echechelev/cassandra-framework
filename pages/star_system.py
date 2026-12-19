@@ -70,7 +70,7 @@ class StarSystemPage(CorePage):
 
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
-                self.wait_for_url(expected_url_part=path)
+                self.wait_for_url(path)
                 self.star_system_title.should(be.visible)
 
             except TimeoutException:

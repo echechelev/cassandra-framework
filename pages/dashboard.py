@@ -42,6 +42,9 @@ class DashboardPage(CorePage):
     progress_text = browser.element("#progress-text")
     progress_container = browser.element("#uplink-progress-container")
 
+    # Кнопки модалки настройки
+    settings_cancel_btn = browser.element('[data-wm-id="btn-cancel-settings"]')
+
     # Добавляем коллекция для метода check_progress_bar_appeared_once
     progress_bars = browser.all("#progress-fill")
 
@@ -64,7 +67,7 @@ class DashboardPage(CorePage):
 
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
-                self.wait_for_url(expected_url_part=data.DASHBOARD_URL)       
+                self.wait_for_url(data.DASHBOARD_URL)       
 
                 self.uplink_btn.should(be.visible)
 
@@ -132,8 +135,7 @@ class DashboardPage(CorePage):
             self.mission_control_btn.click()
             self.wait_for_url(data.MISSION_CONTROL_URL)
     
-            # Временно: клик по заглушке "Back to Dashboard" для возврата
-            self.back_btn.click()
+            self.click_dashboard()
             self.wait_for_url(data.DASHBOARD_URL)
     
             return self
@@ -145,10 +147,9 @@ class DashboardPage(CorePage):
             """
             self.cassandra_settings_btn.should(be.clickable)
             self.cassandra_settings_btn.click()
-            self.wait_for_url(data.CASSANDRA_SEETTINGS_URL)
+            self.settings_cancel_btn.should(be.visible)
     
-            # Временно: клик по заглушке "Back to Dashboard" для возврата
-            self.back_btn.click()
+            self.settings_cancel_btn.click()
             self.wait_for_url(data.DASHBOARD_URL)
     
             return self

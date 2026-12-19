@@ -63,7 +63,7 @@ class SignupPage(CorePage):
             
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
-                self.wait_for_url(expected_url_part=data.SIGNUP_URL)
+                self.wait_for_url(data.SIGNUP_URL)
                 
                 self.full_name_input.should(be.visible)
 
