@@ -31,16 +31,18 @@ def test_full_star_exploration_cycle_with_return(star_info_page):
     star_page.click_star_system()
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-system.html?star=sun")
+    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
 
     # ⚡ ACT
     star_page.click_browser_back()
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict("star-info.html?star=sun")
-    star_page.verify_text(star_page.tech_panel_type, expected_text=data.SUN_TYPE)
-    star_page.verify_text(star_page.tech_panel_name, expected_text=data.SUN_NAME)
-    star_page.verify_telemetry_text(expected_text=data.GREEN_TELEMETRY_STAR_INFO_SUN)
-    star_page.star_system_btn.should(be.visible)
-
-    
+    star_page.wait_for_url_strict(data.STAR_INFO_URL["sun"])
+    star_page.verify_text(
+        {
+            star_page.tech_panel_type: data.SUN_TYPE,
+            star_page.tech_panel_name: data.SUN_NAME,
+            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SUN,
+        }
+    )
+    star_page.verify_element_visibility(star_page.star_system_btn, "visible")

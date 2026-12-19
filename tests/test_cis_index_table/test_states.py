@@ -274,10 +274,14 @@ def test_ui_blocked_during_scan(cis_index):
     cis_index.click_analyze_cis(wait_for_completion=False)
 
     # ✅ ASSERT
-    cis_index.verify_button_state(cis_index.add_planet_btn, is_enabled=False)
-    cis_index.verify_button_state(cis_index.analyze_cis_btn, is_enabled=False)
-    cis_index.verify_button_state(cis_index.clear_all_btn, is_enabled=False)
-    cis_index.verify_button_state(cis_index.index_info_btn, is_enabled=False)
+    cis_index.verify_element_state(
+        {
+            cis_index.add_planet_btn: "disabled",
+            cis_index.analyze_cis_btn: "disabled",
+            cis_index.clear_all_btn: "disabled",
+            cis_index.index_info_btn: "disabled",
+        }
+    )
 
 
 @allure.id("CAS-07")
@@ -304,10 +308,14 @@ def test_color_coding(cis_index):
     cis_index.add_and_scan_planets([data.TAU_CETI_H_NAME])
 
     # ✅ ASSERT
-    cis_index.verify_param_bar_color("SURFACE", "rgb(46, 204, 113)")
-    cis_index.verify_param_bar_color("HABITABLE ZONE", "rgb(241, 196, 15)")
-    cis_index.verify_param_bar_color("ATMOSPHERE", "rgb(231, 76, 60)")
-    cis_index.verify_param_bar_color("CLIMATE", "rgb(127, 140, 141)")
+    cis_index.verify_param_bar_color(
+        {
+            "SURFACE": "rgb(46, 204, 113)",
+            "HABITABLE ZONE": "rgb(241, 196, 15)",
+            "ATMOSPHERE": "rgb(231, 76, 60)",
+            "CLIMATE": "rgb(127, 140, 141)",
+        }
+    )
     cis_index.verify_param_bar_is_striped("STAR RADIATION", "rgb(241, 196, 15)")
 
 
@@ -419,7 +427,7 @@ def test_state_persistence_on_f5(cis_index):
 
     # ✅ ASSERT
     cis_index.wait_for_url(data.CIS_INDEX_TABLE_URL)
-    cis_index.verify_text(cis_index.scan_planet_name, expected_text=data.MERCURY_NAME)
+    cis_index.verify_text(cis_index.scan_planet_name, data.MERCURY_NAME)
     cis_index.validate_complete_cis_calculation(expected_score="19.8%")
     cis_index.verify_planet_in_archive(data.MERCURY_NAME)
 
@@ -458,7 +466,7 @@ def test_state_persistence_on_back(cis_index):
 
     # ✅ ASSERT
     cis_index.wait_for_url(data.CIS_INDEX_TABLE_URL)
-    cis_index.verify_text(cis_index.scan_planet_name, expected_text=data.MARS_NAME)
+    cis_index.verify_text(cis_index.scan_planet_name, data.MARS_NAME)
     cis_index.validate_complete_cis_calculation(expected_score="44.0%")
     cis_index.verify_planet_in_archive(data.MARS_NAME)
 
@@ -495,7 +503,7 @@ def test_state_persistence_on_nav(cis_index):
 
     # ✅ ASSERT
     cis_index.wait_for_url(data.CIS_INDEX_TABLE_URL)
-    cis_index.verify_text(cis_index.scan_planet_name, expected_text=data.NEPTUNE_NAME)
+    cis_index.verify_text(cis_index.scan_planet_name, data.NEPTUNE_NAME)
     cis_index.validate_complete_cis_calculation(expected_score="37.3%")
     cis_index.verify_planet_in_archive(data.NEPTUNE_NAME)
 
@@ -531,11 +539,14 @@ def test_archive_clear_all(cis_index):
     cis_index.click_confirm_delete(clear_all_modal=True)
 
     # ✅ ASSERT
-    cis_index.verify_planet_in_archive(data.TRAPPIST_1F_NAME, should_exist=False)
-    cis_index.verify_planet_in_archive(data.TRAPPIST_1G_NAME, should_exist=False)
-    cis_index.verify_text(
-        element=cis_index.archive_list, expected_text=data.CIS_NO_SCAN_ARCHIVE
-    )
+    cis_index.verify_planet_in_archive(
+            [
+                data.TRAPPIST_1F_NAME,
+                data.TRAPPIST_1G_NAME,
+            ],
+            should_exist=False,
+        )
+    cis_index.verify_text(cis_index.archive_list, data.CIS_NO_SCAN_ARCHIVE)
 
 
 @allure.id("CAS-14")
@@ -567,7 +578,4 @@ def test_archive_delete_single(cis_index):
 
     # ✅ ASSERT
     cis_index.verify_planet_in_archive(data.TRAPPIST_1C_NAME, should_exist=False)
-    cis_index.verify_text(
-        element=cis_index.archive_list, expected_text=data.CIS_NO_SCAN_ARCHIVE
-    )
-
+    cis_index.verify_text(cis_index.archive_list, data.CIS_NO_SCAN_ARCHIVE)

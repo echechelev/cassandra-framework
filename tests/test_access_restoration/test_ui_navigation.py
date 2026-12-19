@@ -22,28 +22,24 @@ def test_initial_page_state(restore_page):
     """
 
     # ✅ ASSERT
-    restore_page.verify_text(
-        element=restore_page.page_subtitle,
-        expected_text=data.RESTORATION_PROTOCOL,
-    )
-    restore_page.verify_empty_field_state(
-        element=restore_page.callsign_input, is_readonly=False
-    )
-    restore_page.verify_empty_field_state(
-        element=restore_page.recovery_cipher_input, is_readonly=False
-    )
-    restore_page.verify_empty_field_state(
-        element=restore_page.new_access_code_input, is_readonly=False
-    )
-    restore_page.verify_empty_field_state(
-        element=restore_page.confirm_access_code_input, is_readonly=False
-    )
-    restore_page.should_be_restore_access_btn(is_enabled=False)
-
-    restore_page.verify_telemetry_text(
-        expected_text=data.BLUE_TELEMETRY_AWAITING_RESTORATION
-    )
     restore_page.verify_telemetry_color_not_cassandra(blue=True)
+    restore_page.verify_text(
+        {
+            restore_page.page_subtitle: data.RESTORATION_PROTOCOL,
+            restore_page.system_telemetry: data.BLUE_TELEMETRY_AWAITING_RESTORATION,
+        }
+    )
+    restore_page.verify_empty_field_state(
+        {
+            restore_page.callsign_input: False,
+            restore_page.recovery_cipher_input: False,
+            restore_page.new_access_code_input: False,
+            restore_page.confirm_access_code_input: False,
+        }
+    )
+    restore_page.verify_element_state(
+        restore_page.restore_access_btn, expected_state="disabled"
+    )
 
 
 @allure.id("CAS-02")
@@ -69,29 +65,22 @@ def test_reactive_button_state(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_TOO_SHORT_3_CHARS)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT_3_CHARS)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_TOO_SHORT_3_CHARS)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT_3_CHARS)
+    restore_page.enter_callsign(data.CALLSIGN_TOO_SHORT)
+    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
+    restore_page.enter_new_access_code(data.ACCESS_CODE_TOO_SHORT)
+    restore_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
 
     # ✅ ASSERT
-    restore_page.should_be_restore_access_btn(is_enabled=False)
+    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
 
     # ⚡ ACT
     restore_page.enter_callsign(data.CALLSIGN_MIN_VALID_4_CHARS, clear=True)
-
-    restore_page.enter_recovery_cipher(
-        data.RECOVERY_CIPHER_MIN_VALID_4_CHARS, clear=True
-    )
-    restore_page.enter_new_access_code(data.ACCESS_CODE_MIN_VALID_4_CHARS, clear=True)
-    restore_page.enter_confirm_access_code(
-        data.ACCESS_CODE_MIN_VALID_4_CHARS, clear=True
-    )
+    restore_page.enter_recovery_cipher(data.MIN_VALID_LENGTH_STR, clear=True)
+    restore_page.enter_new_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
+    restore_page.enter_confirm_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
 
     # ✅ ASSERT
-    restore_page.should_be_restore_access_btn(is_enabled=True)
-    
-
+    restore_page.verify_element_state(restore_page.restore_access_btn, "enabled")
 
 
 @allure.id("CAS-03")
@@ -123,10 +112,11 @@ def test_toggle_access_code_visibility(restore_page):
 
     # ✅ ASSERT
     restore_page.verify_attribute(
-        restore_page.new_access_code_input, "type", "text"
-    )
-    restore_page.verify_attribute(
-        restore_page.confirm_access_code_input, "type", "text"
+        {
+            restore_page.new_access_code_input: "text",
+            restore_page.confirm_access_code_input: "text",
+        },
+        attr_name="type",
     )
 
     # ⚡ ACT
@@ -135,10 +125,11 @@ def test_toggle_access_code_visibility(restore_page):
 
     # ✅ ASSERT
     restore_page.verify_attribute(
-        restore_page.new_access_code_input, "type", "password"
-    )
-    restore_page.verify_attribute(
-        restore_page.confirm_access_code_input, "type", "password"
+        {
+            restore_page.new_access_code_input: "password",
+            restore_page.confirm_access_code_input: "password",
+        },
+        attr_name="type",
     )
 
 
@@ -198,12 +189,10 @@ def test_sign_up_button_hover_effect_validation(restore_page):
     Сценарий:
     1. Перейти на странцу 'Access Restoration'.
     2. С помощью ActionChains навести курсор на data-wm-id='sign-up-btn'.
-    3. Проверить: CSS-свойство transform содержит scale(1.15). 
+    3. Проверить: CSS-свойство transform содержит scale(1.15).
     """
 
     # ✅ ASSERT
-    restore_page.verify_hover_effects(restore_page.sign_up_btn, 'Sign Up', expected_scale=1.15)
-
-
-
-   
+    restore_page.verify_hover_effects(
+        restore_page.sign_up_btn, "Sign Up", expected_scale=1.15
+    )

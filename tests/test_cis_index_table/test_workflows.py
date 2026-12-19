@@ -32,13 +32,18 @@ def test_full_scan_to_archive(cis_index):
     cis_index.add_and_scan_planets([data.TEEGARDEN_C_NAME, data.TEEGARDEN_B_NAME])
 
     # ✅ ASSERT
-    cis_index.verify_planet_in_archive(data.TEEGARDEN_C_NAME)
-    cis_index.verify_planet_in_archive(data.TEEGARDEN_B_NAME)
+    cis_index.verify_planet_in_archive(
+        [
+            data.TEEGARDEN_C_NAME,
+            data.TEEGARDEN_B_NAME,
+        ],
+        should_exist=True,
+    )
     cis_index.verify_archive_sorted_by_score_descending()
-    cis_index.verify_button_state(element=cis_index.analyze_cis_btn, is_enabled=False)
+    cis_index.verify_element_state(cis_index.analyze_cis_btn, "disabled")
     cis_index.verify_text(
-        element=cis_index.system_telemetry,
-        expected_text=data.GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TEEGARDEN_B,
+        cis_index.system_telemetry,
+        data.GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TEEGARDEN_B,
     )
 
 
@@ -68,17 +73,13 @@ def test_cancel_scan_and_reset(cis_index):
     cis_index.click_add_planet()
     cis_index.select_planet(data.VENUS_NAME)
 
-
     # ✅ ASSERT
     cis_index.verify_text(
-        element=cis_index.scan_planet_name, expected_text=data.VENUS_NAME
-    )
-    cis_index.verify_text(
-        element=cis_index.archive_list, expected_text=data.CIS_NO_SCAN_ARCHIVE
-    )
-    cis_index.verify_text(
-        element=cis_index.system_telemetry,
-        expected_text=data.GREEN_TELEMETRY_CIS_TARGET_VENUS,
+        {
+            cis_index.scan_planet_name: data.VENUS_NAME,
+            cis_index.archive_list: data.CIS_NO_SCAN_ARCHIVE,
+            cis_index.system_telemetry: data.GREEN_TELEMETRY_CIS_TARGET_VENUS,
+        }
     )
 
 
@@ -118,19 +119,19 @@ def test_rescanning_after_archive_removal(cis_index):
     # ✅ ASSERT
     cis_index.verify_planet_in_archive(data.MARS_NAME, should_exist=False)
     cis_index.verify_text(
-        cis_index.scanner_empty, expected_text=data.CIS_TEXT_DEEP_SCAN_READY
+        {
+            cis_index.scanner_empty: data.CIS_TEXT_DEEP_SCAN_READY,
+            cis_index.archive_list: data.CIS_NO_SCAN_ARCHIVE,
+        }
     )
-    cis_index.verify_text(
-        cis_index.archive_list, expected_text=data.CIS_NO_SCAN_ARCHIVE
-    )
-    cis_index.verify_button_state(cis_index.analyze_cis_btn, is_enabled=False)
+    cis_index.verify_element_state(cis_index.analyze_cis_btn, "disabled")
 
     # ⚡ ACT
     cis_index.add_and_scan_planets([data.MARS_NAME])
 
     # ✅ ASSERT
     cis_index.verify_planet_in_archive(data.MARS_NAME)
-    cis_index.verify_button_state(cis_index.analyze_cis_btn, is_enabled=False)
+    cis_index.verify_element_state(cis_index.analyze_cis_btn, "disabled")
 
 
 @allure.id("CAS-04")
@@ -153,7 +154,7 @@ def test_index_info_button_state_verification(cis_index):
     """
 
     # ✅ ASSERT
-    cis_index.verify_button_state(cis_index.index_info_btn, is_enabled=True)
+    cis_index.verify_element_state(cis_index.index_info_btn, "enabled")
 
     # 🎬 ARRANGE
     cis_index.click_add_planet()
@@ -161,7 +162,7 @@ def test_index_info_button_state_verification(cis_index):
     cis_index.click_analyze_cis(wait_for_completion=False)
 
     # ✅ ASSERT
-    cis_index.verify_button_state(cis_index.index_info_btn, is_enabled=False)
+    cis_index.verify_element_state(cis_index.index_info_btn, "disabled")
 
     # ⏳ Ожидание завершения анимации (временно увеличиваем таймаут)
     old_timeout = browser.config.timeout
@@ -173,4 +174,4 @@ def test_index_info_button_state_verification(cis_index):
         browser.config.timeout = old_timeout
 
     # ✅ ASSERT
-    cis_index.verify_button_state(cis_index.index_info_btn, is_enabled=True)
+    cis_index.verify_element_state(cis_index.index_info_btn, "enabled")

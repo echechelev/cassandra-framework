@@ -25,7 +25,9 @@ def test_access_denied_redirect_on_empty_storage():
     flight_calc_page.open_unauthenticated(data.FLIGHT_CALC_URL)
 
     # ✅ ASSERT
-    flight_calc_page.verify_telemetry_text(data.RED_TELEMETRY_ACCESS_DENIED)
+    flight_calc_page.verify_text(
+        flight_calc_page.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
+    )
     flight_calc_page.verify_telemetry_color_with_cassandra(red=True)
     flight_calc_page.wait_for_url(data.LOGIN_URL)
 
@@ -50,13 +52,13 @@ def test_redirect_corrupted_session_mission_control(login_page):
 
     # ⚡ ACT
     login_page.set_corrupted_user_data(check_session=True)
-    
+
     flight_calc_page = FlightCalcPage()
     flight_calc_page.open()
-    
+
     # ✅ ASSERT
-    flight_calc_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
+    flight_calc_page.verify_text(
+        flight_calc_page.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
     )
     flight_calc_page.verify_telemetry_color_with_cassandra(red=True)
     flight_calc_page.wait_for_url(data.LOGIN_URL)

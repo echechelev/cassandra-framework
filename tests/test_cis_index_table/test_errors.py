@@ -84,7 +84,7 @@ def test_attempt_to_scan_without_selected_planet(cis_index):
 
     # ✅ ASSERT
     cis_index.verify_text(
-        cis_index.scanner_empty, expected_text=data.CIS_TEXT_DEEP_SCAN_READY
+        cis_index.scanner_empty, data.CIS_TEXT_DEEP_SCAN_READY
     )
 
 
@@ -118,7 +118,7 @@ def test_attempt_to_add_duplicate_planet_to_archive(cis_index):
 
     # ✅ ASSERT
     cis_index.verify_text(
-        cis_index.toast_message, expected_text=data.CIS_ERROR_RESULT_IN_ARCHIVE
+        cis_index.toast_message, data.CIS_ERROR_RESULT_IN_ARCHIVE
     )
 
 
@@ -142,4 +142,4 @@ def test_attempt_to_clear_an_empty_scan_archive(cis_index):
     cis_index.try_click_disabled_button(cis_index.clear_all_btn)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.confirm_delete_modal, is_visible=False)
+    cis_index.verify_element_visibility(cis_index.confirm_delete_modal, 'hidden')

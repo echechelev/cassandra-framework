@@ -24,23 +24,20 @@ def test_initial_page_state(login_page):
     """
 
     # ✅ ASSERT
-    login_page.verify_text(
-        element=login_page.page_subtitle,
-        expected_text=data.COLONIZATION_ACCESS,
-    )
-    login_page.verify_empty_field_state(
-        element=login_page.callsign_input, is_readonly=False
-    )
-    login_page.verify_empty_field_state(
-        element=login_page.access_code_input, is_readonly=False
-    )
-    login_page.verify_button_state(
-        element=login_page.establish_connect_btn, is_enabled=False
-    )
-    login_page.verify_telemetry_text(
-        expected_text=data.BLUE_TELEMETRY_AWAITING_CONNECTION
-    )
     login_page.verify_telemetry_color_not_cassandra(blue=True)
+    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
+    login_page.verify_empty_field_state(
+        {
+            login_page.callsign_input: False,
+            login_page.access_code_input: False,
+        }
+    )
+    login_page.verify_text(
+        {
+            login_page.page_subtitle: data.COLONIZATION_ACCESS,
+            login_page.system_telemetry: data.BLUE_TELEMETRY_AWAITING_CONNECTION,
+        }
+    )
 
 
 @allure.id("CAS-02")
@@ -64,18 +61,18 @@ def test_reactive_button_state(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_TOO_SHORT_3_CHARS)
-    login_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT_3_CHARS)
+    login_page.enter_callsign(data.CALLSIGN_TOO_SHORT)
+    login_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
 
     # ✅ ASSERT
-    login_page.should_be_establish_connect_btn(is_enabled=False)
+    login_page.verify_element_state(login_page.establish_connect_btn, 'disabled')
 
     # ⚡ ACT
     login_page.enter_callsign(data.CALLSIGN_MIN_VALID_4_CHARS, clear=True)
-    login_page.enter_access_code(data.ACCESS_CODE_MIN_VALID_4_CHARS, clear=True)
+    login_page.enter_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
 
     # ✅ ASSERT
-    login_page.should_be_establish_connect_btn(is_enabled=True)
+    login_page.verify_element_state(login_page.establish_connect_btn, 'enabled')
 
 
 @allure.id("CAS-03")
@@ -131,7 +128,7 @@ def test_successful_navigation_to_signup(login_page):
     login_page.click_sign_up()
 
     # ✅ ASSERT
-    login_page.wait_for_url(expected_url_part=data.SIGNUP_URL)
+    login_page.wait_for_url(data.SIGNUP_URL)
 
 
 @allure.id("CAS-05")
@@ -153,7 +150,7 @@ def test_successful_navigation_to_the_access_restoration(login_page):
     login_page.click_restore()
 
     # ✅ ASSERT
-    login_page.wait_for_url(expected_url_part=data.ACCESS_RESTORATION_URL)
+    login_page.wait_for_url(data.ACCESS_RESTORATION_URL)
 
 
 @allure.id("CAS-06")
@@ -172,7 +169,6 @@ def test_sign_up_button_hover_effect_validation(login_page):
     """
 
     # ✅ ASSERT
-    login_page.verify_hover_effects(login_page.sign_up_btn, 'Sign Up', expected_scale=1.15)
-
-
-    
+    login_page.verify_hover_effects(
+        login_page.sign_up_btn, "Sign Up", expected_scale=1.15
+    )

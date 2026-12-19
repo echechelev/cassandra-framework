@@ -32,12 +32,13 @@ def test_invalid_password_aurora(login_page):
 
     # ✅ ASSERT
     login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.should_show_error_container(
-        element=login_page.auth_error_message, expected_text=data.RED_ERROR_AUTH_INVALID
+    login_page.verify_text(
+        {
+            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+        }
     )
-    login_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SYSTEM_FAILURE)
-
-    login_page.wait_for_url(expected_url_part=data.LOGIN_URL)
+    login_page.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -69,11 +70,13 @@ def test_cross_user_password_substitution_orion(login_page):
 
     # ✅ ASSERT
     login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.should_show_error_container(
-        element=login_page.auth_error_message, expected_text=data.RED_ERROR_AUTH_INVALID
+    login_page.verify_text(
+        {
+            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+        }
     )
-    login_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SYSTEM_FAILURE)
-    login_page.wait_for_url(expected_url_part=data.LOGIN_URL)
+    login_page.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-03")
@@ -106,11 +109,13 @@ def test_invalid_password_nova(nova_created, login_page):
 
     # ✅ ASSERT
     login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.should_show_error_container(
-        element=login_page.auth_error_message, expected_text=data.RED_ERROR_AUTH_INVALID
+    login_page.verify_text(
+        {
+            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+        }
     )
-    login_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SYSTEM_FAILURE)
-    login_page.wait_for_url(expected_url_part=data.LOGIN_URL)
+    login_page.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-04")
@@ -141,11 +146,13 @@ def test_login_knopa_before_restoration(login_page):
 
     # ✅ ASSERT
     login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.should_show_error_container(
-        element=login_page.auth_error_message, expected_text=data.RED_ERROR_AUTH_INVALID
+    login_page.verify_text(
+        {
+            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+        }
     )
-    login_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SYSTEM_FAILURE)
-    login_page.wait_for_url(expected_url_part=data.LOGIN_URL)
+    login_page.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-05")
@@ -176,11 +183,13 @@ def test_invalid_callsign_with_valid_code(login_page):
 
     # ✅ ASSERT
     login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.should_show_error_container(
-        element=login_page.auth_error_message, expected_text=data.RED_ERROR_AUTH_INVALID
+    login_page.verify_text(
+        {
+            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+        }
     )
-    login_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SYSTEM_FAILURE)
-    login_page.wait_for_url(expected_url_part=data.LOGIN_URL)
+    login_page.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-06")
@@ -212,7 +221,10 @@ def test_both_fields_invalid(login_page):
     # ✅ ASSERT
     login_page.verify_telemetry_color_not_cassandra(red=True)
     login_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SYSTEM_FAILURE)
-    login_page.should_show_error_container(
-        element=login_page.auth_error_message, expected_text=data.RED_ERROR_AUTH_INVALID
+    login_page.verify_text(
+        {
+            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+        }
     )
-    login_page.wait_for_url(expected_url_part=data.LOGIN_URL)
+    login_page.wait_for_url(data.LOGIN_URL)

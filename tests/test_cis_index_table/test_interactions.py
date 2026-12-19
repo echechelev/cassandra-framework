@@ -26,14 +26,18 @@ def test_verify_planet_selector_modal_opens_correctly(cis_index):
     # ✅ ASSERT
     cis_index.verify_text(
         cis_index.planet_selector_modal,
-        expected_text=data.CIS_PLANET_MODAL_TEXT,
+        data.CIS_PLANET_MODAL_TEXT,
     )
-    cis_index.verify_planet_visible_in_modal(data.EPSILON_ERIDANI_C_NAME)
-    cis_index.verify_planet_visible_in_modal(data.TEEGARDEN_B_NAME)
-    cis_index.verify_planet_visible_in_modal(data.PROXIMA_B_NAME)
-    cis_index.verify_planet_visible_in_modal(data.TAU_CETI_E_NAME)
-    cis_index.verify_planet_visible_in_modal(data.MERCURY_NAME)
-    cis_index.verify_planet_visible_in_modal(data.TRAPPIST_1B_NAME)
+    cis_index.verify_planet_visible_in_modal(
+        [
+            data.EPSILON_ERIDANI_C_NAME,
+            data.TEEGARDEN_B_NAME,
+            data.PROXIMA_B_NAME,
+            data.TAU_CETI_E_NAME,
+            data.MERCURY_NAME,
+            data.TRAPPIST_1B_NAME,
+        ]
+    )
 
 
 @allure.id("CAS-02")
@@ -60,10 +64,14 @@ def test_select_planet_and_activate_scanner(cis_index):
     cis_index.select_planet(data.MARS_NAME)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.scanner_empty, is_visible=False)
-    cis_index.verify_window_state(cis_index.scanner_active, is_visible=True)
-    cis_index.verify_text(cis_index.scan_planet_name, expected_text=data.MARS_NAME)
-    cis_index.verify_button_state(cis_index.analyze_cis_btn, is_enabled=True)
+    cis_index.verify_element_visibility(
+        {
+            cis_index.scanner_empty: "hidden",
+            cis_index.scanner_active: "visible",
+        }
+    )
+    cis_index.verify_text(cis_index.scan_planet_name, data.MARS_NAME)
+    cis_index.verify_element_state(cis_index.analyze_cis_btn, "enabled")
 
 
 @allure.id("CAS-03")
@@ -88,17 +96,14 @@ def test_open_and_verify_index_info_modal(cis_index):
     cis_index.click_index_info()
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.scan_info_modal, expected_text=data.CIS_INFO_MODAL_TEXT
-    )
-    cis_index.verify_text(
-        cis_index.scan_info_modal, expected_text=data.CIS_INFO_MODAL_HABITABLE_ZONE
-    )
-    cis_index.verify_text(
-        cis_index.scan_info_modal, expected_text=data.CIS_INFO_MODAL_CLIMATE
-    )
-    cis_index.verify_text(
-        cis_index.scan_info_modal, expected_text=data.CIS_INFO_MODAL_STAR_RADIATION
+    cis_index.verify_text_list(
+        cis_index.scan_info_modal,
+        expected_texts=[
+            data.CIS_INFO_MODAL_TEXT,
+            data.CIS_INFO_MODAL_HABITABLE_ZONE,
+            data.CIS_INFO_MODAL_CLIMATE,
+            data.CIS_INFO_MODAL_STAR_RADIATION,
+        ],
     )
 
 
@@ -126,14 +131,14 @@ def test_сlose_add_planet_modal_via_all_triggers(cis_index):
     cis_index.close_add_planet_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.planet_selector_modal, is_visible=False)
+    cis_index.verify_element_visibility(cis_index.planet_selector_modal, "hidden")
 
     # ⚡ ACT
     cis_index.click_add_planet()
     cis_index.close_add_planet_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.planet_selector_modal, is_visible=False)
+    cis_index.verify_element_visibility(cis_index.planet_selector_modal, "hidden")
 
 
 @allure.id("CAS-05")
@@ -160,14 +165,14 @@ def test_сlose_index_info_modal_via_all_triggers(cis_index):
     cis_index.close_index_info_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.scan_info_modal, is_visible=False)
+    cis_index.verify_element_visibility(cis_index.scan_info_modal, "hidden")
 
     # ⚡ ACT
     cis_index.click_index_info()
     cis_index.close_index_info_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.scan_info_modal, is_visible=False)
+    cis_index.verify_element_visibility(cis_index.scan_info_modal, "hidden")
 
 
 @allure.id("CAS-06")
@@ -200,8 +205,8 @@ def test_сlose_confirm_delete_modal_via_all_triggers(cis_index):
     cis_index.close_delete_confirmation_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(
-        cis_index.delete_confirm_clear_all_modal, is_visible=False
+    cis_index.verify_element_visibility(
+        cis_index.delete_confirm_clear_all_modal, "hidden"
     )
 
     # ⚡ ACT
@@ -209,8 +214,8 @@ def test_сlose_confirm_delete_modal_via_all_triggers(cis_index):
     cis_index.close_delete_confirmation_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(
-        cis_index.delete_confirm_clear_all_modal, is_visible=False
+    cis_index.verify_element_visibility(
+        cis_index.delete_confirm_clear_all_modal, "hidden"
     )
 
 
@@ -244,14 +249,14 @@ def test_сlose_details_modal_via_all_triggers(cis_index):
     cis_index.close_details_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.details_modal, is_visible=False)
+    cis_index.verify_element_visibility(cis_index.details_modal, "hidden")
 
     # ⚡ ACT
     cis_index.click_details_for_planet(data.TAU_CETI_F_NAME)
     cis_index.close_details_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.details_modal, is_visible=False)
+    cis_index.verify_element_visibility(cis_index.details_modal, "hidden")
 
 
 @allure.id("CAS-08")
@@ -281,12 +286,12 @@ def test_open_planet_details_from_archive(cis_index):
     cis_index.click_details_for_planet(data.VENUS_NAME)
 
     # ✅ ASSERT
-    cis_index.verify_text(cis_index.details_planet_name, expected_text=data.VENUS_NAME)
     cis_index.verify_text(
-        cis_index.details_description, expected_text=data.VENUS_CIS_DESCRIPTION
-    )
-    cis_index.verify_text(
-        cis_index.details_warning, expected_text=data.VENUS_CIS_WARNING
+        {
+            cis_index.details_planet_name: data.VENUS_NAME,
+            cis_index.details_description: data.VENUS_CIS_DESCRIPTION,
+            cis_index.details_warning: data.VENUS_CIS_WARNING,
+        }
     )
 
 
@@ -311,8 +316,8 @@ def test_verify_telemetry_updates_during_scanning_process(cis_index):
 
     # ✅ ASSERT
     cis_index.verify_text(
-        element=cis_index.system_telemetry,
-        expected_text=data.GREEN_TELEMETRY_CIS_READY_TO_BEGIN,
+        cis_index.system_telemetry,
+        data.GREEN_TELEMETRY_CIS_READY_TO_BEGIN,
     )
 
     # ⚡ ACT
@@ -321,8 +326,8 @@ def test_verify_telemetry_updates_during_scanning_process(cis_index):
 
     # ✅ ASSERT
     cis_index.verify_text(
-        element=cis_index.system_telemetry,
-        expected_text=data.GREEN_TELEMETRY_CIS_TARGET_TRAPPIST_1H,
+        cis_index.system_telemetry,
+        data.GREEN_TELEMETRY_CIS_TARGET_TRAPPIST_1H,
     )
 
     # ⚡ ACT
@@ -330,8 +335,8 @@ def test_verify_telemetry_updates_during_scanning_process(cis_index):
 
     # ✅ ASSERT
     cis_index.verify_text(
-        element=cis_index.system_telemetry,
-        expected_text=data.GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TRAPPIST_1H,
+        cis_index.system_telemetry,
+        data.GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TRAPPIST_1H,
     )
 
 
@@ -369,8 +374,8 @@ def test_verify_telemetry_updates_after_deletion_process(cis_index):
 
     # ✅ ASSERT
     cis_index.verify_text(
-        element=cis_index.system_telemetry,
-        expected_text=data.GREEN_TELEMETRY_CIS_ARCHIVE_CLEARED,
+        cis_index.system_telemetry,
+        data.GREEN_TELEMETRY_CIS_ARCHIVE_CLEARED,
     )
 
     # ⚡ ACT
@@ -380,8 +385,8 @@ def test_verify_telemetry_updates_after_deletion_process(cis_index):
 
     # ✅ ASSERT
     cis_index.verify_text(
-        element=cis_index.system_telemetry,
-        expected_text=data.GREEN_TELEMETRY_CIS_SCAN_RECORD_DELETED_TRAPPIST_1H,
+        cis_index.system_telemetry,
+        data.GREEN_TELEMETRY_CIS_SCAN_RECORD_DELETED_TRAPPIST_1H,
     )
 
 
@@ -408,25 +413,15 @@ def test_cis_formula_modal_content(cis_index):
     cis_index.click_cis_formula()
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        element=cis_index.cis_formula_modal,
-        expected_text=data.CIS_FORMULA_MODAL_TEXT,
-    )
-    cis_index.verify_text(
-        element=cis_index.cis_formula_modal,
-        expected_text=data.CIS_FORMULA_METHODOLOGY_TEXT,
-    )
-    cis_index.verify_text(
-        element=cis_index.cis_formula_modal,
-        expected_text=data.CIS_FORMULA_WEIGHTED_TEXT,
-    )
-    cis_index.verify_text(
-        element=cis_index.cis_formula_modal,
-        expected_text=data.CIS_FORMULA_MAGNETIC_TEXT,
-    )
-    cis_index.verify_text(
-        element=cis_index.cis_formula_modal,
-        expected_text=data.CIS_FORMULA_EXAMPLE_TEXT,
+    cis_index.verify_text_list(
+        cis_index.cis_formula_modal,
+        expected_texts=[
+            data.CIS_FORMULA_MODAL_TEXT,
+            data.CIS_FORMULA_METHODOLOGY_TEXT,
+            data.CIS_FORMULA_WEIGHTED_TEXT,
+            data.CIS_FORMULA_MAGNETIC_TEXT,
+            data.CIS_FORMULA_EXAMPLE_TEXT,
+        ],
     )
 
 
@@ -454,12 +449,11 @@ def test_close_cis_formula_modal(cis_index):
     cis_index.close_cis_formula_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.cis_formula_modal, is_visible=False)
+    cis_index.verify_element_visibility(cis_index.cis_formula_modal, 'hidden')
 
     # ⚡ ACT
     cis_index.click_cis_formula()
     cis_index.close_cis_formula_modal(click_cancel=True)
-    
+
     # ✅ ASSERT
-    cis_index.verify_window_state(cis_index.cis_formula_modal, is_visible=False)
-   
+    cis_index.verify_element_visibility(cis_index.cis_formula_modal, 'hidden')

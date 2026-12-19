@@ -22,11 +22,10 @@ def test_access_denied_redirect_on_empty_storage():
 
     # ⚡ ACT
     star_info = StarInfoPage()
-    star_info.open_unauthenticated(data.STAR_INFO_URL['sun'])
+    star_info.open_unauthenticated(data.STAR_INFO_URL["sun"])
 
-  
     # ✅ ASSERT
-    star_info.verify_telemetry_text(data.RED_TELEMETRY_ACCESS_DENIED)
+    star_info.verify_text(star_info.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
     star_info.verify_telemetry_color_with_cassandra(red=True)
     star_info.wait_for_url(data.LOGIN_URL)
 
@@ -51,14 +50,12 @@ def test_redirect_corrupted_session_mission_control(login_page):
 
     # ⚡ ACT
     login_page.set_corrupted_user_data(check_session=True)
-    
+
     star_info = StarInfoPage()
     star_info.open(data.STAR_INFO_URL["sagittarius-a"])
-   
+
     # ✅ ASSERT
-    star_info.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
-    )
+    star_info.verify_text(star_info.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
     star_info.verify_telemetry_color_with_cassandra(red=True)
     star_info.wait_for_url(data.LOGIN_URL)
     star_info.verify_user_data_in_storage(check_session=True, should_exist=False)
@@ -79,7 +76,9 @@ def test_redirect_on_missing_star_parameter(star_info_page):
     3. Проверить: через 1.5 сек происходит автоматический редирект на 'galaxy-map.html'.
     """
     # ⚡ ACT
-    star_info: StarInfoPage = star_info_page(data.STAR_INFO_URL['no-star'], expect_redirect=True)
+    star_info: StarInfoPage = star_info_page(
+        data.STAR_INFO_URL["no-star"], expect_redirect=True
+    )
 
     # ✅ ASSERT
     star_info.wait_for_url(data.GALAXY_MAP_URL)

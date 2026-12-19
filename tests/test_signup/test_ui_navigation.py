@@ -25,18 +25,18 @@ def test_initial_page_state(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.page_subtitle, expected_text=data.PHASE_1_IDENTITY
+        {
+            signup_page.page_subtitle: data.PHASE_1_IDENTITY,
+            signup_page.system_telemetry: data.BLUE_TELEMETRY_AWAITING_OPERATOR,
+        }
     )
     signup_page.verify_empty_field_state(
-        element=signup_page.callsign_input, is_readonly=True
+        {
+            signup_page.callsign_input: True,
+            signup_page.function_input: True,
+        }
     )
-    signup_page.verify_empty_field_state(
-        element=signup_page.function_input, is_readonly=True
-    )
-    signup_page.verify_button_state(element=signup_page.proceed_btn, is_enabled=False)
-    signup_page.verify_telemetry_text(
-        expected_text=data.BLUE_TELEMETRY_AWAITING_OPERATOR
-    )
+    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
     signup_page.verify_telemetry_color_not_cassandra(blue=True)
 
 
@@ -63,18 +63,13 @@ def test_initial_step_2_state(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_empty_field_state(
-        element=signup_page.access_code_input, is_readonly=False
+        {
+            signup_page.access_code_input: False,
+            signup_page.confirm_access_code_input: False,
+            signup_page.recovery_cipher_input: False,
+        }
     )
-    signup_page.verify_empty_field_state(
-        element=signup_page.confirm_access_code_input, is_readonly=False
-    )
-    signup_page.verify_empty_field_state(
-        element=signup_page.recovery_cipher_input, is_readonly=False
-    )
-    signup_page.verify_button_state(
-        element=signup_page.proceed_btn,
-        is_enabled=False,
-    )
+    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
 
 
 @allure.id("CAS-03")
@@ -97,23 +92,17 @@ def test_reactive_button_state(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.FULL_NAME_TOO_SHORT_3_CHARS)
+    signup_page.enter_full_name(data.FULL_NAME_TOO_SHORT)
     signup_page.select_role(data.ROLE_ENGINEER)
 
     # ✅ ASSERT
-    signup_page.verify_button_state(
-        element=signup_page.proceed_btn,
-        is_enabled=False,
-    )
+    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
 
     # ⚡ ACT
-    signup_page.enter_full_name(name=data.FULL_BNAME_MIN_VALID_4_CHARS, clear=True)
+    signup_page.enter_full_name(name=data.MIN_VALID_LENGTH_STR, clear=True)
 
     # ✅ ASSERT
-    signup_page.verify_button_state(
-        element=signup_page.proceed_btn,
-        is_enabled=True,
-    )
+    signup_page.verify_element_state(signup_page.proceed_btn, "enabled")
 
 
 @allure.id("CAS-04")
@@ -140,26 +129,20 @@ def test_reactive_complete_button_state(signup_page):
     signup_page.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT_3_CHARS)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT_3_CHARS)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT_3_CHARS)
+    signup_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
+    signup_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
+    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
 
     # ✅ ASSERT
-    signup_page.verify_button_state(
-        element=signup_page.complete_btn,
-        is_enabled=False,
-    )
+    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_MIN_VALID_4_CHARS)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_MIN_VALID_4_CHARS)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_MIN_VALID_4_CHARS)
+    signup_page.enter_access_code(data.MIN_VALID_LENGTH_STR)
+    signup_page.enter_confirm_access_code(data.MIN_VALID_LENGTH_STR)
+    signup_page.enter_recovery_cipher(data.MIN_VALID_LENGTH_STR)
 
     # ✅ ASSERT
-    signup_page.verify_button_state(
-        element=signup_page.complete_btn,
-        is_enabled=True,
-    )
+    signup_page.verify_element_state(signup_page.complete_btn, "enabled")
 
 
 @allure.id("CAS-05")
@@ -188,9 +171,7 @@ def test_back_button_to_step_1(signup_page):
     signup_page.click_back_operator_data()
 
     # ✅ ASSERT
-    signup_page.verify_text(
-        element=signup_page.page_subtitle, expected_text=data.PHASE_1_IDENTITY
-    )
+    signup_page.verify_text(signup_page.page_subtitle, data.PHASE_1_IDENTITY)
 
 
 @allure.id("CAS-06")
@@ -259,7 +240,7 @@ def test_successful_navigation_to_the_log_in(signup_page):
     signup_page.click_log_in()
 
     # ✅ ASSERT
-    signup_page.wait_for_url(expected_url_part=data.LOGIN_URL)
+    signup_page.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-08")
@@ -281,7 +262,7 @@ def test_successful_navigation_to_the_access_restoration(signup_page):
     signup_page.click_restore()
 
     # ✅ ASSERT
-    signup_page.wait_for_url(expected_url_part=data.ACCESS_RESTORATION_URL)
+    signup_page.wait_for_url(data.ACCESS_RESTORATION_URL)
 
 
 @allure.id("CAS-09")
@@ -300,4 +281,6 @@ def test_log_in_button_hover_effect_validation(signup_page):
     """
 
     # ✅ ASSERT
-    signup_page.verify_hover_effects(signup_page.log_in_btn, 'Log in', expected_scale=1.15)
+    signup_page.verify_hover_effects(
+        signup_page.log_in_btn, "Log in", expected_scale=1.15
+    )

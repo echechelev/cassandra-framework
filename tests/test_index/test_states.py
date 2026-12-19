@@ -20,10 +20,8 @@ def test_validate_cassandra_logo(index_page):
     """
 
     # ✅ ASSERT
-    index_page.verify_text(
-        element=index_page.logo_cassan, expected_text=data.LOGO_CASSAN
-    )
-    index_page.verify_text(element=index_page.logo_dra, expected_text=data.LOGO_DRA)
+    index_page.verify_text(index_page.logo_cassan, data.LOGO_CASSAN)
+    index_page.verify_text(index_page.logo_dra, data.LOGO_DRA)
 
 
 @allure.id("CAS-02")
@@ -42,12 +40,8 @@ def test_validate_title_and_slogan(index_page):
     """
 
     # ✅ ASSERT
-    index_page.verify_text(
-        element=index_page.project_title, expected_text=data.PROJECT_TITLE
-    )
-    index_page.verify_text(
-        element=index_page.project_slogan, expected_text=data.PROJECT_SLOGAN
-    )
+    index_page.verify_text(index_page.project_title, data.PROJECT_TITLE)
+    index_page.verify_text(index_page.project_slogan, data.PROJECT_SLOGAN)
 
 
 @allure.id("CAS-03")
@@ -64,9 +58,7 @@ def test_validate_footer_copyright(index_page):
     2. Проверить: наличие футера и текста по 'data-wm-id'.
     """
     # ✅ ASSERT
-    index_page.verify_text(
-        element=index_page.footer_copyright, expected_text=data.COPYRIGHT_TEXT
-    )
+    index_page.verify_text(index_page.footer_copyright, data.COPYRIGHT_TEXT)
 
 
 @allure.id("CAS-04")
@@ -86,9 +78,13 @@ def test_navigation_buttons_content(index_page):
     """
 
     # ✅ ASSERT
-    index_page.check_button_content(button_id="nav-login-btn", expected_text="LOG IN")
-    index_page.check_button_content(button_id="nav-signup-btn", expected_text="SIGN UP")
-    index_page.check_button_content(button_id="nav-restore-btn", expected_text="RESTORE")
+    index_page.check_button_content(
+        {
+            "nav-login-btn": "LOG IN",
+            "nav-signup-btn": "SIGN UP",
+            "nav-restore-btn": "RESTORE",
+        }
+    )
 
 
 @allure.id("CAS-05")
@@ -108,6 +104,10 @@ def test_navigation_buttons_href_attributes(index_page):
     """
 
     # ✅ ASSERT
-    index_page.check_button_href(button_id="nav-login-btn", expected_href=data.LOGIN_URL)
-    index_page.check_button_href(button_id="nav-signup-btn", expected_href=data.SIGNUP_URL)
-    index_page.check_button_href(button_id="nav-restore-btn", expected_href=data.ACCESS_RESTORATION_URL)
+    index_page.check_button_href(
+        {
+            "nav-login-btn": data.LOGIN_URL,
+            "nav-signup-btn": data.SIGNUP_URL,
+            "nav-restore-btn": data.ACCESS_RESTORATION_URL,
+        }
+    )

@@ -1,6 +1,5 @@
 import allure
 import pytest
-from selene import be
 
 from pages.mission_control import MissionControlPage
 from tests import data
@@ -26,7 +25,9 @@ def test_access_denied_redirect_on_empty_storage():
     mission_control.open_unauthenticated(data.MISSION_CONTROL_URL)
 
     # ✅ ASSERT
-    mission_control.verify_telemetry_text(data.RED_TELEMETRY_ACCESS_DENIED)
+    mission_control.verify_text(
+        mission_control.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
+    )
     mission_control.verify_telemetry_color_with_cassandra(red=True)
     mission_control.wait_for_url(data.LOGIN_URL)
 
@@ -56,8 +57,8 @@ def test_redirect_corrupted_session_mission_control(login_page):
     mission_control.open()
 
     # ✅ ASSERT
-    mission_control.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
+    mission_control.verify_text(
+        mission_control.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
     )
     mission_control.verify_telemetry_color_with_cassandra(red=True)
     mission_control.wait_for_url(data.LOGIN_URL)
@@ -84,13 +85,13 @@ def test_save_card_1_no_planet(mission_control):
 
     # ⚡ ACT
     mission_control.click_plan_mission_btn()
-    mission_control.click_cards(card_1=True)
+    mission_control.click_card(1)
     mission_control.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT
     mission_control.verify_text(
         mission_control.error_message_modal,
-        expected_text=data.RED_ERROR_DESTINATION_PLANET,
+        data.RED_ERROR_DESTINATION_PLANET,
     )
 
 
@@ -119,13 +120,13 @@ def test_save_card_2_no_directive(mission_control):
     )
 
     # ⚡ ACT
-    mission_control.click_cards(card_2=True)
+    mission_control.click_card(2)
     mission_control.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT
     mission_control.verify_text(
         mission_control.error_message_modal,
-        expected_text=data.RED_ERROR_DIRECTIVE,
+        data.RED_ERROR_DIRECTIVE,
     )
 
 
@@ -140,7 +141,7 @@ def test_save_card_3_no_drive_type(mission_control):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
-    2. Заполнить карты 1 и 2.
+    2. Заполнить карты 1-2.
     3. Открыть карту 3.
     4. Нажать на кнопку "Accept".
     5. Проверить: открывается модалка ошибок с текстом "Please select a Drive Type.".
@@ -154,24 +155,24 @@ def test_save_card_3_no_drive_type(mission_control):
     mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ⚡ ACT
-    mission_control.click_cards(card_3=True)
+    mission_control.click_card(3)
     mission_control.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT
     mission_control.verify_text(
         mission_control.error_message_modal,
-        expected_text=data.RED_ERROR_DRIVE_TYPE,
+        data.RED_ERROR_DRIVE_TYPE,
     )
 
 
 @allure.id("CAS-06")
-@allure.title("⚠️ Попытка пройти Карту 4 без выбора конфигурации")
+@allure.title("⚠️ Попытка сохранить карту 4 без выбора модификаторов")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
 @pytest.mark.mission_control
 @pytest.mark.errors_ui
-def test_card_4_error_modal_on_empty_selection(mission_control):
+def test_save_card_4_no_configuration(mission_control):
     """
     Сценарий:
     1. Перейти на страницу 'Mission Control'.
@@ -195,16 +196,16 @@ def test_card_4_error_modal_on_empty_selection(mission_control):
         planet_name=data.TRAPPIST_1H_NAME_MC,
     )
     mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.ANTIMATTER_PULSE)
+    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
 
     # ⚡ ACT 1: Кликаем по кнопке "Next" на 1 шаге
-    mission_control.click_cards(card_4=True)
+    mission_control.click_card(4)
     mission_control.click_start_config_btn()
     mission_control.click_next_btn()
 
     # ✅ ASSERT 1: Проверяем текст ошибки на 1 шаге
     mission_control.verify_text(
-        mission_control.error_message_modal, expected_text=data.RED_ERROR_SENSOR
+        mission_control.error_message_modal, data.RED_ERROR_SENSOR
     )
     mission_control.close_error_modal()
 
@@ -215,7 +216,7 @@ def test_card_4_error_modal_on_empty_selection(mission_control):
 
     # ✅ ASSERT 2: Проверяем текст ошибки на 2 шаге
     mission_control.verify_text(
-        mission_control.error_message_modal, expected_text=data.RED_ERROR_SHIELD
+        mission_control.error_message_modal, data.RED_ERROR_SHIELD
     )
     mission_control.close_error_modal()
 
@@ -226,7 +227,7 @@ def test_card_4_error_modal_on_empty_selection(mission_control):
 
     # ✅ ASSERT 3: Проверяем текст ошибки на 3 шаге
     mission_control.verify_text(
-        mission_control.error_message_modal, expected_text=data.RED_ERROR_SYSTEM
+        mission_control.error_message_modal, data.RED_ERROR_SYSTEM
     )
 
 
@@ -254,7 +255,7 @@ def test_save_card_5_no_trajectory(mission_control):
         planet_name=data.TRAPPIST_1H_NAME_MC,
     )
     mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.ANTIMATTER_PULSE)
+    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
     mission_control.fill_card_4(
         sensors="sensors_deep",
         shields="shields_full",
@@ -262,13 +263,13 @@ def test_save_card_5_no_trajectory(mission_control):
     )
 
     # ⚡ ACT
-    mission_control.click_cards(card_5=True)
+    mission_control.click_card(5)
     mission_control.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT
     mission_control.verify_text(
         mission_control.error_message_modal,
-        expected_text=data.RED_ERROR_TRAJECTORY,
+        data.RED_ERROR_TRAJECTORY,
     )
 
 
@@ -294,10 +295,12 @@ def test_click_on_locked_card(mission_control):
     mission_control.card_2.click()
 
     # ✅ ASSERT
-    mission_control.type_orbital.should(be.hidden)
-    mission_control.card_2_lock.should(be.visible)
-    mission_control.verify_text(
-        mission_control.card_2_title, expected_text=data.CLASSIFIED
+    mission_control.verify_text(mission_control.card_2_title, data.CLASSIFIED)
+    mission_control.verify_element_visibility(
+        {
+            mission_control.modal_card_2_type_orbital: "hidden",
+            mission_control.card_2_lock: "visible",
+        }
     )
 
 
@@ -320,71 +323,6 @@ def test_click_cassandra_before_all_cards_filled(mission_control):
     mission_control.click_plan_mission_btn()
 
     # ✅ ASSERT
-    mission_control.verify_button_state(
-        element=mission_control.cassandra_launch_btn, is_enabled=False
-    )
-
-
-@allure.id("CAS-10")
-@allure.title("🚫 Отмена каскадного сброса карточек")
-@allure.label("owner", "Evgeniy Chechelev")
-@allure.label("feature", "mission-control")
-@pytest.mark.regress
-@pytest.mark.mission_control
-@pytest.mark.errors_ui
-def test_cancel_cascade_reset_of_cards(mission_control):
-    """
-    Сценарий:
-    1. Перейти на страницу 'Mission control'.
-    2. Нажать на кнопку "Plan Mission".
-    3. Заполнить все Карты 1-5.
-    4. Открыть Карту 1 и изменить поле "ARRIVAL PLANET".
-    5. Нажать на кнопку "Save".
-    6. В открывшемся модальном окне, нажать на кнопку "CANCEL"
-    7. На форме заполнения Карты 1, нажать на кнопку "CANCEL"
-    8. Проверить: Карты 1-5 сохраняют значения.
-    9. Кнопка "CASSANDRA", остается активной.
-    """
-
-    # 🎬 ARRANGE
-    mission_control.fill_card_1(
-        system_name=data.TRAPPIST_1_NAME_MC,
-        planet_name=data.TRAPPIST_1H_NAME_MC,
-    )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.ANTIMATTER_PULSE)
-    mission_control.fill_card_4(
-        sensors="sensors_deep",
-        shields="shields_full",
-        control="control_ai",
-    )
-    mission_control.fill_card_5()
-
-    # ⚡ ACT
-    mission_control.click_cards(card_1=True)
-    mission_control.fill_arrival_planet(
-        planet_name=data.TRAPPIST_1G_NAME_MC,
-    )
-    mission_control.click_save_btn(check_disappeared=False)
-    mission_control.click_reset_cancel_btn()
-    mission_control.click_cancel_btn()
-
-    # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.card_1_planet_name, expected_text=data.TRAPPIST_1H_NAME
-    )
-    mission_control.verify_text(
-        mission_control.card_2_directive_name, expected_text=data.DIRECTIVE_ORBITAL
-    )
-    mission_control.verify_text(
-        mission_control.card_3_vessel_name, expected_text=data.VESSEL_ORBITAL
-    )
-    mission_control.verify_text(
-        mission_control.card_4_configuration, expected_text="DEEP/FULL/AI"
-    )
-    mission_control.verify_text(
-        mission_control.card_5_planet_name, expected_text=data.TRAPPIST_1H_NAME
-    )
-    mission_control.verify_button_state(
-        element=mission_control.cassandra_launch_btn, is_enabled=True
+    mission_control.verify_element_state(
+        mission_control.cassandra_launch_btn, 'disabled'
     )

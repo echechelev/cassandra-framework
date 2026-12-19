@@ -27,7 +27,7 @@ CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 APP_DIR = os.path.abspath(os.path.join(CURRENT_DIR, "..", "app"))
 SAFE_DIR = APP_DIR.replace("\\", "/")
 BASE_URL = os.getenv("CASSANDRA_URL", f"file:///{SAFE_DIR}/")
-SHOW_BROWSER = os.getenv("SHOW_BROWSER", "false").lower() == "true"
+SHOW_BROWSER = os.getenv("SHOW_BROWSER", "True").lower() == "true"
 
 
 @pytest.fixture(scope="function", autouse=True)
@@ -127,7 +127,7 @@ def galaxy_map_page(dashboard_page_aurora):
     dashboard_page_aurora.galaxy_map_btn.should(be.visible)
     
     dashboard_page_aurora.click_galaxy_map()
-    dashboard_page_aurora.wait_for_url(expected_url_part=data.GALAXY_MAP_URL)
+    dashboard_page_aurora.wait_for_url(data.GALAXY_MAP_URL)
 
     page = GalaxyMapPage()
     yield page
@@ -326,7 +326,7 @@ def _do_login(callsign: str, access_code: str) -> DashboardPage:
     login_page.click_establish_connect()
 
     dashboard_page = DashboardPage()
-    dashboard_page.wait_for_url(expected_url_part=data.DASHBOARD_URL)
+    dashboard_page.wait_for_url(data.DASHBOARD_URL)
 
     return dashboard_page
 
@@ -346,3 +346,4 @@ def pytest_runtest_makereport(item, call):
             f.write(f"Headless Mode={not SHOW_BROWSER}\n")
             f.write("Browser=Google Chrome\n")
             f.write("Framework=Selene + Pytest\n")
+

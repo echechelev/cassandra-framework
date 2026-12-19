@@ -32,10 +32,10 @@ def test_successful_transition_to_step_2(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.page_subtitle, expected_text=data.PHASE_2_SECURITY
-    )
-    signup_page.verify_telemetry_text(
-        expected_text=data.BLUE_TELEMETRY_AWAITING_SECURITY
+        {
+            signup_page.page_subtitle: data.PHASE_2_SECURITY,
+            signup_page.system_telemetry: data.BLUE_TELEMETRY_AWAITING_SECURITY,
+        }
     )
     signup_page.verify_telemetry_color_not_cassandra(blue=True)
 
@@ -76,11 +76,10 @@ def test_successful_registration_nova(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.page_subtitle,
-        expected_text=data.WELCOME_OPERATOR,
-    )
-    signup_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_REGISTRATION_COMPLETE
+        {
+            signup_page.page_subtitle: data.WELCOME_OPERATOR,
+            signup_page.system_telemetry: data.GREEN_TELEMETRY_REGISTRATION_COMPLETE,
+        }
     )
     signup_page.verify_telemetry_color_not_cassandra(green=True)
     signup_page.verify_step_3_summary(

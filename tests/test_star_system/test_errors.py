@@ -22,10 +22,10 @@ def test_access_denied_redirect_on_empty_storage():
 
     # ⚡ ACT
     star_page = StarSystemPage()
-    star_page.open_unauthenticated(data.STAR_SYSTEM_URL['sun'])
+    star_page.open_unauthenticated(data.STAR_SYSTEM_URL["sun"])
 
     # ✅ ASSERT
-    star_page.verify_telemetry_text(data.RED_TELEMETRY_ACCESS_DENIED)
+    star_page.verify_text(star_page.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
     star_page.verify_telemetry_color_with_cassandra(red=True)
     star_page.wait_for_url(data.LOGIN_URL)
 
@@ -50,14 +50,12 @@ def test_redirect_corrupted_session_mission_control(login_page):
 
     # ⚡ ACT
     login_page.set_corrupted_user_data(check_session=True)
-    
+
     star_page = StarSystemPage()
     star_page.open()
-    
+
     # ✅ ASSERT
-    star_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
-    )
+    star_page.verify_text(star_page.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
     star_page.verify_telemetry_color_with_cassandra(red=True)
     star_page.wait_for_url(data.LOGIN_URL)
     star_page.verify_user_data_in_storage(check_session=True, should_exist=False)
@@ -79,8 +77,7 @@ def test_redirect_on_missing_star_parameter(star_system):
     """
     # ⚡ ACT
     star_page: StarSystemPage = star_system("sun")
-    star_page.open_url(data.STAR_SYSTEM_URL['no-star'])
+    star_page.open_url(data.STAR_SYSTEM_URL["no-star"])
 
     # ✅ ASSERT
     star_page.wait_for_url(data.GALAXY_MAP_URL)
-

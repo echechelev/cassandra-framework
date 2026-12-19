@@ -35,13 +35,12 @@ def test_restoration_happy_path(restore_page):
     restore_page.click_restore_access()
 
     # ✅ ASSERT
-    restore_page.verify_text(
-        element=restore_page.success_message,
-        expected_text=data.PROTOCOL_VERIFIED,
-    )
     restore_page.verify_telemetry_color_not_cassandra(green=True)
-    restore_page.verify_telemetry_text(
-        expected_text=data.GREEN_TELEMETRY_RESTORATION_COMPLETE
+    restore_page.verify_text(
+        {
+            restore_page.success_message: data.PROTOCOL_VERIFIED,
+            restore_page.system_telemetry: data.GREEN_TELEMETRY_RESTORATION_COMPLETE,
+        }
     )
     restore_page.verify_restoration_summary(
         expected_callsign=data.CALLSIGN_KNOPA,

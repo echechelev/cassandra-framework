@@ -32,11 +32,10 @@ def test_reserved_callsign_aurora_blocked(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.error_message,
-        expected_text=data.RED_ERROR_CALLSIGN_AURORA_RESERVED,
-    )
-    signup_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_CALLSIGN_AURORA_EXISTS
+        {
+            signup_page.error_message: data.RED_ERROR_CALLSIGN_AURORA_RESERVED,
+            signup_page.system_telemetry: data.RED_TELEMETRY_CALLSIGN_AURORA_EXISTS,
+        }
     )
     signup_page.verify_telemetry_color_not_cassandra(red=True)
 
@@ -69,11 +68,10 @@ def test_reserved_callsign_orion_blocked(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.error_message,
-        expected_text=data.RED_ERROR_CALLSIGN_ORION_RESERVED,
-    )
-    signup_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_CALLSIGN_ORION_EXISTS
+        {
+            signup_page.error_message: data.RED_ERROR_CALLSIGN_ORION_RESERVED,
+            signup_page.system_telemetry: data.RED_TELEMETRY_CALLSIGN_ORION_EXISTS,
+        }
     )
     signup_page.verify_telemetry_color_not_cassandra(red=True)
 
@@ -106,10 +104,11 @@ def test_wrong_role_for_nova(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.error_message,
-        expected_text=data.RED_ERROR_ROLE_MISMATCH,
+        {
+            signup_page.error_message: data.RED_ERROR_ROLE_MISMATCH,
+            signup_page.system_telemetry: data.RED_TELEMETRY_ROLE_MISMATCH,
+        }
     )
-    signup_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_ROLE_MISMATCH)
     signup_page.verify_telemetry_color_not_cassandra(red=True)
 
 
@@ -141,11 +140,10 @@ def test_reserved_callsign_knopa(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.error_message,
-        expected_text=data.RED_ERROR_CALLSIGN_KNOPA_RESERVED,
-    )
-    signup_page.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_CALLSIGN_KNOPA_EXISTS
+        {
+            signup_page.error_message: data.RED_ERROR_CALLSIGN_KNOPA_RESERVED,
+            signup_page.system_telemetry: data.RED_TELEMETRY_CALLSIGN_KNOPA_EXISTS,
+        }
     )
     signup_page.verify_telemetry_color_not_cassandra(red=True)
 
@@ -178,10 +176,11 @@ def test_unknown_callsign(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.error_message,
-        expected_text=data.RED_ERROR_CAPACITY_REACHED,
+        {
+            signup_page.error_message: data.RED_ERROR_CAPACITY_REACHED,
+            signup_page.system_telemetry: data.RED_TELEMETRY_UNKNOWN_USER,
+        }
     )
-    signup_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_UNKNOWN_USER)
     signup_page.verify_telemetry_color_not_cassandra(red=True)
 
 
@@ -219,10 +218,11 @@ def test_access_codes_mismatch(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.error_security_message,
-        expected_text=data.RED_ERROR_SECURITY_FAILED,
+        {
+            signup_page.error_security_message: data.RED_ERROR_SECURITY_FAILED,
+            signup_page.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
+        }
     )
-    signup_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SECURITY_INVALID)
     signup_page.verify_telemetry_color_not_cassandra(red=True)
 
 
@@ -260,10 +260,11 @@ def test_invalid_access_code_value(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.error_security_message,
-        expected_text=data.RED_ERROR_SECURITY_FAILED,
+        {
+            signup_page.error_security_message: data.RED_ERROR_SECURITY_FAILED,
+            signup_page.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
+        }
     )
-    signup_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SECURITY_INVALID)
     signup_page.verify_telemetry_color_not_cassandra(red=True)
 
 
@@ -301,8 +302,9 @@ def test_invalid_recovery_cipher(signup_page):
 
     # ✅ ASSERT
     signup_page.verify_text(
-        element=signup_page.error_security_message,
-        expected_text=data.RED_ERROR_SECURITY_FAILED,
+        {
+            signup_page.error_security_message: data.RED_ERROR_SECURITY_FAILED,
+            signup_page.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
+        }
     )
-    signup_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SECURITY_INVALID)
     signup_page.verify_telemetry_color_not_cassandra(red=True)
