@@ -27,7 +27,7 @@ CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 APP_DIR = os.path.abspath(os.path.join(CURRENT_DIR, "..", "app"))
 SAFE_DIR = APP_DIR.replace("\\", "/")
 BASE_URL = os.getenv("CASSANDRA_URL", f"file:///{SAFE_DIR}/")
-SHOW_BROWSER = os.getenv("SHOW_BROWSER", "True").lower() == "true"
+SHOW_BROWSER = os.getenv("SHOW_BROWSER", "False").lower() == "true"
 
 
 @pytest.fixture(scope="function", autouse=True)
