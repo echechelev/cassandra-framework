@@ -1825,12 +1825,12 @@
       <span class="mission-modal-close" data-wm-id="mc-modal-close" onclick="closeMissionModal()">✕</span>
 
       <div id="mission-modal-external-title-card-1" class="mission-modal-external-title-card-1"
-        data-wm-id="mc-modal-external-title" style="display: none;">
+        data-wm-id="mc-modal-card-1-title" style="display: none;">
         SELECT MISSION DESTINATION
       </div>
 
       <div class="mission-modal-header" data-wm-id="mc-modal-header">
-        <h3 id="mission-modal-title" class="mission-modal-title" data-wm-id="mc-modal-title"></h3>
+        <h3 id="mission-modal-title" class="mission-modal-title" data-wm-id="mc-modal-card-2-title"></h3>
       </div>
 
       <div id="mission-modal-body" class="mission-modal-body" data-wm-id="mc-modal-body">
@@ -2631,7 +2631,10 @@
     }
 
     else if (stepNumber === 3) {
-      if (internalTitle) internalTitle.textContent = 'Mission Vessel';
+      if (internalTitle) {
+        internalTitle.textContent = 'Mission Vessel';
+        internalTitle.setAttribute('data-wm-id', 'mc-modal-card-3-title');
+      }
       modalContainer.classList.add('no-close-btn-card-3');
 
       const savedVesselData = sessionStorage.getItem('VesselCard3');
@@ -2804,7 +2807,9 @@
     }
 
     else if (stepNumber === 4) {
-      if (internalTitle) internalTitle.textContent = 'Mission Configuration';
+      if (internalTitle) {
+        internalTitle.textContent = 'Mission Configuration';
+      }
       modalContainer.classList.add('no-close-btn-card-4');
 
       const savedConfigData = sessionStorage.getItem('ConfigurationCard4');
@@ -2961,7 +2966,7 @@
           modalBody.innerHTML = `
   <!-- ЗАГОЛОВОК ПО ЦЕНТРУ -->
   <div style="text-align: center; margin-bottom: 7vmin;">
-    <div class="config-category-title" data-wm-id="mc-modal-card4-category-title">${categoryTitle}</div>
+    <div class="config-category-title" data-wm-id="mc-modal-card-4-title">${categoryTitle}</div>
   </div>
 
   <!-- СЕТКА 3 ШАРОВ (строго по центру) -->
@@ -3200,7 +3205,10 @@
     }
 
     else if (stepNumber === 5) {
-      if (internalTitle) internalTitle.textContent = 'Mission Trajectory';
+      if (internalTitle) {
+        internalTitle.textContent = 'Mission Trajectory';
+        internalTitle.setAttribute('data-wm-id', 'mc-modal-card-5-title');  
+      }
       modalContainer.classList.add('no-close-btn-card-5');
 
       const savedTrajectoryData = sessionStorage.getItem('TrajectoryCard5');
@@ -3314,13 +3322,13 @@
                   style="cursor: pointer;"/>
 
             <!-- ПРИЗРАК МАРШРУТА (скрыт в режиме просмотра) -->
-            <path id="route-ghost" d="M 50 100 Q 500 20 950 100"
+            <path id="route-ghost" data-wm-id="mc-modal-card5-route-ghost" d="M 50 100 Q 500 20 950 100"
                   fill="none" stroke="#4da6ff" stroke-width="2"
                   stroke-dasharray="8 12" opacity="${isEditMode ? '0' : '0.5'}"
                   style="pointer-events: none; transition: opacity .6s;"/>
 
             <!-- ПОДСКАЗКА (скрыта в режиме просмотра) -->
-            <text id="route-click-hint" x="500" y="115" text-anchor="middle"
+            <text id="route-click-hint" data-wm-id="mc-modal-card5-click-hint" x="500" y="115" text-anchor="middle"
                   font-family="'Courier New', monospace" font-size="14"
                   fill="#4da6ff" opacity="${isEditMode ? '0' : '0.6'}" letter-spacing="2"
                   style="pointer-events: none; transition: opacity .3s;">
@@ -3328,7 +3336,7 @@
             </text>
 
             <!-- ЯРКАЯ ЛИНИЯ -->
-            <path id="route-path" d="M 50 100 Q 500 20 950 100"
+            <path id="route-path" data-wm-id="mc-modal-card5-route-path" d="M 50 100 Q 500 20 950 100"
                   fill="none" stroke="#4da6ff" stroke-width="2.5"
                   stroke-dasharray="12 8" stroke-dashoffset="${isEditMode ? '0' : '2000'}"
                   style="filter:drop-shadow(0 0 4px rgba(77,166,255,0.8));opacity:${isEditMode ? '1' : '0'};pointer-events:none;"/>
@@ -3482,6 +3490,7 @@
           routeCalculated = true;
 
           clickHint.style.opacity = '0';
+          clickHint.style.visibility = 'hidden';
           clickZone.style.pointerEvents = 'none';
           clickZone.style.cursor = 'default';
           routeGhost.style.opacity = '0';
