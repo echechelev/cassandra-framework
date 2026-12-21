@@ -358,7 +358,7 @@ class DashboardPage(CorePage):
                 ) from e
 
         with allure.step("Проверяем полный текст телеметрии"):
-            self.verify_telemetry_text(expected_full_text)
+            self.verify_text(self.system_telemetry, expected_text=expected_full_text)
 
         with allure.step("Ожидаем исчезновения прогресс-бара (маяк полной готовности и записи в localStorage)"):
             try:

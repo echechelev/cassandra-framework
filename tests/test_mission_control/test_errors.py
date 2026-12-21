@@ -210,7 +210,7 @@ def test_save_card_4_no_configuration(mission_control):
     mission_control.close_error_modal()
 
     # ⚡ ACT 2: Выбираем значение на 1 шаге и переходим на 2 шаг
-    mission_control.select_config_orb(orb_name="sensors_basic")
+    mission_control.click_config_orb(data.ORB_SENSORS_BASIC)
     mission_control.click_next_btn()
     mission_control.click_next_btn()
 
@@ -221,7 +221,7 @@ def test_save_card_4_no_configuration(mission_control):
     mission_control.close_error_modal()
 
     # ⚡ ACT 3: Выбираем значение на 2 шаге и переходим на 3 шаг
-    mission_control.select_config_orb(orb_name="shields_minimal")
+    mission_control.click_config_orb(data.ORB_SHIELDS_MINIMAL)
     mission_control.click_next_btn()
     mission_control.click_accept_btn(check_disappeared=False)
 

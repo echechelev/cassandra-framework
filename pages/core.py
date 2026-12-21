@@ -388,29 +388,6 @@ class CorePage:
     # ========================================================================
     # region 3️⃣ 💬 ТЕЛЕМЕТРИЯ И ТЕКСТЫ
     # ========================================================================
-    @allure.step("Проверка текста телеметрии")
-    def verify_telemetry_text(self, expected_text: str):
-        """
-        Проверяет точное совпадение текста системной телеметрии.
-        """
-        with allure.step(f"Ожидаемый текст телеметрии: '{expected_text}'"):
-            try:
-                self.system_telemetry.should(have.exact_text(expected_text))
-            except TimeoutException:
-                raise AssertionError(
-                    f"❌ Telemetry text does not match or element not found!\n"
-                    f"   Expected: '{expected_text}'\n"
-                    f"   Timeout: element did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Error while verifying telemetry!\n"
-                    f"   Expected: '{expected_text}'\n"
-                    f"   Error: {e}"
-                ) from e
-        return self
-
-
     @allure.step("Проверка содержимого элемента (текст или value)")
     def verify_text(
         self,
@@ -631,42 +608,32 @@ class CorePage:
     ):
         """
         Универсальная проверка CSS цвета элемента.
-        Все три флага по умолчанию False — нужно явно передать хотя бы один True.
-
-        :param element: Selene элемент (локатор)
-        :param color_name: Название цвета ('green', 'yellow', 'red', 'gray', 'gold', 'blue')
-        :param check_color: Проверять свойство 'color' (текст)
-        :param check_border: Проверять свойство 'border-color' (рамка)
-        :param check_background: Проверять свойство 'background-color' (фон)
         """
         color_map = {
-            "green":  "rgba(46, 204, 113, 1)",    # #2ecc71
-            "yellow": "rgba(241, 196, 15, 1)",    # #f1c40f
-            "red":    "rgba(231, 76, 60, 1)",     # #e74c3c
-            "gray":   "rgba(127, 140, 141, 1)",   # #7f8c8d
-            "gold":   "rgba(255, 215, 0, 0.8)",   # жёлтая рамка двигателя 0.5-0.8c
-            "blue":   "rgba(77, 166, 255, 0.8)",  # синяя рамка двигателя ≤0.5c
+            "green":  "rgba(46, 204, 113, 1)",
+            "yellow": "rgba(241, 196, 15, 1)",
+            "red":    "rgba(231, 76, 60, 1)",
+            "gray":   "rgba(127, 140, 141, 1)",
+            "gold":   "rgba(255, 215, 0, 0.8)",
+            "blue":   "rgba(77, 166, 255, 0.8)",
         }
 
         expected_rgb = color_map.get(color_name.lower())
-        assert expected_rgb is not None, (
-            f"❌ Неизвестный цвет: '{color_name}'. "
-            f"Допустимые значения: {', '.join(color_map.keys())}."
-        )
+        assert expected_rgb is not None, f"❌ Неизвестный цвет: '{color_name}'."
 
         assert any([check_color, check_border, check_background]), (
-            "❌ Ошибка вызова метода: все флаги проверки равны False. "
-            "Передайте хотя бы один: check_color=True, check_border=True или check_background=True."
+            "❌ Ошибка вызова метода: передайте хотя бы один флаг True."
         )
 
         if check_color:
-            element.should(have.css_property("color", expected_rgb))
+            # type: ignore[attr-defined] — говорит IDE игнорировать проверку типа для .value()
+            element.should(have.css_property("color").value(expected_rgb))  # type: ignore[attr-defined]
 
         if check_border:
-            element.should(have.css_property("border-color", expected_rgb))
+            element.should(have.css_property("border-color").value(expected_rgb))  # type: ignore[attr-defined]
 
         if check_background:
-            element.should(have.css_property("background-color", expected_rgb))
+            element.should(have.css_property("background-color").value(expected_rgb))  # type: ignore[attr-defined]
 
         return self
 
@@ -975,24 +942,23 @@ class CorePage:
     def verify_session_storage_key(self, key: str, expected_present: bool = True):
         """
         Универсальная проверка наличия/отсутствия ключа в sessionStorage.
-        
+    
         :param key: Имя ключа, например 'DestinationCard1' или 'DirectiveCard2'.
         :param expected_present: 
             True  — ключ должен присутствовать и содержать валидный JSON.
             False — ключ должен отсутствовать (проверка каскадного сброса).
         """
         import json
-        
-
-        value = browser.execute_script(f"return sessionStorage.getItem('{key}');")
-        
+    
+        # ИСПРАВЛЕНО: используем browser.driver.execute_script
+        value = browser.driver.execute_script(f"return sessionStorage.getItem('{key}');")
+    
         if expected_present:
-      
             assert value is not None, (
                 f"❌ Key '{key}' is expected to be present in sessionStorage, but was not found."
             )
-            
-            # 2. Проверяем, что значение является валидным JSON
+        
+            # Проверяем, что значение является валидным JSON
             try:
                 json.loads(value)
             except (json.JSONDecodeError, TypeError):
@@ -1004,7 +970,39 @@ class CorePage:
             assert value is None, (
                 f"❌ Key '{key}' is expected to be absent from sessionStorage, but was found: {value}"
             )
-        
+    
+        return self
+
+    @allure.step("Проверка содержимого sessionStorage: '{key_name}'")
+    def verify_session_storage_content(self, key_name: str, expected_data: dict):
+        """
+        Проверяет, что в sessionStorage по указанному ключу хранятся ожидаемые данные.
+    
+        :param key_name: Имя ключа в sessionStorage (например, 'DestinationCard1', 'DirectiveCard2')
+        :param expected_data: Словарь с ожидаемыми данными
+        """
+    
+        actual_value = browser.driver.execute_script(f"return sessionStorage.getItem('{key_name}');")
+    
+        assert actual_value is not None, (
+            f"❌ Key '{key_name}' not found in sessionStorage. "
+            f"Expected data: {expected_data}"
+        )
+    
+        try:
+            actual_data = json.loads(actual_value)
+        except json.JSONDecodeError as e:
+            raise AssertionError(
+                f"❌ Key '{key_name}' contains invalid JSON: {actual_value}\n"
+                f"Error: {e}"
+            )
+
+        assert actual_data == expected_data, (
+            f"❌ SessionStorage content mismatch for key '{key_name}'.\n"
+            f"Expected: {expected_data}\n"
+            f"Actual:   {actual_data}"
+        )
+    
         return self
 
     # endregion

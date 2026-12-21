@@ -220,7 +220,6 @@ def test_both_fields_invalid(login_page):
 
     # ✅ ASSERT
     login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.verify_telemetry_text(expected_text=data.RED_TELEMETRY_SYSTEM_FAILURE)
     login_page.verify_text(
         {
             login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,

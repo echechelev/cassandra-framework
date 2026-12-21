@@ -25,7 +25,9 @@ def test_access_denied_redirect_on_empty_storage():
     cis_index_table.open_unauthenticated(data.CIS_INDEX_TABLE_URL)
 
     # ✅ ASSERT
-    cis_index_table.verify_telemetry_text(data.RED_TELEMETRY_ACCESS_DENIED)
+    cis_index_table.verify_text(
+        cis_index_table.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
+    )
     cis_index_table.verify_telemetry_color_with_cassandra(red=True)
     cis_index_table.wait_for_url(data.LOGIN_URL)
 
@@ -50,14 +52,12 @@ def test_redirect_corrupted_session(login_page):
 
     # ⚡ ACT
     login_page.set_corrupted_user_data(check_session=True)
-    
+
     cis_index = CisIndexTablePage()
     cis_index.open()
-    
+
     # ✅ ASSERT
-    cis_index.verify_telemetry_text(
-        expected_text=data.RED_TELEMETRY_DATA_CORRUPTED
-    )
+    cis_index.verify_text(cis_index.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
     cis_index.verify_telemetry_color_with_cassandra(red=True)
     cis_index.wait_for_url(data.LOGIN_URL)
     cis_index.verify_user_data_in_storage(check_session=True, should_exist=False)
@@ -83,9 +83,7 @@ def test_attempt_to_scan_without_selected_planet(cis_index):
     cis_index.try_click_disabled_button(cis_index.analyze_cis_btn)
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.scanner_empty, data.CIS_TEXT_DEEP_SCAN_READY
-    )
+    cis_index.verify_text(cis_index.scanner_empty, data.CIS_TEXT_DEEP_SCAN_READY)
 
 
 @allure.id("CAS-04")
@@ -117,9 +115,7 @@ def test_attempt_to_add_duplicate_planet_to_archive(cis_index):
     cis_index.select_planet(data.EARTH_NAME, wait_for_close=False)
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.toast_message, data.CIS_ERROR_RESULT_IN_ARCHIVE
-    )
+    cis_index.verify_text(cis_index.toast_message, data.CIS_ERROR_RESULT_IN_ARCHIVE)
 
 
 @allure.id("CAS-05")
@@ -142,4 +138,4 @@ def test_attempt_to_clear_an_empty_scan_archive(cis_index):
     cis_index.try_click_disabled_button(cis_index.clear_all_btn)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.confirm_delete_modal, 'hidden')
+    cis_index.verify_element_visibility(cis_index.confirm_delete_modal, "hidden")
