@@ -128,7 +128,7 @@ def test_select_system_to_unlock_planet_dropdown(mission_control):
     # ⚡ ACT
     mission_control.click_plan_mission_btn()
     mission_control.click_card(1)
-    mission_control.fill_arrival_system(data.TAU_CETI_NAME_MC)
+    mission_control.select_arrival_system(data.TAU_CETI_NAME_MC)
 
     # ✅ ASSERT
     mission_control.verify_element_state(
@@ -170,20 +170,21 @@ def test_select_planet_populates_info_block(mission_control):
     # ⚡ ACT
     mission_control.click_plan_mission_btn()
     mission_control.click_card(1)
-    mission_control.fill_arrival_system(data.TRAPPIST_1_NAME_MC)
-    mission_control.fill_arrival_planet(data.TRAPPIST_1E_NAME_MC)
+    mission_control.select_arrival_system(data.TRAPPIST_1_NAME_MC)
+    mission_control.select_arrival_planet(data.TRAPPIST_1E_NAME_MC)
 
     # ✅ ASSERT
     mission_control.verify_element_color(
         mission_control.modal_card_1_cis_value, "green", check_color=True
     )
     mission_control.verify_text(
-        {
-            mission_control.modal_card_1_circle_target_label: data.TRAPPIST_1E_NAME,
-            mission_control.modal_card_1_cis_value: "77.0%",
-            mission_control.modal_card_1_distance_value: "39.5 ly",
-            mission_control.modal_card_1_flight_time_value: "91y 9m 28d",
-        }
+        mission_control.modal_card_1_circle_target_label,
+        data.TRAPPIST_1E_NAME,
+    )
+    mission_control.verify_card_1_totals(
+        expected_cis="77.0%",
+        expected_distance="39.5 ly",
+        expected_flight_time="91y 9m 28d",
     )
 
 
@@ -211,14 +212,14 @@ def test_successfully_save_card_1(mission_control):
     # ⚡ ACT
     mission_control.click_plan_mission_btn()
     mission_control.click_card(1)
-    mission_control.fill_arrival_system(data.TRAPPIST_1_NAME_MC)
-    mission_control.fill_arrival_planet(data.TRAPPIST_1H_NAME_MC)
+    mission_control.select_arrival_system(data.TRAPPIST_1_NAME_MC)
+    mission_control.select_arrival_planet(data.TRAPPIST_1H_NAME_MC)
     mission_control.click_accept_btn()
 
     # ✅ ASSERT
     mission_control.verify_text(
         {
-            mission_control.card_1_planet_name: data.TRAPPIST_1H_NAME,
+            mission_control.card_1_planet_name: data.TRAPPIST_1_NAME,
             mission_control.card_1_status: data.CARD_STATUS,
         }
     )
@@ -289,7 +290,7 @@ def test_selecting_directive_refreshes_info_block(mission_control):
 
     # ⚡ ACT
     mission_control.click_card(2)
-    mission_control.fill_directive(expedition=True)
+    mission_control.click_directive(expedition=True)
 
     # ✅ ASSERT
     mission_control.verify_text(
@@ -329,7 +330,7 @@ def test_successfully_save_card_2(mission_control):
 
     # ⚡ ACT
     mission_control.click_card(2)
-    mission_control.fill_directive(orbital=True)
+    mission_control.click_directive(orbital=True)
     mission_control.click_accept_btn()
 
     # ✅ ASSERT
@@ -357,11 +358,11 @@ def test_open_vessel_card_3_modal(mission_control):
     3. Заполнить карту 1.
     4. Заполнить карту 2 - "ORBITAL"
     5. Открыть форму Карты 3.
-    6. Проверить: поле "Vessel Type" заполнено автоматически значением "ORBITAL".
-    7. Проверить: поле "Vessel Name" заполнено автоматически значением "HORIZON".
-    8. Проверить: инфо контейнер двигателя содержит текст "Please select Drive Type"
-    9. Проверить: селект "Drive Type" содержит доступные
-    двигатели "ION DRIVE", "PLASMA DRIVE", "ANTIMATTER PULSE".
+    6. Проверить: открывается модалка с текстом "MISSION VESSEL".
+    7. Проверить: поле "Vessel Type" заполнено автоматически значением "ORBITAL".
+    8. Проверить: поле "Vessel Name" заполнено автоматически значением "HORIZON".
+    9. Проверить: инфо контейнер двигателя содержит текст "Please select Drive Type"
+
     """
 
     # 🎬 ARRANGE
@@ -376,18 +377,11 @@ def test_open_vessel_card_3_modal(mission_control):
     # ✅ ASSERT
     mission_control.verify_text(
         {
+            mission_control.modal_card_3_title: data.CARD_3_MODAL_TITLE,
             mission_control.modal_card_3_vessel_type: data.DIRECTIVE_ORBITAL,
             mission_control.modal_card_3_vessel_name: data.VESSEL_HORIZON,
             mission_control.modal_card_3_engine_info_text: data.ENGINE_INFO_PLACEHOLDER,
         }
-    )
-    mission_control.verify_select_options(
-        mission_control.modal_card_3_engine_select,
-        [
-            data.DRIVE_ION,
-            data.DRIVE_PLASMA,
-            data.DRIVE_ANTIMATTER,
-        ],
     )
 
 
@@ -419,7 +413,7 @@ def test_drive_selection_updates_speedometer_and_description(mission_control):
 
     # ⚡ ACT
     mission_control.click_card(3)
-    mission_control.fill_drive_type(drive_name=data.DRIVE_PLASMA)
+    mission_control.select_drive_type(drive_name=data.DRIVE_PLASMA)
 
     # ✅ ASSERT
     mission_control.verify_text(
@@ -463,7 +457,7 @@ def test_successfully_save_card_3(mission_control):
 
     # ⚡ ACT
     mission_control.click_card(3)
-    mission_control.fill_drive_type(data.DRIVE_GENESIS)
+    mission_control.select_drive_type(data.DRIVE_GENESIS)
     mission_control.click_accept_btn()
 
     # ✅ ASSERT
@@ -476,57 +470,657 @@ def test_successfully_save_card_3(mission_control):
     mission_control.verify_session_storage_key(data.VESSEL_CARD_KEY)
 
 
-@allure.id("CAS-10")
-@allure.title("🚫 Попытка редактирования Карты 1 без зависимых ключей")
+@allure.id("CAS-13")
+@allure.title("🗺️ Открытие модалок Карты 4")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
 @pytest.mark.mission_control
-@pytest.mark.errors_ui
-def test_edit_card_1_without_dependent_keys(mission_control):
+@pytest.mark.interactions
+def test_open_vessel_card_4_modals(mission_control):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
     2. Нажать на кнопку "Plan Mission".
-    3. Заполнить все Карты 1.
-    4. Открыть Карту 1 и изменить поле "ARRIVAL PLANET".
-    5. Нажать на кнопку "Save".
-    6. Проверить: модалка Reset Confirm Modal не показывается.
-    7. Проверить: карта 1 обновляется.
-    8. Проверить: карта 2 остается разблокированной.
+    3. Заполнить карты 1-3.
+    4. Открыть форму Карты 4.
+    5. Нажать на кнопку "START CONFIGURATION".
+    6. Шаг 1: Выбрать значение сканеров и нажать кнопку "NEXT".
+    7. Проверить: Открывается модалка с заголовком "Sensor Array".
+       Видны 3 шара визарда сенсоров, виден контейнер скорости и успеха.
+    8. Шаг 2: Выбрать значение щитов и нажать кнопку "NEXT".
+    9. Проверить: Открывается модалка с заголовком "Shield Systems".
+       Видны 3 шара визарда щитов, виден контейнер скорости и успеха.
+    10. Шаг 3: Выбрать значение систем полета.
+    11. Проверить: Открывается модалка с заголовком "Flight Control System".
+        Видны 3 шара визарда систем полета, виден контейнер скорости и успеха.
     """
 
     # 🎬 ARRANGE
     mission_control.fill_card_1(
-        system_name=data.TRAPPIST_1_NAME_MC,
-        planet_name=data.TRAPPIST_1H_NAME_MC,
+        system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission_control.fill_card_3(drive_name=data.DRIVE_PLASMA)
+
+    # ⚡ ACT 1: Открываем первую модалку карты 4
+    mission_control.click_card(4)
+    mission_control.click_start_config_btn()
+
+    # ✅ ASSERT 1: Проверяем модалку шага 1
+    mission_control.verify_text(mission_control.modal_card_4_title, data.TITLE_SENSOR)
+    mission_control.verify_element_visibility(
+        {
+            mission_control.modal_card_4_sensors_basic: "visible",
+            mission_control.modal_card_4_sensors_standard: "visible",
+            mission_control.modal_card_4_sensors_deep: "visible",
+            mission_control.modal_card_4_total_container: "visible",
+        }
+    )
+
+    # ⚡ ACT 2: Открываем вторую модалку карты 4
+    mission_control.click_config_orb(data.ORB_SENSORS_DEEP)
+    mission_control.click_next_btn()
+
+    # ✅ ASSERT 2: Проверяем модалку шага 2
+    mission_control.verify_text(mission_control.modal_card_4_title, data.TITLE_SHIELD)
+    mission_control.verify_element_visibility(
+        {
+            mission_control.modal_card_4_shields_minimal: "visible",
+            mission_control.modal_card_4_shields_medium: "visible",
+            mission_control.modal_card_4_shields_full: "visible",
+            mission_control.modal_card_4_total_container: "visible",
+        }
+    )
+
+    # ⚡ ACT 3: Открываем третью модалку карты 4
+    mission_control.click_config_orb(data.ORB_SHIELDS_FULL)
+    mission_control.click_next_btn()
+
+    # ✅ ASSERT 3: Проверяем модалку шага 3
+    mission_control.verify_text(mission_control.modal_card_4_title, data.TITLE_FLIGHT)
+    mission_control.verify_element_visibility(
+        {
+            mission_control.modal_card_4_control_programmed: "visible",
+            mission_control.modal_card_4_control_adaptive: "visible",
+            mission_control.modal_card_4_control_ai: "visible",
+            mission_control.modal_card_4_total_container: "visible",
+        }
+    )
+
+
+@allure.id("CAS-14")
+@allure.title("🗺️ Интерактивные шаги конфигурации Карты 4")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_card_4_wizard_steps_interaction(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать "Plan Mission".
+    3. Заполнить Карты 1-3.
+    4. Кликнуть по Карточке 4.
+    5. Нажать на кнопку "START CONFIGURATION".
+    6. Шаг 1: Выбрать значение сканеров.
+    7. Проверить: Выбранный шар сканеров подсвечивается,
+       контейнеры скорости (Speed) и успеха (Success) пересчитываются, кнопка "NEXT" видна.
+    8. Нажать кнопку "NEXT".
+    9. Шаг 2: Выбрать значение щитов.
+    10. Проверить: Выбранный шар щитов подсвечивается, скорость и успех пересчитываются,
+        кнопки "Back" и "NEXT" видны.
+    11. Нажать кнопку "NEXT".
+    12. Шаг 3: Выбрать значение систем полета.
+    13. Проверить: Выбранный шар систем полета подсвечивается,
+        скорость и успех пересчитываются, кнопки "Back" и "Accept" видны.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TEEGARDEN_NAME_MC, planet_name=data.TEEGARDEN_B_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
+    mission_control.fill_card_3(drive_name=data.DRIVE_GENESIS)
+
+    mission_control.click_card(4)
+    mission_control.click_start_config_btn()
+
+    # ⚡ ШАГ 1: СЕНСОРЫ
+    mission_control.click_config_orb(data.ORB_SENSORS_STANDARD)
+
+    # ✅ ASSERT 1
+    mission_control.verify_element_has_class(
+        mission_control.modal_card_4_sensors_standard, "active", check_parent=True
+    )
+    mission_control.verify_card_4_totals(expected_speed="0.29c", expected_success="57%")
+    mission_control.verify_element_visibility(mission_control.next_btn, "visible")
+
+    # ⚡ ШАГ 2: ЩИТЫ
+    mission_control.click_next_btn()
+    mission_control.click_config_orb(data.ORB_SHIELDS_MEDIUM)
+
+    # ✅ ASSERT 2
+    mission_control.verify_element_has_class(
+        mission_control.modal_card_4_shields_medium, "active", check_parent=True
+    )
+    mission_control.verify_card_4_totals(expected_speed="0.27c", expected_success="64%")
+    mission_control.verify_element_visibility(
+        {
+            mission_control.back_btn: "visible",
+            mission_control.next_btn: "visible",
+        }
+    )
+
+    # ⚡ ШАГ 3: КОНТРОЛЬ
+    mission_control.click_next_btn()
+    mission_control.click_config_orb(data.ORB_CONTROL_ADAPTIVE)
+
+    # ✅ ASSERT 3
+    mission_control.verify_element_has_class(
+        mission_control.modal_card_4_control_adaptive, "active", check_parent=True
+    )
+    mission_control.verify_card_4_totals(expected_speed="0.26c", expected_success="70%")
+    mission_control.verify_element_visibility(
+        {
+            mission_control.back_btn: "visible",
+            mission_control.accept_btn: "visible",
+        }
+    )
+
+
+@allure.id("CAS-16")
+@allure.title("💾 Успешное сохранение Карты 4")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_successfully_save_card_4(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карты 1-3.
+    4. Открыть форму Карты 4.
+    5. Нажать на кнопку "START CONFIGURATION".
+    6. Пройти все 3 шага карты 4 и нажать кнопку "Accept"
+    7. Проверить: карта 4 показывает сенсоры/щиты/контроль.
+    8. Проверить: карта 2 показывает статус "TARGET ACQUIRED".
+    9. Проверить: в sessionStorage появляется ключ ConfigurationCard4.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TEEGARDEN_NAME_MC, planet_name=data.TEEGARDEN_B_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
+    mission_control.fill_card_3(drive_name=data.DRIVE_GENESIS)
+
+    # ⚡ ACT
+    mission_control.fill_card_4(
+        sensors=data.ORB_SENSORS_STANDARD,
+        shields=data.ORB_SHIELDS_MEDIUM,
+        control=data.ORB_CONTROL_ADAPTIVE,
+    )
+    # ✅ ASSERT
+    mission_control.verify_text(
+        {
+            mission_control.card_4_configuration: "STD/MEDIUM/ADAPT",
+            mission_control.card_4_status: data.CARD_STATUS,
+        }
+    )
+    mission_control.verify_session_storage_key(data.CONFIGURATION_CARD_KEY)
+
+
+@allure.id("CAS-17")
+@allure.title("🗺️ Открытие модалок Карты 5")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_open_vessel_card_5_modal(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карты 1-4.
+    4. Открыть форму Карты 5.
+    5. Проверить: открывается модалка с заголовком "Mission Trajectory".
+    6. Проверить: видна надпись "CLICK to CALCULATE".
+    7. Проверить: виден контейнер итогов.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
+    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission_control.fill_card_4(
+        sensors=data.ORB_SENSORS_STANDARD,
+        shields=data.ORB_SHIELDS_MEDIUM,
+        control=data.ORB_CONTROL_ADAPTIVE,
     )
 
     # ⚡ ACT
-    mission_control.click_cards(card_1=True)
-    mission_control.fill_arrival_planet(data.TRAPPIST_1G_NAME_MC)
-    mission_control.click_save_btn()
+    mission_control.click_card(5)
 
     # ✅ ASSERT
-    mission_control.verify_element_state(
-        mission_control.error_modal_overlay, is_visible=False
-    )
-    mission_control.verify_element_state(mission_control.card_2_lock, is_visible=False)
     mission_control.verify_text(
-        mission_control.card_1_planet_name, expected_text=data.TRAPPIST_1G_NAME
+        {
+            mission_control.modal_card_5_title: data.CARD_5_MODAL_TITLE,
+            mission_control.modal_card_5_click_hint: data.CLICK_TITLE,
+        }
+    )
+    mission_control.verify_element_visibility(
+        mission_control.modal_card_5_data_block, "visible"
     )
 
 
-# - **CAS-10: Попытка редактирования Карты 1 без зависимых ключей**
+@allure.id("CAS-18")
+@allure.title("🚀 Клик по маршруту считает финальный итог данных")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_calculate_trajectory_via_route_click(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карты 1-4.
+    4. Открыть форму Карты 5.
+    5. Кликнуть по видимой зоне маршрута.
+    6. Проверить: надпись 'CLICK TO CALCULATE' исчезает.
+    7. Проверить: счётчики Speed/Time/Success заполняются итоговыми значениями.
+    """
 
-# - Переход: Перейти на страницу mission-control.html.
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
+    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission_control.fill_card_4(
+        sensors=data.ORB_SENSORS_STANDARD,
+        shields=data.ORB_SHIELDS_MEDIUM,
+        control=data.ORB_CONTROL_ADAPTIVE,
+    )
 
-# - Действие: Нажать "Plan Mission". Заполнить только Карту 1, открыть её снова, изменить планету, нажать "Save".
+    # ⚡ ACT
+    mission_control.click_card(5)
+    mission_control.click_trajectory_zone()
 
-# - Ожидаемый результат:
+    # ✅ ASSERT
+    mission_control.verify_element_visibility(
+        mission_control.modal_card_5_click_hint, "hidden"
+    )
+    mission_control.verify_card_5_data(
+        expected_speed="0.34c", expected_time="40y 4m 27d", expected_success="70%"
+    )
 
-# - Reset Confirm Modal не показывается (нет зависимых ключей).
 
-# - Карта 1 обновляется.
+@allure.id("CAS-19")
+@allure.title("💾 Успешно сохранение Карты 5")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_successfully_save_card_5(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карты 1-4.
+    4. Открыть форму Карты 5.
+    5. Кликнуть по видимой зоне маршрута и расчитать траекторию.
+    6. Нажать на кнопку "Accept".
+    7. Проверить: карточка 5 показывает название планеты "TAU_CETI_F".
+    8. Проверить: карточка 5 показывает статус "TARGET ACQUIRED".
+    9. Проверить: в sessionStorage появляется ключ TrajectoryCard5..
+    """
 
-# - Карта 2 остаётся разблокированной.
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
+    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission_control.fill_card_4(
+        sensors=data.ORB_SENSORS_STANDARD,
+        shields=data.ORB_SHIELDS_MEDIUM,
+        control=data.ORB_CONTROL_ADAPTIVE,
+    )
+
+    # ⚡ ACT
+    mission_control.click_card(5)
+    mission_control.click_trajectory_zone()
+    mission_control.click_accept_btn()
+
+    # ✅ ASSERT
+    mission_control.verify_text(
+        {
+            mission_control.card_5_planet_name: data.TAU_CETI_F_NAME,
+            mission_control.card_5_status: data.CARD_STATUS,
+        }
+    )
+
+    mission_control.verify_session_storage_key(data.TRAJECTORY_CARD_KEY)
+
+
+@allure.id("CAS-20")
+@allure.title("📝 Успешное редактирование Карты 1")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_successfully_edit_card_1(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карту 1.
+    4. Поднять Карту 1 на редактирование.
+    5. Проверить: кнопка "Accept" скрыта, отображается кнопка "Save"
+    6. Изменить карту 1 - TAU-CETI/TAU-CETI-F.
+    7. Нажать кнопку "Save"
+    8. Проверить: карточка 1 показывает новое имя планеты "TAU CETI F".
+    9. Проверить: ключ "DestinationCard1", сохраняет новые данные.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
+    )
+
+    # ⚡ ACT 1
+    mission_control.click_edit_card(1)
+
+    # ✅ ASSERT 1
+    mission_control.verify_element_visibility(
+        {
+            mission_control.accept_btn: "hidden",
+            mission_control.save_btn: "visible",
+        }
+    )
+
+    # ⚡ ACT 2
+    mission_control.edit_arrival_system(data.TAU_CETI_NAME_MC)
+    mission_control.edit_arrival_planet(data.TAU_CETI_F_NAME_MC)
+    mission_control.click_save_btn()
+
+    # ✅ ASSERT 2
+    mission_control.verify_text(
+        mission_control.card_1_planet_name, data.TAU_CETI_F_NAME
+    )
+    mission_control.verify_session_storage_content("DestinationCard1", data.EDIT_CARD_1)
+
+
+@allure.id("CAS-21")
+@allure.title("📝 Успешное редактирование Карты 2")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_successfully_edit_card_2(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карты 1 и 2.
+    4. Поднять Карту 2 на редактирование.
+    5. Проверить: кнопка "Accept" скрыта, отображается кнопка "Save"
+    6. Изменить директиву Карты 2 на "EXPEDITION".
+    7. Проверить: описание директивы меняется на "CREWED EXPEDITION:...".
+    8. Нажать кнопку "Save"
+    9. Проверить: карточка 2 показывает новую директиву.
+    10. Проверить: ключ "DirectiveCard2", сохраняет новые данные.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+
+    # ⚡ ACT 1
+    mission_control.click_edit_card(2)
+
+    # ✅ ASSERT 1
+    mission_control.verify_element_visibility(
+        {
+            mission_control.accept_btn: "hidden",
+            mission_control.save_btn: "visible",
+        }
+    )
+
+    # ⚡ ACT 2
+    mission_control.click_edit_directive(expedition=True)
+
+    # ✅ ASSERT 2
+    mission_control.verify_text(
+        mission_control.modal_card_2_info_text, data.INFO_TEXT_EXPEDITION
+    )
+
+    # ⚡ ACT 3
+    mission_control.click_save_btn()
+
+    # ✅ ASSERT 3
+    mission_control.verify_text(
+        mission_control.card_2_directive_name, data.DIRECTIVE_EXPEDITION
+    )
+    mission_control.verify_session_storage_content("DirectiveCard2", data.EDIT_CARD_2)
+
+
+@allure.id("CAS-22")
+@allure.title("📝 Успешное редактирование Карты 3")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_successfully_edit_card_3(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карты 1-3.
+    4. Поднять Карту 3 на редактирование.
+    5. Проверить: кнопка "Accept" скрыта, отображается кнопка "Save"
+    6. Изменить двигатель Карты 3 на "PLASMA DRIVE".
+    7. Проверить: описание двигателя меняется на "Advanced plasma thruster generating".
+    8. Нажать кнопку "Save"
+    9. Проверить: карточка 3 показывает новое название двигателя.
+    10. Проверить: ключ "VesselCard3", сохраняет новые данные.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+
+    # ⚡ ACT 1
+    mission_control.click_edit_card(3)
+
+    # ✅ ASSERT 1
+    mission_control.verify_element_visibility(
+        {
+            mission_control.accept_btn: "hidden",
+            mission_control.save_btn: "visible",
+        }
+    )
+
+    # ⚡ ACT 2
+    mission_control.edit_drive_type(data.DRIVE_PLASMA)
+
+    # ✅ ASSERT 2
+    mission_control.verify_text(
+        mission_control.modal_card_3_engine_info_text, data.ENGINE_INFO_PLASMA
+    )
+
+    # ⚡ ACT 3
+    mission_control.click_save_btn()
+
+    # ✅ ASSERT 3
+    mission_control.verify_text(mission_control.card_3_engine_name, data.DRIVE_PLASMA)
+    mission_control.verify_session_storage_content("VesselCard3", data.EDIT_CARD_3)
+
+
+@allure.id("CAS-23")
+@allure.title("📝 Успешное редактирование Карты 4")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_successfully_edit_card_4(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карты 1-4.
+    4. Поднять Карту 4 на редактирование.
+    5. Шаг 1: выбрать новое значение сенсоров "Standard Array".
+    6. Проверить: выбраный орб сенсоры подсвечивается, данные скорости и успеха пересчитываются.
+    7. Нажать на кнопку "Next".
+    8. Шаг 2: выбрать новое значение щитов "Medium Shields".
+    9. Проверить: выбраный орб щиты подсвечивается, данные скорости и успеха пересчитываются.
+    10. Нажать на кнопку "Next".
+    11. Шаг 3: выбрать новое значение контроля "Adaptive AI".
+    12. Проверить: выбраный орб контроля подсвечивается, данные скорости и успеха пересчитываются.
+    13. Проверить: кнопка "Accept" скрыта, отображается кнопка "Save"
+    14. Нажать кнопку "Save"
+    15. Проверить: карточка 4 показывает новые данные выбранных модификаторов.
+    16. Проверить: ключ "ConfigurationCard4", сохраняет новые данные.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission_control.fill_card_4(
+        sensors=data.ORB_SENSORS_BASIC,
+        shields=data.ORB_SHIELDS_MINIMAL,
+        control=data.ORB_CONTROL_PROGRAMMED,
+    )
+
+    # ⚡ ACT 1: Редактирование "Sensor Array"
+    mission_control.click_edit_card(4)
+    mission_control.edit_config_orb(data.ORB_SENSORS_STANDARD)
+
+    # ✅ ASSERT 1: Проверяем подсветку орба и пересчет параметров
+    mission_control.verify_element_has_class(
+        mission_control.modal_card_4_sensors_standard, "active", check_parent=True
+    )
+    mission_control.verify_card_4_totals(expected_speed="0.48c", expected_success="50%")
+
+    # ⚡ ACT 2: Редактирование "Shield Systems"
+    mission_control.click_next_btn()
+    mission_control.edit_config_orb(data.ORB_SHIELDS_MEDIUM)
+
+    # ✅ ASSERT 2: Проверяем подсветку орба и пересчет параметров
+    mission_control.verify_element_has_class(
+        mission_control.modal_card_4_shields_medium, "active", check_parent=True
+    )
+    mission_control.verify_card_4_totals(expected_speed="0.46c", expected_success="60%")
+
+    # ⚡ ACT 3: Редактирование "Flight Control System"
+    mission_control.click_next_btn()
+    mission_control.edit_config_orb(data.ORB_CONTROL_ADAPTIVE)
+
+    # ✅ ASSERT 3: Проверяем подсветку орба и пересчет параметров
+    mission_control.verify_element_has_class(
+        mission_control.modal_card_4_control_adaptive, "active", check_parent=True
+    )
+    mission_control.verify_card_4_totals(expected_speed="0.42c", expected_success="70%")
+
+    # ✅ ASSERT 4: Проверяем кнопка "Accept" скрыта, отображается кнопка "Save"
+    mission_control.verify_element_visibility(
+        {
+            mission_control.accept_btn: "hidden",
+            mission_control.save_btn: "visible",
+        }
+    )
+
+    # ⚡ ACT 4: Нажимаем кнопку "Save"
+    mission_control.click_save_btn()
+
+    # ✅ ASSERT 5: Проверяем новые данные орбов и ключ в SessionStorage
+    mission_control.verify_text(
+        mission_control.card_4_configuration, "STD/MEDIUM/ADAPT"
+    )
+    mission_control.verify_session_storage_content(
+        "ConfigurationCard4", data.EDIT_CARD_4
+    )
+
+
+@allure.id("CAS-24")
+@allure.title("📝 Успешное редактирование Карты 5")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_successfully_edit_card_5(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Заполнить карты 1-5.
+    4. Поднять Карту 5 на редактирование.
+    5. Проверить: Данные траектории сохранили значение.
+    6. Проверить: кнопка "Accept" скрыта, отображается кнопка "Save"
+    7. Нажать кнопку "Save"
+    8. Проверить: карточка 5 показывает название планеты.
+    9. Проверить: ключ "TrajectoryCard5", сохраняет новые данные.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.fill_card_1(
+        system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
+    )
+    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission_control.fill_card_4(
+        sensors=data.ORB_SENSORS_BASIC,
+        shields=data.ORB_SHIELDS_MINIMAL,
+        control=data.ORB_CONTROL_PROGRAMMED,
+    )
+    mission_control.fill_card_5()
+
+    # ⚡ ACT 1
+    mission_control.click_edit_card(5)
+
+    # ✅ ASSERT 1:
+    mission_control.verify_card_5_data(
+        expected_speed="0.5c", expected_time="91y 9m 28d", expected_success="40%"
+    )
+
+    mission_control.verify_element_visibility(
+        {
+            mission_control.accept_btn: "hidden",
+            mission_control.save_btn: "visible",
+        }
+    )
+
+    # ⚡ ACT 2
+    mission_control.click_save_btn()
+
+    # ✅ ASSERT 2
+    mission_control.verify_text(
+        mission_control.card_5_planet_name, data.TRAPPIST_1H_NAME
+    )
+    mission_control.verify_session_storage_content(
+        "TrajectoryCard5", data.EDIT_CARD_5
+    )

@@ -52,7 +52,7 @@ STAR_INFO_URL = {
     "teegarden": "star-info.html?star=teegarden",
     "trappist-1": "star-info.html?star=trappist-1",
     "sagittarius-a": "star-info.html?star=sagittarius-a",
-    "no-star": "star-info.html",  
+    "no-star": "star-info.html",
 }
 
 # ═══════════════════════════════════════════════════
@@ -71,14 +71,14 @@ PLANET_URL_SUN = {
     "neptune": "planet.html?star=sun&planet=neptune",
 }
 
-# Альфа Центавра А / Проксима 
+# Альфа Центавра А / Проксима
 PLANET_URL_ALPHA_CENTAURI_A = {
     "proxima-b": "planet.html?star=alpha-centauri-a&planet=proxima-b",
     "proxima-c": "planet.html?star=alpha-centauri-a&planet=proxima-c",
     "proxima-d": "planet.html?star=alpha-centauri-a&planet=proxima-d",
 }
 
-# Тау Кита 
+# Тау Кита
 PLANET_URL_TAU_CETI = {
     "tau-ceti-e": "planet.html?star=tau-ceti&planet=tau-ceti-e",
     "tau-ceti-f": "planet.html?star=tau-ceti&planet=tau-ceti-f",
@@ -86,18 +86,18 @@ PLANET_URL_TAU_CETI = {
     "tau-ceti-h": "planet.html?star=tau-ceti&planet=tau-ceti-h",
 }
 
-# Эпсилон Эридана 
+# Эпсилон Эридана
 PLANET_URL_EPSILON_ERIDANI = {
     "epsilon-eridani-c": "planet.html?star=epsilon-eridani&planet=epsilon-eridani-c",
 }
 
-# Звезда Тигардена 
+# Звезда Тигардена
 PLANET_URL_TEEGARDEN = {
     "teegarden-b": "planet.html?star=teegarden&planet=teegarden-b",
     "teegarden-c": "planet.html?star=teegarden&planet=teegarden-c",
 }
 
-# TRAPPIST-1 
+# TRAPPIST-1
 PLANET_URL_TRAPPIST_1 = {
     "trappist-1b": "planet.html?star=trappist-1&planet=trappist-1b",
     "trappist-1c": "planet.html?star=trappist-1&planet=trappist-1c",
@@ -151,8 +151,8 @@ USER_KNOPA = {
     "function": "Flight Operations",
     "access_level": "1",
     "id": "769-1A",
-    "access_code": "AERO_99", 
-    "recovery_cipher": "AERO", 
+    "access_code": "AERO_99",
+    "recovery_cipher": "AERO",
 }
 
 # ==========================================
@@ -160,24 +160,24 @@ USER_KNOPA = {
 # ==========================================
 
 # Позывные (Callsigns)
-CALLSIGN_KNOPA = 'KNOPA'
-CALLSIGN_NOVA = 'NOVA'
+CALLSIGN_KNOPA = "KNOPA"
+CALLSIGN_NOVA = "NOVA"
 CALLSIGN_AURORA = USERS["users"]["AURORA"]["callsign"]
 CALLSIGN_ORION = USERS["users"]["ORION"]["callsign"]
 CALLSIGN_MIN_VALID_4_CHARS = "ABCD"
 
 # Отображаемые имена (Full Names)
-NAME_KNOPA = 'Knopa'
-NAME_NOVA = 'Nova'
-NAME_AURORA = 'Aurora'
-NAME_ORION = 'Orion'
-NAME_IVAN = 'Ivan'  
+NAME_KNOPA = "Knopa"
+NAME_NOVA = "Nova"
+NAME_AURORA = "Aurora"
+NAME_ORION = "Orion"
+NAME_IVAN = "Ivan"
 
 # Имена в телеметрии
-TELEMETRY_NAME_KNOPA = 'KNOPA'
-TELEMETRY_NAME_AURORA = 'AURORA'
-TELEMETRY_NAME_NOVA = 'NOVA'
-TELEMETRY_NAME_ORION = 'ORION'
+TELEMETRY_NAME_KNOPA = "KNOPA"
+TELEMETRY_NAME_AURORA = "AURORA"
+TELEMETRY_NAME_NOVA = "NOVA"
+TELEMETRY_NAME_ORION = "ORION"
 
 # ==========================================
 # 🔐 АУТЕНТИФИКАЦИЯ (Authentication)
@@ -203,7 +203,7 @@ CALLSIGN_TOO_SHORT = "ABC"
 FULL_NAME_TOO_SHORT = "ABC"
 ACCESS_CODE_TOO_SHORT = "ABC"
 RECOVERY_CIPHER_TOO_SHORT = "ABC"
-MIN_VALID_LENGTH_STR = "ABCD"  
+MIN_VALID_LENGTH_STR = "ABCD"
 
 # Невалидные / Неправильные значения
 CALLSIGN_WRONG = "IVAN"
@@ -274,7 +274,7 @@ VENUS_CIS_WARNING = "CRITICAL: Zero magnetic shielding leaves surface"
 
 # ── 🌍 Земля (Earth) ──
 EARTH_ID = "planet-earth-btn"
-EARTH_CALC_SELECT = "earth"  
+EARTH_CALC_SELECT = "earth"
 EARTH_NAME = "EARTH"
 EARTH_CSS_CLASS = "planet-icon.planet-earth"
 EARTH_COLOR = "#4da6ff"
@@ -494,7 +494,9 @@ TRAPPIST_1_NAME = "TRAPPIST-1"
 TRAPPIST_1_NAME_MC = "TRAPPIST-1"
 TRAPPIST_1_TYPE = "STAR"
 TRAPPIST_1_CLASSIFICATION = "Ultra-Cool Planetary Dwarf"
-TRAPPIST_1_DESCRIPTION = "An extraordinary ultra-cool red dwarf hosting seven Earth-sized"
+TRAPPIST_1_DESCRIPTION = (
+    "An extraordinary ultra-cool red dwarf hosting seven Earth-sized"
+)
 
 # ═══════════════════════════════════════════════════
 # 💬 ТЕКСТЫ UI (UI Texts)
@@ -519,7 +521,38 @@ CALC_MODAL_SELECT_SYSTEMS = "Please select both Departure and Arrival systems fi
 CALC_MODAL_SELECT_PLANETS = "Please select both Departure and Arrival planets."
 CALC_MODAL_SELECT_VESSEL = "Please select a Vessel Class."
 CALC_MODAL_INFO = "Flight Calculation Methodology"
-CALC_MODAL_WARNING_EARTH_MARS = "Distance: 0.000031 light-years (minimum required: 1.0 ly)"
+CALC_MODAL_WARNING_EARTH_MARS = (
+    "Distance: 0.000031 light-years (minimum required: 1.0 ly)"
+)
+
+# ═══════════════════════════════════════════════════
+# 🌍 ИНДЕКС КИС (CIS — Colonization Index System)
+# ═══════════════════════════════════════════════════
+
+# ── Общие тексты CIS ──
+CIS_INDEX_TEXT = "CASSANDRA INDEX OF SUITABILITY"
+CIS_TEXT_DEEP_SCAN_READY = "DEEP SCAN TERMINAL READY"
+CIS_ERROR_RESULT_IN_ARCHIVE = (
+    "Scan result for EARTH already in archive. Please select another planet."
+)
+CIS_NO_SCAN_ARCHIVE = "NO SCANS IN ARCHIVE"
+
+# ── Модалки CIS ──
+CIS_PLANET_MODAL_TEXT = "SELECT SCAN TARGET"
+CIS_INFO_MODAL_TEXT = "CIS SCAN PARAMETERS"
+
+# ── Параметры в модалке CIS INFO ──
+CIS_INFO_MODAL_HABITABLE_ZONE = "HABITABLE ZONE"
+CIS_INFO_MODAL_CLIMATE = "CLIMATE"
+CIS_INFO_MODAL_STAR_RADIATION = "STAR RADIATION"
+
+# ── Формула CIS ──
+CIS_FORMULA_MODAL_TEXT = "CIS CALCULATION METHODOLOGY"
+CIS_FORMULA_METHODOLOGY_TEXT = "METHODOLOGY: EARTH = 100%"
+CIS_FORMULA_WEIGHTED_TEXT = "WEIGHTED FORMULA"
+CIS_FORMULA_MAGNETIC_TEXT = "MAGNETIC SHIELD MECHANIC"
+CIS_FORMULA_EXAMPLE_TEXT = "CALCULATION EXAMPLE: MARS"
+
 
 # ═══════════════════════════════════════════════════
 # 🎯 КОНТРОЛЬ МИССИИ (Mission Control)
@@ -555,9 +588,13 @@ DIRECTIVE_ORBITAL = "ORBITAL"
 DIRECTIVE_EXPEDITION = "EXPEDITION"
 DIRECTIVE_COLONIZATION = "COLONIZATION"
 
-INFO_TEXT_EXPEDITION = "👨‍🚀 CREWED EXPEDITION: Crewed landing mission with full surface exploration"
+INFO_TEXT_EXPEDITION = (
+    "👨‍🚀 CREWED EXPEDITION: Crewed landing mission with full surface exploration"
+)
 
 # ── Карта 3: VESSEL & ENGINE ──
+CARD_3_MODAL_TITLE = "MISSION VESSEL"
+
 # Типы кораблей
 VESSEL_HORIZON = "HORIZON"
 VESSEL_POLARIS = "POLARIS"
@@ -574,31 +611,92 @@ ENGINE_INFO_PLACEHOLDER = "Please select Drive Type"
 ENGINE_INFO_PLASMA = "Advanced plasma thruster generating"
 SPEED_PLASMA = 0.6
 
-# ═══════════════════════════════════════════════════
-# 🌍 ИНДЕКС КИС (CIS — Colonization Index System)
-# ═══════════════════════════════════════════════════
+# ── Карта 4: MISSION CONFIGURATION ──
 
-# ── Общие тексты CIS ──
-CIS_INDEX_TEXT = "CASSANDRA INDEX OF SUITABILITY"
-CIS_TEXT_DEEP_SCAN_READY = "DEEP SCAN TERMINAL READY"
-CIS_ERROR_RESULT_IN_ARCHIVE = "Scan result for EARTH already in archive. Please select another planet."
-CIS_NO_SCAN_ARCHIVE = "NO SCANS IN ARCHIVE"
+# Заголовки модалок
+TITLE_SENSOR = "SENSOR ARRAY"
+TITLE_SHIELD = "SHIELD SYSTEMS"
+TITLE_FLIGHT = "FLIGHT CONTROL SYSTEM"
 
-# ── Модалки CIS ──
-CIS_PLANET_MODAL_TEXT = "SELECT SCAN TARGET"
-CIS_INFO_MODAL_TEXT = "CIS SCAN PARAMETERS"
+# ── Карта 5: MISSION TRAJECTORY ──
 
-# ── Параметры в модалке CIS INFO ──
-CIS_INFO_MODAL_HABITABLE_ZONE = "HABITABLE ZONE"
-CIS_INFO_MODAL_CLIMATE = "CLIMATE"
-CIS_INFO_MODAL_STAR_RADIATION = "STAR RADIATION"
+# Заголовки модалок
+CARD_5_MODAL_TITLE = "MISSION TRAJECTORY"
+CLICK_TITLE = "CLICK TO CALCULATE"
 
-# ── Формула CIS ──
-CIS_FORMULA_MODAL_TEXT = "CIS CALCULATION METHODOLOGY"
-CIS_FORMULA_METHODOLOGY_TEXT = "METHODOLOGY: EARTH = 100%"
-CIS_FORMULA_WEIGHTED_TEXT = "WEIGHTED FORMULA"
-CIS_FORMULA_MAGNETIC_TEXT = "MAGNETIC SHIELD MECHANIC"
-CIS_FORMULA_EXAMPLE_TEXT = "CALCULATION EXAMPLE: MARS"
+# ── ОРБЫ КОНФИГУРАЦИИ ──
+
+# Шаг 1: Sensors
+ORB_SENSORS_BASIC = "sensors_basic"
+ORB_SENSORS_STANDARD = "sensors_standard"
+ORB_SENSORS_DEEP = "sensors_deep"
+
+# Шаг 2: Shields
+ORB_SHIELDS_MINIMAL = "shields_minimal"
+ORB_SHIELDS_MEDIUM = "shields_medium"
+ORB_SHIELDS_FULL = "shields_full"
+
+# Шаг 3: Control
+ORB_CONTROL_PROGRAMMED = "control_programmed"
+ORB_CONTROL_ADAPTIVE = "control_adaptive"
+ORB_CONTROL_AI = "control_ai"
+
+# ── ДАННЫЕ ДЛЯ ТЕСТОВ РЕДАКТИРОВАНИЯ ──
+
+# 📦 Ожидаемые данные для проверки в sessionStorage
+EDIT_CARD_1 = {
+    "planet": "Tau Ceti f",
+    "star": "Tau Ceti",
+    "cis": "78.8%",
+    "cisValue": 78.8,
+    "distance": "11.9 ly",
+    "speed": "0.5c",
+    "flightTime": "27 years 5 months and 23 days",
+    "img": "assets/tau-ceti/tau-ceti-f-max.jpg",
+    "scanned": False,
+}
+
+EDIT_CARD_2 = {
+    "directive": "expedition"
+}
+
+EDIT_CARD_3 = {
+    "shipType": "ORBITAL",
+    "shipName": "HORIZON",
+    "driveName": "PLASMA DRIVE",
+    "speed": 0.7
+}
+
+EDIT_CARD_4 = {
+    "sensors": {
+        "option": "comms-partial",
+        "name": "STANDARD ARRAY",
+        "timeMod": -4,
+        "successMod": 7,
+    },
+    "shields": {
+        "option": "shields-medium",
+        "name": "MEDIUM SHIELDS",
+        "timeMod": -5,
+        "successMod": 7,
+    },
+    "control": {
+        "option": "cmd-hybrid",
+        "name": "ADAPTIVE AI",
+        "timeMod": -6,
+        "successMod": 6,
+    },
+    "finalSpeed": "0.42c",
+    "finalSuccess": 70,
+}
+
+EDIT_CARD_5 = {
+    "status": "locked",
+    "planet": "TRAPPIST-1h",
+    "speed": 0.5,
+    "flightTime": "91y 9m 28d",
+    "success": 40,
+}
 
 # ═══════════════════════════════════════════════════
 # 📡 ТЕЛЕМЕТРИЯ: СИНИЙ БЛОК (Ожидание / Статусы)
@@ -619,8 +717,12 @@ _GREEN_BASE_PREFIX = "> "
 _GREEN_WELCOME_PREFIX = f"{_GREEN_BASE_PREFIX}CONNECTION ESTABLISHED. WELCOME, "
 
 # ── 📝 Регистрация и Приветствие (Registration & Welcome) ──
-GREEN_TELEMETRY_REGISTRATION_COMPLETE = f"{_GREEN_BASE_PREFIX}REGISTRATION COMPLETE. OPERATOR ACCOUNT ACTIVATED."
-GREEN_TELEMETRY_RESTORATION_COMPLETE = f"{_GREEN_BASE_PREFIX}RESTORATION COMPLETE. NEW CREDENTIALS ISSUED."
+GREEN_TELEMETRY_REGISTRATION_COMPLETE = (
+    f"{_GREEN_BASE_PREFIX}REGISTRATION COMPLETE. OPERATOR ACCOUNT ACTIVATED."
+)
+GREEN_TELEMETRY_RESTORATION_COMPLETE = (
+    f"{_GREEN_BASE_PREFIX}RESTORATION COMPLETE. NEW CREDENTIALS ISSUED."
+)
 
 GREEN_TELEMETRY_WELCOME_AURORA = f"{_GREEN_WELCOME_PREFIX}SPECIALIST AURORA"
 GREEN_TELEMETRY_WELCOME_NOVA = f"{_GREEN_WELCOME_PREFIX}ENGINEER NOVA"
@@ -628,19 +730,37 @@ GREEN_TELEMETRY_WELCOME_ORION = f"{_GREEN_WELCOME_PREFIX}COMMANDER ORION"
 GREEN_TELEMETRY_WELCOME_KNOPA = f"{_GREEN_WELCOME_PREFIX}PILOT KNOPA"
 
 # ── 🔭 Анализ звёздных систем (Star System Analysis) ──
-GREEN_TELEMETRY_SELECT_STAR_SYSTEM_AURORA = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, SELECT A STAR SYSTEM FOR INVESTIGATION."
+GREEN_TELEMETRY_SELECT_STAR_SYSTEM_AURORA = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, SELECT A STAR SYSTEM FOR INVESTIGATION."
+)
 GREEN_TELEMETRY_SELECT_STAR_SYSTEM_SOL_AURORA = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, SCANNING SOL (SUN) SYSTEM... 6 PLANETS DETECTED. AWAITING SELECTION."
 
-GREEN_TELEMETRY_STAR_INFO_SUN = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING SOL (THE SUN) DATA..."
-GREEN_TELEMETRY_STAR_INFO_ALPHA_CENTAURI = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING ALPHA CENTAURI A DATA..."
-GREEN_TELEMETRY_STAR_INFO_EPSILON_ERIDANI = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING EPSILON ERIDANI DATA..."
-GREEN_TELEMETRY_STAR_INFO_TAU_CETI = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING TAU CETI DATA..."
-GREEN_TELEMETRY_STAR_INFO_TEEGARDEN = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING TEEGARDEN'S DATA..."
-GREEN_TELEMETRY_STAR_INFO_TRAPPIST_1 = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING TRAPPIST-1 DATA..."
-GREEN_TELEMETRY_STAR_INFO_SAGITTARIUS_A = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING SAGITTARIUS A* DATA..."
+GREEN_TELEMETRY_STAR_INFO_SUN = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING SOL (THE SUN) DATA..."
+)
+GREEN_TELEMETRY_STAR_INFO_ALPHA_CENTAURI = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING ALPHA CENTAURI A DATA..."
+)
+GREEN_TELEMETRY_STAR_INFO_EPSILON_ERIDANI = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING EPSILON ERIDANI DATA..."
+)
+GREEN_TELEMETRY_STAR_INFO_TAU_CETI = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING TAU CETI DATA..."
+)
+GREEN_TELEMETRY_STAR_INFO_TEEGARDEN = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING TEEGARDEN'S DATA..."
+)
+GREEN_TELEMETRY_STAR_INFO_TRAPPIST_1 = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING TRAPPIST-1 DATA..."
+)
+GREEN_TELEMETRY_STAR_INFO_SAGITTARIUS_A = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, ANALYZING SAGITTARIUS A* DATA..."
+)
 
 # ── 🪐 Загрузка метрик планет (Planet Metrics Download) ──
-GREEN_TELEMETRY_PLANET_MERCURY_METRICS = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, MERCURY. DOWNLOADING PLANETARY METRICS..."
+GREEN_TELEMETRY_PLANET_MERCURY_METRICS = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, MERCURY. DOWNLOADING PLANETARY METRICS..."
+)
 GREEN_TELEMETRY_PLANET_PROXIMA_B_METRICS = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, PROXIMA B. DOWNLOADING PLANETARY METRICS..."
 GREEN_TELEMETRY_PLANET_TAU_CETI_E_METRICS = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, TAU CETI E. DOWNLOADING PLANETARY METRICS..."
 GREEN_TELEMETRY_PLANET_EPSILON_ERIDANI_C_METRICS = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, EPSILON ERIDANI C. DOWNLOADING PLANETARY METRICS..."
@@ -648,21 +768,37 @@ GREEN_TELEMETRY_PLANET_TEEGARDEN_B_METRICS = f"{_GREEN_BASE_PREFIX}CASSANDRA: AU
 GREEN_TELEMETRY_PLANET_TRAPPIST_1B_METRICS = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, TRAPPIST-1B. DOWNLOADING PLANETARY METRICS..."
 
 # ── 🌍 Индекс КИС (CIS Operations) ──
-GREEN_TELEMETRY_CIS_READY_TO_BEGIN = f"{_GREEN_BASE_PREFIX}CASSANDRA: SYSTEM READY. ADD TARGET TO BEGIN."
-GREEN_TELEMETRY_CIS_ARCHIVE_CLEARED = f"{_GREEN_BASE_PREFIX}CASSANDRA: ARCHIVE CLEARED. ALL STATES RESET. SYSTEM READY."
+GREEN_TELEMETRY_CIS_READY_TO_BEGIN = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: SYSTEM READY. ADD TARGET TO BEGIN."
+)
+GREEN_TELEMETRY_CIS_ARCHIVE_CLEARED = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: ARCHIVE CLEARED. ALL STATES RESET. SYSTEM READY."
+)
 
 GREEN_TELEMETRY_CIS_TARGET_TRAPPIST_1H = f"{_GREEN_BASE_PREFIX}CASSANDRA: TARGET ACQUIRED: TRAPPIST-1H. DATA LOADED. READY FOR SCAN."
 GREEN_TELEMETRY_CIS_TARGET_VENUS = f"{_GREEN_BASE_PREFIX}CASSANDRA: TARGET ACQUIRED: VENUS. DATA LOADED. READY FOR SCAN."
 
-GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TRAPPIST_1H = f"{_GREEN_BASE_PREFIX}CASSANDRA: SCAN COMPLETE: TRAPPIST-1H — CIS 43.0%"
-GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TEEGARDEN_B = f"{_GREEN_BASE_PREFIX}CASSANDRA: SCAN COMPLETE: TEEGARDEN B — CIS 55.6%"
+GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TRAPPIST_1H = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: SCAN COMPLETE: TRAPPIST-1H — CIS 43.0%"
+)
+GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TEEGARDEN_B = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: SCAN COMPLETE: TEEGARDEN B — CIS 55.6%"
+)
 
-GREEN_TELEMETRY_CIS_SCAN_RECORD_DELETED_TRAPPIST_1H = f"{_GREEN_BASE_PREFIX}CASSANDRA: RECORD DELETED: TRAPPIST-1H. SCANNER RESET."
+GREEN_TELEMETRY_CIS_SCAN_RECORD_DELETED_TRAPPIST_1H = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: RECORD DELETED: TRAPPIST-1H. SCANNER RESET."
+)
 
 # ── ⏸️ Общие статусы и Ожидание (General Statuses) ──
-GREEN_TELEMETRY_SYSTEM_READY_FOR_WORK = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, SYSTEM READY FOR WORK. AWAITING COMMANDS."
-GREEN_TELEMETRY_STANDING_BY = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, SYSTEMS NOMINAL. STANDING BY."
-GREEN_TELEMETRY_MISSION_DESTINATION = f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, FILL IN MISSION DESTINATION."
+GREEN_TELEMETRY_SYSTEM_READY_FOR_WORK = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, SYSTEM READY FOR WORK. AWAITING COMMANDS."
+)
+GREEN_TELEMETRY_STANDING_BY = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, SYSTEMS NOMINAL. STANDING BY."
+)
+GREEN_TELEMETRY_MISSION_DESTINATION = (
+    f"{_GREEN_BASE_PREFIX}CASSANDRA: AURORA, FILL IN MISSION DESTINATION."
+)
 
 # ═══════════════════════════════════════════════════
 # 🏷️ ЗАГОЛОВКИ И ФУТЕРЫ (Headers & Footers)
@@ -689,20 +825,34 @@ COPYRIGHT_TEXT = "Evknopia © 2026"
 # ── 🔐 Аутентификация и Регистрация (Auth & Registration) ──
 RED_ERROR_AUTH_INVALID = "⚠️ Invalid callsign or access code"
 
-RED_ERROR_CALLSIGN_AURORA_RESERVED = "⚠️ Callsign 'AURORA' is already in use. This identity is reserved."
-RED_ERROR_CALLSIGN_KNOPA_RESERVED = "⚠️ Callsign 'KNOPA' is already in use. This identity is reserved."
-RED_ERROR_CALLSIGN_ORION_RESERVED = "⚠️ Callsign 'ORION' is already in use. This identity is reserved."
+RED_ERROR_CALLSIGN_AURORA_RESERVED = (
+    "⚠️ Callsign 'AURORA' is already in use. This identity is reserved."
+)
+RED_ERROR_CALLSIGN_KNOPA_RESERVED = (
+    "⚠️ Callsign 'KNOPA' is already in use. This identity is reserved."
+)
+RED_ERROR_CALLSIGN_ORION_RESERVED = (
+    "⚠️ Callsign 'ORION' is already in use. This identity is reserved."
+)
 
-RED_ERROR_ROLE_MISMATCH = "⚠️ Registration suspended. Pre-allocated identity requires ENGINEER role."
-RED_ERROR_CAPACITY_REACHED = "⚠️ Registration suspended. System capacity reached. Only pending activation: NOVA."
+RED_ERROR_ROLE_MISMATCH = (
+    "⚠️ Registration suspended. Pre-allocated identity requires ENGINEER role."
+)
+RED_ERROR_CAPACITY_REACHED = (
+    "⚠️ Registration suspended. System capacity reached. Only pending activation: NOVA."
+)
 
 # ── 🛡️ Безопасность и Восстановление (Security & Recovery) ──
-RED_ERROR_SECURITY_FAILED = "⚠️ Security protocol failed. Invalid credentials provided." 
-RED_ERROR_ALREADY_RESTORED = "⚠️ Operator 'KNOPA' has already been restored. Please use your new credentials to log in." 
-RED_ERROR_ACCESS_RECOVERY = "⚠️ Restoration unavailable. Only operator KNOPA is eligible for access recovery."
+RED_ERROR_SECURITY_FAILED = "⚠️ Security protocol failed. Invalid credentials provided."
+RED_ERROR_ALREADY_RESTORED = "⚠️ Operator 'KNOPA' has already been restored. Please use your new credentials to log in."
+RED_ERROR_ACCESS_RECOVERY = (
+    "⚠️ Restoration unavailable. Only operator KNOPA is eligible for access recovery."
+)
 
 # ── 🎯 Валидация форм Контроля Миссии (Mission Control Forms) ──
-RED_ERROR_DESTINATION_PLANET = "Mission parameters incomplete. Please select a destination planet."
+RED_ERROR_DESTINATION_PLANET = (
+    "Mission parameters incomplete. Please select a destination planet."
+)
 RED_ERROR_DIRECTIVE = "Please select a mission directive."
 RED_ERROR_DRIVE_TYPE = "Please select a Drive Type."
 RED_ERROR_SENSOR = "Please select a Sensor Array configuration."
@@ -720,19 +870,35 @@ _RED_SYSTEM_LOCKED_PREFIX = f"{_RED_TELEMETRY_PREFIX}SYSTEM LOCKED. "
 _RED_SECURITY_FAILED_PREFIX = f"{_RED_TELEMETRY_PREFIX}SECURITY PROTOCOL FAILED. "
 
 # ── ⚙️ Общие системные ошибки (General System Errors) ──
-RED_TELEMETRY_ACCESS_DENIED = f"{_RED_TELEMETRY_PREFIX}CASSANDRA: ACCESS DENIED. REDIRECTING..."
-RED_TELEMETRY_DATA_CORRUPTED = f"{_RED_TELEMETRY_PREFIX}CASSANDRA: DATA CORRUPTED. REDIRECTING..."
-RED_TELEMETRY_SYSTEM_FAILURE = f"{_RED_TELEMETRY_PREFIX}SYSTEM FAILURE. INVALID CREDENTIALS"
+RED_TELEMETRY_ACCESS_DENIED = (
+    f"{_RED_TELEMETRY_PREFIX}CASSANDRA: ACCESS DENIED. REDIRECTING..."
+)
+RED_TELEMETRY_DATA_CORRUPTED = (
+    f"{_RED_TELEMETRY_PREFIX}CASSANDRA: DATA CORRUPTED. REDIRECTING..."
+)
+RED_TELEMETRY_SYSTEM_FAILURE = (
+    f"{_RED_TELEMETRY_PREFIX}SYSTEM FAILURE. INVALID CREDENTIALS"
+)
 
 # ── 🆔 Ошибки идентификации и регистрации (Identity & Registration Errors) ──
-RED_TELEMETRY_CALLSIGN_AURORA_EXISTS = f"{_RED_SYSTEM_LOCKED_PREFIX}CALLSIGN 'AURORA' ALREADY EXISTS"
-RED_TELEMETRY_CALLSIGN_KNOPA_EXISTS = f"{_RED_SYSTEM_LOCKED_PREFIX}CALLSIGN 'KNOPA' ALREADY EXISTS"
-RED_TELEMETRY_CALLSIGN_ORION_EXISTS = f"{_RED_SYSTEM_LOCKED_PREFIX}CALLSIGN 'ORION' ALREADY EXISTS"
+RED_TELEMETRY_CALLSIGN_AURORA_EXISTS = (
+    f"{_RED_SYSTEM_LOCKED_PREFIX}CALLSIGN 'AURORA' ALREADY EXISTS"
+)
+RED_TELEMETRY_CALLSIGN_KNOPA_EXISTS = (
+    f"{_RED_SYSTEM_LOCKED_PREFIX}CALLSIGN 'KNOPA' ALREADY EXISTS"
+)
+RED_TELEMETRY_CALLSIGN_ORION_EXISTS = (
+    f"{_RED_SYSTEM_LOCKED_PREFIX}CALLSIGN 'ORION' ALREADY EXISTS"
+)
 
 RED_TELEMETRY_ROLE_MISMATCH = f"{_RED_SYSTEM_LOCKED_PREFIX}ROLE MISMATCH DETECTED"
-RED_TELEMETRY_UNKNOWN_USER = f"{_RED_SYSTEM_LOCKED_PREFIX}PLEASE ENTER CORRECT FULL NAME AND CALLSIGN"
+RED_TELEMETRY_UNKNOWN_USER = (
+    f"{_RED_SYSTEM_LOCKED_PREFIX}PLEASE ENTER CORRECT FULL NAME AND CALLSIGN"
+)
 
 # ── 🛡️ Ошибки безопасности и восстановления (Security & Recovery Errors) ──
 RED_TELEMETRY_RESTORATION_ABORTED = f"{_RED_SECURITY_FAILED_PREFIX}RESTORATION ABORTED"
 RED_TELEMETRY_SECURITY_INVALID = f"{_RED_SYSTEM_LOCKED_PREFIX}INVALID CREDENTIALS."
-RED_TELEMETRY_OPERATOR_RESTORED = f"{_RED_SECURITY_FAILED_PREFIX}OPERATOR ALREADY RESTORED."
+RED_TELEMETRY_OPERATOR_RESTORED = (
+    f"{_RED_SECURITY_FAILED_PREFIX}OPERATOR ALREADY RESTORED."
+)
