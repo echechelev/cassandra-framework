@@ -15,7 +15,8 @@ def test_welcome_screen_visibility(mission_control):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
-    2. Проверить: контейнер Welcome Container отображается и содержит текст
+    2. Проверить: контейнер Welcome Container отображается
+       и содержит текст "Welcome to Mission Control..."
     3. Проверить: кнопка "Plan Mission" активна.
     4. Проверить: wizard Cards Container скрыт.
     """
@@ -362,7 +363,6 @@ def test_open_vessel_card_3_modal(mission_control):
     7. Проверить: поле "Vessel Type" заполнено автоматически значением "ORBITAL".
     8. Проверить: поле "Vessel Name" заполнено автоматически значением "HORIZON".
     9. Проверить: инфо контейнер двигателя содержит текст "Please select Drive Type"
-
     """
 
     # 🎬 ARRANGE
@@ -630,7 +630,7 @@ def test_card_4_wizard_steps_interaction(mission_control):
     )
 
 
-@allure.id("CAS-16")
+@allure.id("CAS-15")
 @allure.title("💾 Успешное сохранение Карты 4")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -647,7 +647,7 @@ def test_successfully_save_card_4(mission_control):
     5. Нажать на кнопку "START CONFIGURATION".
     6. Пройти все 3 шага карты 4 и нажать кнопку "Accept"
     7. Проверить: карта 4 показывает сенсоры/щиты/контроль.
-    8. Проверить: карта 2 показывает статус "TARGET ACQUIRED".
+    8. Проверить: карта 4 показывает статус "TARGET ACQUIRED".
     9. Проверить: в sessionStorage появляется ключ ConfigurationCard4.
     """
 
@@ -674,7 +674,7 @@ def test_successfully_save_card_4(mission_control):
     mission_control.verify_session_storage_key(data.CONFIGURATION_CARD_KEY)
 
 
-@allure.id("CAS-17")
+@allure.id("CAS-16")
 @allure.title("🗺️ Открытие модалок Карты 5")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -720,7 +720,7 @@ def test_open_vessel_card_5_modal(mission_control):
     )
 
 
-@allure.id("CAS-18")
+@allure.id("CAS-17")
 @allure.title("🚀 Клик по маршруту считает финальный итог данных")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -764,7 +764,7 @@ def test_calculate_trajectory_via_route_click(mission_control):
     )
 
 
-@allure.id("CAS-19")
+@allure.id("CAS-18")
 @allure.title("💾 Успешно сохранение Карты 5")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -782,7 +782,7 @@ def test_successfully_save_card_5(mission_control):
     6. Нажать на кнопку "Accept".
     7. Проверить: карточка 5 показывает название планеты "TAU_CETI_F".
     8. Проверить: карточка 5 показывает статус "TARGET ACQUIRED".
-    9. Проверить: в sessionStorage появляется ключ TrajectoryCard5..
+    9. Проверить: в sessionStorage появляется ключ TrajectoryCard5.
     """
 
     # 🎬 ARRANGE
@@ -813,7 +813,7 @@ def test_successfully_save_card_5(mission_control):
     mission_control.verify_session_storage_key(data.TRAJECTORY_CARD_KEY)
 
 
-@allure.id("CAS-20")
+@allure.id("CAS-19")
 @allure.title("📝 Успешное редактирование Карты 1")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -862,7 +862,7 @@ def test_successfully_edit_card_1(mission_control):
     mission_control.verify_session_storage_content("DestinationCard1", data.EDIT_CARD_1)
 
 
-@allure.id("CAS-21")
+@allure.id("CAS-20")
 @allure.title("📝 Успешное редактирование Карты 2")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -881,7 +881,7 @@ def test_successfully_edit_card_2(mission_control):
     7. Проверить: описание директивы меняется на "CREWED EXPEDITION:...".
     8. Нажать кнопку "Save"
     9. Проверить: карточка 2 показывает новую директиву.
-    10. Проверить: ключ "DirectiveCard2", сохраняет новые данные.
+    10. Проверить: ключ "DirectiveCard2" сохраняет новые данные.
     """
 
     # 🎬 ARRANGE
@@ -919,7 +919,7 @@ def test_successfully_edit_card_2(mission_control):
     mission_control.verify_session_storage_content("DirectiveCard2", data.EDIT_CARD_2)
 
 
-@allure.id("CAS-22")
+@allure.id("CAS-21")
 @allure.title("📝 Успешное редактирование Карты 3")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -938,7 +938,7 @@ def test_successfully_edit_card_3(mission_control):
     7. Проверить: описание двигателя меняется на "Advanced plasma thruster generating".
     8. Нажать кнопку "Save"
     9. Проверить: карточка 3 показывает новое название двигателя.
-    10. Проверить: ключ "VesselCard3", сохраняет новые данные.
+    10. Проверить: ключ "VesselCard3" сохраняет новые данные.
     """
 
     # 🎬 ARRANGE
@@ -975,7 +975,7 @@ def test_successfully_edit_card_3(mission_control):
     mission_control.verify_session_storage_content("VesselCard3", data.EDIT_CARD_3)
 
 
-@allure.id("CAS-23")
+@allure.id("CAS-22")
 @allure.title("📝 Успешное редактирование Карты 4")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -993,14 +993,14 @@ def test_successfully_edit_card_4(mission_control):
     6. Проверить: выбраный орб сенсоры подсвечивается, данные скорости и успеха пересчитываются.
     7. Нажать на кнопку "Next".
     8. Шаг 2: выбрать новое значение щитов "Medium Shields".
-    9. Проверить: выбраный орб щиты подсвечивается, данные скорости и успеха пересчитываются.
+    9. Проверить: выбранный орб щиты подсвечивается, данные скорости и успеха пересчитываются.
     10. Нажать на кнопку "Next".
     11. Шаг 3: выбрать новое значение контроля "Adaptive AI".
-    12. Проверить: выбраный орб контроля подсвечивается, данные скорости и успеха пересчитываются.
+    12. Проверить: выбранный орб контроля подсвечивается, данные скорости и успеха пересчитываются.
     13. Проверить: кнопка "Accept" скрыта, отображается кнопка "Save"
     14. Нажать кнопку "Save"
     15. Проверить: карточка 4 показывает новые данные выбранных модификаторов.
-    16. Проверить: ключ "ConfigurationCard4", сохраняет новые данные.
+    16. Проверить: ключ "ConfigurationCard4" сохраняет новые данные.
     """
 
     # 🎬 ARRANGE
@@ -1065,7 +1065,7 @@ def test_successfully_edit_card_4(mission_control):
     )
 
 
-@allure.id("CAS-24")
+@allure.id("CAS-23")
 @allure.title("📝 Успешное редактирование Карты 5")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
@@ -1083,7 +1083,7 @@ def test_successfully_edit_card_5(mission_control):
     6. Проверить: кнопка "Accept" скрыта, отображается кнопка "Save"
     7. Нажать кнопку "Save"
     8. Проверить: карточка 5 показывает название планеты.
-    9. Проверить: ключ "TrajectoryCard5", сохраняет новые данные.
+    9. Проверить: ключ "TrajectoryCard5" сохраняет новые данные.
     """
 
     # 🎬 ARRANGE
@@ -1121,6 +1121,70 @@ def test_successfully_edit_card_5(mission_control):
     mission_control.verify_text(
         mission_control.card_5_planet_name, data.TRAPPIST_1H_NAME
     )
-    mission_control.verify_session_storage_content(
-        "TrajectoryCard5", data.EDIT_CARD_5
+    mission_control.verify_session_storage_content("TrajectoryCard5", data.EDIT_CARD_5)
+
+
+@allure.id("CAS-24")
+@allure.title("❌ Закрытие модалки ошибок")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_close_error_modal(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Открыть Карту 1 и заполнить поле  "Arrival System".
+    4. Нажать на кнопку "Accept".
+    5. В открывшемся модальном окне ошибки, нажать на крестик закрытия.
+    6. Проверить: модальное окно ошибки закрывается.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.click_plan_mission_btn()
+    mission_control.click_card(1)
+    mission_control.select_arrival_system(data.TRAPPIST_1_NAME_MC)
+    mission_control.click_accept_btn(check_disappeared=False)
+
+    # ⚡ ACT
+    mission_control.close_modal_error_btn.click()
+
+    # ✅ ASSERT
+    mission_control.verify_element_visibility(
+        mission_control.error_modal_overlay, "hidden"
     )
+
+
+@allure.id("CAS-25")
+@allure.title("❌ Закрытие модалки карты через кнопку Cancel")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "mission-control")
+@pytest.mark.regress
+@pytest.mark.mission_control
+@pytest.mark.interactions
+def test_cancel_closes_card_modal(mission_control):
+    """
+    Сценарий:
+    1. Перейти на страницу 'Mission control'.
+    2. Нажать на кнопку "Plan Mission".
+    3. Открыть Карту 1 и заполнить поле  "Arrival System".
+    4. Нажать на кнопку "Cancel".
+    5. Проверить: модальное окно карты 1 закрывается.
+    6. Проверить: ключ "DestinationCard1" не сохраняется в sessionStorage.
+    """
+
+    # 🎬 ARRANGE
+    mission_control.click_plan_mission_btn()
+    mission_control.click_card(1)
+    mission_control.select_arrival_system(data.TRAPPIST_1_NAME_MC)
+
+    # ⚡ ACT
+    mission_control.click_cancel_btn()
+
+    # ✅ ASSERT
+    mission_control.verify_element_visibility(
+        mission_control.card_modal_container, "hidden"
+    )
+    mission_control.verify_session_storage_key("DestinationCard1", False)

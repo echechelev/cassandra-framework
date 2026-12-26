@@ -15,9 +15,9 @@ from tests import data
 def test_access_denied_redirect_on_empty_storage():
     """
     Сценарий:
-    1. Перейти на страницу 'Mission controlo page'.
-    2. Проверить: текст телеметрии становится красным и содержит '> ACCESS DENIED. REDIRECTING...'
-    3. Проверить: через 1.5 сек происходит автоматический редирект на 'login.html'.
+    1. Перейти на страницу 'Mission control page'.
+    2. Проверить: текст телеметрии становится красным и содержит 'ACCESS DENIED. REDIRECTING...'
+    3. Проверить: через 2 сек происходит автоматический редирект на 'login.html'.
     """
 
     # ⚡ ACT
@@ -42,7 +42,7 @@ def test_access_denied_redirect_on_empty_storage():
 def test_redirect_corrupted_session_mission_control(login_page):
     """
     Сценарий:
-    1. Перейти на страницу 'Login Page'.
+    1. Открыть страницу 'Login Page'".
     2. Установить в sessionStorage невалидный JSON под ключом 'currentUser'.
     3. Перейти на страницу 'Mission Control Page'.
     4. Проверить: телеметрия отображает красным цветом '> DATA CORRUPTED. REDIRECTING...'.

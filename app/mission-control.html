@@ -2460,6 +2460,8 @@
           try {
             const savedData = JSON.parse(savedDataStr);
 
+            window._originalCard1Data = JSON.parse(savedDataStr);
+
             setTimeout(() => {
               const sysSelect = document.getElementById('mission-sys-select');
               const planetSelect = document.getElementById('mission-planet-select');
@@ -2508,6 +2510,7 @@
 
     else if (stepNumber === 2) {
       if (internalTitle) internalTitle.textContent = 'Mission Directive';
+      internalTitle.setAttribute('data-wm-id', 'mc-modal-card-2-title');
       modalContainer.classList.add('no-close-btn-card-2');
 
       const savedDirectiveData = sessionStorage.getItem('DirectiveCard2');
@@ -2613,6 +2616,8 @@
         if (isEditMode) {
           try {
             const parsedData = JSON.parse(savedDirectiveData);
+            window._originalCard2Data = parsedData;
+
             const targetLabel = parsedData.directive.toUpperCase();
 
             directivePoints.forEach(point => {
@@ -2788,6 +2793,9 @@
                 if (isEditMode) {
                   try {
                     const parsedVesselData = JSON.parse(savedVesselData);
+
+                    window._originalCard3Data = parsedVesselData;
+
                     if (parsedVesselData.driveName && engineSelect) {
                       engineSelect.value = parsedVesselData.driveName;
                       updateEngineInfo(parsedVesselData.driveName, vesselData);
@@ -2809,6 +2817,7 @@
     else if (stepNumber === 4) {
       if (internalTitle) {
         internalTitle.textContent = 'Mission Configuration';
+        internalTitle.setAttribute('data-wm-id', 'mc-modal-card-4-title');
       }
       modalContainer.classList.add('no-close-btn-card-4');
 
@@ -2828,11 +2837,15 @@
         if (isEditMode || window._card4ConfigStarted) {
 
           if (internalHeader) internalHeader.style.display = 'none';
+          internalTitle.removeAttribute('data-wm-id');
 
           if (isEditMode && (!window._card4Selections || Object.keys(window._card4Selections).length === 0)) {
             try {
               const savedConfig = JSON.parse(sessionStorage.getItem('ConfigurationCard4'));
               if (savedConfig) {
+
+                window._originalCard4Data = JSON.parse(JSON.stringify(savedConfig));
+
                 window._card4Selections = {
                   1: { option: savedConfig.sensors.option, name: savedConfig.sensors.name, time: savedConfig.sensors.timeMod, success: savedConfig.sensors.successMod },
                   2: { option: savedConfig.shields.option, name: savedConfig.shields.name, time: savedConfig.shields.timeMod, success: savedConfig.shields.successMod },
@@ -3207,7 +3220,7 @@
     else if (stepNumber === 5) {
       if (internalTitle) {
         internalTitle.textContent = 'Mission Trajectory';
-        internalTitle.setAttribute('data-wm-id', 'mc-modal-card-5-title');  
+        internalTitle.setAttribute('data-wm-id', 'mc-modal-card-5-title');
       }
       modalContainer.classList.add('no-close-btn-card-5');
 
@@ -3547,6 +3560,14 @@
         return;
       }
 
+      const isDataChanged = JSON.stringify(planetData) !== JSON.stringify(window._originalCard1Data);
+
+      if (!isDataChanged) {
+        console.log('ℹ️ Card 1 data unchanged. Skipping reset logic.');
+        closeMissionModal();
+        return;
+      }
+
       const keysToReset = [];
       if (sessionStorage.getItem('DirectiveCard2')) keysToReset.push('DirectiveCard2');
       if (sessionStorage.getItem('VesselCard3')) keysToReset.push('VesselCard3');
@@ -3626,6 +3647,12 @@
       const selectedLabel = selectedCircle.closest('.directive-point').querySelector('.directive-label');
       const directive = selectedLabel ? selectedLabel.textContent.toLowerCase() : null;
 
+      if (window._originalCard2Data && window._originalCard2Data.directive === directive) {
+        console.log('ℹ️ Card 2 data unchanged. Skipping reset logic.');
+        closeMissionModal();
+        return;
+      }
+
       const keysToReset = [];
       if (sessionStorage.getItem('VesselCard3')) keysToReset.push('VesselCard3');
       if (sessionStorage.getItem('ConfigurationCard4')) keysToReset.push('ConfigurationCard4');
@@ -3697,6 +3724,12 @@
 
       if (!selectedDriveName) {
         showError('Please select a Drive Type.');
+        return;
+      }
+
+      if (window._originalCard3Data && window._originalCard3Data.driveName === selectedDriveName) {
+        console.log('ℹ️ Card 3 data unchanged. Skipping reset logic.');
+        closeMissionModal();
         return;
       }
 
@@ -3839,6 +3872,12 @@
         finalSpeed: document.getElementById('config-total-speed')?.textContent || '0.5c',
         finalSuccess: parseInt(document.getElementById('config-total-success')?.textContent || '50', 10)
       };
+
+      if (window._originalCard4Data && JSON.stringify(configData) === JSON.stringify(window._originalCard4Data)) {
+        console.log('ℹ️ Card 4 data unchanged. Skipping reset logic.');
+        closeMissionModal();
+        return;
+      }
 
       const hasTrajectory = sessionStorage.getItem('TrajectoryCard5');
 
@@ -4281,7 +4320,7 @@
     screen.id = 'post-launch-screen';
     screen.innerHTML = `
         <div class="mission-data-block" data-wm-id="mc-post-launch-data-block">
-            <div class="mission-data-title">🚀 Mission Launched</div>
+            <div class="mission-data-title" data-wm-id="mc-post-launch-title">🚀 Mission Launched</div>
             <div class="mission-data-grid">
                 <div class="mission-data-item">
                     <div class="mission-data-label">Destination</div>
