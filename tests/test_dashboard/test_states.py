@@ -217,3 +217,38 @@ def test_uplink_button_visual_fade_out_after_100_load(dashboard_page_aurora):
 
     # ✅ ASSERT
     dashboard_page_aurora.verify_uplink_button_disabled()
+
+
+@allure.id("CAS-09")
+@allure.title("📡 Валидация контента 404-заглушки")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "dashboard")
+@pytest.mark.regress
+@pytest.mark.dashboard
+@pytest.mark.states
+def test_validation_of_the_404_placeholder_content(dashboard_page_aurora):
+    """
+    Сценарий:
+    1. Выполнить авторизацию под пользователем 'AURORA'.
+    2. Перейти на страницу 'Dashboard Page'.
+    3. Нажать на кнопку 'Uplink Button'. Дожидаемся завершения анимации (100%).
+    4. Проверить: отображается текст заголовка "Cassandra Settings"
+    5. Проверить: отображается текст ошибки "404".
+    6. Проверить: отображается текст "This page is currently in development."
+    7. Проверить: отображается текст терминальной строки.
+    """
+
+    # 🎬 ARRANGE
+    dashboard_page_aurora.click_uplink()
+
+    # ⚡ ACT
+    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    dashboard_page_aurora.click_settings()
+
+    # ✅ ASSERT
+    dashboard_page_aurora.verify_text({
+        dashboard_page_aurora.settings_title: data.TITLE_SETTINGS,
+        dashboard_page_aurora.settings_error_code: data.ERROR_404,
+        dashboard_page_aurora.settings_error_desc: data.TEXT_SETTINGS,
+        dashboard_page_aurora.settings_terminal: data.RED_TELEMETRY_MODULE_NOT_FOUND,
+    })
