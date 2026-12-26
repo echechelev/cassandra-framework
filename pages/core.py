@@ -613,6 +613,7 @@ class CorePage:
             "green":  "rgba(46, 204, 113, 1)",
             "yellow": "rgba(241, 196, 15, 1)",
             "red":    "rgba(231, 76, 60, 1)",
+            "bright_red": "rgba(255, 77, 77, 0.8)",
             "gray":   "rgba(127, 140, 141, 1)",
             "gold":   "rgba(255, 215, 0, 0.8)",
             "blue":   "rgba(77, 166, 255, 0.8)",
@@ -731,6 +732,31 @@ class CorePage:
                 raise AssertionError(
                     f"❌ Error while verifying element visibility!\n"
                     f"   Expected: {state_lower}\n"
+                    f"   Error: {e}"
+                ) from e
+
+        return self
+
+    @allure.step("Проверка кликабельности элемента")
+    def verify_element_clickable(self, element: Any):
+        """
+        Проверяет, что элемент кликабелен (видим и не заблокирован).
+        :param element: Selene элемент
+        """
+        with allure.step("Проверяем кликабельность элемента"):
+            try:
+    
+                element.should(be.clickable)
+            except TimeoutException:
+                raise AssertionError(
+                    "❌ Element clickability verification failed!\n"
+                    "   Expected: clickable\n"
+                    "   Timeout: element did not become clickable in time"
+                )
+            except Exception as e:
+                raise AssertionError(
+                    f"❌ Error while verifying element clickability!\n"
+                    f"   Expected: clickable\n"
                     f"   Error: {e}"
                 ) from e
 
@@ -938,39 +964,41 @@ class CorePage:
 
         return self
 
-    @allure.step("Проверка ключа в sessionStorage: '{key}' (ожидается: {expected_present})")
-    def verify_session_storage_key(self, key: str, expected_present: bool = True):
+    @allure.step("Проверка ключа(ей) в sessionStorage: {keys} (ожидается: {expected_present})")
+    def verify_session_storage_key(self, keys: str | list[str], expected_present: bool = True):
         """
-        Универсальная проверка наличия/отсутствия ключа в sessionStorage.
-    
-        :param key: Имя ключа, например 'DestinationCard1' или 'DirectiveCard2'.
-        :param expected_present: 
-            True  — ключ должен присутствовать и содержать валидный JSON.
-            False — ключ должен отсутствовать (проверка каскадного сброса).
+        Универсальная проверка наличия/отсутствия ключа или списка ключей в sessionStorage.
+
+        :param keys: Имя ключа (str) или список имён (list[str]),
+                    например 'DestinationCard1' или ['DestinationCard1', 'DirectiveCard2'].
+        :param expected_present:
+            True  — ключ(и) должны присутствовать и содержать валидный JSON.
+            False — ключ(и) должны отсутствовать (проверка каскадного сброса).
         """
-        import json
-    
-        # ИСПРАВЛЕНО: используем browser.driver.execute_script
-        value = browser.driver.execute_script(f"return sessionStorage.getItem('{key}');")
-    
-        if expected_present:
-            assert value is not None, (
-                f"❌ Key '{key}' is expected to be present in sessionStorage, but was not found."
-            )
-        
-            # Проверяем, что значение является валидным JSON
-            try:
-                json.loads(value)
-            except (json.JSONDecodeError, TypeError):
-                raise AssertionError(
-                    f"❌ Key '{key}' was found, but contains invalid JSON: {value}"
-                )
-        else:
-            # Проверяем, что ключ отсутствует (для тестов на сброс)
-            assert value is None, (
-                f"❌ Key '{key}' is expected to be absent from sessionStorage, but was found: {value}"
-            )
-    
+  
+        keys_list = [keys] if isinstance(keys, str) else keys
+
+        for key in keys_list:
+            with allure.step(f"Проверяем ключ '{key}'"):
+                value = browser.driver.execute_script(f"return sessionStorage.getItem('{key}');")
+
+                if expected_present:
+                    assert value is not None, (
+                        f"❌ Key '{key}' is expected to be present in sessionStorage, but was not found."
+                    )
+
+                    try:
+                        json.loads(value)
+                    except (json.JSONDecodeError, TypeError):
+                        raise AssertionError(
+                            f"❌ Key '{key}' was found, but contains invalid JSON: {value}"
+                        )
+                else:
+
+                    assert value is None, (
+                        f"❌ Key '{key}' is expected to be absent from sessionStorage, but was found: {value}"
+                    )
+
         return self
 
     @allure.step("Проверка содержимого sessionStorage: '{key_name}'")
