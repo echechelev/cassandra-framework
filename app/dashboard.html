@@ -574,7 +574,7 @@
       display: block !important;
     }
 
-    /* Оверлей с размытием фона */
+    /* === ОВЕРЛЕЙ === */
     .settings-overlay {
       position: fixed;
       inset: 0;
@@ -595,51 +595,46 @@
       visibility: visible;
     }
 
-    /* Сама модалка ~40% экрана */
-    /* Сама модалка: сделали шире и выше для комфортного размещения настроек */
+    /* === МОДАЛКА === */
     .settings-modal {
-      width: 65vmin;
-      /* Было 40vmin, стало шире */
-      height: 70vmin;
-      /* Было 40vmin, стало выше */
+      width: 60vmin;
+      height: auto;
       max-width: 90vw;
-      max-height: 90vh;
       background: rgba(10, 15, 40, 0.95);
-      border: 0.15vmin solid rgba(77, 166, 255, 0.5);
+      border: 0.15vmin solid rgba(255, 77, 77, 0.5);
       border-radius: 1vmin;
-      box-shadow: 0 0 4vmin rgba(77, 166, 255, 0.3), inset 0 0 2vmin rgba(77, 166, 255, 0.1);
-      padding: 3vmin;
-      /* Чуть больше внутренних отступов для воздуха */
+      box-shadow: 0 0 4vmin rgba(255, 77, 77, 0.3), inset 0 0 2vmin rgba(255, 77, 77, 0.1);
+      padding: 4vmin 5vmin;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      align-items: center;
       transform: scale(0.9);
       transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      animation: modalAppear 0.4s ease-out;
+    }
+
+    @keyframes modalAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
     .settings-overlay.active .settings-modal {
       transform: scale(1);
     }
 
-    /* Заголовок модалки */
-    .settings-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1.5vmin;
-      border-bottom: 0.1vmin solid rgba(77, 166, 255, 0.3);
-      margin-bottom: 1.5vmin;
-    }
-
-    .settings-header h3 {
-      font-size: 1.8vmin;
-      color: #4da6ff;
-      letter-spacing: 0.15vmin;
-      text-transform: uppercase;
-      text-shadow: 0 0 1vmin rgba(77, 166, 255, 0.5);
-    }
-
+    /* Кнопка закрытия */
     .settings-close {
+      position: absolute;
+      top: 1.5vmin;
+      right: 2vmin;
       background: transparent;
       border: none;
       color: #8a94b8;
@@ -648,6 +643,7 @@
       transition: color 0.2s ease, transform 0.2s ease;
       line-height: 1;
       padding: 0;
+      z-index: 10;
     }
 
     .settings-close:hover {
@@ -655,142 +651,124 @@
       transform: scale(1.2);
     }
 
-    /* Тело модалки со скроллом */
-    .settings-body {
-      flex: 1;
-      overflow-y: auto;
-      padding-right: 0.5vmin;
+    /* === ИКОНКА СИГНАЛА === */
+    .settings-signal-icon {
+      font-size: 5vmin;
+      margin-bottom: 2vmin;
+      animation: signalPulse 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 1vmin rgba(255, 77, 77, 0.6));
     }
 
-    .settings-body::-webkit-scrollbar {
-      width: 0.4vmin;
+    @keyframes signalPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
     }
 
-    .settings-body::-webkit-scrollbar-track {
-      background: rgba(77, 166, 255, 0.05);
-    }
-
-    .settings-body::-webkit-scrollbar-thumb {
-      background: rgba(77, 166, 255, 0.3);
-      border-radius: 0.2vmin;
-    }
-
-    /* Секции внутри модалки */
-    .settings-section {
-      margin-bottom: 1.5vmin;
-      padding: 1.2vmin 1.5vmin;
-      background: rgba(77, 166, 255, 0.03);
-      border: 0.1vmin solid rgba(77, 166, 255, 0.2);
-      border-radius: 0.4vmin;
-      transition: all 0.3s ease;
-    }
-
-    .settings-section:hover {
-      background: rgba(77, 166, 255, 0.06);
-      border-color: rgba(77, 166, 255, 0.4);
-    }
-
-    .section-title {
-      font-size: 1.2vmin;
-      font-weight: 700;
-      color: #4da6ff;
-      text-transform: uppercase;
-      letter-spacing: 0.1vmin;
+    /* === КОД 404 С GLITCH === */
+    .settings-error-code {
+      font-size: 9vmin;
+      font-weight: 900;
+      color: #ff4d4d;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.5vmin;
+      text-shadow: 0 0 2vmin rgba(255, 77, 77, 0.6);
+      line-height: 1;
       margin-bottom: 1vmin;
-      padding-bottom: 0.6vmin;
-      border-bottom: 0.1vmin solid rgba(77, 166, 255, 0.2);
+      animation: glitch 3s infinite;
+      position: relative;
     }
 
-    .section-placeholder {
-      color: #8a94b8;
-      font-size: 1.1vmin;
-      font-style: italic;
+    @keyframes glitch {
+
+      0%,
+      90%,
+      100% {
+        transform: translate(0);
+        text-shadow: 0 0 2vmin rgba(255, 77, 77, 0.6);
+      }
+
+      92% {
+        transform: translate(-0.2vmin, 0.1vmin);
+        text-shadow: -0.2vmin 0 #4da6ff, 0.2vmin 0 #2ecc71;
+      }
+
+      94% {
+        transform: translate(0.2vmin, -0.1vmin);
+        text-shadow: 0.2vmin 0 #4da6ff, -0.2vmin 0 #2ecc71;
+      }
+
+      96% {
+        transform: translate(-0.1vmin, 0);
+        text-shadow: -0.1vmin 0 #4da6ff, 0.1vmin 0 #2ecc71;
+      }
     }
 
-    /* Кнопки внизу модалки */
-    .settings-actions {
-      display: flex;
-      gap: 1vmin;
-      justify-content: flex-end;
-      padding-top: 1.5vmin;
-      border-top: 0.1vmin solid rgba(77, 166, 255, 0.3);
-      margin-top: 1vmin;
-    }
-
-    .settings-btn {
-      padding: 0.8vmin 2vmin;
-      border-radius: 0.4vmin;
-      font-size: 1.1vmin;
-      font-weight: 600;
-      letter-spacing: 0.1vmin;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .settings-btn.primary {
-      background: linear-gradient(135deg, #1e5fbf, #4da6ff);
-      border: none;
-      color: white;
-      box-shadow: 0 0 1vmin rgba(77, 166, 255, 0.4);
-    }
-
-    .settings-btn.primary:hover {
-      box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.7);
-      transform: translateY(-0.1vmin);
-    }
-
-    .settings-btn.secondary {
-      background: transparent;
-      border: 0.1vmin solid rgba(77, 166, 255, 0.4);
-      color: #4da6ff;
-    }
-
-    .settings-btn.secondary:hover {
-      background: rgba(77, 166, 255, 0.1);
-    }
-
-    /* Контейнер для кнопок языка */
-    .lang-toggle-container {
-      display: flex;
-      gap: 1.5vmin;
-    }
-
-    /* Базовый стиль кнопки языка */
-    /* Базовый стиль кнопки языка (сделали компактнее по ширине) */
-    .lang-btn {
-      flex: none;
-      /* Отменяем растягивание на всю ширину */
-      width: 6vmin;
-      /* Задаем фиксированную ширину */
-      padding: 0.8vmin 0;
-      background: rgba(5, 8, 22, 0.6);
-      border: 0.1vmin solid rgba(77, 166, 255, 0.3);
-      border-radius: 0.4vmin;
-      color: #8a94b8;
-      font-size: 1.1vmin;
+    /* === ЗАГОЛОВОК === */
+    .settings-error-title {
+      font-size: 2vmin;
       font-weight: 700;
-      letter-spacing: 0.1vmin;
+      color: #e8ecff;
       text-transform: uppercase;
+      letter-spacing: 0.15vmin;
+      margin-bottom: 1vmin;
+    }
+
+    /* === ОПИСАНИЕ === */
+    .settings-error-desc {
+      font-size: 1.3vmin;
+      color: #7a86b8;
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 3vmin;
+    }
+
+    /* === ТЕРМИНАЛЬНАЯ СТРОКА === */
+    .settings-terminal {
+      font-family: 'Courier New', monospace;
+      font-size: 1.1vmin;
+      color: #ff4d4d;
+      letter-spacing: 0.05vmin;
+      margin-bottom: 2.5vmin;
+      text-shadow: 0 0 0.6vmin rgba(77, 166, 255, 0.4);
+    }
+
+    .settings-terminal::after {
+      content: "█";
+      animation: blink 1s step-end infinite;
+      margin-left: 0.3vmin;
+    }
+
+    /* === КНОПКА НАЗАД === */
+    .settings-back-btn {
+      display: inline-block;
+      padding: 1.2vmin 3vmin;
+      border: 0.15vmin solid rgba(77, 166, 255, 0.6);
+      border-radius: 0.6vmin;
+      background: rgba(10, 15, 40, 0.8);
+      color: #4da6ff;
+      font-size: 1.3vmin;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.1vmin;
       cursor: pointer;
       transition: all 0.3s ease;
-      text-align: center;
     }
 
-    /* Эффект при наведении на неактивную кнопку */
-    .lang-btn:hover:not(.active) {
-      border-color: rgba(77, 166, 255, 0.7);
-      color: #e8ecff;
-      background: rgba(77, 166, 255, 0.1);
-    }
-
-    /* Активная (выбранная) кнопка */
-    .lang-btn.active {
-      background: linear-gradient(135deg, #1e5fbf, #4da6ff);
-      border-color: #4da6ff;
-      color: #ffffff;
-      box-shadow: 0 0 1.5vmin rgba(77, 166, 255, 0.5);
-      text-shadow: 0 0 0.5vmin rgba(255, 255, 255, 0.5);
+    .settings-back-btn:hover {
+      background: rgba(77, 166, 255, 0.2);
+      border-color: rgba(77, 166, 255, 1);
+      box-shadow: 0 0 2vmin rgba(77, 166, 255, 0.5);
+      transform: translateY(-0.2vmin);
     }
   </style>
 </head>
@@ -873,47 +851,25 @@
     </div>
   </div> <!-- Конец dashboard-container -->
 
-  <!-- Модалка настроек (вынесена отдельно, чтобы не ломать flex-верстку) -->
   <div class="settings-overlay" id="settings-overlay" data-wm-id="settings-overlay">
     <div class="settings-modal" data-wm-id="settings-modal">
-
-      <div class="settings-header">
-        <h3>⚙️ SYSTEM SETTINGS</h3>
-        <button class="settings-close" id="btn-close-settings" data-wm-id="btn-close-settings">&times;</button>
+      <button class="settings-close" id="btn-close-settings" data-wm-id="btn-close-settings">&times;</button>
+      <div class="settings-title" data-wm-id="settings-title">Cassandra Settings</div>
+      <div class="settings-signal-icon" data-wm-id="settings-signal-icon">📡</div>
+      <div class="settings-error-code" data-wm-id="settings-error-code">404</div>
+      <div class="settings-error-title" data-wm-id="settings-error-title">Module Under Construction</div>
+      <div class="settings-error-desc" data-wm-id="settings-error-desc">
+        This page is currently in development.<br>
+        Please return to dashboard.
       </div>
-
-      <div class="settings-body">
-        <!-- Секция 1: Язык -->
-        <div class="settings-section">
-          <div class="section-title">🌐 INTERFACE LANGUAGE</div>
-          <div class="lang-toggle-container">
-            <button class="lang-btn active" data-lang="ru">RU</button>
-            <button class="lang-btn" data-lang="en">EN</button>
-          </div>
-        </div>
-
-        <!-- Секция 2: Дисплей -->
-        <div class="settings-section">
-          <div class="section-title">🎨 DISPLAY</div>
-          <div class="section-placeholder">[ Placeholder for Display ]</div>
-        </div>
-
-        <!-- Секция 3: Данные -->
-        <div class="settings-section">
-          <div class="section-title">🔄 DATA MANAGEMENT</div>
-          <div class="section-placeholder">[ Placeholder for Data ]</div>
-        </div>
-      </div> <!-- Конец settings-body -->
-
-      <!-- Кнопки действий (теперь они ВНУТРИ модалки, где им и место) -->
-      <div class="settings-actions">
-        <button class="settings-btn secondary" id="btn-cancel-settings" data-wm-id="btn-cancel-settings">CANCEL</button>
-        <button class="settings-btn primary" id="btn-save-settings" data-wm-id="btn-save-settings">SAVE
-          SETTINGS</button>
+      <div class="settings-terminal" data-wm-id="settings-terminal">
+        > CASSANDRA: SETTINGS MODULE NOT FOUND
       </div>
-
-    </div> <!-- Конец settings-modal -->
-  </div> <!-- Конец settings-overlay -->
+      <button class="settings-back-btn" data-wm-id="settings-back-btn" onclick="closeSettingsModal()">
+        ← Back to Dashboard
+      </button>
+    </div>
+  </div>
 
   <!-- Футер -->
   <footer class="login-footer">
@@ -1277,10 +1233,9 @@
     }
   });
 
-  // Логика модалки настроек
+  // === ЛОГИКА МОДАЛКИ НАСТРОЕК ===
   const settingsOverlay = document.getElementById('settings-overlay');
   const btnCloseSettings = document.getElementById('btn-close-settings');
-  const btnCancelSettings = document.getElementById('btn-cancel-settings');
 
   function openSettingsModal() {
     if (settingsOverlay) settingsOverlay.classList.add('active');
@@ -1291,42 +1246,12 @@
   }
 
   if (btnCloseSettings) btnCloseSettings.addEventListener('click', closeSettingsModal);
-  if (btnCancelSettings) btnCancelSettings.addEventListener('click', closeSettingsModal);
 
   if (settingsOverlay) {
     settingsOverlay.addEventListener('click', (e) => {
       if (e.target === settingsOverlay) closeSettingsModal();
     });
   }
-
-  // Логика переключения языка
-  const langButtons = document.querySelectorAll('.lang-btn');
-
-  // 1. При загрузке проверяем, что сохранено в памяти браузера (по умолчанию 'ru')
-  const savedLang = localStorage.getItem('cassandra_lang') || 'ru';
-  langButtons.forEach(btn => {
-    if (btn.dataset.lang === savedLang) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
-  });
-
-  // 2. Обработка клика по кнопке
-  langButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Убираем класс active у всех кнопок
-      langButtons.forEach(b => b.classList.remove('active'));
-      // Добавляем класс active нажатой кнопке
-      btn.classList.add('active');
-
-      // Сохраняем выбор в память браузера
-      localStorage.setItem('cassandra_lang', btn.dataset.lang);
-
-      console.log(`[Settings] Language switched to: ${btn.dataset.lang.toUpperCase()}`);
-      // Позже здесь мы добавим реальную функцию смены текстов на странице
-    });
-  });
 </script>
 
 </body>

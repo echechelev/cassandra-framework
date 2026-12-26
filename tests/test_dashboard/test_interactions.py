@@ -223,3 +223,118 @@ def test_dashboard_state_restore_after_browser_back(dashboard_page_aurora):
         expected_callsign=data.CALLSIGN_AURORA,
         check_session=True,
     )
+
+
+@allure.id("CAS-08")
+@allure.title("⚙️ Открытие модалки настроек через кнопку Settings Btn")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "dashboard")
+@pytest.mark.regress
+@pytest.mark.dashboard
+@pytest.mark.interactions
+def test_open_settings_modal_via_settings_btn(dashboard_page_aurora):
+    """
+    Сценарий:
+    1. Выполнить авторизацию под пользователем 'AURORA'.
+    2. Перейти на страницу 'Dashboard Page'.
+    3. Нажать на кнопку 'Uplink Button'. Дождаться завершения анимации (100%).
+    4. Нажать на кнопку 'Settings Btn'.
+    5. Проверить: отображается заголовок "Module Under Construction".
+    6. Проверить: отображается кнопка "Крестик закрытия" .
+    7. Проверить: Отображается кнопка "Back to Dashboard".
+    """
+
+    # 🎬 ARRANGE
+    dashboard_page_aurora.click_uplink()
+    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+
+    # ⚡ ACT
+    dashboard_page_aurora.click_settings()
+
+    # ✅ ASSERT
+    dashboard_page_aurora.verify_text(
+        dashboard_page_aurora.settings_error_title,
+        data.TITLE_SETTINGS_ERROR,
+    )
+    dashboard_page_aurora.verify_element_visibility(
+        {
+            dashboard_page_aurora.settings_close_btn: "visible",
+            dashboard_page_aurora.settings_back_btn: "visible",
+        }
+    )
+
+
+@allure.id("CAS-09")
+@allure.title("❌ Закрытие модалки настроек кнопкой ✕")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "dashboard")
+@pytest.mark.regress
+@pytest.mark.dashboard
+@pytest.mark.interactions
+def test_closing_the_settings_modal_via_the_x_button(dashboard_page_aurora):
+    """
+    Сценарий:
+    1. Выполнить авторизацию под пользователем 'AURORA'.
+    2. Перейти на страницу 'Dashboard Page'.
+    3. Нажать на кнопку 'Uplink Button'. Дождаться завершения анимации (100%).
+    4. Нажать на кнопку 'Settings Btn'.
+    5. Нажать на кнопку 'settings_close_btn'
+    6. Проверить: заголовок модального окна не отображается.
+    7. Проверить: url страницы "Дашборд" не изменился.
+    8. Проверить: "Galaxy Map" видна.
+    """
+
+    # 🎬 ARRANGE
+    dashboard_page_aurora.click_uplink()
+    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+
+    # ⚡ ACT
+    dashboard_page_aurora.click_settings()
+    dashboard_page_aurora.settings_close_btn.click()
+
+    # ✅ ASSERT
+    dashboard_page_aurora.wait_for_url(data.DASHBOARD_URL)
+    dashboard_page_aurora.verify_element_visibility(
+        {
+            dashboard_page_aurora.settings_title: "hidden",
+            dashboard_page_aurora.galaxy_map_btn: "visible",
+        }
+    )
+
+
+@allure.id("CAS-10")
+@allure.title("🔙 Закрытие модалки кнопкой 'Back to Dashboard'")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "dashboard")
+@pytest.mark.regress
+@pytest.mark.dashboard
+@pytest.mark.interactions
+def test_сlosing_the_settings_modal_via_the_back_button(dashboard_page_aurora):
+    """
+    Сценарий:
+    1. Выполнить авторизацию под пользователем 'AURORA'.
+    2. Перейти на страницу 'Dashboard Page'.
+    3. Нажать на кнопку 'Uplink Button'. Дождаться завершения анимации (100%).
+    4. Нажать на кнопку 'Settings Btn'.
+    5. Нажать на кнопку 'Back to Dashboard'
+    6. Проверить: заголовок модального окна не отображается.
+    7. Проверить: url страницы "Дашборд" не изменился.
+    8. Проверить: "Galaxy Map" видна.
+    """
+
+    # 🎬 ARRANGE
+    dashboard_page_aurora.click_uplink()
+    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+
+    # ⚡ ACT
+    dashboard_page_aurora.click_settings()
+    dashboard_page_aurora.settings_back_btn.click()
+
+    # ✅ ASSERT
+    dashboard_page_aurora.wait_for_url(data.DASHBOARD_URL)
+    dashboard_page_aurora.verify_element_visibility(
+        {
+            dashboard_page_aurora.settings_title: "hidden",
+            dashboard_page_aurora.galaxy_map_btn: "visible",
+        }
+    )

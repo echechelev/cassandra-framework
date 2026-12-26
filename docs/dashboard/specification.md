@@ -46,7 +46,7 @@
 
     - **`Flight Calc Btn`** (button) — Label: `"FLIGHT CALC"`. Иконка: `💫`.
 
-    - **`CIS Inex Table Btn`** (button) — Label: `"CIS INDEX TABLE"`. Иконка: `🧬`.
+    - **`CIS Index Table Btn`** (button) — Label: `"CIS INDEX TABLE"`. Иконка: `🧬`.
 
     - **`Mission Control Btn`** (button) — Label: `"MISSION CONTROL"`. Иконка: `🚀`.
 
@@ -71,6 +71,40 @@
     -   Состояние по умолчанию (до uplink): *"> {FULL_NAME}, SERVER CONNECTION REQUIRED. INITIALIZE UPLINK PROCEDURE."* (синий цвет, rgb(77, 166, 255) / #4da6ff).
 
     -   Состояние после (после uplink): *"> {FULL_NAME}, SYSTEM READY FOR WORK. AWAITING COMMANDS."* (зелёный цвет,rgb(46, 204, 113) / #2ecc71).
+
+### 2.4 Модалка настроек (Settings Modal — 404 Placeholder)
+
+> Страница настроек реализована как **постоянная стилизованная заглушка (пасхалка)**
+> в едином космическом стиле проекта. Модуль находится в статусе «404 — Under
+> Construction» и не планируется к разработке. Элементы модалки включены в
+> автоматизацию для проверки интеграции с навигацией дашборда.
+
+- **`Settings Overlay`** *(modal-backdrop)* — Затемнённый оверлей с размытием фона
+  (`backdrop-filter: blur(12px)`). Изначально скрыт.
+
+- **`Settings Modal`** *(container)* — Контейнер модалки (ширина 60vmin, высота
+  авто), красная рамка `rgba(255, 77, 77, 0.5)` (акцент ошибки), появление с
+  пружинистой анимацией (scale 0.9 → 1).
+
+- **`Settings Close`** *(button)* — Кнопка закрытия (✕). При наведении краснеет.
+
+- **`Signal Icon`** *(decorative/emoji)* — Иконка 📡 с пульсацией
+  (`signalPulse`, 2s) и красным свечением.
+
+- **`Error Code`** *(text)* — Крупный код **"404"** (9vmin, моноширинный, красный)
+  с glitch-эффектом (`glitch`, 3s — периодические цветовые сдвиги на синий/зелёный).
+
+- **`Error Title`** *(text)* — *"MODULE UNDER CONSTRUCTION"* (белый, uppercase).
+
+- **`Error Desc`** *(text)* — *"This page is currently in development. Please return
+  to dashboard."* (приглушённый).
+
+- **`Settings Terminal`** *(terminal)* — Строка `> CASSANDRA: SETTINGS MODULE NOT
+  FOUND` (голубой, моноширинный) с мигающим курсором `█`.
+
+- **`Back Btn`** *(button)* — Кнопка *"← BACK TO DASHBOARD"*. Неоновая рамка, hover
+  со свечением. Клик по кнопке закрывает модалку (редиректа не происходит —
+  пользователь уже на дашборде).
 
 ## 3. ✅ Правила состояний (State Rules)
 
@@ -129,6 +163,20 @@
         - Из sessionStorage удаляется ключ currentUser.
 
         - Происходит мгновенный редирект на login.html.
+
+- **Модалка настроек `openSettingsModal` / `closeSettingsModal`**
+
+    - По клику на `Settings Btn` (доступна только после завершения Uplink) оверлей
+      получает класс `active`, модалка плавно появляется.
+
+    - Содержимое модалки статично (404-заглушка), никаких асинхронных логов нет.
+
+    - Закрытие — тремя способами: клик по `Settings Close` (✕), клик по фону оверлея
+      (вне контейнера модалки), либо клик по `Back Btn`. Во всех случаях класс
+      `active` снимается, URL не меняется.
+
+    - Функциональные настройки (язык, профиль, параметры) не реализованы —
+      модалка является статичной заглушкой-пасхалкой навсегда.
 
 ## 5. 🤖 Спецификация данных: Объект currentUser
 
@@ -288,6 +336,39 @@ Teardown: Удалить пользователя 'NOVA'.
 
     - Ожидаемый результат: Все элементы (2 верхние панели + 6 кнопок) находятся в состоянии panel-online. Текст телеметрии содержит зелёную фразу > CASSANDRA: AURORA, SYSTEM READY FOR WORK. AWAITING COMMANDS. Кнопка 'Uplink' остаётся неактивной (полупрозрачной, без пульсации). sessionStorage содержит валидные данные пользователя.
 
+- **CAS-08: Открытие модалки настроек через кнопку Settings Btn**
+
+    - Переход: Выполнить авторизацию под пользователем 'AURORA'. Открыть страницу
+      'Dashboard Page'. Нажать 'Uplink' и дождаться 100% загрузки.
+
+    - Действие: Нажать на кнопку 'Settings Btn'.
+
+    - Ожидаемый результат: Отображается заголовок "Module Under Construction". Элемент
+    Крестик `btn-close-settings`
+      отображается, отображается кнопка "Back to Dashboard"
+
+- **CAS-09: Закрытие модалки настроек кнопкой ✕**
+
+    - Переход: Выполнить авторизацию под пользователем 'AURORA'. Открыть страницу
+      'Dashboard Page'. Нажать 'Uplink' и дождаться 100% загрузки. Открыть модалку
+      настроек через 'Settings Btn'.
+
+    - Действие: Нажать на кнопку `btn-close-settings` (✕).
+
+    - Ожидаемый результат: Заголовок модального экрана не отображается. URL не
+      изменился. Кнопка "Galaxy Map" видна.
+
+- **CAS-10: Закрытие модалки кнопкой 'Back to Dashboard'**
+
+    - Переход: Выполнить авторизацию под пользователем 'AURORA'. Открыть страницу
+      'Dashboard Page'. Нажать 'Uplink' и дождаться 100% загрузки. Открыть модалку
+      настроек через 'Settings Btn'.
+
+    - Действие: Нажать на кнопку `settings-back-btn` ("← Back to Dashboard").
+
+    - Ожидаемый результат: Заголовок модального экрана не отображается. URL не
+      изменился. Кнопка "Galaxy Map" видна.
+
 ### test_states.py — Валидация состояний UI
 
 - **CAS-01: Успешная инициализация панели для 'AURORA'**
@@ -361,7 +442,20 @@ Teardown: Удалить пользователя 'NOVA'.
     - Действие: Нажать на кнопку 'Uplink' и дождаться 100% загрузки. Проверить CSS-свойства кнопки 'Uplink'.
 
     - Ожидаемый результат: У кнопки отсутствует класс uplink-active, пульсация остановлена. Кнопка приобретает класс uplink-inactive, свойство opacity равно 0.5, кликабельность отключена (pointer-events: none).
-    
+
+- **CAS-09: Валидация контента 404-заглушки**
+
+    - Переход: Выполнить авторизацию под пользователем 'AURORA'. Открыть страницу
+      'Dashboard Page'. Нажать 'Uplink' и дождаться 100% загрузки. Открыть модалку
+      настроек через 'Settings Btn'.
+
+    - Действие: Оценить содержимое модалки.
+
+    - Ожидаемый результат: `settings-error-code` содержит "404". `settings-error-title`
+      содержит "Module Under Construction". `settings-error-desc` содержит текст "This page is currently in development."
+      "currently in development". Элемент `settings-terminal` видим и содержит текст
+      "CASSANDRA: SETTINGS MODULE NOT FOUND".
+ 
 ### test_workflows.py - Сквозные бизнес-сценарии
 
 - **CAS-01: Полная последовательность активации 'Uplink'**
@@ -434,6 +528,12 @@ Teardown: Удалить пользователя 'NOVA'.
 
     - Мигающий курсор в `Telemetry` (1s, step-end).
 
+    - Glitch-эффект кода `404` (`glitch`, 3s — периодические сдвиги цвета).
+
+    - Пульсация иконки `📡` (`signalPulse`, 2s).
+
+    - Мигающий курсор `█` в терминальной строке модалки (1s, step-end).
+
 - **Адаптивность:**  
 
     - Адаптивность: `Desktop-only` (1024px+). Мобильная версия не предусмотрена.
@@ -454,11 +554,20 @@ Teardown: Удалить пользователя 'NOVA'.
 | Кнопка Uplink| `uplink-btn`|
 | Кнопка Logout| `logout-btn`|
 | Кнопка Galaxy Map| `nav-galaxy-map-btn`|
-| Кнопка Flight Calc| `-nav-flight-calc-btn`|
+| Кнопка Flight Calc| `nav-flight-calc-btn`|
 | Кнопка CIS Index Table| `nav-cis-index-table-btn`|
 | Кнопка Mission Control| `nav-mission-control-btn`|
 | Кнопка Cassandra Settings| `nav-cassandra-settings-btn`|
 | Строка телеметрии| `system-telemetry`|
+| Оверлей модалки настроек | `settings-overlay` |
+| Контейнер модалки настроек | `settings-modal` |
+| Кнопка закрытия настроек | `btn-close-settings` |
+| Иконка сигнала 📡 | `settings-signal-icon` |
+| Код ошибки 404 | `settings-error-code` |
+| Заголовок ошибки | `settings-error-title` |
+| Описание ошибки | `settings-error-desc` |
+| Терминальная строка | `settings-terminal` |
+| Кнопка Back to Dashboard | `settings-back-btn` |
 
  ## 9. 🌐 URL и маршрутизация
 Так как проект является учебным и статическим (без серверной части), для локальной разработки и деплоя на GitHub Pages используются следующие адреса:
@@ -475,4 +584,4 @@ Teardown: Удалить пользователя 'NOVA'.
 > В конфигурационных файлах фреймворка (например, `config.py`) определяется базовый URL (`BASE_URL`) в зависимости от окружения. 
 > Переход на конкретную страницу осуществляется путем добавления имени файла (например, `login.html`) к `BASE_URL`. Это гарантирует корректную работу тестов как на локальной машине, так и в CI/CD.
 
-*Версия ТЗ: 2.2 (Production Ready) | Обновлено: 26.08.2026 | Автор: Evknopia*
+*Версия ТЗ: 2.3 (Production Ready) | Обновлено: 26.12.2026 | Автор: Evknopia*

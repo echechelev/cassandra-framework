@@ -32,3 +32,7 @@
 
 ### 6. Попытка возврата после logout
 ![Logout back](assets/06-logout-back.png)
+
+
+### 7. Модалка настроек (404-заглушка)
+![Settings modal](assets/07-settings-modal.png)

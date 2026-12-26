@@ -17,9 +17,6 @@ class DashboardPage(CorePage):
     # URL
     PATH = data.DASHBOARD_URL
 
-    # Временный локатор кнопка "Назад", на страницах заглушках для планет бара
-    back_btn = browser.element(".back-btn")
-
     # Нижние кнопки
     uplink_btn = browser.element('[data-wm-id="uplink-btn"]')
     logout_btn = browser.element('[data-wm-id="logout-btn"]')
@@ -37,13 +34,27 @@ class DashboardPage(CorePage):
 
     # Служебные элементы (для тестов анимации и состояний)
     system_telemetry = browser.element('[data-wm-id="system-telemetry"]')
-    telemetry_message = browser.element("[id='typing-target'], [data-wm-id='telemetry-message']")
+    telemetry_message = browser.element(
+        "[id='typing-target'], [data-wm-id='telemetry-message']"
+    )
     progress_fill = browser.element("#progress-fill")
     progress_text = browser.element("#progress-text")
     progress_container = browser.element("#uplink-progress-container")
 
-    # Кнопки модалки настройки
-    settings_cancel_btn = browser.element('[data-wm-id="btn-cancel-settings"]')
+    # Кнопка Settings Btn (планет-бар)
+    settings_btn = browser.element('[data-wm-id="nav-cassandra-settings-btn"]')
+
+    # === Модалка настроек (404-заглушка) ===
+    settings_overlay = browser.element('[data-wm-id="settings-overlay"]')
+    settings_modal = browser.element('[data-wm-id="settings-modal"]')
+    settings_close_btn = browser.element('[data-wm-id="btn-close-settings"]')
+    settings_title = browser.element('[data-wm-id="settings-title"]')
+    settings_signal_icon = browser.element('[data-wm-id="settings-signal-icon"]')
+    settings_error_code = browser.element('[data-wm-id="settings-error-code"]')
+    settings_error_title = browser.element('[data-wm-id="settings-error-title"]')
+    settings_error_desc = browser.element('[data-wm-id="settings-error-desc"]')
+    settings_terminal = browser.element('[data-wm-id="settings-terminal"]')
+    settings_back_btn = browser.element('[data-wm-id="settings-back-btn"]')
 
     # Добавляем коллекция для метода check_progress_bar_appeared_once
     progress_bars = browser.all("#progress-fill")
@@ -67,7 +78,7 @@ class DashboardPage(CorePage):
 
         with allure.step("Проверяем URL и отрисовку элементов"):
             try:
-                self.wait_for_url(data.DASHBOARD_URL)       
+                self.wait_for_url(data.DASHBOARD_URL)
 
                 self.uplink_btn.should(be.visible)
 
@@ -88,78 +99,78 @@ class DashboardPage(CorePage):
 
     @allure.step("Переход в Galaxy Map")
     def navigate_to_galaxy_map(self):
-            """
-            Кликает по кнопке 'Galaxy Map', проверяет URL и возвращается на Dashboard.
-            """
-            self.galaxy_map_btn.should(be.clickable)
-            self.galaxy_map_btn.click()
-            self.wait_for_url(data.GALAXY_MAP_URL)
-            self.click_dashboard()
-            self.wait_for_url(data.DASHBOARD_URL)
-    
-            return self
+        """
+        Кликает по кнопке 'Galaxy Map', проверяет URL и возвращается на Dashboard.
+        """
+        self.galaxy_map_btn.should(be.clickable)
+        self.galaxy_map_btn.click()
+        self.wait_for_url(data.GALAXY_MAP_URL)
+        self.click_dashboard()
+        self.wait_for_url(data.DASHBOARD_URL)
+
+        return self
 
     @allure.step("Переход в Flight-calc")
     def navigate_to_flight_cal(self):
-            """
-            Кликает по кнопке 'Flight-calc', проверяет URL и возвращается на Dashboard.
-            """
-            self.flight_calc_btn.should(be.clickable)
-            self.flight_calc_btn.click()
-            self.wait_for_url(data.FLIGHT_CALC_URL)
-            self.click_dashboard()
-            self.wait_for_url(data.DASHBOARD_URL)
-    
-            return self
+        """
+        Кликает по кнопке 'Flight-calc', проверяет URL и возвращается на Dashboard.
+        """
+        self.flight_calc_btn.should(be.clickable)
+        self.flight_calc_btn.click()
+        self.wait_for_url(data.FLIGHT_CALC_URL)
+        self.click_dashboard()
+        self.wait_for_url(data.DASHBOARD_URL)
+
+        return self
 
     @allure.step("Переход в CIS Table")
     def navigate_to_cis_index_table(self):
-            """
-            Кликает по кнопке 'CIS Table', проверяет URL и возвращается на Dashboard.
-            """
-            self.cis_index_table_btn.should(be.clickable)
-            self.cis_index_table_btn.click()
-            self.wait_for_url(data.CIS_INDEX_TABLE_URL)
+        """
+        Кликает по кнопке 'CIS Table', проверяет URL и возвращается на Dashboard.
+        """
+        self.cis_index_table_btn.should(be.clickable)
+        self.cis_index_table_btn.click()
+        self.wait_for_url(data.CIS_INDEX_TABLE_URL)
 
-            self.click_dashboard()
-            self.wait_for_url(data.DASHBOARD_URL)
-    
-            return self
+        self.click_dashboard()
+        self.wait_for_url(data.DASHBOARD_URL)
+
+        return self
 
     @allure.step("Переход в Mission Control")
     def navigate_to_mission_control(self):
-            """
-            Кликает по кнопке 'Mission Control', проверяет URL и возвращается на Dashboard.
-            """
-            self.mission_control_btn.should(be.clickable)
-            self.mission_control_btn.click()
-            self.wait_for_url(data.MISSION_CONTROL_URL)
-    
-            self.click_dashboard()
-            self.wait_for_url(data.DASHBOARD_URL)
-    
-            return self
+        """
+        Кликает по кнопке 'Mission Control', проверяет URL и возвращается на Dashboard.
+        """
+        self.mission_control_btn.should(be.clickable)
+        self.mission_control_btn.click()
+        self.wait_for_url(data.MISSION_CONTROL_URL)
+
+        self.click_dashboard()
+        self.wait_for_url(data.DASHBOARD_URL)
+
+        return self
 
     @allure.step("Переход в Settings")
     def navigate_to_settings(self):
-            """
-            Кликает по кнопке 'Settings', проверяет URL и возвращается на Dashboard.
-            """
-            self.cassandra_settings_btn.should(be.clickable)
-            self.cassandra_settings_btn.click()
-            self.settings_cancel_btn.should(be.visible)
-    
-            self.settings_cancel_btn.click()
-            self.wait_for_url(data.DASHBOARD_URL)
-    
-            return self
+        """
+        Кликает по кнопке 'Settings', проверяет URL и возвращается на Dashboard.
+        """
+        self.cassandra_settings_btn.should(be.clickable)
+        self.cassandra_settings_btn.click()
+        self.settings_btn.should(be.visible)
+
+        self.settings_btn.click()
+        self.wait_for_url(data.DASHBOARD_URL)
+
+        return self
 
     # endregion
 
     # ========================================================================
-    # region 2️⃣ 🖱️ Методы для кнопок 
+    # region 2️⃣ 🖱️ Методы для кнопок
     # ========================================================================
- 
+
     @allure.step("Нажатие кнопки Galaxy Map")
     def click_galaxy_map(self):
         """Нажимает кнопку перехода на карту галактики."""
@@ -174,8 +185,7 @@ class DashboardPage(CorePage):
                 )
             except Exception as e:
                 raise AssertionError(
-                    f"❌ Unexpected error while clicking Galaxy Map!\n"
-                    f"   Error: {e}"
+                    f"❌ Unexpected error while clicking Galaxy Map!\n" f"   Error: {e}"
                 ) from e
         return self
 
@@ -250,8 +260,7 @@ class DashboardPage(CorePage):
                 )
             except Exception as e:
                 raise AssertionError(
-                    f"❌ Unexpected error while clicking Settings!\n"
-                    f"   Error: {e}"
+                    f"❌ Unexpected error while clicking Settings!\n" f"   Error: {e}"
                 ) from e
         return self
 
@@ -360,10 +369,12 @@ class DashboardPage(CorePage):
         with allure.step("Проверяем полный текст телеметрии"):
             self.verify_text(self.system_telemetry, expected_text=expected_full_text)
 
-        with allure.step("Ожидаем исчезновения прогресс-бара (маяк полной готовности и записи в localStorage)"):
+        with allure.step(
+            "Ожидаем исчезновения прогресс-бара (маяк полной готовности и записи в localStorage)"
+        ):
             try:
-         
-                browser.element('#uplink-progress-container').should(be.hidden)
+
+                browser.element("#uplink-progress-container").should(be.hidden)
             except TimeoutException:
                 raise AssertionError(
                     "❌ Uplink activation timeout!\n"
@@ -470,7 +481,7 @@ class DashboardPage(CorePage):
                 errors = []
 
                 for btn_name, btn_element in buttons:
-                    
+
                     try:
                         btn_element.should(have.css_class("panel-online"))
                     except TimeoutException:
