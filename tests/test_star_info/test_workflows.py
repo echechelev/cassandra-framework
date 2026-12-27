@@ -13,7 +13,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.workflows
-def test_full_star_exploration_cycle_with_return(star_info_page):
+def test_full_star_exploration_cycle_with_return(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=sun'.
@@ -27,22 +27,22 @@ def test_full_star_exploration_cycle_with_return(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sun"])
-    star_page.click_star_system()
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["sun"])
+    star_info.click_star_system()
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
+    star_info.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
 
     # ⚡ ACT
-    star_page.click_browser_back()
+    star_info.click_browser_back()
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_INFO_URL["sun"])
-    star_page.verify_text(
+    star_info.wait_for_url_strict(data.STAR_INFO_URL["sun"])
+    star_info.verify_text(
         {
-            star_page.tech_panel_type: data.SUN_TYPE,
-            star_page.tech_panel_name: data.SUN_NAME,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SUN,
+            star_info.tech_panel_type: data.SUN_TYPE,
+            star_info.tech_panel_name: data.SUN_NAME,
+            star_info.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SUN,
         }
     )
-    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
+    star_info.verify_element_visibility(star_info.star_system_btn, "visible")

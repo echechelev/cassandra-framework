@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.errors
-def test_invalid_password_aurora(login_page):
+def test_invalid_password_aurora(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -24,21 +24,21 @@ def test_invalid_password_aurora(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_AURORA)
-    login_page.enter_access_code(data.ACCESS_CODE_WRONG)
+    login.enter_callsign(data.CALLSIGN_AURORA)
+    login.enter_access_code(data.ACCESS_CODE_WRONG)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.verify_text(
+    login.verify_telemetry_color_not_cassandra(red=True)
+    login.verify_text(
         {
-            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
-            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+            login.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
         }
     )
-    login_page.wait_for_url(data.LOGIN_URL)
+    login.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -49,7 +49,7 @@ def test_invalid_password_aurora(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.errors
-def test_cross_user_password_substitution_orion(login_page):
+def test_cross_user_password_substitution_orion(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -62,21 +62,21 @@ def test_cross_user_password_substitution_orion(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_ORION)
-    login_page.enter_access_code(data.ACCESS_CODE_AURORA)
+    login.enter_callsign(data.CALLSIGN_ORION)
+    login.enter_access_code(data.ACCESS_CODE_AURORA)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.verify_text(
+    login.verify_telemetry_color_not_cassandra(red=True)
+    login.verify_text(
         {
-            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
-            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+            login.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
         }
     )
-    login_page.wait_for_url(data.LOGIN_URL)
+    login.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-03")
@@ -86,7 +86,7 @@ def test_cross_user_password_substitution_orion(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.errors
-def test_invalid_password_nova(nova_created, login_page):
+def test_invalid_password_nova(nova_created, login):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -101,21 +101,21 @@ def test_invalid_password_nova(nova_created, login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_AURORA)
-    login_page.enter_access_code(data.ACCESS_CODE_WRONG)
+    login.enter_callsign(data.CALLSIGN_AURORA)
+    login.enter_access_code(data.ACCESS_CODE_WRONG)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.verify_text(
+    login.verify_telemetry_color_not_cassandra(red=True)
+    login.verify_text(
         {
-            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
-            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+            login.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
         }
     )
-    login_page.wait_for_url(data.LOGIN_URL)
+    login.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-04")
@@ -125,7 +125,7 @@ def test_invalid_password_nova(nova_created, login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.errors
-def test_login_knopa_before_restoration(login_page):
+def test_login_knopa_before_restoration(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -138,21 +138,21 @@ def test_login_knopa_before_restoration(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_KNOPA)
-    login_page.enter_access_code(data.ACCESS_CODE_KNOPA)
+    login.enter_callsign(data.CALLSIGN_KNOPA)
+    login.enter_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.verify_text(
+    login.verify_telemetry_color_not_cassandra(red=True)
+    login.verify_text(
         {
-            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
-            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+            login.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
         }
     )
-    login_page.wait_for_url(data.LOGIN_URL)
+    login.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-05")
@@ -162,7 +162,7 @@ def test_login_knopa_before_restoration(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.errors
-def test_invalid_callsign_with_valid_code(login_page):
+def test_invalid_callsign_with_valid_code(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -175,21 +175,21 @@ def test_invalid_callsign_with_valid_code(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_WRONG)
-    login_page.enter_access_code(data.ACCESS_CODE_AURORA)
+    login.enter_callsign(data.CALLSIGN_WRONG)
+    login.enter_access_code(data.ACCESS_CODE_AURORA)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.verify_text(
+    login.verify_telemetry_color_not_cassandra(red=True)
+    login.verify_text(
         {
-            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
-            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+            login.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
         }
     )
-    login_page.wait_for_url(data.LOGIN_URL)
+    login.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-06")
@@ -199,7 +199,7 @@ def test_invalid_callsign_with_valid_code(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.errors
-def test_both_fields_invalid(login_page):
+def test_both_fields_invalid(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -212,18 +212,18 @@ def test_both_fields_invalid(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_WRONG)
-    login_page.enter_access_code(data.ACCESS_CODE_WRONG)
+    login.enter_callsign(data.CALLSIGN_WRONG)
+    login.enter_access_code(data.ACCESS_CODE_WRONG)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.verify_text(
+    login.verify_telemetry_color_not_cassandra(red=True)
+    login.verify_text(
         {
-            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
-            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+            login.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
         }
     )
-    login_page.wait_for_url(data.LOGIN_URL)
+    login.wait_for_url(data.LOGIN_URL)

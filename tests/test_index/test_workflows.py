@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.workflows
-def test_full_navigation_cycle_with_return_to_index(index_page):
+def test_full_navigation_cycle_with_return_to_index(index):
     """
     Сценарий:
     1. Открыть страницу 'Index Page' (index.html).
@@ -25,30 +25,30 @@ def test_full_navigation_cycle_with_return_to_index(index_page):
     """
 
     # ⚡ ACT
-    index_page.click_log_in()
-    index_page.wait_for_url(data.LOGIN_URL)
-    index_page.click_browser_back()
-    index_page.wait_for_url(data.INDEX_URL)
+    index.click_log_in()
+    index.wait_for_url(data.LOGIN_URL)
+    index.click_browser_back()
+    index.wait_for_url(data.INDEX_URL)
 
-    index_page.click_sign_up()
-    index_page.wait_for_url(data.SIGNUP_URL)
-    index_page.click_browser_back()
-    index_page.wait_for_url(data.INDEX_URL)
+    index.click_sign_up()
+    index.wait_for_url(data.SIGNUP_URL)
+    index.click_browser_back()
+    index.wait_for_url(data.INDEX_URL)
 
-    index_page.click_restore()
-    index_page.wait_for_url(data.ACCESS_RESTORATION_URL)
-    index_page.click_browser_back()
-    index_page.wait_for_url(data.INDEX_URL)
+    index.click_restore()
+    index.wait_for_url(data.ACCESS_RESTORATION_URL)
+    index.click_browser_back()
+    index.wait_for_url(data.INDEX_URL)
 
     # ✅ ASSERT
-    index_page.verify_ecg_animation_in_dom()
-    index_page.verify_text(index_page.logo_cassan, data.LOGO_CASSAN)
-    index_page.verify_text(index_page.logo_dra, data.LOGO_DRA)
-    index_page.verify_text(index_page.project_title, data.PROJECT_TITLE)
-    index_page.verify_text(index_page.project_slogan, data.PROJECT_SLOGAN)
-    index_page.verify_text(index_page.footer_copyright, data.COPYRIGHT_TEXT)
-    
-    index_page.check_button_content(
+    index.verify_ecg_animation_in_dom()
+    index.verify_text(index.logo_cassan, data.LOGO_CASSAN)
+    index.verify_text(index.logo_dra, data.LOGO_DRA)
+    index.verify_text(index.project_title, data.PROJECT_TITLE)
+    index.verify_text(index.project_slogan, data.PROJECT_SLOGAN)
+    index.verify_text(index.footer_copyright, data.COPYRIGHT_TEXT)
+
+    index.check_button_content(
         {
             "nav-login-btn": "LOG IN",
             "nav-signup-btn": "SIGN UP",

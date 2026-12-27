@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.galaxy_map
 @pytest.mark.workflows
-def test_full_system_exploration_cycle_with_return(galaxy_map_page):
+def test_full_system_exploration_cycle_with_return(galaxy):
     """
     Сценарий:
     1. Перейти на страницу 'Galaxy map Page'.
@@ -25,17 +25,17 @@ def test_full_system_exploration_cycle_with_return(galaxy_map_page):
     """
 
     # ⚡ ACT
-    galaxy_map_page.click_star(galaxy_map_page.sun_btn)
+    galaxy.click_star(galaxy.sun_btn)
 
     # ✅ ASSERT
-    galaxy_map_page.wait_for_url(data.STAR_SYSTEM_URL["sun"])
+    galaxy.wait_for_url(data.STAR_SYSTEM_URL["sun"])
 
     # ⚡ ACT
-    galaxy_map_page.click_galaxy_map()
+    galaxy.click_galaxy_map()
 
     # ✅ ASSERT
-    galaxy_map_page.wait_for_url(data.GALAXY_MAP_URL)
-    galaxy_map_page.verify_text(galaxy_map_page.galaxy_title, data.GALAXY_TITLE)
-    galaxy_map_page.verify_text(
-        galaxy_map_page.system_telemetry, data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_AURORA
+    galaxy.wait_for_url(data.GALAXY_MAP_URL)
+    galaxy.verify_text(galaxy.galaxy_title, data.GALAXY_TITLE)
+    galaxy.verify_text(
+        galaxy.system_telemetry, data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_AURORA
     )

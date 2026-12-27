@@ -12,7 +12,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.star_system
 @pytest.mark.workflows
-def test_full_planet_exploration_cycle_with_return(star_system):
+def test_full_planet_exploration_cycle_with_return(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=sun'.
@@ -26,25 +26,25 @@ def test_full_planet_exploration_cycle_with_return(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("sun")
-    star_page.click_planet(star_page.earth_btn)
+    star: StarSystemPage = open_star_system("sun")
+    star.click_planet(star.earth_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.PLANET_URL_SUN["earth"])
+    star.wait_for_url_strict(data.PLANET_URL_SUN["earth"])
 
     # ⚡ ACT
-    star_page.click_browser_back()
+    star.click_browser_back()
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
-    star_page.verify_text(
+    star.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
+    star.verify_text(
         {
-            star_page.star_system_title: data.STAR_SYSTEM_SUN,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_SOL_AURORA,
+            star.star_system_title: data.STAR_SYSTEM_SUN,
+            star.system_telemetry: data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_SOL_AURORA,
         }
     )
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
-    star_page.check_button_content(
+    star.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
+    star.check_button_content(
         {
             data.MERCURY_ID: data.MERCURY_NAME,
             data.VENUS_ID: data.VENUS_NAME,

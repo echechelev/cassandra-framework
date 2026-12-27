@@ -10,9 +10,9 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.states
-def test_star_system_title_validation(star_system):
+def test_open_star_system_title_validation(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=trappist-1'.
@@ -20,11 +20,11 @@ def test_star_system_title_validation(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("trappist-1")
+    star: StarSystemPage = open_star_system("trappist-1")
 
     # ✅ ASSERT
-    star_page.verify_text(
-        star_page.star_system_title,
+    star.verify_text(
+        star.star_system_title,
         data.STAR_SYSTEM_TRAPPIST_TITLE,
     )
 
@@ -34,18 +34,18 @@ def test_star_system_title_validation(star_system):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.states
-def test_telemetry_string_validation(star_system):
+def test_telemetry_string_validation(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=sun'.
     2. Проверить текст телеметрии "AURORA, SCANNING SOL (SUN) SYSTEM... 6 PLANETS DETECTED. AWAITING SELECTION.".
     """
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("sun")
+    star: StarSystemPage = open_star_system("sun")
 
     # ✅ ASSERT
-    star_page.verify_text(
-        star_page.system_telemetry, data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_SOL_AURORA
+    star.verify_text(
+        star.system_telemetry, data.GREEN_TELEMETRY_SELECT_STAR_SYSTEM_SOL_AURORA
     )

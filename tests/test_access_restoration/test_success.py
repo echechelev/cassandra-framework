@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.success
-def test_restoration_happy_path(restore_page):
+def test_restoration_happy_path(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -26,29 +26,29 @@ def test_restoration_happy_path(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.NAME_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.NAME_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    restore_page.click_restore_access()
+    restore.click_restore_access()
 
     # ✅ ASSERT
-    restore_page.verify_telemetry_color_not_cassandra(green=True)
-    restore_page.verify_text(
+    restore.verify_telemetry_color_not_cassandra(green=True)
+    restore.verify_text(
         {
-            restore_page.success_message: data.PROTOCOL_VERIFIED,
-            restore_page.system_telemetry: data.GREEN_TELEMETRY_RESTORATION_COMPLETE,
+            restore.success_message: data.PROTOCOL_VERIFIED,
+            restore.system_telemetry: data.GREEN_TELEMETRY_RESTORATION_COMPLETE,
         }
     )
-    restore_page.verify_text(
+    restore.verify_text(
         {
-            restore_page.sum_callsign: data.CALLSIGN_KNOPA,
-            restore_page.sum_role: data.ROLE_DISPLAY_PILOT,
-            restore_page.sum_function: data.FUNCTION_PILOT,
-            restore_page.sum_id: data.OPERATOR_ID_KNOPA,
-            restore_page.sum_new_code: data.ACCESS_CODE_KNOPA,
+            restore.sum_callsign: data.CALLSIGN_KNOPA,
+            restore.sum_role: data.ROLE_DISPLAY_PILOT,
+            restore.sum_function: data.FUNCTION_PILOT,
+            restore.sum_id: data.OPERATOR_ID_KNOPA,
+            restore.sum_new_code: data.ACCESS_CODE_KNOPA,
         }
     )
 
@@ -60,7 +60,7 @@ def test_restoration_happy_path(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.success
-def test_data_saved_in_localstorage(restore_page):
+def test_data_saved_in_localstorage(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -73,15 +73,15 @@ def test_data_saved_in_localstorage(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    restore_page.click_restore_access()
+    restore.click_restore_access()
 
     # ✅ ASSERT
-    restore_page.verify_user_data_in_storage(
+    restore.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_KNOPA, check_local=True
     )

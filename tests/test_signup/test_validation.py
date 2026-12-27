@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_callsign_shorter_than_min_length(signup_page):
+def test_callsign_shorter_than_min_length(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -21,11 +21,11 @@ def test_callsign_shorter_than_min_length(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.CALLSIGN_TOO_SHORT)
-    signup_page.select_role(data.ROLE_ENGINEER)
+    signup.enter_full_name(data.CALLSIGN_TOO_SHORT)
+    signup.select_role(data.ROLE_ENGINEER)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
+    signup.verify_element_state(signup.proceed_btn, "disabled")
 
 
 @allure.id("CAS-02")
@@ -35,7 +35,7 @@ def test_callsign_shorter_than_min_length(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_access_code_shorter_than_min_length(signup_page):
+def test_access_code_shorter_than_min_length(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -47,17 +47,17 @@ def test_access_code_shorter_than_min_length(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
+    signup.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
+    signup.verify_element_state(signup.complete_btn, "disabled")
 
 
 @allure.id("CAS-03")
@@ -67,7 +67,7 @@ def test_access_code_shorter_than_min_length(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_confirm_code_shorter_than_min_length(signup_page):
+def test_confirm_code_shorter_than_min_length(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -79,17 +79,17 @@ def test_confirm_code_shorter_than_min_length(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
+    signup.verify_element_state(signup.complete_btn, "disabled")
 
 
 @allure.id("CAS-04")
@@ -99,7 +99,7 @@ def test_confirm_code_shorter_than_min_length(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_recovery_cipher_shorter_than_min_length(signup_page):
+def test_recovery_cipher_shorter_than_min_length(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -111,17 +111,17 @@ def test_recovery_cipher_shorter_than_min_length(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
+    signup.verify_element_state(signup.complete_btn, "disabled")
 
 
 @allure.id("CAS-05")
@@ -131,7 +131,7 @@ def test_recovery_cipher_shorter_than_min_length(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_empty_callsign_with_role_selected(signup_page):
+def test_empty_callsign_with_role_selected(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -141,10 +141,10 @@ def test_empty_callsign_with_role_selected(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.select_role(data.ROLE_ENGINEER)
+    signup.select_role(data.ROLE_ENGINEER)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
+    signup.verify_element_state(signup.proceed_btn, "disabled")
 
 
 @allure.id("CAS-06")
@@ -154,7 +154,7 @@ def test_empty_callsign_with_role_selected(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_empty_role_with_callsign_filled(signup_page):
+def test_empty_role_with_callsign_filled(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -164,10 +164,10 @@ def test_empty_role_with_callsign_filled(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
+    signup.enter_full_name(data.NAME_NOVA)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
+    signup.verify_element_state(signup.proceed_btn, "disabled")
 
 
 @allure.id("CAS-07")
@@ -177,7 +177,7 @@ def test_empty_role_with_callsign_filled(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_empty_access_code_with_other_fields_filled(signup_page):
+def test_empty_access_code_with_other_fields_filled(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -189,16 +189,16 @@ def test_empty_access_code_with_other_fields_filled(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
+    signup.verify_element_state(signup.complete_btn, "disabled")
 
 
 @allure.id("CAS-08")
@@ -208,7 +208,7 @@ def test_empty_access_code_with_other_fields_filled(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_empty_confirm_code_with_other_fields_filled(signup_page):
+def test_empty_confirm_code_with_other_fields_filled(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -220,16 +220,16 @@ def test_empty_confirm_code_with_other_fields_filled(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
+    signup.verify_element_state(signup.complete_btn, "disabled")
 
 
 @allure.id("CAS-09")
@@ -239,7 +239,7 @@ def test_empty_confirm_code_with_other_fields_filled(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_empty_recovery_cipher_with_other_fields_filled(signup_page):
+def test_empty_recovery_cipher_with_other_fields_filled(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -251,16 +251,16 @@ def test_empty_recovery_cipher_with_other_fields_filled(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
+    signup.verify_element_state(signup.complete_btn, "disabled")
 
 
 @allure.id("CAS-10")
@@ -270,7 +270,7 @@ def test_empty_recovery_cipher_with_other_fields_filled(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_full_name_max_length_boundary(signup_page):
+def test_full_name_max_length_boundary(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -279,7 +279,7 @@ def test_full_name_max_length_boundary(signup_page):
     """
 
     # ✅ ASSERT
-    signup_page.verify_max_length(signup_page.full_name_input, max_length=100)
+    signup.verify_max_length(signup.full_name_input, max_length=100)
 
 
 @allure.id("CAS-11")
@@ -289,7 +289,7 @@ def test_full_name_max_length_boundary(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_access_code_max_length(signup_page):
+def test_access_code_max_length(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -299,12 +299,12 @@ def test_access_code_max_length(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_max_length(signup_page.access_code_input, max_length=30)
+    signup.verify_max_length(signup.access_code_input, max_length=30)
 
 
 @allure.id("CAS-12")
@@ -314,7 +314,7 @@ def test_access_code_max_length(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_confirm_code_max_length(signup_page):
+def test_confirm_code_max_length(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -324,12 +324,12 @@ def test_confirm_code_max_length(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_max_length(signup_page.confirm_access_code_input, max_length=30)
+    signup.verify_max_length(signup.confirm_access_code_input, max_length=30)
 
 
 @allure.id("CAS-13")
@@ -339,7 +339,7 @@ def test_confirm_code_max_length(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_recovery_cipher_max_length(signup_page):
+def test_recovery_cipher_max_length(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -349,12 +349,12 @@ def test_recovery_cipher_max_length(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_max_length(signup_page.recovery_cipher_input, max_length=30)
+    signup.verify_max_length(signup.recovery_cipher_input, max_length=30)
 
 
 @allure.id("CAS-14")
@@ -366,7 +366,7 @@ def test_recovery_cipher_max_length(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_input_sanitization_recovery_cipher(signup_page):
+def test_input_sanitization_recovery_cipher(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -379,19 +379,19 @@ def test_input_sanitization_recovery_cipher(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_recovery_cipher(data.SQL_INJECTION_PAYLOAD)
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_recovery_cipher(data.SQL_INJECTION_PAYLOAD)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
-    signup_page.verify_text(signup_page.recovery_cipher_input, "OR")
-    signup_page.verify_user_data_in_storage(check_local=True, should_exist=False)
+    signup.verify_element_state(signup.complete_btn, "disabled")
+    signup.verify_text(signup.recovery_cipher_input, "OR")
+    signup.verify_user_data_in_storage(check_local=True, should_exist=False)
 
 
 @allure.id("CAS-15")
@@ -401,7 +401,7 @@ def test_input_sanitization_recovery_cipher(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_callsign_auto_generation(signup_page):
+def test_callsign_auto_generation(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -410,10 +410,10 @@ def test_callsign_auto_generation(signup_page):
     """
 
     # ⚡ ACT
-    signup_page.enter_full_name(data.NAME_NOVA)
+    signup.enter_full_name(data.NAME_NOVA)
 
     # ✅ ASSERT
-    signup_page.verify_field_value(signup_page.callsign_input, data.CALLSIGN_NOVA)
+    signup.verify_field_value(signup.callsign_input, data.CALLSIGN_NOVA)
 
 
 @allure.id("CAS-16")
@@ -423,7 +423,7 @@ def test_callsign_auto_generation(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.validation
-def test_function_auto_fill_on_role_select(signup_page):
+def test_function_auto_fill_on_role_select(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -432,10 +432,10 @@ def test_function_auto_fill_on_role_select(signup_page):
     """
 
     # ⚡ ACT
-    signup_page.select_role(data.ROLE_ENGINEER)
+    signup.select_role(data.ROLE_ENGINEER)
 
     # ✅ ASSERT
-    signup_page.verify_field_value(
-        element=signup_page.function_input,
+    signup.verify_field_value(
+        element=signup.function_input,
         expected_value=data.FUNCTION_ENGINEER,
     )

@@ -21,15 +21,13 @@ def test_access_denied_redirect_on_empty_storage():
     """
 
     # ⚡ ACT
-    cis_index_table = CisIndexTablePage()
-    cis_index_table.open_unauthenticated(data.CIS_INDEX_TABLE_URL)
+    cis = CisIndexTablePage()
+    cis.open_unauthenticated(data.CIS_INDEX_TABLE_URL)
 
     # ✅ ASSERT
-    cis_index_table.verify_text(
-        cis_index_table.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
-    )
-    cis_index_table.verify_telemetry_color_with_cassandra(red=True)
-    cis_index_table.wait_for_url(data.LOGIN_URL)
+    cis.verify_text(cis.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
+    cis.verify_telemetry_color_with_cassandra(red=True)
+    cis.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -39,7 +37,7 @@ def test_access_denied_redirect_on_empty_storage():
 @pytest.mark.regress
 @pytest.mark.cis_index_table
 @pytest.mark.errors_ui
-def test_redirect_corrupted_session(login_page):
+def test_redirect_corrupted_session(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -51,16 +49,16 @@ def test_redirect_corrupted_session(login_page):
     """
 
     # ⚡ ACT
-    login_page.set_corrupted_user_data(check_session=True)
+    login.set_corrupted_user_data(check_session=True)
 
-    cis_index = CisIndexTablePage()
-    cis_index.open()
+    cis = CisIndexTablePage()
+    cis.open()
 
     # ✅ ASSERT
-    cis_index.verify_text(cis_index.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
-    cis_index.verify_telemetry_color_with_cassandra(red=True)
-    cis_index.wait_for_url(data.LOGIN_URL)
-    cis_index.verify_user_data_in_storage(check_session=True, should_exist=False)
+    cis.verify_text(cis.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
+    cis.verify_telemetry_color_with_cassandra(red=True)
+    cis.wait_for_url(data.LOGIN_URL)
+    cis.verify_user_data_in_storage(check_session=True, should_exist=False)
 
 
 @allure.id("CAS-03")
@@ -70,7 +68,7 @@ def test_redirect_corrupted_session(login_page):
 @pytest.mark.regress
 @pytest.mark.cis_index_table
 @pytest.mark.errors_ui
-def test_attempt_to_scan_without_selected_planet(cis_index):
+def test_attempt_to_scan_without_selected_planet(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -80,10 +78,10 @@ def test_attempt_to_scan_without_selected_planet(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.try_click_disabled_button(cis_index.analyze_cis_btn)
+    cis.try_click_disabled_button(cis.analyze_cis_btn)
 
     # ✅ ASSERT
-    cis_index.verify_text(cis_index.scanner_empty, data.CIS_TEXT_DEEP_SCAN_READY)
+    cis.verify_text(cis.scanner_empty, data.CIS_TEXT_DEEP_SCAN_READY)
 
 
 @allure.id("CAS-04")
@@ -93,7 +91,7 @@ def test_attempt_to_scan_without_selected_planet(cis_index):
 @pytest.mark.regress
 @pytest.mark.cis_index_table
 @pytest.mark.errors_ui
-def test_attempt_to_add_duplicate_planet_to_archive(cis_index):
+def test_attempt_to_add_duplicate_planet_to_archive(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -105,17 +103,17 @@ def test_attempt_to_add_duplicate_planet_to_archive(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.EARTH_NAME])
+    cis.add_and_scan_planets([data.EARTH_NAME])
 
     # ✅ ASSERT
-    cis_index.verify_planet_in_archive(data.EARTH_NAME)
+    cis.verify_planet_in_archive(data.EARTH_NAME)
 
     # ⚡ ACT
-    cis_index.click_add_planet()
-    cis_index.select_planet(data.EARTH_NAME, wait_for_close=False)
+    cis.click_add_planet()
+    cis.select_planet(data.EARTH_NAME, wait_for_close=False)
 
     # ✅ ASSERT
-    cis_index.verify_text(cis_index.toast_message, data.CIS_ERROR_RESULT_IN_ARCHIVE)
+    cis.verify_text(cis.toast_message, data.CIS_ERROR_RESULT_IN_ARCHIVE)
 
 
 @allure.id("CAS-05")
@@ -125,7 +123,7 @@ def test_attempt_to_add_duplicate_planet_to_archive(cis_index):
 @pytest.mark.regress
 @pytest.mark.cis_index_table
 @pytest.mark.errors_ui
-def test_attempt_to_clear_an_empty_scan_archive(cis_index):
+def test_attempt_to_clear_an_empty_scan_archive(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -135,7 +133,7 @@ def test_attempt_to_clear_an_empty_scan_archive(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.try_click_disabled_button(cis_index.clear_all_btn)
+    cis.try_click_disabled_button(cis.clear_all_btn)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.confirm_delete_modal, "hidden")
+    cis.verify_element_visibility(cis.confirm_delete_modal, "hidden")

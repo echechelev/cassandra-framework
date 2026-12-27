@@ -9,9 +9,9 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_cis_calculation_earth_reference(cis_index):
+def test_cis_calculation_earth_reference(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -32,10 +32,10 @@ def test_cis_calculation_earth_reference(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.EARTH_NAME])
+    cis.add_and_scan_planets([data.EARTH_NAME])
 
     # ✅ ASSERT
-    cis_index.validate_complete_cis_calculation(
+    cis.validate_complete_cis_calculation(
         expected_score="100.0%",
         expected_status="HIGHLY HABITABLE",
         expected_params={
@@ -57,9 +57,9 @@ def test_cis_calculation_earth_reference(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_cis_calculation_green_zone(cis_index):
+def test_cis_calculation_green_zone(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -80,10 +80,10 @@ def test_cis_calculation_green_zone(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.TRAPPIST_1E_NAME])
+    cis.add_and_scan_planets([data.TRAPPIST_1E_NAME])
 
     # ✅ ASSERT
-    cis_index.validate_complete_cis_calculation(
+    cis.validate_complete_cis_calculation(
         expected_score="77.0%",
         expected_status="HIGHLY HABITABLE",
         expected_params={
@@ -105,9 +105,9 @@ def test_cis_calculation_green_zone(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_cis_calculation_yellow_zone(cis_index):
+def test_cis_calculation_yellow_zone(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -128,10 +128,10 @@ def test_cis_calculation_yellow_zone(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.TRAPPIST_1F_NAME])
+    cis.add_and_scan_planets([data.TRAPPIST_1F_NAME])
 
     # ✅ ASSERT
-    cis_index.validate_complete_cis_calculation(
+    cis.validate_complete_cis_calculation(
         expected_score="70.5%",
         expected_status="CONDITIONALLY HABITABLE",
         expected_params={
@@ -153,9 +153,9 @@ def test_cis_calculation_yellow_zone(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_cis_calculation_red_zone(cis_index):
+def test_cis_calculation_red_zone(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -176,10 +176,10 @@ def test_cis_calculation_red_zone(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.PROXIMA_B_NAME])
+    cis.add_and_scan_planets([data.PROXIMA_B_NAME])
 
     # ✅ ASSERT
-    cis_index.validate_complete_cis_calculation(
+    cis.validate_complete_cis_calculation(
         expected_score="50.6%",
         expected_status="MARGINALLY HABITABLE",
         expected_params={
@@ -201,9 +201,9 @@ def test_cis_calculation_red_zone(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_cis_calculation_gray_zone(cis_index):
+def test_cis_calculation_gray_zone(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -230,10 +230,10 @@ def test_cis_calculation_gray_zone(cis_index):
     # min: 0 "UNINHABITABLE" и min: 40, label: "MARGINALLY HABITABLE".
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.PROXIMA_C_NAME])
+    cis.add_and_scan_planets([data.PROXIMA_C_NAME])
 
     # ✅ ASSERT
-    cis_index.validate_complete_cis_calculation(
+    cis.validate_complete_cis_calculation(
         expected_score="39.4%",
         expected_status="UNINHABITABLE",
         expected_params={
@@ -248,7 +248,7 @@ def test_cis_calculation_gray_zone(cis_index):
             "MAGNETIC": "30",
         },
     )
-    cis_index.verify_cis_status_badge_color("gray")
+    cis.verify_cis_status_badge_color("gray")
 
 
 @allure.id("CAS-06")
@@ -256,9 +256,9 @@ def test_cis_calculation_gray_zone(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_ui_blocked_during_scan(cis_index):
+def test_ui_blocked_during_scan(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -269,17 +269,17 @@ def test_ui_blocked_during_scan(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_add_planet()
-    cis_index.select_planet(data.EPSILON_ERIDANI_C_NAME)
-    cis_index.click_analyze_cis(wait_for_completion=False)
+    cis.click_add_planet()
+    cis.select_planet(data.EPSILON_ERIDANI_C_NAME)
+    cis.click_analyze_cis(wait_for_completion=False)
 
     # ✅ ASSERT
-    cis_index.verify_element_state(
+    cis.verify_element_state(
         {
-            cis_index.add_planet_btn: "disabled",
-            cis_index.analyze_cis_btn: "disabled",
-            cis_index.clear_all_btn: "disabled",
-            cis_index.index_info_btn: "disabled",
+            cis.add_planet_btn: "disabled",
+            cis.analyze_cis_btn: "disabled",
+            cis.clear_all_btn: "disabled",
+            cis.index_info_btn: "disabled",
         }
     )
 
@@ -289,9 +289,9 @@ def test_ui_blocked_during_scan(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_color_coding(cis_index):
+def test_color_coding(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -305,13 +305,13 @@ def test_color_coding(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.TAU_CETI_H_NAME])
+    cis.add_and_scan_planets([data.TAU_CETI_H_NAME])
 
     # ✅ ASSERT
-    cis_index.verify_element_color({
+    cis.verify_element_color({
         
     })
-    cis_index.verify_param_bar_color(
+    cis.verify_param_bar_color(
         {
             "SURFACE": "rgb(46, 204, 113)",
             "HABITABLE ZONE": "rgb(241, 196, 15)",
@@ -319,7 +319,7 @@ def test_color_coding(cis_index):
             "CLIMATE": "rgb(127, 140, 141)",
         }
     )
-    cis_index.verify_param_bar_is_striped("STAR RADIATION", "rgb(241, 196, 15)")
+    cis.verify_param_bar_is_striped("STAR RADIATION", "rgb(241, 196, 15)")
 
 
 @allure.id("CAS-08")
@@ -327,9 +327,9 @@ def test_color_coding(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_archive_sort_by_cis_desc(cis_index):
+def test_archive_sort_by_cis_desc(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -341,10 +341,10 @@ def test_archive_sort_by_cis_desc(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.VENUS_NAME, data.MARS_NAME, data.EARTH_NAME])
+    cis.add_and_scan_planets([data.VENUS_NAME, data.MARS_NAME, data.EARTH_NAME])
 
     # ✅ ASSERT
-    cis_index.verify_archive_sorted_by_score_descending()
+    cis.verify_archive_sorted_by_score_descending()
 
 
 @allure.id("CAS-09")
@@ -352,9 +352,9 @@ def test_archive_sort_by_cis_desc(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_sort_persistence_during_navigation(cis_index):
+def test_sort_persistence_during_navigation(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -373,32 +373,32 @@ def test_sort_persistence_during_navigation(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.MERCURY_NAME, data.VENUS_NAME, data.MARS_NAME])
+    cis.add_and_scan_planets([data.MERCURY_NAME, data.VENUS_NAME, data.MARS_NAME])
 
     # ⚡ ACT
-    cis_index.click_refresh_page()
+    cis.click_refresh_page()
 
     # ✅ ASSERT
-    cis_index.wait_for_data_sync(1)
-    cis_index.verify_archive_sorted_by_score_descending()
+    cis.wait_for_data_sync(1)
+    cis.verify_archive_sorted_by_score_descending()
 
     # ⚡ ACT
-    cis_index.click_browser_back()
-    cis_index.wait_for_data_sync(1)
-    cis_index.click_cis_index_table()
-    cis_index.wait_for_data_sync(1)
+    cis.click_browser_back()
+    cis.wait_for_data_sync(1)
+    cis.click_cis_table()
+    cis.wait_for_data_sync(1)
 
     # ✅ ASSERT
-    cis_index.verify_archive_sorted_by_score_descending()
+    cis.verify_archive_sorted_by_score_descending()
 
     # ⚡ ACT
-    cis_index.click_dashboard()
-    cis_index.wait_for_data_sync(1)
-    cis_index.click_cis_index_table()
-    cis_index.wait_for_data_sync(1)
+    cis.click_dashboard()
+    cis.wait_for_data_sync(1)
+    cis.click_cis_table()
+    cis.wait_for_data_sync(1)
 
     # ✅ ASSERT
-    cis_index.verify_archive_sorted_by_score_descending()
+    cis.verify_archive_sorted_by_score_descending()
 
 
 @allure.id("CAS-10")
@@ -406,9 +406,9 @@ def test_sort_persistence_during_navigation(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_state_persistence_on_f5(cis_index):
+def test_state_persistence_on_f5(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -423,16 +423,16 @@ def test_state_persistence_on_f5(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.MERCURY_NAME])
+    cis.add_and_scan_planets([data.MERCURY_NAME])
 
     # ⚡ ACT
-    cis_index.click_refresh_page()
+    cis.click_refresh_page()
 
     # ✅ ASSERT
-    cis_index.wait_for_url(data.CIS_INDEX_TABLE_URL)
-    cis_index.verify_text(cis_index.scan_planet_name, data.MERCURY_NAME)
-    cis_index.validate_complete_cis_calculation(expected_score="19.8%")
-    cis_index.verify_planet_in_archive(data.MERCURY_NAME)
+    cis.wait_for_url(data.CIS_INDEX_TABLE_URL)
+    cis.verify_text(cis.scan_planet_name, data.MERCURY_NAME)
+    cis.validate_complete_cis_calculation(expected_score="19.8%")
+    cis.verify_planet_in_archive(data.MERCURY_NAME)
 
 
 @allure.id("CAS-11")
@@ -442,9 +442,9 @@ def test_state_persistence_on_f5(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_state_persistence_on_back(cis_index):
+def test_state_persistence_on_back(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -460,18 +460,18 @@ def test_state_persistence_on_back(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.MARS_NAME])
+    cis.add_and_scan_planets([data.MARS_NAME])
 
     # ⚡ ACT
-    cis_index.click_browser_back()
-    cis_index.wait_for_data_sync(1)
-    cis_index.click_cis_index_table()
+    cis.click_browser_back()
+    cis.wait_for_data_sync(1)
+    cis.click_cis_table()
 
     # ✅ ASSERT
-    cis_index.wait_for_url(data.CIS_INDEX_TABLE_URL)
-    cis_index.verify_text(cis_index.scan_planet_name, data.MARS_NAME)
-    cis_index.validate_complete_cis_calculation(expected_score="44.0%")
-    cis_index.verify_planet_in_archive(data.MARS_NAME)
+    cis.wait_for_url(data.CIS_INDEX_TABLE_URL)
+    cis.verify_text(cis.scan_planet_name, data.MARS_NAME)
+    cis.validate_complete_cis_calculation(expected_score="44.0%")
+    cis.verify_planet_in_archive(data.MARS_NAME)
 
 
 @allure.id("CAS-12")
@@ -479,9 +479,9 @@ def test_state_persistence_on_back(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_state_persistence_on_nav(cis_index):
+def test_state_persistence_on_nav(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -497,18 +497,18 @@ def test_state_persistence_on_nav(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.NEPTUNE_NAME])
+    cis.add_and_scan_planets([data.NEPTUNE_NAME])
 
     # ⚡ ACT
-    cis_index.click_dashboard()
-    cis_index.wait_for_data_sync(1)
-    cis_index.click_cis_index_table()
+    cis.click_dashboard()
+    cis.wait_for_data_sync(1)
+    cis.click_cis_table()
 
     # ✅ ASSERT
-    cis_index.wait_for_url(data.CIS_INDEX_TABLE_URL)
-    cis_index.verify_text(cis_index.scan_planet_name, data.NEPTUNE_NAME)
-    cis_index.validate_complete_cis_calculation(expected_score="37.3%")
-    cis_index.verify_planet_in_archive(data.NEPTUNE_NAME)
+    cis.wait_for_url(data.CIS_INDEX_TABLE_URL)
+    cis.verify_text(cis.scan_planet_name, data.NEPTUNE_NAME)
+    cis.validate_complete_cis_calculation(expected_score="37.3%")
+    cis.verify_planet_in_archive(data.NEPTUNE_NAME)
 
 
 @allure.id("CAS-13")
@@ -516,9 +516,9 @@ def test_state_persistence_on_nav(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_archive_clear_all(cis_index):
+def test_archive_clear_all(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -535,21 +535,21 @@ def test_archive_clear_all(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.TRAPPIST_1F_NAME, data.TRAPPIST_1G_NAME])
+    cis.add_and_scan_planets([data.TRAPPIST_1F_NAME, data.TRAPPIST_1G_NAME])
 
     # ⚡ ACT
-    cis_index.click_clear_all()
-    cis_index.click_confirm_delete(clear_all_modal=True)
+    cis.click_clear_all()
+    cis.click_confirm_delete(clear_all_modal=True)
 
     # ✅ ASSERT
-    cis_index.verify_planet_in_archive(
+    cis.verify_planet_in_archive(
             [
                 data.TRAPPIST_1F_NAME,
                 data.TRAPPIST_1G_NAME,
             ],
             should_exist=False,
         )
-    cis_index.verify_text(cis_index.archive_list, data.CIS_NO_SCAN_ARCHIVE)
+    cis.verify_text(cis.archive_list, data.CIS_NO_SCAN_ARCHIVE)
 
 
 @allure.id("CAS-14")
@@ -557,9 +557,9 @@ def test_archive_clear_all(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.states
-def test_archive_delete_single(cis_index):
+def test_archive_delete_single(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -573,12 +573,12 @@ def test_archive_delete_single(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.TRAPPIST_1C_NAME])
+    cis.add_and_scan_planets([data.TRAPPIST_1C_NAME])
 
     # ⚡ ACT
-    cis_index.click_delete_for_planet(data.TRAPPIST_1C_NAME)
-    cis_index.click_confirm_delete(delete_modal=True)
+    cis.click_delete_for_planet(data.TRAPPIST_1C_NAME)
+    cis.click_confirm_delete(delete_modal=True)
 
     # ✅ ASSERT
-    cis_index.verify_planet_in_archive(data.TRAPPIST_1C_NAME, should_exist=False)
-    cis_index.verify_text(cis_index.archive_list, data.CIS_NO_SCAN_ARCHIVE)
+    cis.verify_planet_in_archive(data.TRAPPIST_1C_NAME, should_exist=False)
+    cis.verify_text(cis.archive_list, data.CIS_NO_SCAN_ARCHIVE)

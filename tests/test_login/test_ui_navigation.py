@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.ui_navigation
-def test_initial_page_state(login_page):
+def test_initial_page_state(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -24,18 +24,18 @@ def test_initial_page_state(login_page):
     """
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(blue=True)
-    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
-    login_page.verify_empty_field_state(
+    login.verify_telemetry_color_not_cassandra(blue=True)
+    login.verify_element_state(login.establish_connect_btn, "disabled")
+    login.verify_empty_field_state(
         {
-            login_page.callsign_input: False,
-            login_page.access_code_input: False,
+            login.callsign_input: False,
+            login.access_code_input: False,
         }
     )
-    login_page.verify_text(
+    login.verify_text(
         {
-            login_page.page_subtitle: data.COLONIZATION_ACCESS,
-            login_page.system_telemetry: data.BLUE_TELEMETRY_AWAITING_CONNECTION,
+            login.page_subtitle: data.COLONIZATION_ACCESS,
+            login.system_telemetry: data.BLUE_TELEMETRY_AWAITING_CONNECTION,
         }
     )
 
@@ -47,7 +47,7 @@ def test_initial_page_state(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.ui_navigation
-def test_reactive_button_state(login_page):
+def test_reactive_button_state(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -61,18 +61,18 @@ def test_reactive_button_state(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_TOO_SHORT)
-    login_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
+    login.enter_callsign(data.CALLSIGN_TOO_SHORT)
+    login.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
 
     # ✅ ASSERT
-    login_page.verify_element_state(login_page.establish_connect_btn, 'disabled')
+    login.verify_element_state(login.establish_connect_btn, "disabled")
 
     # ⚡ ACT
-    login_page.enter_callsign(data.CALLSIGN_MIN_VALID_4_CHARS, clear=True)
-    login_page.enter_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
+    login.enter_callsign(data.CALLSIGN_MIN_VALID_4_CHARS, clear=True)
+    login.enter_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
 
     # ✅ ASSERT
-    login_page.verify_element_state(login_page.establish_connect_btn, 'enabled')
+    login.verify_element_state(login.establish_connect_btn, "enabled")
 
 
 @allure.id("CAS-03")
@@ -82,7 +82,7 @@ def test_reactive_button_state(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.ui_navigation
-def test_toggle_access_code_visibility(login_page):
+def test_toggle_access_code_visibility(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -94,19 +94,19 @@ def test_toggle_access_code_visibility(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_AURORA)
+    login.enter_callsign(data.CALLSIGN_AURORA)
 
     # ⚡ ACT
-    login_page.click_toggle_password()
+    login.click_toggle_password()
 
     # ✅ ASSERT
-    login_page.verify_attribute(login_page.access_code_input, "type", "text")
+    login.verify_attribute(login.access_code_input, "type", "text")
 
     # ⚡ ACT
-    login_page.click_toggle_password()
+    login.click_toggle_password()
 
     # ✅ ASSERT
-    login_page.verify_attribute(login_page.access_code_input, "type", "password")
+    login.verify_attribute(login.access_code_input, "type", "password")
 
 
 @allure.id("CAS-04")
@@ -116,7 +116,7 @@ def test_toggle_access_code_visibility(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.ui_navigation
-def test_successful_navigation_to_signup(login_page):
+def test_successful_navigation_to_signup(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -125,10 +125,10 @@ def test_successful_navigation_to_signup(login_page):
     """
 
     # ⚡ ACT
-    login_page.click_sign_up()
+    login.click_sign_up()
 
     # ✅ ASSERT
-    login_page.wait_for_url(data.SIGNUP_URL)
+    login.wait_for_url(data.SIGNUP_URL)
 
 
 @allure.id("CAS-05")
@@ -138,7 +138,7 @@ def test_successful_navigation_to_signup(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.ui_navigation
-def test_successful_navigation_to_the_access_restoration(login_page):
+def test_successful_navigation_to_the_access_restoration(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -147,10 +147,10 @@ def test_successful_navigation_to_the_access_restoration(login_page):
     """
 
     # ⚡ ACT
-    login_page.click_restore()
+    login.click_restore()
 
     # ✅ ASSERT
-    login_page.wait_for_url(data.ACCESS_RESTORATION_URL)
+    login.wait_for_url(data.ACCESS_RESTORATION_URL)
 
 
 @allure.id("CAS-06")
@@ -160,7 +160,7 @@ def test_successful_navigation_to_the_access_restoration(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.ui_navigation
-def test_sign_up_button_hover_effect_validation(login_page):
+def test_sign_up_button_hover_effect_validation(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -169,6 +169,4 @@ def test_sign_up_button_hover_effect_validation(login_page):
     """
 
     # ✅ ASSERT
-    login_page.verify_hover_effects(
-        login_page.sign_up_btn, "Sign Up", expected_scale=1.15
-    )
+    login.verify_hover_effects(login.sign_up_btn, "Sign Up", expected_scale=1.15)

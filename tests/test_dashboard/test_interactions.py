@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_tooltips_display_dynamic_data_aurora(dashboard_page_aurora):
+def test_tooltips_display_dynamic_data_aurora(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -23,13 +23,13 @@ def test_tooltips_display_dynamic_data_aurora(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
+    aurora.click_uplink()
 
     # ⚡ ACT
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ✅ ASSERT
-    dashboard_page_aurora.verify_tooltips_dynamic_data(data.USER_AURORA)
+    aurora.verify_tooltips_dynamic_data(data.USER_AURORA)
 
 
 @allure.id("CAS-02")
@@ -39,7 +39,7 @@ def test_tooltips_display_dynamic_data_aurora(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_tooltips_display_dynamic_data_orion(dashboard_page_orion):
+def test_tooltips_display_dynamic_data_orion(orion):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'ORION'.
@@ -51,13 +51,13 @@ def test_tooltips_display_dynamic_data_orion(dashboard_page_orion):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_orion.click_uplink()
+    orion.click_uplink()
 
     # ⚡ ACT
-    dashboard_page_orion.wait_for_uplink_complete(data.CALLSIGN_ORION)
+    orion.wait_for_uplink_complete(data.CALLSIGN_ORION)
 
     # ✅ ASSERT
-    dashboard_page_orion.verify_tooltips_dynamic_data(data.USER_ORION)
+    orion.verify_tooltips_dynamic_data(data.USER_ORION)
 
 
 @allure.id("CAS-03")
@@ -67,7 +67,7 @@ def test_tooltips_display_dynamic_data_orion(dashboard_page_orion):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_tooltips_display_dynamic_data_nova(dashboard_page_nova):
+def test_tooltips_display_dynamic_data_nova(nova):
     """
     Сценарий:
     1. Перейти на страницу 'Signup Page' и создать пользователя 'Nova'.
@@ -80,13 +80,13 @@ def test_tooltips_display_dynamic_data_nova(dashboard_page_nova):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_nova.click_uplink()
+    nova.click_uplink()
 
     # ⚡ ACT
-    dashboard_page_nova.wait_for_uplink_complete(data.CALLSIGN_NOVA)
+    nova.wait_for_uplink_complete(data.CALLSIGN_NOVA)
 
     # ✅ ASSERT
-    dashboard_page_nova.verify_tooltips_dynamic_data(data.USER_NOVA)
+    nova.verify_tooltips_dynamic_data(data.USER_NOVA)
 
 
 @allure.id("CAS-04")
@@ -96,7 +96,7 @@ def test_tooltips_display_dynamic_data_nova(dashboard_page_nova):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_tooltips_display_dynamic_data_knopa(dashboard_page_knopa):
+def test_tooltips_display_dynamic_data_knopa(knopa):
     """
     Сценарий:
     1. Перейти на страницу 'Restore page' и восстановить доступ пользователю 'KNOPA'.
@@ -109,13 +109,13 @@ def test_tooltips_display_dynamic_data_knopa(dashboard_page_knopa):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_knopa.click_uplink()
+    knopa.click_uplink()
 
     # ⚡ ACT
-    dashboard_page_knopa.wait_for_uplink_complete(data.CALLSIGN_KNOPA)
+    knopa.wait_for_uplink_complete(data.CALLSIGN_KNOPA)
 
     # ✅ ASSERT
-    dashboard_page_knopa.verify_tooltips_dynamic_data(data.USER_KNOPA)
+    knopa.verify_tooltips_dynamic_data(data.USER_KNOPA)
 
 
 @allure.id("CAS-05")
@@ -125,7 +125,7 @@ def test_tooltips_display_dynamic_data_knopa(dashboard_page_knopa):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_logout_button_hover_effect(dashboard_page_aurora):
+def test_logout_button_hover_effect(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -137,14 +137,14 @@ def test_logout_button_hover_effect(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
+    aurora.click_uplink()
 
     # ⚡ ACT
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ✅ ASSERT
-    dashboard_page_aurora.verify_hover_effects(
-        dashboard_page_aurora.logout_btn, "Logout", expected_scale=1.03, tolerance=0.05
+    aurora.verify_hover_effects(
+        aurora.logout_btn, "Logout", expected_scale=1.03, tolerance=0.05
     )
 
 
@@ -155,7 +155,7 @@ def test_logout_button_hover_effect(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_planet_bar_navigation(dashboard_page_aurora):
+def test_planet_bar_navigation(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -167,17 +167,17 @@ def test_planet_bar_navigation(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
+    aurora.click_uplink()
 
     # ⚡ ACT
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ✅ ASSERT
-    dashboard_page_aurora.navigate_to_galaxy_map()
-    dashboard_page_aurora.navigate_to_flight_cal()
-    dashboard_page_aurora.navigate_to_cis_index_table()
-    dashboard_page_aurora.navigate_to_mission_control()
-    dashboard_page_aurora.navigate_to_settings()
+    aurora.navigate_to_galaxy_map()
+    aurora.navigate_to_flight_cal()
+    aurora.navigate_to_cis_index_table()
+    aurora.navigate_to_mission_control()
+    aurora.navigate_to_settings()
 
 
 @allure.id("CAS-07")
@@ -187,7 +187,7 @@ def test_planet_bar_navigation(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_dashboard_state_restore_after_browser_back(dashboard_page_aurora):
+def test_dashboard_state_restore_after_browser_back(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -202,24 +202,24 @@ def test_dashboard_state_restore_after_browser_back(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.click_uplink()
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ⚡ ACT
-    dashboard_page_aurora.galaxy_map_btn.click()
-    dashboard_page_aurora.wait_for_url(data.GALAXY_MAP_URL)
-    dashboard_page_aurora.click_browser_back()
-    dashboard_page_aurora.wait_for_url(data.DASHBOARD_URL)
+    aurora.galaxy_map_btn.click()
+    aurora.wait_for_url(data.GALAXY_MAP_URL)
+    aurora.click_browser_back()
+    aurora.wait_for_url(data.DASHBOARD_URL)
 
     # ✅ ASSERT
-    dashboard_page_aurora.verify_uplink_button_disabled()
-    dashboard_page_aurora.verify_uplink_buttons_activated()
-    dashboard_page_aurora.verify_telemetry_color_with_cassandra(green=True)
-    dashboard_page_aurora.verify_text(
-        dashboard_page_aurora.system_telemetry,
+    aurora.verify_uplink_button_disabled()
+    aurora.verify_uplink_buttons_activated()
+    aurora.verify_telemetry_color_with_cassandra(green=True)
+    aurora.verify_text(
+        aurora.system_telemetry,
         data.GREEN_TELEMETRY_SYSTEM_READY_FOR_WORK,
     )
-    dashboard_page_aurora.verify_user_data_in_storage(
+    aurora.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_AURORA,
         check_session=True,
     )
@@ -232,7 +232,7 @@ def test_dashboard_state_restore_after_browser_back(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_open_settings_modal_via_settings_btn(dashboard_page_aurora):
+def test_open_settings_modal_via_settings_btn(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -245,21 +245,21 @@ def test_open_settings_modal_via_settings_btn(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.click_uplink()
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ⚡ ACT
-    dashboard_page_aurora.click_settings()
+    aurora.click_settings()
 
     # ✅ ASSERT
-    dashboard_page_aurora.verify_text(
-        dashboard_page_aurora.settings_error_title,
+    aurora.verify_text(
+        aurora.settings_error_title,
         data.TITLE_SETTINGS_ERROR,
     )
-    dashboard_page_aurora.verify_element_visibility(
+    aurora.verify_element_visibility(
         {
-            dashboard_page_aurora.settings_close_btn: "visible",
-            dashboard_page_aurora.settings_back_btn: "visible",
+            aurora.settings_close_btn: "visible",
+            aurora.settings_back_btn: "visible",
         }
     )
 
@@ -271,7 +271,7 @@ def test_open_settings_modal_via_settings_btn(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_closing_the_settings_modal_via_the_x_button(dashboard_page_aurora):
+def test_closing_the_settings_modal_via_the_x_button(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -285,19 +285,19 @@ def test_closing_the_settings_modal_via_the_x_button(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.click_uplink()
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ⚡ ACT
-    dashboard_page_aurora.click_settings()
-    dashboard_page_aurora.settings_close_btn.click()
+    aurora.click_settings()
+    aurora.settings_close_btn.click()
 
     # ✅ ASSERT
-    dashboard_page_aurora.wait_for_url(data.DASHBOARD_URL)
-    dashboard_page_aurora.verify_element_visibility(
+    aurora.wait_for_url(data.DASHBOARD_URL)
+    aurora.verify_element_visibility(
         {
-            dashboard_page_aurora.settings_title: "hidden",
-            dashboard_page_aurora.galaxy_map_btn: "visible",
+            aurora.settings_title: "hidden",
+            aurora.galaxy_map_btn: "visible",
         }
     )
 
@@ -309,7 +309,7 @@ def test_closing_the_settings_modal_via_the_x_button(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.interactions
-def test_сlosing_the_settings_modal_via_the_back_button(dashboard_page_aurora):
+def test_сlosing_the_settings_modal_via_the_back_button(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -323,18 +323,18 @@ def test_сlosing_the_settings_modal_via_the_back_button(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.click_uplink()
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ⚡ ACT
-    dashboard_page_aurora.click_settings()
-    dashboard_page_aurora.settings_back_btn.click()
+    aurora.click_settings()
+    aurora.settings_back_btn.click()
 
     # ✅ ASSERT
-    dashboard_page_aurora.wait_for_url(data.DASHBOARD_URL)
-    dashboard_page_aurora.verify_element_visibility(
+    aurora.wait_for_url(data.DASHBOARD_URL)
+    aurora.verify_element_visibility(
         {
-            dashboard_page_aurora.settings_title: "hidden",
-            dashboard_page_aurora.galaxy_map_btn: "visible",
+            aurora.settings_title: "hidden",
+            aurora.galaxy_map_btn: "visible",
         }
     )

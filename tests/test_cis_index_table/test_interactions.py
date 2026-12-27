@@ -9,9 +9,9 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_verify_planet_selector_modal_opens_correctly(cis_index):
+def test_verify_planet_selector_modal_opens_correctly(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -21,15 +21,15 @@ def test_verify_planet_selector_modal_opens_correctly(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_add_planet()
+    cis.click_add_planet()
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.planet_selector_modal,
+    cis.verify_text(
+        cis.planet_selector_modal,
         data.CIS_PLANET_MODAL_TEXT,
     )
-    cis_index.verify_element_visibility_list(
-        cis_index.planet_labels,
+    cis.verify_element_visibility_list(
+        cis.planet_labels,
         [
             data.EPSILON_ERIDANI_C_NAME,
             data.TEEGARDEN_B_NAME,
@@ -47,9 +47,9 @@ def test_verify_planet_selector_modal_opens_correctly(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_select_planet_and_activate_scanner(cis_index):
+def test_select_planet_and_activate_scanner(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -62,18 +62,18 @@ def test_select_planet_and_activate_scanner(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_add_planet()
-    cis_index.select_planet(data.MARS_NAME)
+    cis.click_add_planet()
+    cis.select_planet(data.MARS_NAME)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(
+    cis.verify_element_visibility(
         {
-            cis_index.scanner_empty: "hidden",
-            cis_index.scanner_active: "visible",
+            cis.scanner_empty: "hidden",
+            cis.scanner_active: "visible",
         }
     )
-    cis_index.verify_text(cis_index.scan_planet_name, data.MARS_NAME)
-    cis_index.verify_element_state(cis_index.analyze_cis_btn, "enabled")
+    cis.verify_text(cis.scan_planet_name, data.MARS_NAME)
+    cis.verify_element_state(cis.analyze_cis_btn, "enabled")
 
 
 @allure.id("CAS-03")
@@ -81,9 +81,9 @@ def test_select_planet_and_activate_scanner(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_open_and_verify_index_info_modal(cis_index):
+def test_open_and_verify_index_info_modal(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -95,11 +95,11 @@ def test_open_and_verify_index_info_modal(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_index_info()
+    cis.click_index_info()
 
     # ✅ ASSERT
-    cis_index.verify_text_list(
-        cis_index.scan_info_modal,
+    cis.verify_text_list(
+        cis.scan_info_modal,
         expected_texts=[
             data.CIS_INFO_MODAL_TEXT,
             data.CIS_INFO_MODAL_HABITABLE_ZONE,
@@ -114,9 +114,9 @@ def test_open_and_verify_index_info_modal(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_сlose_add_planet_modal_via_all_triggers(cis_index):
+def test_сlose_add_planet_modal_via_all_triggers(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -129,18 +129,18 @@ def test_сlose_add_planet_modal_via_all_triggers(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_add_planet()
-    cis_index.close_add_planet_modal(click_cross=True)
+    cis.click_add_planet()
+    cis.close_add_planet_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.planet_selector_modal, "hidden")
+    cis.verify_element_visibility(cis.planet_selector_modal, "hidden")
 
     # ⚡ ACT
-    cis_index.click_add_planet()
-    cis_index.close_add_planet_modal(click_cancel=True)
+    cis.click_add_planet()
+    cis.close_add_planet_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.planet_selector_modal, "hidden")
+    cis.verify_element_visibility(cis.planet_selector_modal, "hidden")
 
 
 @allure.id("CAS-05")
@@ -148,9 +148,9 @@ def test_сlose_add_planet_modal_via_all_triggers(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_сlose_index_info_modal_via_all_triggers(cis_index):
+def test_сlose_index_info_modal_via_all_triggers(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -163,18 +163,18 @@ def test_сlose_index_info_modal_via_all_triggers(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_index_info()
-    cis_index.close_index_info_modal(click_cross=True)
+    cis.click_index_info()
+    cis.close_index_info_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.scan_info_modal, "hidden")
+    cis.verify_element_visibility(cis.scan_info_modal, "hidden")
 
     # ⚡ ACT
-    cis_index.click_index_info()
-    cis_index.close_index_info_modal(click_cancel=True)
+    cis.click_index_info()
+    cis.close_index_info_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.scan_info_modal, "hidden")
+    cis.verify_element_visibility(cis.scan_info_modal, "hidden")
 
 
 @allure.id("CAS-06")
@@ -182,9 +182,9 @@ def test_сlose_index_info_modal_via_all_triggers(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_сlose_confirm_delete_modal_via_all_triggers(cis_index):
+def test_сlose_confirm_delete_modal_via_all_triggers(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -200,24 +200,24 @@ def test_сlose_confirm_delete_modal_via_all_triggers(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.MARS_NAME])
+    cis.add_and_scan_planets([data.MARS_NAME])
 
     # ⚡ ACT
-    cis_index.click_clear_all()
-    cis_index.close_delete_confirmation_modal(click_cross=True)
+    cis.click_clear_all()
+    cis.close_delete_confirmation_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(
-        cis_index.delete_confirm_clear_all_modal, "hidden"
+    cis.verify_element_visibility(
+        cis.delete_confirm_clear_all_modal, "hidden"
     )
 
     # ⚡ ACT
-    cis_index.click_clear_all()
-    cis_index.close_delete_confirmation_modal(click_cancel=True)
+    cis.click_clear_all()
+    cis.close_delete_confirmation_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(
-        cis_index.delete_confirm_clear_all_modal, "hidden"
+    cis.verify_element_visibility(
+        cis.delete_confirm_clear_all_modal, "hidden"
     )
 
 
@@ -226,9 +226,9 @@ def test_сlose_confirm_delete_modal_via_all_triggers(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_сlose_details_modal_via_all_triggers(cis_index):
+def test_сlose_details_modal_via_all_triggers(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -244,21 +244,21 @@ def test_сlose_details_modal_via_all_triggers(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.TAU_CETI_F_NAME])
+    cis.add_and_scan_planets([data.TAU_CETI_F_NAME])
 
     # ⚡ ACT
-    cis_index.click_details_for_planet(data.TAU_CETI_F_NAME)
-    cis_index.close_details_modal(click_cross=True)
+    cis.click_details_for_planet(data.TAU_CETI_F_NAME)
+    cis.close_details_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.details_modal, "hidden")
+    cis.verify_element_visibility(cis.details_modal, "hidden")
 
     # ⚡ ACT
-    cis_index.click_details_for_planet(data.TAU_CETI_F_NAME)
-    cis_index.close_details_modal(click_cancel=True)
+    cis.click_details_for_planet(data.TAU_CETI_F_NAME)
+    cis.close_details_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.details_modal, "hidden")
+    cis.verify_element_visibility(cis.details_modal, "hidden")
 
 
 @allure.id("CAS-08")
@@ -266,9 +266,9 @@ def test_сlose_details_modal_via_all_triggers(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_open_planet_details_from_archive(cis_index):
+def test_open_planet_details_from_archive(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -282,17 +282,17 @@ def test_open_planet_details_from_archive(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.VENUS_NAME])
+    cis.add_and_scan_planets([data.VENUS_NAME])
 
     # ⚡ ACT
-    cis_index.click_details_for_planet(data.VENUS_NAME)
+    cis.click_details_for_planet(data.VENUS_NAME)
 
     # ✅ ASSERT
-    cis_index.verify_text(
+    cis.verify_text(
         {
-            cis_index.details_planet_name: data.VENUS_NAME,
-            cis_index.details_description: data.VENUS_CIS_DESCRIPTION,
-            cis_index.details_warning: data.VENUS_CIS_WARNING,
+            cis.details_planet_name: data.VENUS_NAME,
+            cis.details_description: data.VENUS_CIS_DESCRIPTION,
+            cis.details_warning: data.VENUS_CIS_WARNING,
         }
     )
 
@@ -302,9 +302,9 @@ def test_open_planet_details_from_archive(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_verify_telemetry_updates_during_scanning_process(cis_index):
+def test_verify_telemetry_updates_during_scanning_process(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -317,27 +317,27 @@ def test_verify_telemetry_updates_during_scanning_process(cis_index):
     """
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.system_telemetry,
+    cis.verify_text(
+        cis.system_telemetry,
         data.GREEN_TELEMETRY_CIS_READY_TO_BEGIN,
     )
 
     # ⚡ ACT
-    cis_index.click_add_planet()
-    cis_index.select_planet(data.TRAPPIST_1H_NAME)
+    cis.click_add_planet()
+    cis.select_planet(data.TRAPPIST_1H_NAME)
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.system_telemetry,
+    cis.verify_text(
+        cis.system_telemetry,
         data.GREEN_TELEMETRY_CIS_TARGET_TRAPPIST_1H,
     )
 
     # ⚡ ACT
-    cis_index.click_analyze_cis()
+    cis.click_analyze_cis()
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.system_telemetry,
+    cis.verify_text(
+        cis.system_telemetry,
         data.GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TRAPPIST_1H,
     )
 
@@ -347,9 +347,9 @@ def test_verify_telemetry_updates_during_scanning_process(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_verify_telemetry_updates_after_deletion_process(cis_index):
+def test_verify_telemetry_updates_after_deletion_process(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -368,26 +368,26 @@ def test_verify_telemetry_updates_after_deletion_process(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.TRAPPIST_1H_NAME])
-    cis_index.click_clear_all()
+    cis.add_and_scan_planets([data.TRAPPIST_1H_NAME])
+    cis.click_clear_all()
 
     # ⚡ ACT
-    cis_index.click_confirm_delete(clear_all_modal=True)
+    cis.click_confirm_delete(clear_all_modal=True)
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.system_telemetry,
+    cis.verify_text(
+        cis.system_telemetry,
         data.GREEN_TELEMETRY_CIS_ARCHIVE_CLEARED,
     )
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.TRAPPIST_1H_NAME])
-    cis_index.click_delete_for_planet(data.TRAPPIST_1H_NAME)
-    cis_index.click_confirm_delete(delete_modal=True)
+    cis.add_and_scan_planets([data.TRAPPIST_1H_NAME])
+    cis.click_delete_for_planet(data.TRAPPIST_1H_NAME)
+    cis.click_confirm_delete(delete_modal=True)
 
     # ✅ ASSERT
-    cis_index.verify_text(
-        cis_index.system_telemetry,
+    cis.verify_text(
+        cis.system_telemetry,
         data.GREEN_TELEMETRY_CIS_SCAN_RECORD_DELETED_TRAPPIST_1H,
     )
 
@@ -397,9 +397,9 @@ def test_verify_telemetry_updates_after_deletion_process(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_cis_formula_modal_content(cis_index):
+def test_cis_formula_modal_content(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -412,11 +412,11 @@ def test_cis_formula_modal_content(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_cis_formula()
+    cis.click_cis_formula()
 
     # ✅ ASSERT
-    cis_index.verify_text_list(
-        cis_index.cis_formula_modal,
+    cis.verify_text_list(
+        cis.cis_formula_modal,
         expected_texts=[
             data.CIS_FORMULA_MODAL_TEXT,
             data.CIS_FORMULA_METHODOLOGY_TEXT,
@@ -432,9 +432,9 @@ def test_cis_formula_modal_content(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.interactions
-def test_close_cis_formula_modal(cis_index):
+def test_close_cis_formula_modal(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -447,15 +447,15 @@ def test_close_cis_formula_modal(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_cis_formula()
-    cis_index.close_cis_formula_modal(click_cross=True)
+    cis.click_cis_formula()
+    cis.close_cis_formula_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.cis_formula_modal, "hidden")
+    cis.verify_element_visibility(cis.cis_formula_modal, "hidden")
 
     # ⚡ ACT
-    cis_index.click_cis_formula()
-    cis_index.close_cis_formula_modal(click_cancel=True)
+    cis.click_cis_formula()
+    cis.close_cis_formula_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.cis_formula_modal, "hidden")
+    cis.verify_element_visibility(cis.cis_formula_modal, "hidden")

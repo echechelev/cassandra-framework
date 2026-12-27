@@ -10,9 +10,9 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.interactions
-def test_successful_navigation_to_the_sun_and_planets(star_system):
+def test_successful_navigation_to_the_sun_and_planets(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=sun'.
@@ -22,11 +22,11 @@ def test_successful_navigation_to_the_sun_and_planets(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("sun")
+    star: StarSystemPage = open_star_system("sun")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
-    star_page.check_button_content(
+    star.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
+    star.check_button_content(
         {
             data.MERCURY_ID: data.MERCURY_NAME,
             data.VENUS_ID: data.VENUS_NAME,
@@ -38,10 +38,10 @@ def test_successful_navigation_to_the_sun_and_planets(star_system):
     )
 
     # ⚡ ACT
-    star_page.click_planet(star_page.mercury_btn)
+    star.click_planet(star.mercury_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.PLANET_URL_SUN["mercury"])
+    star.wait_for_url_strict(data.PLANET_URL_SUN["mercury"])
 
 
 @allure.id("CAS-02")
@@ -49,9 +49,9 @@ def test_successful_navigation_to_the_sun_and_planets(star_system):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.interactions
-def test_successful_navigation_to_alpha_centauri_and_planets(star_system):
+def test_successful_navigation_to_alpha_centauri_and_planets(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=alpha-centauri-a'.
@@ -61,11 +61,11 @@ def test_successful_navigation_to_alpha_centauri_and_planets(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("alpha-centauri-a")
+    star: StarSystemPage = open_star_system("alpha-centauri-a")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["alpha-centauri-a"])
-    star_page.check_button_content(
+    star.wait_for_url_strict(data.STAR_SYSTEM_URL["alpha-centauri-a"])
+    star.check_button_content(
         {
             data.PROXIMA_B_ID: data.PROXIMA_B_NAME,
             data.PROXIMA_C_ID: data.PROXIMA_C_NAME,
@@ -74,10 +74,10 @@ def test_successful_navigation_to_alpha_centauri_and_planets(star_system):
     )
 
     # ⚡ ACT
-    star_page.click_planet(star_page.proxima_b_btn)
+    star.click_planet(star.proxima_b_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.PLANET_URL_ALPHA_CENTAURI_A["proxima-b"])
+    star.wait_for_url_strict(data.PLANET_URL_ALPHA_CENTAURI_A["proxima-b"])
 
 
 @allure.id("CAS-03")
@@ -85,9 +85,9 @@ def test_successful_navigation_to_alpha_centauri_and_planets(star_system):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.interactions
-def test_successful_navigation_to_epsilon_eridani_and_planets(star_system):
+def test_successful_navigation_to_epsilon_eridani_and_planets(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=epsilon-eridani'.
@@ -97,19 +97,17 @@ def test_successful_navigation_to_epsilon_eridani_and_planets(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("epsilon-eridani")
+    star: StarSystemPage = open_star_system("epsilon-eridani")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["epsilon-eridani"])
-    star_page.check_button_content(
-        data.EPSILON_ERIDANI_C_ID, data.EPSILON_ERIDANI_C_NAME
-    )
+    star.wait_for_url_strict(data.STAR_SYSTEM_URL["epsilon-eridani"])
+    star.check_button_content(data.EPSILON_ERIDANI_C_ID, data.EPSILON_ERIDANI_C_NAME)
 
     # ⚡ ACT
-    star_page.click_planet(star_page.epsilon_eridani_c_btn)
+    star.click_planet(star.epsilon_eridani_c_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.PLANET_URL_EPSILON_ERIDANI["epsilon-eridani-c"])
+    star.wait_for_url_strict(data.PLANET_URL_EPSILON_ERIDANI["epsilon-eridani-c"])
 
 
 @allure.id("CAS-04")
@@ -117,9 +115,9 @@ def test_successful_navigation_to_epsilon_eridani_and_planets(star_system):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.interactions
-def test_successful_navigation_to_tau_ceti_and_planets(star_system):
+def test_successful_navigation_to_tau_ceti_and_planets(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=tau-ceti'.
@@ -129,11 +127,11 @@ def test_successful_navigation_to_tau_ceti_and_planets(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("tau-ceti")
+    star: StarSystemPage = open_star_system("tau-ceti")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["tau-ceti"])
-    star_page.check_button_content(
+    star.wait_for_url_strict(data.STAR_SYSTEM_URL["tau-ceti"])
+    star.check_button_content(
         {
             data.TAU_CETI_E_ID: data.TAU_CETI_E_NAME,
             data.TAU_CETI_F_ID: data.TAU_CETI_F_NAME,
@@ -143,10 +141,10 @@ def test_successful_navigation_to_tau_ceti_and_planets(star_system):
     )
 
     # ⚡ ACT
-    star_page.click_planet(star_page.tau_ceti_e_btn)
+    star.click_planet(star.tau_ceti_e_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.PLANET_URL_TAU_CETI["tau-ceti-e"])
+    star.wait_for_url_strict(data.PLANET_URL_TAU_CETI["tau-ceti-e"])
 
 
 @allure.id("CAS-05")
@@ -154,9 +152,9 @@ def test_successful_navigation_to_tau_ceti_and_planets(star_system):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.interactions
-def test_successful_navigation_to_teegarden_and_planets(star_system):
+def test_successful_navigation_to_teegarden_and_planets(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=teegarden'.
@@ -166,11 +164,11 @@ def test_successful_navigation_to_teegarden_and_planets(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("teegarden")
+    star: StarSystemPage = open_star_system("teegarden")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["teegarden"])
-    star_page.check_button_content(
+    star.wait_for_url_strict(data.STAR_SYSTEM_URL["teegarden"])
+    star.check_button_content(
         {
             data.TEEGARDEN_B_ID: data.TEEGARDEN_B_NAME,
             data.TEEGARDEN_C_ID: data.TEEGARDEN_C_NAME,
@@ -178,10 +176,10 @@ def test_successful_navigation_to_teegarden_and_planets(star_system):
     )
 
     # ⚡ ACT
-    star_page.click_planet(star_page.teegarden_b_btn)
+    star.click_planet(star.teegarden_b_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.PLANET_URL_TEEGARDEN["teegarden-b"])
+    star.wait_for_url_strict(data.PLANET_URL_TEEGARDEN["teegarden-b"])
 
 
 @allure.id("CAS-06")
@@ -189,9 +187,9 @@ def test_successful_navigation_to_teegarden_and_planets(star_system):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.interactions
-def test_successful_navigation_to_trappist_1_and_planets(star_system):
+def test_successful_navigation_to_trappist_1_and_planets(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=trappist-1'.
@@ -201,11 +199,11 @@ def test_successful_navigation_to_trappist_1_and_planets(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("trappist-1")
+    star: StarSystemPage = open_star_system("trappist-1")
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL["trappist-1"])
-    star_page.check_button_content(
+    star.wait_for_url_strict(data.STAR_SYSTEM_URL["trappist-1"])
+    star.check_button_content(
         {
             data.TRAPPIST_1B_ID: data.TRAPPIST_1B_NAME,
             data.TRAPPIST_1C_ID: data.TRAPPIST_1C_NAME,
@@ -218,10 +216,10 @@ def test_successful_navigation_to_trappist_1_and_planets(star_system):
     )
 
     # ⚡ ACT
-    star_page.click_planet(star_page.trappist_1b_btn)
+    star.click_planet(star.trappist_1b_btn)
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.PLANET_URL_TRAPPIST_1["trappist-1b"])
+    star.wait_for_url_strict(data.PLANET_URL_TRAPPIST_1["trappist-1b"])
 
 
 @allure.id("CAS-07")
@@ -229,9 +227,9 @@ def test_successful_navigation_to_trappist_1_and_planets(star_system):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.interactions
-def test_successful_navigation_to_galaxy_map(star_system):
+def test_successful_navigation_to_galaxy_map(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=sun'.
@@ -240,11 +238,11 @@ def test_successful_navigation_to_galaxy_map(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("sun")
-    star_page.click_galaxy_map()
+    star: StarSystemPage = open_star_system("sun")
+    star.click_galaxy_map()
 
     # ✅ ASSERT
-    star_page.wait_for_url(data.GALAXY_MAP_URL)
+    star.wait_for_url(data.GALAXY_MAP_URL)
 
 
 @allure.id("CAS-08")
@@ -252,9 +250,9 @@ def test_successful_navigation_to_galaxy_map(star_system):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "star-system")
 @pytest.mark.regress
-@pytest.mark.star_system
+@pytest.mark.open_star_system
 @pytest.mark.interactions
-def test_planet_button_hover_effect_validation(star_system):
+def test_planet_button_hover_effect_validation(open_star_system):
     """
     Сценарий:
     1. Перейти на страницу 'star-system.html?star=sun'.
@@ -263,7 +261,7 @@ def test_planet_button_hover_effect_validation(star_system):
     """
 
     # ⚡ ACT
-    star_page: StarSystemPage = star_system("sun")
+    star: StarSystemPage = open_star_system("sun")
 
     # ✅ ASSERT
-    star_page.verify_hover_effects(star_page.earth_btn, "earth", expected_scale=1.15)
+    star.verify_hover_effects(star.earth_btn, "earth", expected_scale=1.15)

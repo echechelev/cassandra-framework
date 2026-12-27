@@ -12,7 +12,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_sagittarius_a_loading(star_info_page):
+def test_successful_sagittarius_a_loading(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=sagittarius-a'.
@@ -24,18 +24,18 @@ def test_successful_sagittarius_a_loading(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sagittarius-a"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["sagittarius-a"])
 
     # ✅ ASSERT
-    star_page.verify_visual_class(data.SAGITTARIUS_A_CLASS)
-    star_page.verify_text(
+    star_info.verify_visual_class(data.SAGITTARIUS_A_CLASS)
+    star_info.verify_text(
         {
-            star_page.tech_panel_type: data.SAGITTARIUS_A_TYPE,
-            star_page.tech_panel_name: data.SAGITTARIUS_A_NAME,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SAGITTARIUS_A,
+            star_info.tech_panel_type: data.SAGITTARIUS_A_TYPE,
+            star_info.tech_panel_name: data.SAGITTARIUS_A_NAME,
+            star_info.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SAGITTARIUS_A,
         }
     )
-    star_page.verify_element_visibility(star_page.galaxy_map_btn, "visible")
+    star_info.verify_element_visibility(star_info.galaxy_map_btn, "visible")
 
 
 @allure.id("CAS-02")
@@ -45,7 +45,7 @@ def test_successful_sagittarius_a_loading(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_sun_loading(star_info_page):
+def test_successful_sun_loading(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=sun'.
@@ -57,19 +57,19 @@ def test_successful_sun_loading(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sun"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["sun"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_INFO_URL["sun"])
-    star_page.verify_visual_class(data.SUN_CLASS)
-    star_page.verify_text(
+    star_info.wait_for_url_strict(data.STAR_INFO_URL["sun"])
+    star_info.verify_visual_class(data.SUN_CLASS)
+    star_info.verify_text(
         {
-            star_page.tech_panel_type: data.SUN_TYPE,
-            star_page.tech_panel_name: data.SUN_NAME,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SUN,
+            star_info.tech_panel_type: data.SUN_TYPE,
+            star_info.tech_panel_name: data.SUN_NAME,
+            star_info.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_SUN,
         }
     )
-    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
+    star_info.verify_element_visibility(star_info.star_system_btn, "visible")
 
 
 @allure.id("CAS-03")
@@ -79,7 +79,7 @@ def test_successful_sun_loading(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_alpha_centauri_a_loading(star_info_page):
+def test_successful_alpha_centauri_a_loading(open_star_info):
     """
     Сценарий:-a'.
     2. Проверить: URL равен 'star-info.html?star=alpha-centauri-a'
@@ -90,19 +90,19 @@ def test_successful_alpha_centauri_a_loading(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["alpha-centauri-a"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["alpha-centauri-a"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_INFO_URL["alpha-centauri-a"])
-    star_page.verify_visual_class(data.ALPHA_CENTAURI_CLASS)
-    star_page.verify_text(
+    star_info.wait_for_url_strict(data.STAR_INFO_URL["alpha-centauri-a"])
+    star_info.verify_visual_class(data.ALPHA_CENTAURI_CLASS)
+    star_info.verify_text(
         {
-            star_page.tech_panel_type: data.ALPHA_CENTAURI_TYPE,
-            star_page.tech_panel_name: data.ALPHA_CENTAURI_NAME,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_ALPHA_CENTAURI,
+            star_info.tech_panel_type: data.ALPHA_CENTAURI_TYPE,
+            star_info.tech_panel_name: data.ALPHA_CENTAURI_NAME,
+            star_info.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_ALPHA_CENTAURI,
         }
     )
-    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
+    star_info.verify_element_visibility(star_info.star_system_btn, "visible")
 
 
 @allure.id("CAS-04")
@@ -112,7 +112,7 @@ def test_successful_alpha_centauri_a_loading(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_epsilon_eridani_loading(star_info_page):
+def test_successful_epsilon_eridani_loading(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=epsilon-eridani'.
@@ -124,19 +124,19 @@ def test_successful_epsilon_eridani_loading(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["epsilon-eridani"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["epsilon-eridani"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_INFO_URL["epsilon-eridani"])
-    star_page.verify_visual_class(data.EPSILON_ERIDANI_CLASS)
-    star_page.verify_text(
+    star_info.wait_for_url_strict(data.STAR_INFO_URL["epsilon-eridani"])
+    star_info.verify_visual_class(data.EPSILON_ERIDANI_CLASS)
+    star_info.verify_text(
         {
-            star_page.tech_panel_type: data.EPSILON_ERIDANI_TYPE,
-            star_page.tech_panel_name: data.EPSILON_ERIDANI_NAME,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_EPSILON_ERIDANI,
+            star_info.tech_panel_type: data.EPSILON_ERIDANI_TYPE,
+            star_info.tech_panel_name: data.EPSILON_ERIDANI_NAME,
+            star_info.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_EPSILON_ERIDANI,
         }
     )
-    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
+    star_info.verify_element_visibility(star_info.star_system_btn, "visible")
 
 
 @allure.id("CAS-05")
@@ -146,7 +146,7 @@ def test_successful_epsilon_eridani_loading(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_tau_ceti_loading(star_info_page):
+def test_successful_tau_ceti_loading(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=tau-ceti'.
@@ -158,19 +158,19 @@ def test_successful_tau_ceti_loading(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["tau-ceti"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["tau-ceti"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_INFO_URL["tau-ceti"])
-    star_page.verify_visual_class(data.TAU_CETI_CLASS)
-    star_page.verify_text(
+    star_info.wait_for_url_strict(data.STAR_INFO_URL["tau-ceti"])
+    star_info.verify_visual_class(data.TAU_CETI_CLASS)
+    star_info.verify_text(
         {
-            star_page.tech_panel_type: data.TAU_CETI_TYPE,
-            star_page.tech_panel_name: data.TAU_CETI_NAME,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TAU_CETI,
+            star_info.tech_panel_type: data.TAU_CETI_TYPE,
+            star_info.tech_panel_name: data.TAU_CETI_NAME,
+            star_info.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TAU_CETI,
         }
     )
-    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
+    star_info.verify_element_visibility(star_info.star_system_btn, "visible")
 
 
 @allure.id("CAS-06")
@@ -180,7 +180,7 @@ def test_successful_tau_ceti_loading(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_teegarden_loading(star_info_page):
+def test_successful_teegarden_loading(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=teegarden'.
@@ -192,19 +192,19 @@ def test_successful_teegarden_loading(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["teegarden"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["teegarden"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_INFO_URL["teegarden"])
-    star_page.verify_visual_class(data.TEEGARDEN_CLASS)
-    star_page.verify_text(
+    star_info.wait_for_url_strict(data.STAR_INFO_URL["teegarden"])
+    star_info.verify_visual_class(data.TEEGARDEN_CLASS)
+    star_info.verify_text(
         {
-            star_page.tech_panel_type: data.TEEGARDEN_TYPE,
-            star_page.tech_panel_name: data.TEEGARDEN_NAME,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TEEGARDEN,
+            star_info.tech_panel_type: data.TEEGARDEN_TYPE,
+            star_info.tech_panel_name: data.TEEGARDEN_NAME,
+            star_info.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TEEGARDEN,
         }
     )
-    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
+    star_info.verify_element_visibility(star_info.star_system_btn, "visible")
 
 
 @allure.id("CAS-07")
@@ -214,7 +214,7 @@ def test_successful_teegarden_loading(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_trappist_1_loading(star_info_page):
+def test_successful_trappist_1_loading(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=trappist-1'.
@@ -226,19 +226,19 @@ def test_successful_trappist_1_loading(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["trappist-1"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["trappist-1"])
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_INFO_URL["trappist-1"])
-    star_page.verify_visual_class(data.TRAPPIST_1_CLASS)
-    star_page.verify_text(
+    star_info.wait_for_url_strict(data.STAR_INFO_URL["trappist-1"])
+    star_info.verify_visual_class(data.TRAPPIST_1_CLASS)
+    star_info.verify_text(
         {
-            star_page.tech_panel_type: data.TRAPPIST_1_TYPE,
-            star_page.tech_panel_name: data.TRAPPIST_1_NAME,
-            star_page.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TRAPPIST_1,
+            star_info.tech_panel_type: data.TRAPPIST_1_TYPE,
+            star_info.tech_panel_name: data.TRAPPIST_1_NAME,
+            star_info.system_telemetry: data.GREEN_TELEMETRY_STAR_INFO_TRAPPIST_1,
         }
     )
-    star_page.verify_element_visibility(star_page.star_system_btn, "visible")
+    star_info.verify_element_visibility(star_info.star_system_btn, "visible")
 
 
 @allure.id("CAS-08")
@@ -248,7 +248,7 @@ def test_successful_trappist_1_loading(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_navigation_to_galaxy_map_from_sagittarius_a(star_info_page):
+def test_successful_navigation_to_galaxy_map_from_sagittarius_a(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=sagittarius-a'.
@@ -257,11 +257,11 @@ def test_successful_navigation_to_galaxy_map_from_sagittarius_a(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sagittarius-a"])
-    star_page.click_galaxy_map()
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["sagittarius-a"])
+    star_info.click_galaxy_map()
 
     # ✅ ASSERT
-    star_page.wait_for_url(data.GALAXY_MAP_URL)
+    star_info.wait_for_url(data.GALAXY_MAP_URL)
 
 
 @allure.id("CAS-09")
@@ -271,7 +271,7 @@ def test_successful_navigation_to_galaxy_map_from_sagittarius_a(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_successful_navigation_to_star_system_from_sun(star_info_page):
+def test_successful_navigation_to_star_system_from_sun(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=sun'.
@@ -280,11 +280,11 @@ def test_successful_navigation_to_star_system_from_sun(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sun"])
-    star_page.click_star_system()
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["sun"])
+    star_info.click_star_system()
 
     # ✅ ASSERT
-    star_page.wait_for_url_strict(data.STAR_SYSTEM_URL['sun'])
+    star_info.wait_for_url_strict(data.STAR_SYSTEM_URL["sun"])
 
 
 @allure.id("CAS-10")
@@ -294,7 +294,7 @@ def test_successful_navigation_to_star_system_from_sun(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.interactions
-def test_star_system_button_hover_effect_validation(star_info_page):
+def test_star_system_button_hover_effect_validation(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=sun'.
@@ -303,9 +303,9 @@ def test_star_system_button_hover_effect_validation(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sun"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["sun"])
 
     # ✅ ASSERT
-    star_page.verify_hover_effects(
-        star_page.star_system_btn, "Star System", expected_scale=1.10
+    star_info.verify_hover_effects(
+        star_info.star_system_btn, "Star System", expected_scale=1.10
     )

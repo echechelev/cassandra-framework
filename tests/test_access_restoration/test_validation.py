@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_callsign_less_than_min_length(restore_page):
+def test_callsign_less_than_min_length(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Restore Page'.
@@ -23,13 +23,13 @@ def test_callsign_less_than_min_length(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_TOO_SHORT)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.CALLSIGN_TOO_SHORT)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ✅ ASSERT
-    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
+    restore.verify_element_state(restore.restore_access_btn, "disabled")
 
 
 @allure.id("CAS-02")
@@ -39,7 +39,7 @@ def test_callsign_less_than_min_length(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_recovery_cipher_less_than_min_length(restore_page):
+def test_recovery_cipher_less_than_min_length(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -51,13 +51,13 @@ def test_recovery_cipher_less_than_min_length(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ✅ ASSERT
-    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
+    restore.verify_element_state(restore.restore_access_btn, "disabled")
 
 
 @allure.id("CAS-03")
@@ -67,7 +67,7 @@ def test_recovery_cipher_less_than_min_length(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_new_access_code_less_than_min_length(restore_page):
+def test_new_access_code_less_than_min_length(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -79,13 +79,13 @@ def test_new_access_code_less_than_min_length(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_TOO_SHORT)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_TOO_SHORT)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ✅ ASSERT
-    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
+    restore.verify_element_state(restore.restore_access_btn, "disabled")
 
 
 @allure.id("CAS-04")
@@ -95,7 +95,7 @@ def test_new_access_code_less_than_min_length(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_confirm_access_code_less_than_min_length(restore_page):
+def test_confirm_access_code_less_than_min_length(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -107,13 +107,13 @@ def test_confirm_access_code_less_than_min_length(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
 
     # ✅ ASSERT
-    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
+    restore.verify_element_state(restore.restore_access_btn, "disabled")
 
 
 @allure.id("CAS-05")
@@ -123,7 +123,7 @@ def test_confirm_access_code_less_than_min_length(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_callsign_exceeds_max_length(restore_page):
+def test_callsign_exceeds_max_length(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -132,7 +132,7 @@ def test_callsign_exceeds_max_length(restore_page):
     """
 
     # ✅ ASSERT
-    restore_page.verify_max_length(element=restore_page.callsign_input, max_length=100)
+    restore.verify_max_length(element=restore.callsign_input, max_length=100)
 
 
 @allure.id("CAS-06")
@@ -142,7 +142,7 @@ def test_callsign_exceeds_max_length(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_recovery_cipher_exceeds_max_length(restore_page):
+def test_recovery_cipher_exceeds_max_length(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -151,9 +151,7 @@ def test_recovery_cipher_exceeds_max_length(restore_page):
     """
 
     # ✅ ASSERT
-    restore_page.verify_max_length(
-        element=restore_page.recovery_cipher_input, max_length=100
-    )
+    restore.verify_max_length(element=restore.recovery_cipher_input, max_length=100)
 
 
 @allure.id("CAS-07")
@@ -163,7 +161,7 @@ def test_recovery_cipher_exceeds_max_length(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_new_access_code_exceeds_max_length(restore_page):
+def test_new_access_code_exceeds_max_length(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -172,9 +170,7 @@ def test_new_access_code_exceeds_max_length(restore_page):
     """
 
     # ✅ ASSERT
-    restore_page.verify_max_length(
-        element=restore_page.new_access_code_input, max_length=30
-    )
+    restore.verify_max_length(element=restore.new_access_code_input, max_length=30)
 
 
 @allure.id("CAS-08")
@@ -184,7 +180,7 @@ def test_new_access_code_exceeds_max_length(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_confirm_access_code_exceeds_max_length(restore_page):
+def test_confirm_access_code_exceeds_max_length(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -193,9 +189,7 @@ def test_confirm_access_code_exceeds_max_length(restore_page):
     """
 
     # ✅ ASSERT
-    restore_page.verify_max_length(
-        element=restore_page.confirm_access_code_input, max_length=30
-    )
+    restore.verify_max_length(element=restore.confirm_access_code_input, max_length=30)
 
 
 @allure.id("CAS-09")
@@ -205,7 +199,7 @@ def test_confirm_access_code_exceeds_max_length(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_sql_injection_in_callsign(restore_page):
+def test_sql_injection_in_callsign(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -221,24 +215,24 @@ def test_sql_injection_in_callsign(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.SQL_INJECTION_PAYLOAD)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.SQL_INJECTION_PAYLOAD)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    restore_page.click_restore_access(wait_for_success=False)
+    restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore_page.verify_text(
+    restore.verify_text(
         {
-            restore_page.callsign_input: "OR11",
-            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
-            restore_page.error_message: data.RED_ERROR_ACCESS_RECOVERY,
+            restore.callsign_input: "OR11",
+            restore.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+            restore.error_message: data.RED_ERROR_ACCESS_RECOVERY,
         }
     )
-    restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.verify_user_data_in_storage(
+    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=False
     )
 
@@ -250,7 +244,7 @@ def test_sql_injection_in_callsign(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.validation
-def test_sql_injection_in_recovery_cipher(restore_page):
+def test_sql_injection_in_recovery_cipher(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -264,14 +258,14 @@ def test_sql_injection_in_recovery_cipher(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.SQL_INJECTION_PAYLOAD)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.SQL_INJECTION_PAYLOAD)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ✅ ASSERT
-    restore_page.verify_text(restore_page.recovery_cipher_input, "OR")
-    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
-    restore_page.verify_user_data_in_storage(
-           expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=False
-    )   
+    restore.verify_text(restore.recovery_cipher_input, "OR")
+    restore.verify_element_state(restore.restore_access_btn, "disabled")
+    restore.verify_user_data_in_storage(
+        expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=False
+    )

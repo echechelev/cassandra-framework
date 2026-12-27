@@ -11,9 +11,9 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_cassandra_button_is_disabled_by_default(mission_control):
+def test_cassandra_button_is_disabled_by_default(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -21,9 +21,7 @@ def test_cassandra_button_is_disabled_by_default(mission_control):
     """
 
     # ✅ ASSERT:
-    mission_control.verify_element_state(
-        mission_control.cassandra_launch_btn, "disabled"
-    )
+    mission.verify_element_state(mission.cassandra_launch_btn, "disabled")
 
 
 @allure.id("CAS-02")
@@ -31,9 +29,9 @@ def test_cassandra_button_is_disabled_by_default(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_card_2_enabled_after_fill_card_1(mission_control):
+def test_card_2_enabled_after_fill_card_1(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -45,19 +43,19 @@ def test_card_2_enabled_after_fill_card_1(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
-        mission_control.card_2_lock,
+    mission.verify_element_visibility(
+        mission.card_2_lock,
         "hidden",
     )
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_2_title: data.CARD_2_TITLE,
-            mission_control.card_2_tap_hint: data.TAP_HINT,
+            mission.card_2_title: data.CARD_2_TITLE,
+            mission.card_2_tap_hint: data.TAP_HINT,
         }
     )
 
@@ -67,9 +65,9 @@ def test_card_2_enabled_after_fill_card_1(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_card_3_enabled_after_fill_card_2(mission_control):
+def test_card_3_enabled_after_fill_card_2(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -81,22 +79,22 @@ def test_card_3_enabled_after_fill_card_2(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
 
     # ⚡ ACT
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
-        mission_control.card_3_lock,
+    mission.verify_element_visibility(
+        mission.card_3_lock,
         "hidden",
     )
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_3_title: data.CARD_3_TITLE,
-            mission_control.card_3_tap_hint: data.TAP_HINT,
+            mission.card_3_title: data.CARD_3_TITLE,
+            mission.card_3_tap_hint: data.TAP_HINT,
         }
     )
 
@@ -106,9 +104,9 @@ def test_card_3_enabled_after_fill_card_2(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_card_4_enabled_after_fill_card_3(mission_control):
+def test_card_4_enabled_after_fill_card_3(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -120,23 +118,23 @@ def test_card_4_enabled_after_fill_card_3(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ⚡ ACT
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
-        mission_control.card_4_lock,
+    mission.verify_element_visibility(
+        mission.card_4_lock,
         "hidden",
     )
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_4_title: data.CARD_4_TITLE,
-            mission_control.card_4_tap_hint: data.TAP_HINT,
+            mission.card_4_title: data.CARD_4_TITLE,
+            mission.card_4_tap_hint: data.TAP_HINT,
         }
     )
 
@@ -146,9 +144,9 @@ def test_card_4_enabled_after_fill_card_3(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_card_5_enabled_after_fill_card_4(mission_control):
+def test_card_5_enabled_after_fill_card_4(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -160,28 +158,28 @@ def test_card_5_enabled_after_fill_card_4(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ⚡ ACT
-    mission_control.fill_card_4(
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_BASIC,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
-        mission_control.card_5_lock,
+    mission.verify_element_visibility(
+        mission.card_5_lock,
         "hidden",
     )
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_5_title: data.CARD_5_TITLE,
-            mission_control.card_5_tap_hint: data.TAP_HINT,
+            mission.card_5_title: data.CARD_5_TITLE,
+            mission.card_5_tap_hint: data.TAP_HINT,
         }
     )
 
@@ -191,9 +189,9 @@ def test_card_5_enabled_after_fill_card_4(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_cassandra_btn_enabled_after_all_cards(mission_control):
+def test_cassandra_btn_enabled_after_all_cards(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -204,25 +202,25 @@ def test_cassandra_btn_enabled_after_all_cards(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
-    mission_control.fill_card_4(
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_BASIC,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
-    mission_control.fill_card_5()
+    mission.fill_card_5()
 
     # ✅ ASSERT
-    mission_control.verify_element_state(
-        mission_control.cassandra_launch_btn,
+    mission.verify_element_state(
+        mission.cassandra_launch_btn,
         "enabled",
     )
-    mission_control.cassandra_launch_btn.should(be.clickable)
+    mission.cassandra_launch_btn.should(be.clickable)
 
 
 @allure.id("CAS-07")
@@ -230,9 +228,9 @@ def test_cassandra_btn_enabled_after_all_cards(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_cassandra_button_locks_on_first_click(mission_control):
+def test_cassandra_button_locks_on_first_click(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -245,34 +243,30 @@ def test_cassandra_button_locks_on_first_click(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
-    mission_control.fill_card_4(
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_BASIC,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
-    mission_control.fill_card_5()
+    mission.fill_card_5()
 
     # ⚡ ACT 1
-    mission_control.click_cassandra_btn()
+    mission.click_cassandra_btn()
 
     # ✅ ASSERT 1
-    mission_control.verify_element_state(
-        mission_control.cassandra_launch_btn, "disabled"
-    )
+    mission.verify_element_state(mission.cassandra_launch_btn, "disabled")
 
     # ⚡ ACT 2
-    mission_control.try_click_disabled_button(mission_control.cassandra_launch_btn)
+    mission.try_click_disabled_button(mission.cassandra_launch_btn)
 
     # ✅ ASSERT 2
-    mission_control.verify_element_state(
-        mission_control.cassandra_launch_btn, "disabled"
-    )
+    mission.verify_element_state(mission.cassandra_launch_btn, "disabled")
 
 
 @allure.id("CAS-08")
@@ -280,7 +274,7 @@ def test_cassandra_button_locks_on_first_click(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
 def test_telemetry_displayed_on_welcome_screen(dashboard_page_aurora):
     """
@@ -292,14 +286,12 @@ def test_telemetry_displayed_on_welcome_screen(dashboard_page_aurora):
     """
 
     # ⚡ ACT
-    mission_control = MissionControlPage()
-    mission_control.open()
+    mission = MissionControlPage()
+    mission.open()
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.GREEN_TELEMETRY_SYSTEMS_NOMINAL
-    )
-    mission_control.verify_telemetry_color_with_cassandra(green=True)
+    mission.verify_text(mission.system_telemetry, data.GREEN_TELEMETRY_SYSTEMS_NOMINAL)
+    mission.verify_telemetry_color_with_cassandra(green=True)
 
 
 @allure.id("CAS-09")
@@ -307,9 +299,9 @@ def test_telemetry_displayed_on_welcome_screen(dashboard_page_aurora):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_telemetry_after_wizard_launch(mission_control):
+def test_telemetry_after_wizard_launch(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -319,13 +311,13 @@ def test_telemetry_after_wizard_launch(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
+    mission.click_plan_mission_btn()
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.GREEN_TELEMETRY_MISSION_DESTINATION
+    mission.verify_text(
+        mission.system_telemetry, data.GREEN_TELEMETRY_MISSION_DESTINATION
     )
-    mission_control.verify_telemetry_color_with_cassandra(green=True)
+    mission.verify_telemetry_color_with_cassandra(green=True)
 
 
 @allure.id("CAS-10")
@@ -333,9 +325,9 @@ def test_telemetry_after_wizard_launch(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_telemetry_after_card_1_fill(mission_control):
+def test_telemetry_after_card_1_fill(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -346,15 +338,15 @@ def test_telemetry_after_card_1_fill(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.GREEN_TELEMETRY_MISSION_DIRECTIVE
+    mission.verify_text(
+        mission.system_telemetry, data.GREEN_TELEMETRY_MISSION_DIRECTIVE
     )
-    mission_control.verify_telemetry_color_with_cassandra(green=True)
+    mission.verify_telemetry_color_with_cassandra(green=True)
 
 
 @allure.id("CAS-11")
@@ -362,9 +354,9 @@ def test_telemetry_after_card_1_fill(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_telemetry_after_card_2_fill(mission_control):
+def test_telemetry_after_card_2_fill(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -375,18 +367,16 @@ def test_telemetry_after_card_2_fill(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
 
     # ⚡ ACT
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.GREEN_TELEMETRY_MISSION_VESSEL
-    )
-    mission_control.verify_telemetry_color_with_cassandra(green=True)
+    mission.verify_text(mission.system_telemetry, data.GREEN_TELEMETRY_MISSION_VESSEL)
+    mission.verify_telemetry_color_with_cassandra(green=True)
 
 
 @allure.id("CAS-12")
@@ -394,9 +384,9 @@ def test_telemetry_after_card_2_fill(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_telemetry_after_card_3_fill(mission_control):
+def test_telemetry_after_card_3_fill(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -407,19 +397,19 @@ def test_telemetry_after_card_3_fill(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ⚡ ACT
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.GREEN_TELEMETRY_MISSION_CONFIGURATION
+    mission.verify_text(
+        mission.system_telemetry, data.GREEN_TELEMETRY_MISSION_CONFIGURATION
     )
-    mission_control.verify_telemetry_color_with_cassandra(green=True)
+    mission.verify_telemetry_color_with_cassandra(green=True)
 
 
 @allure.id("CAS-13")
@@ -427,9 +417,9 @@ def test_telemetry_after_card_3_fill(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_telemetry_after_card_4_fill(mission_control):
+def test_telemetry_after_card_4_fill(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -440,24 +430,24 @@ def test_telemetry_after_card_4_fill(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ⚡ ACT
-    mission_control.fill_card_4(
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_BASIC,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.GREEN_TELEMETRY_TRAJECTORY_CALCULATION
+    mission.verify_text(
+        mission.system_telemetry, data.GREEN_TELEMETRY_TRAJECTORY_CALCULATION
     )
-    mission_control.verify_telemetry_color_with_cassandra(green=True)
+    mission.verify_telemetry_color_with_cassandra(green=True)
 
 
 @allure.id("CAS-14")
@@ -465,9 +455,9 @@ def test_telemetry_after_card_4_fill(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_telemetry_after_card_5_fill(mission_control):
+def test_telemetry_after_card_5_fill(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -478,25 +468,23 @@ def test_telemetry_after_card_5_fill(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_BASIC,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
 
     # ⚡ ACT
-    mission_control.fill_card_5()
+    mission.fill_card_5()
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.GREEN_TELEMETRY_PRESS_TO_LAUNCH
-    )
-    mission_control.verify_telemetry_color_with_cassandra(green=True)
+    mission.verify_text(mission.system_telemetry, data.GREEN_TELEMETRY_PRESS_TO_LAUNCH)
+    mission.verify_telemetry_color_with_cassandra(green=True)
 
 
 @allure.id("CAS-15")
@@ -504,9 +492,9 @@ def test_telemetry_after_card_5_fill(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_engine_color_at_speed_le_0_5c(mission_control):
+def test_engine_color_at_speed_le_0_5c(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -517,18 +505,18 @@ def test_engine_color_at_speed_le_0_5c(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
+    mission.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
 
     # ⚡ ACT
-    mission_control.click_card(3)
-    mission_control.select_drive_type(drive_name=data.DRIVE_GENESIS)
+    mission.click_card(3)
+    mission.select_drive_type(drive_name=data.DRIVE_GENESIS)
 
     # ✅ ASSERT
-    mission_control.verify_element_color(
-        mission_control.modal_card_3_engine_info_container,
+    mission.verify_element_color(
+        mission.modal_card_3_engine_info_container,
         color_name="blue",
         check_border=True,
     )
@@ -539,9 +527,9 @@ def test_engine_color_at_speed_le_0_5c(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_engine_color_over_0_8c(mission_control):
+def test_engine_color_over_0_8c(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -552,18 +540,18 @@ def test_engine_color_over_0_8c(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ⚡ ACT
-    mission_control.click_card(3)
-    mission_control.select_drive_type(drive_name=data.DRIVE_ANTIMATTER)
+    mission.click_card(3)
+    mission.select_drive_type(drive_name=data.DRIVE_ANTIMATTER)
 
     # ✅ ASSERT
-    mission_control.verify_element_color(
-        mission_control.modal_card_3_engine_info_container,
+    mission.verify_element_color(
+        mission.modal_card_3_engine_info_container,
         color_name="bright_red",
         check_border=True,
     )
@@ -574,9 +562,9 @@ def test_engine_color_over_0_8c(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_success_formula_minimum_percentage(mission_control):
+def test_success_formula_minimum_percentage(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -587,23 +575,23 @@ def test_success_formula_minimum_percentage(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.ALPHA_CENTAURI_NAME_MC, planet_name=data.PROXIMA_D_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ⚡ ACT
-    mission_control.click_card(4)
-    mission_control.click_start_config_btn()
-    mission_control.click_config_orb(data.ORB_SENSORS_BASIC)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_SHIELDS_MINIMAL)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_CONTROL_PROGRAMMED)
+    mission.click_card(4)
+    mission.click_start_config_btn()
+    mission.click_config_orb(data.ORB_SENSORS_BASIC)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_SHIELDS_MINIMAL)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_CONTROL_PROGRAMMED)
 
     # ✅ ASSERT
-    mission_control.verify_text(mission_control.modal_card_4_total_success, "40%")
+    mission.verify_text(mission.modal_card_4_total_success, "40%")
 
 
 @allure.id("CAS-18")
@@ -611,9 +599,9 @@ def test_success_formula_minimum_percentage(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_success_formula_max_chance_upper_clamp(mission_control):
+def test_success_formula_max_chance_upper_clamp(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -624,23 +612,23 @@ def test_success_formula_max_chance_upper_clamp(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.ALPHA_CENTAURI_NAME_MC, planet_name=data.PROXIMA_D_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ⚡ ACT
-    mission_control.click_card(4)
-    mission_control.click_start_config_btn()
-    mission_control.click_config_orb(data.ORB_SENSORS_DEEP)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_SHIELDS_FULL)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_CONTROL_AI)
+    mission.click_card(4)
+    mission.click_start_config_btn()
+    mission.click_config_orb(data.ORB_SENSORS_DEEP)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_SHIELDS_FULL)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_CONTROL_AI)
 
     # ✅ ASSERT
-    mission_control.verify_text(mission_control.modal_card_4_total_success, "100%")
+    mission.verify_text(mission.modal_card_4_total_success, "100%")
 
 
 @allure.id("CAS-19")
@@ -648,9 +636,9 @@ def test_success_formula_max_chance_upper_clamp(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_success_formula_mixed_modifiers(mission_control):
+def test_success_formula_mixed_modifiers(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -661,23 +649,23 @@ def test_success_formula_mixed_modifiers(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.ALPHA_CENTAURI_NAME_MC, planet_name=data.PROXIMA_D_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ⚡ ACT
-    mission_control.click_card(4)
-    mission_control.click_start_config_btn()
-    mission_control.click_config_orb(data.ORB_SENSORS_DEEP)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_SHIELDS_MINIMAL)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_CONTROL_PROGRAMMED)
+    mission.click_card(4)
+    mission.click_start_config_btn()
+    mission.click_config_orb(data.ORB_SENSORS_DEEP)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_SHIELDS_MINIMAL)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_CONTROL_PROGRAMMED)
 
     # ✅ ASSERT
-    mission_control.verify_text(mission_control.modal_card_4_total_success, "60%")
+    mission.verify_text(mission.modal_card_4_total_success, "60%")
 
 
 @allure.id("CAS-20")
@@ -685,9 +673,9 @@ def test_success_formula_mixed_modifiers(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_speed_formula_minimum_possible_speed(mission_control):
+def test_speed_formula_minimum_possible_speed(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -699,23 +687,23 @@ def test_speed_formula_minimum_possible_speed(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.ALPHA_CENTAURI_NAME_MC, planet_name=data.PROXIMA_D_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ⚡ ACT
-    mission_control.click_card(4)
-    mission_control.click_start_config_btn()
-    mission_control.click_config_orb(data.ORB_SENSORS_DEEP)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_SHIELDS_FULL)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_CONTROL_AI)
+    mission.click_card(4)
+    mission.click_start_config_btn()
+    mission.click_config_orb(data.ORB_SENSORS_DEEP)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_SHIELDS_FULL)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_CONTROL_AI)
 
     # ✅ ASSERT
-    mission_control.verify_text(mission_control.modal_card_4_total_speed, "0.35c")
+    mission.verify_text(mission.modal_card_4_total_speed, "0.35c")
 
 
 @allure.id("CAS-21")
@@ -723,9 +711,9 @@ def test_speed_formula_minimum_possible_speed(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_speed_formula_maximum_possible_speed(mission_control):
+def test_speed_formula_maximum_possible_speed(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -737,23 +725,23 @@ def test_speed_formula_maximum_possible_speed(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.ALPHA_CENTAURI_NAME_MC, planet_name=data.PROXIMA_D_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
 
     # ⚡ ACT
-    mission_control.click_card(4)
-    mission_control.click_start_config_btn()
-    mission_control.click_config_orb(data.ORB_SENSORS_BASIC)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_SHIELDS_MINIMAL)
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_CONTROL_PROGRAMMED)
+    mission.click_card(4)
+    mission.click_start_config_btn()
+    mission.click_config_orb(data.ORB_SENSORS_BASIC)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_SHIELDS_MINIMAL)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_CONTROL_PROGRAMMED)
 
     # ✅ ASSERT
-    mission_control.verify_text(mission_control.modal_card_4_total_speed, "0.90c")
+    mission.verify_text(mission.modal_card_4_total_speed, "0.90c")
 
 
 @allure.id("CAS-22")
@@ -761,9 +749,9 @@ def test_speed_formula_maximum_possible_speed(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_flight_time_recalculation(mission_control):
+def test_flight_time_recalculation(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -777,23 +765,23 @@ def test_flight_time_recalculation(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_BASIC,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
 
     # ⚡ ACT
-    mission_control.click_card(5)
-    mission_control.click_trajectory_zone()
+    mission.click_card(5)
+    mission.click_trajectory_zone()
 
     # ✅ ASSERT
-    mission_control.verify_text(mission_control.modal_card_5_time_value, "15y 3m 6d")
+    mission.verify_text(mission.modal_card_5_time_value, "15y 3m 6d")
 
 
 @allure.id("CAS-23")
@@ -801,9 +789,9 @@ def test_flight_time_recalculation(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_state_persistence_on_f5(mission_control):
+def test_state_persistence_on_f5(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -818,27 +806,27 @@ def test_state_persistence_on_f5(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
 
     # ⚡ ACT
-    mission_control.click_refresh_page()
+    mission.click_refresh_page()
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_1_planet_name: data.TAU_CETI_F_NAME,
-            mission_control.card_2_directive_name: data.DIRECTIVE_ORBITAL,
-            mission_control.card_3_engine_name: data.DRIVE_ANTIMATTER,
-            mission_control.card_4_title: data.CARD_4_TITLE,
-            mission_control.card_5_title: data.CLASSIFIED,
-            mission_control.system_telemetry: data.GREEN_TELEMETRY_MISSION_CONFIGURATION,
+            mission.card_1_planet_name: data.TAU_CETI_F_NAME,
+            mission.card_2_directive_name: data.DIRECTIVE_ORBITAL,
+            mission.card_3_engine_name: data.DRIVE_ANTIMATTER,
+            mission.card_4_title: data.CARD_4_TITLE,
+            mission.card_5_title: data.CLASSIFIED,
+            mission.system_telemetry: data.GREEN_TELEMETRY_MISSION_CONFIGURATION,
         }
     )
-    mission_control.verify_telemetry_color_with_cassandra(green=True)
+    mission.verify_telemetry_color_with_cassandra(green=True)
 
 
 @allure.id("CAS-24")
@@ -846,9 +834,9 @@ def test_state_persistence_on_f5(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_protection_against_relaunch_on_f5(mission_control):
+def test_protection_against_relaunch_on_f5(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -862,27 +850,27 @@ def test_protection_against_relaunch_on_f5(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_STANDARD,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
-    mission_control.fill_card_5()
+    mission.fill_card_5()
 
     # ⚡ ACT
-    mission_control.click_cassandra_btn()
-    mission_control.skip_animation_and_video()
+    mission.click_cassandra_btn()
+    mission.skip_animation_and_video()
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
+    mission.verify_element_visibility(
         {
-            mission_control.launch_container: "visible",
-            mission_control.system_telemetry: "hidden",
+            mission.launch_container: "visible",
+            mission.system_telemetry: "hidden",
         }
     )
 
@@ -892,9 +880,9 @@ def test_protection_against_relaunch_on_f5(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.states
-def test_cassandra_btn_disabled_after_video_ends(mission_control):
+def test_cassandra_btn_disabled_after_video_ends(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -906,23 +894,21 @@ def test_cassandra_btn_disabled_after_video_ends(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_STANDARD,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
-    mission_control.fill_card_5()
+    mission.fill_card_5()
 
     # ⚡ ACT
-    mission_control.click_cassandra_btn()
-    mission_control.skip_animation_and_video()
+    mission.click_cassandra_btn()
+    mission.skip_animation_and_video()
 
     # ✅ ASSERT
-    mission_control.verify_element_state(
-        mission_control.cassandra_launch_btn, "disabled"
-    )
+    mission.verify_element_state(mission.cassandra_launch_btn, "disabled")

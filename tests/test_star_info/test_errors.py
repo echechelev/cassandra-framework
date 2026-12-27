@@ -21,13 +21,13 @@ def test_access_denied_redirect_on_empty_storage():
     """
 
     # ⚡ ACT
-    star_info = StarInfoPage()
-    star_info.open_unauthenticated(data.STAR_INFO_URL["sun"])
+    star = StarInfoPage()
+    star.open_unauthenticated(data.STAR_INFO_URL["sun"])
 
     # ✅ ASSERT
-    star_info.verify_text(star_info.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
-    star_info.verify_telemetry_color_with_cassandra(red=True)
-    star_info.wait_for_url(data.LOGIN_URL)
+    star.verify_text(star.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
+    star.verify_telemetry_color_with_cassandra(red=True)
+    star.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -37,7 +37,7 @@ def test_access_denied_redirect_on_empty_storage():
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.errors_ui
-def test_redirect_corrupted_session_mission_control(login_page):
+def test_redirect_corrupted_session_mission_control(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -49,16 +49,16 @@ def test_redirect_corrupted_session_mission_control(login_page):
     """
 
     # ⚡ ACT
-    login_page.set_corrupted_user_data(check_session=True)
+    login.set_corrupted_user_data(check_session=True)
 
-    star_info = StarInfoPage()
-    star_info.open(data.STAR_INFO_URL["sagittarius-a"])
+    star = StarInfoPage()
+    star.open(data.STAR_INFO_URL["sagittarius-a"])
 
     # ✅ ASSERT
-    star_info.verify_text(star_info.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
-    star_info.verify_telemetry_color_with_cassandra(red=True)
-    star_info.wait_for_url(data.LOGIN_URL)
-    star_info.verify_user_data_in_storage(check_session=True, should_exist=False)
+    star.verify_text(star.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
+    star.verify_telemetry_color_with_cassandra(red=True)
+    star.wait_for_url(data.LOGIN_URL)
+    star.verify_user_data_in_storage(check_session=True, should_exist=False)
 
 
 @allure.id("CAS-03")
@@ -68,7 +68,7 @@ def test_redirect_corrupted_session_mission_control(login_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.errors_ui
-def test_redirect_on_missing_star_parameter(star_info_page):
+def test_redirect_on_missing_star_parameter(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу star-info.html без параметра ?star=.
@@ -76,7 +76,7 @@ def test_redirect_on_missing_star_parameter(star_info_page):
     3. Проверить: через 1.5 сек происходит автоматический редирект на 'galaxy-map.html'.
     """
     # ⚡ ACT
-    star_info: StarInfoPage = star_info_page(
+    star_info: StarInfoPage = open_star_info(
         data.STAR_INFO_URL["no-star"], expect_redirect=True
     )
 

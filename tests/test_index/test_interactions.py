@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.interactions
-def test_successful_navigation_to_login_page(index_page):
+def test_successful_navigation_to_login_page(index):
     """
     Сценарий:
     1. Перейти на страницу 'Index page'.
@@ -20,10 +20,10 @@ def test_successful_navigation_to_login_page(index_page):
     """
 
     # ⚡ ACT
-    index_page.click_log_in()
+    index.click_log_in()
 
     # ✅ ASSERT
-    index_page.wait_for_url(data.LOGIN_URL)
+    index.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -33,7 +33,7 @@ def test_successful_navigation_to_login_page(index_page):
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.interactions
-def test_successful_navigation_to_signup_page(index_page):
+def test_successful_navigation_to_signup_page(index):
     """
     Сценарий:
     1. Перейти на страницу 'Index page'.
@@ -42,10 +42,10 @@ def test_successful_navigation_to_signup_page(index_page):
     """
 
     # ⚡ ACT
-    index_page.click_sign_up()
+    index.click_sign_up()
 
     # ✅ ASSERT
-    index_page.wait_for_url(data.SIGNUP_URL)
+    index.wait_for_url(data.SIGNUP_URL)
 
 
 @allure.id("CAS-03")
@@ -55,7 +55,7 @@ def test_successful_navigation_to_signup_page(index_page):
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.interactions
-def test_successful_navigation_to_access_restoration_page(index_page):
+def test_successful_navigation_to_access_restoration_page(index):
     """
     Сценарий:
     1. Перейти на страницу 'Index page'.
@@ -64,10 +64,10 @@ def test_successful_navigation_to_access_restoration_page(index_page):
     """
 
     # ⚡ ACT
-    index_page.click_restore()
+    index.click_restore()
 
     # ✅ ASSERT
-    index_page.wait_for_url(data.ACCESS_RESTORATION_URL)
+    index.wait_for_url(data.ACCESS_RESTORATION_URL)
 
 
 @allure.id("CAS-04")
@@ -77,7 +77,7 @@ def test_successful_navigation_to_access_restoration_page(index_page):
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.interactions
-def test_validate_button_hover_effect(index_page):
+def test_validate_button_hover_effect(index):
     """
     Сценарий:
     1. Перейти на страницу 'Index page'.
@@ -86,7 +86,7 @@ def test_validate_button_hover_effect(index_page):
     """
 
     # ✅ ASSERT
-    index_page.verify_hover_effects(index_page.log_in_btn, 'Log in', expected_scale=1.15)
+    index.verify_hover_effects(index.log_in_btn, "Log in", expected_scale=1.15)
 
 
 @allure.id("CAS-05")
@@ -96,7 +96,7 @@ def test_validate_button_hover_effect(index_page):
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.interactions
-def test_validate_ecg_animation_in_dom(index_page):
+def test_validate_ecg_animation_in_dom(index):
     """
     Сценарий:
     1. Перейти на страницу 'Index page'.
@@ -107,4 +107,4 @@ def test_validate_ecg_animation_in_dom(index_page):
     """
 
     # ✅ ASSERT
-    index_page.verify_ecg_animation_in_dom()
+    index.verify_ecg_animation_in_dom()

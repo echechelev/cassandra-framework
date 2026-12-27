@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.workflows
-def test_full_uplink_activation_sequence(dashboard_page_aurora):
+def test_full_uplink_activation_sequence(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -25,17 +25,17 @@ def test_full_uplink_activation_sequence(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
+    aurora.click_uplink()
 
     # ⚡ ACT
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ✅ ASSERT
-    dashboard_page_aurora.verify_uplink_button_disabled()
-    dashboard_page_aurora.verify_uplink_buttons_activated()
-    dashboard_page_aurora.verify_telemetry_color_with_cassandra(green=True)
-    dashboard_page_aurora.verify_text(
-        dashboard_page_aurora.system_telemetry,
+    aurora.verify_uplink_button_disabled()
+    aurora.verify_uplink_buttons_activated()
+    aurora.verify_telemetry_color_with_cassandra(green=True)
+    aurora.verify_text(
+        aurora.system_telemetry,
         data.GREEN_TELEMETRY_SYSTEM_READY_FOR_WORK,
     )
 
@@ -47,7 +47,7 @@ def test_full_uplink_activation_sequence(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.workflows
-def test_logout_aurora_success(dashboard_page_aurora):
+def test_logout_aurora_success(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -59,17 +59,17 @@ def test_logout_aurora_success(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.click_uplink()
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ⚡ ACT
-    dashboard_page_aurora.click_logout()
+    aurora.click_logout()
 
     # ✅ ASSERT
-    dashboard_page_aurora.verify_user_data_in_storage(
+    aurora.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_AURORA, check_session=True, should_exist=False
     )
-    dashboard_page_aurora.wait_for_url(data.LOGIN_URL)
+    aurora.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-03")
@@ -79,7 +79,7 @@ def test_logout_aurora_success(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.workflows
-def test_logout_orion_success(dashboard_page_orion):
+def test_logout_orion_success(orion):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'ORION''.
@@ -91,17 +91,17 @@ def test_logout_orion_success(dashboard_page_orion):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_orion.click_uplink()
-    dashboard_page_orion.wait_for_uplink_complete(data.CALLSIGN_ORION)
+    orion.click_uplink()
+    orion.wait_for_uplink_complete(data.CALLSIGN_ORION)
 
     # ⚡ ACT
-    dashboard_page_orion.click_logout()
+    orion.click_logout()
 
     # ✅ ASSERT
-    dashboard_page_orion.verify_user_data_in_storage(
+    orion.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_ORION, check_session=True, should_exist=False
     )
-    dashboard_page_orion.wait_for_url(data.LOGIN_URL)
+    orion.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-04")
@@ -111,7 +111,7 @@ def test_logout_orion_success(dashboard_page_orion):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.workflows
-def test_logout_nova_success(dashboard_page_nova):
+def test_logout_nova_success(nova):
     """
     Сценарий:
     1. Перейти на страницу 'Signup Page' и создать пользователя 'NOVA'.
@@ -125,20 +125,20 @@ def test_logout_nova_success(dashboard_page_nova):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_nova.click_uplink()
-    dashboard_page_nova.wait_for_uplink_complete(data.CALLSIGN_NOVA)
+    nova.click_uplink()
+    nova.wait_for_uplink_complete(data.CALLSIGN_NOVA)
 
     # ⚡ ACT
-    dashboard_page_nova.click_logout()
+    nova.click_logout()
 
     # ✅ ASSERT
-    dashboard_page_nova.verify_user_data_in_storage(
+    nova.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_NOVA, check_session=True, should_exist=False
     )
-    dashboard_page_nova.verify_user_data_in_storage(
+    nova.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_NOVA, check_local=True, should_exist=True
     )
-    dashboard_page_nova.wait_for_url(data.LOGIN_URL)
+    nova.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-05")
@@ -148,7 +148,7 @@ def test_logout_nova_success(dashboard_page_nova):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.workflows
-def test_logout_knopa_success(dashboard_page_knopa):
+def test_logout_knopa_success(knopa):
     """
     Сценарий:
     1. Перейти на страницу 'Restore page' и восстановить доступ пользователю 'KNOPA'.
@@ -162,20 +162,20 @@ def test_logout_knopa_success(dashboard_page_knopa):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_knopa.click_uplink()
-    dashboard_page_knopa.wait_for_uplink_complete(data.CALLSIGN_KNOPA)
+    knopa.click_uplink()
+    knopa.wait_for_uplink_complete(data.CALLSIGN_KNOPA)
 
     # ⚡ ACT
-    dashboard_page_knopa.click_logout()
+    knopa.click_logout()
 
     # ✅ ASSERT
-    dashboard_page_knopa.verify_user_data_in_storage(
+    knopa.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_KNOPA, check_session=True, should_exist=False
     )
-    dashboard_page_knopa.verify_user_data_in_storage(
+    knopa.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=True
     )
-    dashboard_page_knopa.wait_for_url(data.LOGIN_URL)
+    knopa.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-06")
@@ -185,7 +185,7 @@ def test_logout_knopa_success(dashboard_page_knopa):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.workflows
-def test_bfcache_restore_reinitialization(dashboard_page_aurora):
+def test_bfcache_restore_reinitialization(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -199,19 +199,19 @@ def test_bfcache_restore_reinitialization(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.click_uplink()
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ⚡ ACT
-    dashboard_page_aurora.click_galaxy_map()
-    dashboard_page_aurora.click_browser_back()
+    aurora.click_galaxy_map()
+    aurora.click_browser_back()
 
     # ✅ ASSERT
-    dashboard_page_aurora.verify_user_data_in_storage(
+    aurora.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_AURORA, check_session=True, should_exist=True
     )
-    dashboard_page_aurora.verify_uplink_buttons_activated()
-    dashboard_page_aurora.verify_text(
-        dashboard_page_aurora.system_telemetry,
+    aurora.verify_uplink_buttons_activated()
+    aurora.verify_text(
+        aurora.system_telemetry,
         data.GREEN_TELEMETRY_SYSTEM_READY_FOR_WORK,
     )

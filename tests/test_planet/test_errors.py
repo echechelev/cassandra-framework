@@ -37,7 +37,7 @@ def test_access_denied_redirect_on_empty_storage():
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.errors_ui
-def test_redirect_corrupted_session_mission_control(login_page):
+def test_redirect_corrupted_session_mission_control(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -49,7 +49,7 @@ def test_redirect_corrupted_session_mission_control(login_page):
     """
 
     # ⚡ ACT
-    login_page.set_corrupted_user_data(check_session=True)
+    login.set_corrupted_user_data(check_session=True)
 
     planet = PlanetPage()
     planet.open(data.PLANET_URL_SUN["mercury"], expect_redirect=True)
@@ -68,7 +68,7 @@ def test_redirect_corrupted_session_mission_control(login_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.errors_ui
-def test_redirect_on_missing_planet_parameter(planet_page):
+def test_redirect_on_missing_planet_parameter(open_planet):
     """
     Сценарий:
     1. Перейти на страницу planet.html?star=sun (без &planet=).
@@ -76,7 +76,7 @@ def test_redirect_on_missing_planet_parameter(planet_page):
     3. Проверить: через 1.5 сек происходит автоматический редирект на 'galaxy-map.html'.
     """
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_INVALID["no-planet"], expect_redirect=True
     )
 

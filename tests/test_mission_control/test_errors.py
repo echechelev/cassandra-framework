@@ -10,7 +10,7 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
 def test_access_denied_redirect_on_empty_storage():
     """
@@ -21,15 +21,13 @@ def test_access_denied_redirect_on_empty_storage():
     """
 
     # ⚡ ACT
-    mission_control = MissionControlPage()
-    mission_control.open_unauthenticated(data.MISSION_CONTROL_URL)
+    mission = MissionControlPage()
+    mission.open_unauthenticated(data.MISSION_CONTROL_URL)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
-    )
-    mission_control.verify_telemetry_color_with_cassandra(red=True)
-    mission_control.wait_for_url(data.LOGIN_URL)
+    mission.verify_text(mission.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
+    mission.verify_telemetry_color_with_cassandra(red=True)
+    mission.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -37,9 +35,9 @@ def test_access_denied_redirect_on_empty_storage():
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
-def test_redirect_corrupted_session_mission_control(login_page):
+def test_redirect_corrupted_session_mission(login):
     """
     Сценарий:
     1. Открыть страницу 'Login Page'".
@@ -51,18 +49,16 @@ def test_redirect_corrupted_session_mission_control(login_page):
     """
 
     # ⚡ ACT
-    login_page.set_corrupted_user_data(check_session=True)
+    login.set_corrupted_user_data(check_session=True)
 
-    mission_control = MissionControlPage()
-    mission_control.open()
+    mission = MissionControlPage()
+    mission.open()
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
-    )
-    mission_control.verify_telemetry_color_with_cassandra(red=True)
-    mission_control.wait_for_url(data.LOGIN_URL)
-    mission_control.verify_user_data_in_storage(check_session=True, should_exist=False)
+    mission.verify_text(mission.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
+    mission.verify_telemetry_color_with_cassandra(red=True)
+    mission.wait_for_url(data.LOGIN_URL)
+    mission.verify_user_data_in_storage(check_session=True, should_exist=False)
 
 
 @allure.id("CAS-03")
@@ -70,9 +66,9 @@ def test_redirect_corrupted_session_mission_control(login_page):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
-def test_save_card_1_no_planet(mission_control):
+def test_save_card_1_no_planet(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -84,13 +80,13 @@ def test_save_card_1_no_planet(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
-    mission_control.click_card(1)
-    mission_control.click_accept_btn(check_disappeared=False)
+    mission.click_plan_mission_btn()
+    mission.click_card(1)
+    mission.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.error_message_modal,
+    mission.verify_text(
+        mission.error_message_modal,
         data.RED_ERROR_DESTINATION_PLANET,
     )
 
@@ -100,9 +96,9 @@ def test_save_card_1_no_planet(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
-def test_save_card_2_no_directive(mission_control):
+def test_save_card_2_no_directive(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -114,18 +110,18 @@ def test_save_card_2_no_directive(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC,
         planet_name=data.TRAPPIST_1H_NAME_MC,
     )
 
     # ⚡ ACT
-    mission_control.click_card(2)
-    mission_control.click_accept_btn(check_disappeared=False)
+    mission.click_card(2)
+    mission.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.error_message_modal,
+    mission.verify_text(
+        mission.error_message_modal,
         data.RED_ERROR_DIRECTIVE,
     )
 
@@ -135,9 +131,9 @@ def test_save_card_2_no_directive(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
-def test_save_card_3_no_drive_type(mission_control):
+def test_save_card_3_no_drive_type(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -148,19 +144,19 @@ def test_save_card_3_no_drive_type(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC,
         planet_name=data.TRAPPIST_1H_NAME_MC,
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ⚡ ACT
-    mission_control.click_card(3)
-    mission_control.click_accept_btn(check_disappeared=False)
+    mission.click_card(3)
+    mission.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.error_message_modal,
+    mission.verify_text(
+        mission.error_message_modal,
         data.RED_ERROR_DRIVE_TYPE,
     )
 
@@ -170,9 +166,9 @@ def test_save_card_3_no_drive_type(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
-def test_save_card_4_no_configuration(mission_control):
+def test_save_card_4_no_configuration(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission Control'.
@@ -191,44 +187,38 @@ def test_save_card_4_no_configuration(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC,
         planet_name=data.TRAPPIST_1H_NAME_MC,
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
 
     # ⚡ ACT 1: Кликаем по кнопке "Next" на 1 шаге
-    mission_control.click_card(4)
-    mission_control.click_start_config_btn()
-    mission_control.click_next_btn()
+    mission.click_card(4)
+    mission.click_start_config_btn()
+    mission.click_next_btn()
 
     # ✅ ASSERT 1: Проверяем текст ошибки на 1 шаге
-    mission_control.verify_text(
-        mission_control.error_message_modal, data.RED_ERROR_SENSOR
-    )
-    mission_control.close_error_modal()
+    mission.verify_text(mission.error_message_modal, data.RED_ERROR_SENSOR)
+    mission.close_error_modal()
 
     # ⚡ ACT 2: Выбираем значение на 1 шаге и переходим на 2 шаг
-    mission_control.click_config_orb(data.ORB_SENSORS_BASIC)
-    mission_control.click_next_btn()
-    mission_control.click_next_btn()
+    mission.click_config_orb(data.ORB_SENSORS_BASIC)
+    mission.click_next_btn()
+    mission.click_next_btn()
 
     # ✅ ASSERT 2: Проверяем текст ошибки на 2 шаге
-    mission_control.verify_text(
-        mission_control.error_message_modal, data.RED_ERROR_SHIELD
-    )
-    mission_control.close_error_modal()
+    mission.verify_text(mission.error_message_modal, data.RED_ERROR_SHIELD)
+    mission.close_error_modal()
 
     # ⚡ ACT 3: Выбираем значение на 2 шаге и переходим на 3 шаг
-    mission_control.click_config_orb(data.ORB_SHIELDS_MINIMAL)
-    mission_control.click_next_btn()
-    mission_control.click_accept_btn(check_disappeared=False)
+    mission.click_config_orb(data.ORB_SHIELDS_MINIMAL)
+    mission.click_next_btn()
+    mission.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT 3: Проверяем текст ошибки на 3 шаге
-    mission_control.verify_text(
-        mission_control.error_message_modal, data.RED_ERROR_SYSTEM
-    )
+    mission.verify_text(mission.error_message_modal, data.RED_ERROR_SYSTEM)
 
 
 @allure.id("CAS-07")
@@ -236,9 +226,9 @@ def test_save_card_4_no_configuration(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
-def test_save_card_5_no_trajectory(mission_control):
+def test_save_card_5_no_trajectory(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -250,25 +240,25 @@ def test_save_card_5_no_trajectory(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC,
         planet_name=data.TRAPPIST_1H_NAME_MC,
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ANTIMATTER)
+    mission.fill_card_4(
         sensors="sensors_deep",
         shields="shields_full",
         control="control_ai",
     )
 
     # ⚡ ACT
-    mission_control.click_card(5)
-    mission_control.click_accept_btn(check_disappeared=False)
+    mission.click_card(5)
+    mission.click_accept_btn(check_disappeared=False)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.error_message_modal,
+    mission.verify_text(
+        mission.error_message_modal,
         data.RED_ERROR_TRAJECTORY,
     )
 
@@ -278,9 +268,9 @@ def test_save_card_5_no_trajectory(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
-def test_click_on_locked_card(mission_control):
+def test_click_on_locked_card(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -291,15 +281,15 @@ def test_click_on_locked_card(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
-    mission_control.card_2.click()
+    mission.click_plan_mission_btn()
+    mission.card_2.click()
 
     # ✅ ASSERT
-    mission_control.verify_text(mission_control.card_2_title, data.CLASSIFIED)
-    mission_control.verify_element_visibility(
+    mission.verify_text(mission.card_2_title, data.CLASSIFIED)
+    mission.verify_element_visibility(
         {
-            mission_control.modal_card_2_type_orbital: "hidden",
-            mission_control.card_2_lock: "visible",
+            mission.modal_card_2_type_orbital: "hidden",
+            mission.card_2_lock: "visible",
         }
     )
 
@@ -309,9 +299,9 @@ def test_click_on_locked_card(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.errors_ui
-def test_click_cassandra_before_all_cards_filled(mission_control):
+def test_click_cassandra_before_all_cards_filled(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -320,9 +310,7 @@ def test_click_cassandra_before_all_cards_filled(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
+    mission.click_plan_mission_btn()
 
     # ✅ ASSERT
-    mission_control.verify_element_state(
-        mission_control.cassandra_launch_btn, 'disabled'
-    )
+    mission.verify_element_state(mission.cassandra_launch_btn, "disabled")
