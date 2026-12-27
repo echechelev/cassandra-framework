@@ -12,7 +12,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.workflows
-def test_full_planet_exploration_cycle_with_return(planet_page):
+def test_full_planet_exploration_cycle_with_return(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=sun&planet=mercury'.
@@ -26,7 +26,7 @@ def test_full_planet_exploration_cycle_with_return(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(data.PLANET_URL_SUN["mercury"], expect_redirect=True)
+    planet: PlanetPage = open_planet(data.PLANET_URL_SUN["mercury"], expect_redirect=True)
     planet.click_star_system()
 
     # ✅ ASSERT

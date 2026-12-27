@@ -12,7 +12,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.states
-def test_sagittarius_a_panels(star_info_page):
+def test_sagittarius_a_panels(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=sagittarius-a'.
@@ -22,11 +22,11 @@ def test_sagittarius_a_panels(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sagittarius-a"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["sagittarius-a"])
 
     # ✅ ASSERT
-    star_page.verify_tech_classification(data.SAGITTARIUS_A_CLASSIFICATION)
-    star_page.verify_info_description(data.SAGITTARIUS_A_DESCRIPTION)
+    star_info.verify_tech_classification(data.SAGITTARIUS_A_CLASSIFICATION)
+    star_info.verify_info_description(data.SAGITTARIUS_A_DESCRIPTION)
 
 
 @allure.id("CAS-02")
@@ -36,7 +36,7 @@ def test_sagittarius_a_panels(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.states
-def test_sun_panels(star_info_page):
+def test_sun_panels(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=sun'.
@@ -46,11 +46,11 @@ def test_sun_panels(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["sun"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["sun"])
 
     # ✅ ASSERT
-    star_page.verify_tech_classification(data.SUN_CLASSIFICATION)
-    star_page.verify_info_description(data.SUN_DESCRIPTION)
+    star_info.verify_tech_classification(data.SUN_CLASSIFICATION)
+    star_info.verify_info_description(data.SUN_DESCRIPTION)
 
 
 @allure.id("CAS-03")
@@ -60,7 +60,7 @@ def test_sun_panels(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.states
-def test_alpha_centauri_a_panels(star_info_page):
+def test_alpha_centauri_a_panels(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=alpha-centauri-a'.
@@ -70,11 +70,11 @@ def test_alpha_centauri_a_panels(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["alpha-centauri-a"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["alpha-centauri-a"])
 
     # ✅ ASSERT
-    star_page.verify_tech_classification(data.ALPHA_CENTAURI_CLASSIFICATION)
-    star_page.verify_info_description(data.ALPHA_CENTAURI_DESCRIPTION)
+    star_info.verify_tech_classification(data.ALPHA_CENTAURI_CLASSIFICATION)
+    star_info.verify_info_description(data.ALPHA_CENTAURI_DESCRIPTION)
 
 
 @allure.id("CAS-04")
@@ -84,7 +84,7 @@ def test_alpha_centauri_a_panels(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.states
-def test_epsilon_eridani_panels(star_info_page):
+def test_epsilon_eridani_panels(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=epsilon-eridani'.
@@ -94,11 +94,11 @@ def test_epsilon_eridani_panels(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["epsilon-eridani"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["epsilon-eridani"])
 
     # ✅ ASSERT
-    star_page.verify_tech_classification(data.EPSILON_ERIDANI_CLASSIFICATION)
-    star_page.verify_info_description(data.EPSILON_ERIDANI_DESCRIPTION)
+    star_info.verify_tech_classification(data.EPSILON_ERIDANI_CLASSIFICATION)
+    star_info.verify_info_description(data.EPSILON_ERIDANI_DESCRIPTION)
 
 
 @allure.id("CAS-05")
@@ -108,7 +108,7 @@ def test_epsilon_eridani_panels(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.states
-def test_tau_ceti_panels(star_info_page):
+def test_tau_ceti_panels(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=tau-ceti'.
@@ -118,11 +118,11 @@ def test_tau_ceti_panels(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["tau-ceti"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["tau-ceti"])
 
     # ✅ ASSERT
-    star_page.verify_tech_classification(data.TAU_CETI_CLASSIFICATION)
-    star_page.verify_info_description(data.TAU_CETI_DESCRIPTION)
+    star_info.verify_tech_classification(data.TAU_CETI_CLASSIFICATION)
+    star_info.verify_info_description(data.TAU_CETI_DESCRIPTION)
 
 
 @allure.id("CAS-06")
@@ -132,7 +132,7 @@ def test_tau_ceti_panels(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.states
-def test_teegarden_panels(star_info_page):
+def test_teegarden_panels(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=teegarden'.
@@ -142,11 +142,11 @@ def test_teegarden_panels(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["teegarden"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["teegarden"])
 
     # ✅ ASSERT
-    star_page.verify_tech_classification(data.TEEGARDEN_CLASSIFICATION)
-    star_page.verify_info_description(data.TEEGARDEN_DESCRIPTION)
+    star_info.verify_tech_classification(data.TEEGARDEN_CLASSIFICATION)
+    star_info.verify_info_description(data.TEEGARDEN_DESCRIPTION)
 
 
 @allure.id("CAS-07")
@@ -156,7 +156,7 @@ def test_teegarden_panels(star_info_page):
 @pytest.mark.regress
 @pytest.mark.star_info
 @pytest.mark.states
-def test_trappist_1_panels(star_info_page):
+def test_trappist_1_panels(open_star_info):
     """
     Сценарий:
     1. Перейти на страницу 'star-info.html?star=trappist-1'.
@@ -166,8 +166,8 @@ def test_trappist_1_panels(star_info_page):
     """
 
     # ⚡ ACT
-    star_page: StarInfoPage = star_info_page(data.STAR_INFO_URL["trappist-1"])
+    star_info: StarInfoPage = open_star_info(data.STAR_INFO_URL["trappist-1"])
 
     # ✅ ASSERT
-    star_page.verify_tech_classification(data.TRAPPIST_1_CLASSIFICATION)
-    star_page.verify_info_description(data.TRAPPIST_1_DESCRIPTION)
+    star_info.verify_tech_classification(data.TRAPPIST_1_CLASSIFICATION)
+    star_info.verify_info_description(data.TRAPPIST_1_DESCRIPTION)

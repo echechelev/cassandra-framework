@@ -51,7 +51,7 @@ STAR_SYSTEM = [
 @pytest.mark.regress
 @pytest.mark.galaxy_map
 @pytest.mark.interactions
-def test_successful_navigation_to_black_hole(galaxy_map_page):
+def test_successful_navigation_to_black_hole(galaxy):
     """
     Сценарий:
     1. Перейти на страницу 'Galaxy map Page'.
@@ -60,10 +60,10 @@ def test_successful_navigation_to_black_hole(galaxy_map_page):
     """
 
     # ⚡ ACT
-    galaxy_map_page.click_black_hole()
+    galaxy.click_black_hole()
 
     # ✅ ASSERT
-    galaxy_map_page.wait_for_url_strict('star-info.html?star=sagittarius-a')
+    galaxy.wait_for_url_strict("star-info.html?star=sagittarius-a")
 
 
 @allure.id("CAS-01-CAS-07")
@@ -75,7 +75,7 @@ def test_successful_navigation_to_black_hole(galaxy_map_page):
 @pytest.mark.interactions
 @pytest.mark.parametrize("cas_id, btn, expected_url, star_name", STAR_SYSTEM)
 def test_successful_navigation_to_a_star_system(
-    cas_id, galaxy_map_page, btn, expected_url, star_name
+    cas_id, galaxy, btn, expected_url, star_name
 ):
     allure.dynamic.id(cas_id)
     allure.dynamic.title(f"🌌 Успешная навигация к звёздной системе: {star_name}")
@@ -88,10 +88,10 @@ def test_successful_navigation_to_a_star_system(
     """
 
     # ⚡ ACT
-    galaxy_map_page.click_star(btn)
+    galaxy.click_star(btn)
 
     # ✅ ASSERT
-    galaxy_map_page.wait_for_url(expected_url_part=expected_url)
+    galaxy.wait_for_url(expected_url_part=expected_url)
 
 
 @allure.id("CAS-08")
@@ -101,7 +101,7 @@ def test_successful_navigation_to_a_star_system(
 @pytest.mark.regress
 @pytest.mark.galaxy_map
 @pytest.mark.interactions
-def test_successful_navigation_to_dashboard(galaxy_map_page):
+def test_successful_navigation_to_dashboard(galaxy):
     """
     Сценарий:
     1. Перейти на страницу 'Galaxy map Page'.
@@ -110,10 +110,10 @@ def test_successful_navigation_to_dashboard(galaxy_map_page):
     """
 
     # ⚡ ACT
-    galaxy_map_page.click_dashboard()
+    galaxy.click_dashboard()
 
     # ✅ ASSERT
-    galaxy_map_page.wait_for_url(data.DASHBOARD_URL)
+    galaxy.wait_for_url(data.DASHBOARD_URL)
 
 
 @allure.id("CAS-09")
@@ -123,7 +123,7 @@ def test_successful_navigation_to_dashboard(galaxy_map_page):
 @pytest.mark.regress
 @pytest.mark.galaxy_map
 @pytest.mark.interactions
-def test_successful_navigation_to_cis_index_table(galaxy_map_page):
+def test_successful_navigation_to_cis_index_table(galaxy):
     """
     Сценарий:
     1. Перейти на страницу 'Galaxy map Page'.
@@ -132,10 +132,10 @@ def test_successful_navigation_to_cis_index_table(galaxy_map_page):
     """
 
     # ⚡ ACT
-    galaxy_map_page.click_cis_index_table()
+    galaxy.click_cis_index_table()
 
     # ✅ ASSERT
-    galaxy_map_page.wait_for_url(data.CIS_INDEX_TABLE_URL)
+    galaxy.wait_for_url(data.CIS_INDEX_TABLE_URL)
 
 
 @allure.id("CAS-10")
@@ -145,7 +145,7 @@ def test_successful_navigation_to_cis_index_table(galaxy_map_page):
 @pytest.mark.regress
 @pytest.mark.galaxy_map
 @pytest.mark.interactions
-def test_star_button_hover_effect_validation(galaxy_map_page):
+def test_star_button_hover_effect_validation(galaxy):
     """
     Сценарий:
     1. Перейти на страницу 'Galaxy map Page'.
@@ -154,6 +154,4 @@ def test_star_button_hover_effect_validation(galaxy_map_page):
     """
 
     # ✅ ASSERT
-    galaxy_map_page.verify_hover_effects(
-        galaxy_map_page.sun_btn, "sun", expected_scale=1.15
-    )
+    galaxy.verify_hover_effects(galaxy.sun_btn, "sun", expected_scale=1.15)

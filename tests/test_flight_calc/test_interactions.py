@@ -12,7 +12,7 @@ from tests import data
 @pytest.mark.flight_calc
 @pytest.mark.interactions
 def test_successful_initialization_and_dependent_dropdowns_in_departure(
-    flight_calc_page,
+    flight,
 ):
     """
     Сценарий:
@@ -23,10 +23,10 @@ def test_successful_initialization_and_dependent_dropdowns_in_departure(
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
 
     # ✅ ASSERT
-    flight_calc_page.verify_dep_planets_populated(
+    flight.verify_dep_planets_populated(
         system_id=data.SOL_CALC_ID_SYSTEM,
         expected_planet_id=data.EARTH_CALC_SELECT,
         unexpected_planet_id=data.PROXIMA_B_CALC_SELECT,
@@ -40,7 +40,7 @@ def test_successful_initialization_and_dependent_dropdowns_in_departure(
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.interactions
-def test_successful_initialization_and_dependent_dropdowns_in_arrival(flight_calc_page):
+def test_successful_initialization_and_dependent_dropdowns_in_arrival(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -50,10 +50,10 @@ def test_successful_initialization_and_dependent_dropdowns_in_arrival(flight_cal
     """
 
     # ⚡ ACT
-    flight_calc_page.select_arr_system(data.TRAPPIST_1_CALC_ID_SYSTEM)
+    flight.select_arr_system(data.TRAPPIST_1_CALC_ID_SYSTEM)
 
     # ✅ ASSERT
-    flight_calc_page.verify_arr_planets_populated(
+    flight.verify_arr_planets_populated(
         system_id=data.TRAPPIST_1_CALC_ID_SYSTEM,
         expected_planet_id=data.TRAPPIST_1H_CALC_SELECT,
         unexpected_planet_id=data.TAU_CETI_F_CALC_SELECT,
@@ -67,7 +67,7 @@ def test_successful_initialization_and_dependent_dropdowns_in_arrival(flight_cal
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.interactions
-def test_verify_successful_form_clear(flight_calc_page):
+def test_verify_successful_form_clear(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -82,16 +82,16 @@ def test_verify_successful_form_clear(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.MARS_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.TAU_CETI_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.TAU_CETI_F_CALC_SELECT)
-    flight_calc_page.select_ship(voyager=True)
-    flight_calc_page.click_clear()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.MARS_CALC_SELECT)
+    flight.select_arr_system(data.TAU_CETI_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.TAU_CETI_F_CALC_SELECT)
+    flight.select_ship(voyager=True)
+    flight.click_clear()
 
     # ✅ ASSERT
-    flight_calc_page.verify_form_cleared()
-    flight_calc_page.verify_ship_selection_cleared()
+    flight.verify_form_cleared()
+    flight.verify_ship_selection_cleared()
 
 
 @allure.id("CAS-04")
@@ -101,7 +101,7 @@ def test_verify_successful_form_clear(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.interactions
-def test_opening_info_modal(flight_calc_page):
+def test_opening_info_modal(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -110,7 +110,7 @@ def test_opening_info_modal(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.click_info()
+    flight.click_info()
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(flight_calc_page.info_modal, data.CALC_MODAL_INFO)
+    flight.verify_text(flight.info_modal, data.CALC_MODAL_INFO)

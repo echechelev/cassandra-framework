@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.ui_navigation
-def test_initial_page_state(restore_page):
+def test_initial_page_state(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -22,24 +22,22 @@ def test_initial_page_state(restore_page):
     """
 
     # ✅ ASSERT
-    restore_page.verify_telemetry_color_not_cassandra(blue=True)
-    restore_page.verify_text(
+    restore.verify_telemetry_color_not_cassandra(blue=True)
+    restore.verify_text(
         {
-            restore_page.page_subtitle: data.RESTORATION_PROTOCOL,
-            restore_page.system_telemetry: data.BLUE_TELEMETRY_AWAITING_RESTORATION,
+            restore.page_subtitle: data.RESTORATION_PROTOCOL,
+            restore.system_telemetry: data.BLUE_TELEMETRY_AWAITING_RESTORATION,
         }
     )
-    restore_page.verify_empty_field_state(
+    restore.verify_empty_field_state(
         {
-            restore_page.callsign_input: False,
-            restore_page.recovery_cipher_input: False,
-            restore_page.new_access_code_input: False,
-            restore_page.confirm_access_code_input: False,
+            restore.callsign_input: False,
+            restore.recovery_cipher_input: False,
+            restore.new_access_code_input: False,
+            restore.confirm_access_code_input: False,
         }
     )
-    restore_page.verify_element_state(
-        restore_page.restore_access_btn, expected_state="disabled"
-    )
+    restore.verify_element_state(restore.restore_access_btn, expected_state="disabled")
 
 
 @allure.id("CAS-02")
@@ -49,7 +47,7 @@ def test_initial_page_state(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.ui_navigation
-def test_reactive_button_state(restore_page):
+def test_reactive_button_state(restore):
     """
     Сценарий:
     1. Перейти на страницу `Access Restoration`.
@@ -65,22 +63,22 @@ def test_reactive_button_state(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_TOO_SHORT)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_TOO_SHORT)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
+    restore.enter_callsign(data.CALLSIGN_TOO_SHORT)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
+    restore.enter_new_access_code(data.ACCESS_CODE_TOO_SHORT)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
 
     # ✅ ASSERT
-    restore_page.verify_element_state(restore_page.restore_access_btn, "disabled")
+    restore.verify_element_state(restore.restore_access_btn, "disabled")
 
     # ⚡ ACT
-    restore_page.enter_callsign(data.CALLSIGN_MIN_VALID_4_CHARS, clear=True)
-    restore_page.enter_recovery_cipher(data.MIN_VALID_LENGTH_STR, clear=True)
-    restore_page.enter_new_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
-    restore_page.enter_confirm_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
+    restore.enter_callsign(data.CALLSIGN_MIN_VALID_4_CHARS, clear=True)
+    restore.enter_recovery_cipher(data.MIN_VALID_LENGTH_STR, clear=True)
+    restore.enter_new_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
+    restore.enter_confirm_access_code(data.MIN_VALID_LENGTH_STR, clear=True)
 
     # ✅ ASSERT
-    restore_page.verify_element_state(restore_page.restore_access_btn, "enabled")
+    restore.verify_element_state(restore.restore_access_btn, "enabled")
 
 
 @allure.id("CAS-03")
@@ -90,7 +88,7 @@ def test_reactive_button_state(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.ui_navigation
-def test_toggle_access_code_visibility(restore_page):
+def test_toggle_access_code_visibility(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -103,31 +101,31 @@ def test_toggle_access_code_visibility(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    restore_page.click_toggle_new_access_code()
-    restore_page.click_toggle_confirm_access_code()
+    restore.click_toggle_new_access_code()
+    restore.click_toggle_confirm_access_code()
 
     # ✅ ASSERT
-    restore_page.verify_attribute(
+    restore.verify_attribute(
         {
-            restore_page.new_access_code_input: "text",
-            restore_page.confirm_access_code_input: "text",
+            restore.new_access_code_input: "text",
+            restore.confirm_access_code_input: "text",
         },
         attr_name="type",
     )
 
     # ⚡ ACT
-    restore_page.click_toggle_new_access_code()
-    restore_page.click_toggle_confirm_access_code()
+    restore.click_toggle_new_access_code()
+    restore.click_toggle_confirm_access_code()
 
     # ✅ ASSERT
-    restore_page.verify_attribute(
+    restore.verify_attribute(
         {
-            restore_page.new_access_code_input: "password",
-            restore_page.confirm_access_code_input: "password",
+            restore.new_access_code_input: "password",
+            restore.confirm_access_code_input: "password",
         },
         attr_name="type",
     )
@@ -140,7 +138,7 @@ def test_toggle_access_code_visibility(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.ui_navigation
-def test_navigation_to_login(restore_page):
+def test_navigation_to_login(restore):
     """
     Сценарий:
     1. Перейти на странцу 'Access Restoration'.
@@ -149,10 +147,10 @@ def test_navigation_to_login(restore_page):
     """
 
     # ⚡ ACT
-    restore_page.click_log_in()
+    restore.click_log_in()
 
     # ✅ ASSERT
-    restore_page.wait_for_url(data.LOGIN_URL)
+    restore.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-05")
@@ -162,7 +160,7 @@ def test_navigation_to_login(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.ui_navigation
-def test_navigation_to_signup(restore_page):
+def test_navigation_to_signup(restore):
     """
     Сценарий:
     1. Перейти на странцу 'Access Restoration'.
@@ -171,10 +169,10 @@ def test_navigation_to_signup(restore_page):
     """
 
     # ⚡ ACT
-    restore_page.click_sign_up()
+    restore.click_sign_up()
 
     # ✅ ASSERT
-    restore_page.wait_for_url(data.SIGNUP_URL)
+    restore.wait_for_url(data.SIGNUP_URL)
 
 
 @allure.id("CAS-06")
@@ -184,7 +182,7 @@ def test_navigation_to_signup(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.ui_navigation
-def test_sign_up_button_hover_effect_validation(restore_page):
+def test_sign_up_button_hover_effect_validation(restore):
     """
     Сценарий:
     1. Перейти на странцу 'Access Restoration'.
@@ -193,6 +191,4 @@ def test_sign_up_button_hover_effect_validation(restore_page):
     """
 
     # ✅ ASSERT
-    restore_page.verify_hover_effects(
-        restore_page.sign_up_btn, "Sign Up", expected_scale=1.15
-    )
+    restore.verify_hover_effects(restore.sign_up_btn, "Sign Up", expected_scale=1.15)

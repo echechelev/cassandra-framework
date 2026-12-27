@@ -12,7 +12,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.errors_ui
-def test_access_denied_redirect_on_empty_storage(dashboard_page):
+def test_access_denied_redirect_on_empty_storage(dashboard):
     """
     Сценарий:
     1. Перейти на страницу 'Dashboard Page'.
@@ -20,11 +20,11 @@ def test_access_denied_redirect_on_empty_storage(dashboard_page):
     3. Проверить: через 1.5 сек происходит автоматический редирект на 'login.html'.
     """
     # ✅ ASSERT
-    dashboard_page.verify_text(
-        dashboard_page.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
+    dashboard.verify_text(
+        dashboard.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
     )
-    dashboard_page.verify_telemetry_color_with_cassandra(red=True)
-    dashboard_page.wait_for_url(data.LOGIN_URL)
+    dashboard.verify_telemetry_color_with_cassandra(red=True)
+    dashboard.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -34,7 +34,7 @@ def test_access_denied_redirect_on_empty_storage(dashboard_page):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.errors_ui
-def test_redirect_corrupted_session(login_page):
+def test_redirect_corrupted_session(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -46,18 +46,18 @@ def test_redirect_corrupted_session(login_page):
     """
 
     # ⚡ ACT
-    login_page.set_corrupted_user_data(check_session=True)
+    login.set_corrupted_user_data(check_session=True)
 
-    dashboard_page = DashboardPage()
-    dashboard_page.open()
+    dashboard = DashboardPage()
+    dashboard.open()
 
     # ✅ ASSERT
-    dashboard_page.verify_text(
-        dashboard_page.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
+    dashboard.verify_text(
+        dashboard.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
     )
-    dashboard_page.verify_telemetry_color_with_cassandra(red=True)
-    dashboard_page.wait_for_url(data.LOGIN_URL)
-    dashboard_page.verify_user_data_in_storage(check_session=True, should_exist=False)
+    dashboard.verify_telemetry_color_with_cassandra(red=True)
+    dashboard.wait_for_url(data.LOGIN_URL)
+    dashboard.verify_user_data_in_storage(check_session=True, should_exist=False)
 
 
 @allure.id("CAS-03")
@@ -67,7 +67,7 @@ def test_redirect_corrupted_session(login_page):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.errors_ui
-def test_logout_protection_via_browser_back(dashboard_page_aurora):
+def test_logout_protection_via_browser_back(aurora):
     """
     Сценарий:
     1. Проверить: ключ 'currentUser' в 'sessionStorage' отсутствует (null).
@@ -80,17 +80,17 @@ def test_logout_protection_via_browser_back(dashboard_page_aurora):
     """
 
     # 🎬 ARRANGE
-    dashboard_page_aurora.click_uplink()
-    dashboard_page_aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
+    aurora.click_uplink()
+    aurora.wait_for_uplink_complete(data.CALLSIGN_AURORA)
 
     # ⚡ ACT
-    dashboard_page_aurora.logout_btn.click()
-    dashboard_page_aurora.wait_for_url(data.LOGIN_URL)
-    dashboard_page_aurora.click_browser_back()
+    aurora.logout_btn.click()
+    aurora.wait_for_url(data.LOGIN_URL)
+    aurora.click_browser_back()
 
     # ✅ ASSERT
-    dashboard_page_aurora.wait_for_url(data.LOGIN_URL)
-    dashboard_page_aurora.verify_user_data_in_storage(
+    aurora.wait_for_url(data.LOGIN_URL)
+    aurora.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_AURORA, check_session=True, should_exist=False
     )
 
@@ -102,7 +102,7 @@ def test_logout_protection_via_browser_back(dashboard_page_aurora):
 @pytest.mark.regress
 @pytest.mark.dashboard
 @pytest.mark.errors_ui
-def test_uplink_spam_click_protection(dashboard_page_aurora):
+def test_uplink_spam_click_protection(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -112,8 +112,8 @@ def test_uplink_spam_click_protection(dashboard_page_aurora):
     5. Проверить: контейнер прогресс-бара появился только один раз.
     """
     # ⚡ ACT
-    dashboard_page_aurora.spam_click_diagnostics()
+    aurora.spam_click_diagnostics()
 
     # ✅ ASSERT
-    dashboard_page_aurora.verify_progress_bar_appeared_once()
-    dashboard_page_aurora.verify_uplink_button_disabled()
+    aurora.verify_progress_bar_appeared_once()
+    aurora.verify_uplink_button_disabled()

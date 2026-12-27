@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.errors
-def test_reserved_callsign_aurora_blocked(signup_page):
+def test_reserved_callsign_aurora_blocked(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -24,20 +24,20 @@ def test_reserved_callsign_aurora_blocked(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_AURORA)
-    signup_page.select_role(data.ROLE_SPECIALIST)
+    signup.enter_full_name(data.NAME_AURORA)
+    signup.select_role(data.ROLE_SPECIALIST)
 
     # ⚡ ACT
-    signup_page.click_proceed()
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.error_message: data.RED_ERROR_CALLSIGN_AURORA_RESERVED,
-            signup_page.system_telemetry: data.RED_TELEMETRY_CALLSIGN_AURORA_EXISTS,
+            signup.error_message: data.RED_ERROR_CALLSIGN_AURORA_RESERVED,
+            signup.system_telemetry: data.RED_TELEMETRY_CALLSIGN_AURORA_EXISTS,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(red=True)
+    signup.verify_telemetry_color_not_cassandra(red=True)
 
 
 @allure.id("CAS-02")
@@ -47,7 +47,7 @@ def test_reserved_callsign_aurora_blocked(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.errors
-def test_reserved_callsign_orion_blocked(signup_page):
+def test_reserved_callsign_orion_blocked(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -60,20 +60,20 @@ def test_reserved_callsign_orion_blocked(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_ORION)
-    signup_page.select_role(data.ROLE_COMMANDER)
+    signup.enter_full_name(data.NAME_ORION)
+    signup.select_role(data.ROLE_COMMANDER)
 
     # ⚡ ACT
-    signup_page.click_proceed()
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.error_message: data.RED_ERROR_CALLSIGN_ORION_RESERVED,
-            signup_page.system_telemetry: data.RED_TELEMETRY_CALLSIGN_ORION_EXISTS,
+            signup.error_message: data.RED_ERROR_CALLSIGN_ORION_RESERVED,
+            signup.system_telemetry: data.RED_TELEMETRY_CALLSIGN_ORION_EXISTS,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(red=True)
+    signup.verify_telemetry_color_not_cassandra(red=True)
 
 
 @allure.id("CAS-03")
@@ -83,7 +83,7 @@ def test_reserved_callsign_orion_blocked(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.errors
-def test_wrong_role_for_nova(signup_page):
+def test_wrong_role_for_nova(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -96,20 +96,20 @@ def test_wrong_role_for_nova(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_COMMANDER)
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_COMMANDER)
 
     # ⚡ ACT
-    signup_page.click_proceed()
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.error_message: data.RED_ERROR_ROLE_MISMATCH,
-            signup_page.system_telemetry: data.RED_TELEMETRY_ROLE_MISMATCH,
+            signup.error_message: data.RED_ERROR_ROLE_MISMATCH,
+            signup.system_telemetry: data.RED_TELEMETRY_ROLE_MISMATCH,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(red=True)
+    signup.verify_telemetry_color_not_cassandra(red=True)
 
 
 @allure.id("CAS-04")
@@ -119,7 +119,7 @@ def test_wrong_role_for_nova(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.errors
-def test_reserved_callsign_knopa(signup_page):
+def test_reserved_callsign_knopa(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -132,20 +132,20 @@ def test_reserved_callsign_knopa(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_KNOPA)
-    signup_page.select_role(data.ROLE_COMMANDER)
+    signup.enter_full_name(data.NAME_KNOPA)
+    signup.select_role(data.ROLE_COMMANDER)
 
     # ⚡ ACT
-    signup_page.click_proceed()
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.error_message: data.RED_ERROR_CALLSIGN_KNOPA_RESERVED,
-            signup_page.system_telemetry: data.RED_TELEMETRY_CALLSIGN_KNOPA_EXISTS,
+            signup.error_message: data.RED_ERROR_CALLSIGN_KNOPA_RESERVED,
+            signup.system_telemetry: data.RED_TELEMETRY_CALLSIGN_KNOPA_EXISTS,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(red=True)
+    signup.verify_telemetry_color_not_cassandra(red=True)
 
 
 @allure.id("CAS-05")
@@ -155,7 +155,7 @@ def test_reserved_callsign_knopa(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.errors
-def test_unknown_callsign(signup_page):
+def test_unknown_callsign(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -168,20 +168,20 @@ def test_unknown_callsign(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_IVAN)
-    signup_page.select_role(data.ROLE_ENGINEER)
+    signup.enter_full_name(data.NAME_IVAN)
+    signup.select_role(data.ROLE_ENGINEER)
 
     # ⚡ ACT
-    signup_page.click_proceed()
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.error_message: data.RED_ERROR_CAPACITY_REACHED,
-            signup_page.system_telemetry: data.RED_TELEMETRY_UNKNOWN_USER,
+            signup.error_message: data.RED_ERROR_CAPACITY_REACHED,
+            signup.system_telemetry: data.RED_TELEMETRY_UNKNOWN_USER,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(red=True)
+    signup.verify_telemetry_color_not_cassandra(red=True)
 
 
 @allure.id("CAS-06")
@@ -191,7 +191,7 @@ def test_unknown_callsign(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.errors
-def test_access_codes_mismatch(signup_page):
+def test_access_codes_mismatch(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -206,24 +206,24 @@ def test_access_codes_mismatch(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
-    signup_page.click_complete_registration()
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
+    signup.click_complete_registration()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.error_security_message: data.RED_ERROR_SECURITY_FAILED,
-            signup_page.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
+            signup.error_security_message: data.RED_ERROR_SECURITY_FAILED,
+            signup.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(red=True)
+    signup.verify_telemetry_color_not_cassandra(red=True)
 
 
 @allure.id("CAS-07")
@@ -233,7 +233,7 @@ def test_access_codes_mismatch(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.errors
-def test_invalid_access_code_value(signup_page):
+def test_invalid_access_code_value(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -248,24 +248,24 @@ def test_invalid_access_code_value(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_WRONG)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
-    signup_page.click_complete_registration()
+    signup.enter_access_code(data.ACCESS_CODE_WRONG)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
+    signup.click_complete_registration()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.error_security_message: data.RED_ERROR_SECURITY_FAILED,
-            signup_page.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
+            signup.error_security_message: data.RED_ERROR_SECURITY_FAILED,
+            signup.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(red=True)
+    signup.verify_telemetry_color_not_cassandra(red=True)
 
 
 @allure.id("CAS-08")
@@ -275,7 +275,7 @@ def test_invalid_access_code_value(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.errors
-def test_invalid_recovery_cipher(signup_page):
+def test_invalid_recovery_cipher(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -290,21 +290,21 @@ def test_invalid_recovery_cipher(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_WRONG)
-    signup_page.click_complete_registration()
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_WRONG)
+    signup.click_complete_registration()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.error_security_message: data.RED_ERROR_SECURITY_FAILED,
-            signup_page.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
+            signup.error_security_message: data.RED_ERROR_SECURITY_FAILED,
+            signup.system_telemetry: data.RED_TELEMETRY_SECURITY_INVALID,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(red=True)
+    signup.verify_telemetry_color_not_cassandra(red=True)

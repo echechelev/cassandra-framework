@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_voyager_flight_earth_to_mars(flight_calc_page):
+def test_voyager_flight_earth_to_mars(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -25,15 +25,15 @@ def test_voyager_flight_earth_to_mars(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.MARS_CALC_SELECT)
-    flight_calc_page.select_ship(voyager=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.MARS_CALC_SELECT)
+    flight.select_ship(voyager=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=0, months=6, days=26)
+    flight.verify_flight_time(years=0, months=6, days=26)
 
 
 @allure.id("CAS-02")
@@ -43,7 +43,7 @@ def test_voyager_flight_earth_to_mars(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_parker_probe_flight_earth_to_proxima_b(flight_calc_page):
+def test_parker_probe_flight_earth_to_proxima_b(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -57,15 +57,15 @@ def test_parker_probe_flight_earth_to_proxima_b(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.ALPHA_CENTAURI_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.PROXIMA_B_CALC_SELECT)
-    flight_calc_page.select_ship(parker=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.ALPHA_CENTAURI_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.PROXIMA_B_CALC_SELECT)
+    flight.select_ship(parker=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=7678, months=4, days=0)
+    flight.verify_flight_time(years=7678, months=4, days=0)
 
 
 @allure.id("CAS-03")
@@ -75,7 +75,7 @@ def test_parker_probe_flight_earth_to_proxima_b(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def ttest_warp_drive_flight_earth_to_proxima_b(flight_calc_page):
+def ttest_warp_drive_flight_earth_to_proxima_b(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -89,15 +89,15 @@ def ttest_warp_drive_flight_earth_to_proxima_b(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.ALPHA_CENTAURI_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.PROXIMA_B_CALC_SELECT)
-    flight_calc_page.select_ship(warp=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.ALPHA_CENTAURI_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.PROXIMA_B_CALC_SELECT)
+    flight.select_ship(warp=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=10, months=1, days=2)
+    flight.verify_flight_time(years=10, months=1, days=2)
 
 
 @allure.id("CAS-04")
@@ -107,7 +107,7 @@ def ttest_warp_drive_flight_earth_to_proxima_b(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_voyager_flight_earth_to_tau_ceti_e(flight_calc_page):
+def test_voyager_flight_earth_to_tau_ceti_e(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -121,15 +121,15 @@ def test_voyager_flight_earth_to_tau_ceti_e(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.TAU_CETI_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.TAU_CETI_E_CALC_SELECT)
-    flight_calc_page.select_ship(voyager=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.TAU_CETI_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.TAU_CETI_E_CALC_SELECT)
+    flight.select_ship(voyager=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=257445, months=10, days=18)
+    flight.verify_flight_time(years=257445, months=10, days=18)
 
 
 @allure.id("CAS-05")
@@ -139,7 +139,7 @@ def test_voyager_flight_earth_to_tau_ceti_e(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_light_drive_flight_earth_to_tau_ceti_e(flight_calc_page):
+def test_light_drive_flight_earth_to_tau_ceti_e(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -153,15 +153,15 @@ def test_light_drive_flight_earth_to_tau_ceti_e(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.TAU_CETI_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.TAU_CETI_E_CALC_SELECT)
-    flight_calc_page.select_ship(light=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.TAU_CETI_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.TAU_CETI_E_CALC_SELECT)
+    flight.select_ship(light=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=137, months=4, days=23)
+    flight.verify_flight_time(years=137, months=4, days=23)
 
 
 @allure.id("CAS-06")
@@ -171,7 +171,7 @@ def test_light_drive_flight_earth_to_tau_ceti_e(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_warp_drive_flight_earth_to_trappist_1e(flight_calc_page):
+def test_warp_drive_flight_earth_to_trappist_1e(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -185,15 +185,15 @@ def test_warp_drive_flight_earth_to_trappist_1e(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.TRAPPIST_1_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.TRAPPIST_1E_CALC_SELECT)
-    flight_calc_page.select_ship(warp=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.TRAPPIST_1_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.TRAPPIST_1E_CALC_SELECT)
+    flight.select_ship(warp=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=91, months=9, days=27)
+    flight.verify_flight_time(years=91, months=9, days=27)
 
 
 @allure.id("CAS-07")
@@ -203,7 +203,7 @@ def test_warp_drive_flight_earth_to_trappist_1e(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_voyager_flight_earth_to_sun(flight_calc_page):
+def test_voyager_flight_earth_to_sun(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -217,15 +217,15 @@ def test_voyager_flight_earth_to_sun(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.SUN_CALC_SELECT)
-    flight_calc_page.select_ship(voyager=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.SUN_CALC_SELECT)
+    flight.select_ship(voyager=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=0, months=9, days=9)
+    flight.verify_flight_time(years=0, months=9, days=9)
 
 
 @allure.id("CAS-08")
@@ -235,7 +235,7 @@ def test_voyager_flight_earth_to_sun(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_voyager_flight_sun_to_earth(flight_calc_page):
+def test_voyager_flight_sun_to_earth(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -249,15 +249,15 @@ def test_voyager_flight_sun_to_earth(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.SUN_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_ship(voyager=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.SUN_CALC_SELECT)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.EARTH_CALC_SELECT)
+    flight.select_ship(voyager=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=0, months=9, days=9)
+    flight.verify_flight_time(years=0, months=9, days=9)
 
 
 @allure.id("CAS-09")
@@ -267,7 +267,7 @@ def test_voyager_flight_sun_to_earth(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_voyager_flight_sun_to_uranus(flight_calc_page):
+def test_voyager_flight_sun_to_uranus(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -281,15 +281,15 @@ def test_voyager_flight_sun_to_uranus(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.SUN_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.URANUS_CALC_SELECT)
-    flight_calc_page.select_ship(voyager=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.SUN_CALC_SELECT)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.URANUS_CALC_SELECT)
+    flight.select_ship(voyager=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=8, months=5, days=6)
+    flight.verify_flight_time(years=8, months=5, days=6)
 
 
 @allure.id("CAS-10")
@@ -299,7 +299,7 @@ def test_voyager_flight_sun_to_uranus(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.states
-def test_voyager_flight_sun_to_teegarden(flight_calc_page):
+def test_voyager_flight_sun_to_teegarden(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -313,12 +313,12 @@ def test_voyager_flight_sun_to_teegarden(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.SUN_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.TEEGARDEN_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.TEEGARDEN_CALC_SELECT)
-    flight_calc_page.select_ship(light=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.SUN_CALC_SELECT)
+    flight.select_arr_system(data.TEEGARDEN_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.TEEGARDEN_CALC_SELECT)
+    flight.select_ship(light=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=143, months=4, days=25)
+    flight.verify_flight_time(years=143, months=4, days=25)

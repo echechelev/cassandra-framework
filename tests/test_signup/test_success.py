@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.success
-def test_successful_transition_to_step_2(signup_page):
+def test_successful_transition_to_step_2(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -24,20 +24,20 @@ def test_successful_transition_to_step_2(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
 
     # ⚡ ACT
-    signup_page.click_proceed()
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.page_subtitle: data.PHASE_2_SECURITY,
-            signup_page.system_telemetry: data.BLUE_TELEMETRY_AWAITING_SECURITY,
+            signup.page_subtitle: data.PHASE_2_SECURITY,
+            signup.system_telemetry: data.BLUE_TELEMETRY_AWAITING_SECURITY,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(blue=True)
+    signup.verify_telemetry_color_not_cassandra(blue=True)
 
 
 @allure.id("CAS-02")
@@ -47,7 +47,7 @@ def test_successful_transition_to_step_2(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.success
-def test_successful_registration_nova(signup_page):
+def test_successful_registration_nova(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -64,25 +64,25 @@ def test_successful_registration_nova(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
-    signup_page.click_complete_registration()
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
+    signup.click_complete_registration()
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.page_subtitle: data.WELCOME_OPERATOR,
-            signup_page.system_telemetry: data.GREEN_TELEMETRY_REGISTRATION_COMPLETE,
+            signup.page_subtitle: data.WELCOME_OPERATOR,
+            signup.system_telemetry: data.GREEN_TELEMETRY_REGISTRATION_COMPLETE,
         }
     )
-    signup_page.verify_telemetry_color_not_cassandra(green=True)
-    signup_page.verify_step_3_summary(
+    signup.verify_telemetry_color_not_cassandra(green=True)
+    signup.verify_step_3_summary(
         expected_callsign=data.CALLSIGN_NOVA,
         expected_full_name=data.NAME_NOVA,
         expected_role=data.ROLE_DISPLAY_ENGINEER,
@@ -99,7 +99,7 @@ def test_successful_registration_nova(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.success
-def test_verify_local_storage_after_launch(signup_page):
+def test_verify_local_storage_after_launch(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -111,17 +111,17 @@ def test_verify_local_storage_after_launch(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
-    signup_page.click_complete_registration()
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_NOVA)
+    signup.click_complete_registration()
 
     # ✅ ASSERT
-    signup_page.verify_user_data_in_storage(
+    signup.verify_user_data_in_storage(
         expected_callsign=data.NAME_NOVA, check_local=True
     )

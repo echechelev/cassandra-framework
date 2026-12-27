@@ -21,15 +21,13 @@ def test_access_denied_redirect_on_empty_storage():
     """
 
     # ⚡ ACT
-    flight_calc_page = FlightCalcPage()
-    flight_calc_page.open_unauthenticated(data.FLIGHT_CALC_URL)
+    flight = FlightCalcPage()
+    flight.open_unauthenticated(data.FLIGHT_CALC_URL)
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(
-        flight_calc_page.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
-    )
-    flight_calc_page.verify_telemetry_color_with_cassandra(red=True)
-    flight_calc_page.wait_for_url(data.LOGIN_URL)
+    flight.verify_text(flight.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
+    flight.verify_telemetry_color_with_cassandra(red=True)
+    flight.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -39,7 +37,7 @@ def test_access_denied_redirect_on_empty_storage():
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.errors_ui
-def test_redirect_corrupted_session_mission_control(login_page):
+def test_redirect_corrupted_session_mission_control(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -51,18 +49,16 @@ def test_redirect_corrupted_session_mission_control(login_page):
     """
 
     # ⚡ ACT
-    login_page.set_corrupted_user_data(check_session=True)
+    login.set_corrupted_user_data(check_session=True)
 
-    flight_calc_page = FlightCalcPage()
-    flight_calc_page.open()
+    flight = FlightCalcPage()
+    flight.open()
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(
-        flight_calc_page.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
-    )
-    flight_calc_page.verify_telemetry_color_with_cassandra(red=True)
-    flight_calc_page.wait_for_url(data.LOGIN_URL)
-    flight_calc_page.verify_user_data_in_storage(check_session=True, should_exist=False)
+    flight.verify_text(flight.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
+    flight.verify_telemetry_color_with_cassandra(red=True)
+    flight.wait_for_url(data.LOGIN_URL)
+    flight.verify_user_data_in_storage(check_session=True, should_exist=False)
 
 
 @allure.id("CAS-03")
@@ -72,7 +68,7 @@ def test_redirect_corrupted_session_mission_control(login_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.errors_ui
-def test_validate_empty_system_selection(flight_calc_page):
+def test_validate_empty_system_selection(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -82,13 +78,11 @@ def test_validate_empty_system_selection(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_ship(voyager=True)
-    flight_calc_page.click_start_calc()
+    flight.select_ship(voyager=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(
-        flight_calc_page.alert_modal, data.CALC_MODAL_SELECT_SYSTEMS
-    )
+    flight.verify_text(flight.alert_modal, data.CALC_MODAL_SELECT_SYSTEMS)
 
 
 @allure.id("CAS-04")
@@ -98,7 +92,7 @@ def test_validate_empty_system_selection(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.errors_ui
-def test_validate_empty_planet_selection(flight_calc_page):
+def test_validate_empty_planet_selection(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -109,14 +103,12 @@ def test_validate_empty_planet_selection(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(
-        flight_calc_page.alert_modal, data.CALC_MODAL_SELECT_PLANETS
-    )
+    flight.verify_text(flight.alert_modal, data.CALC_MODAL_SELECT_PLANETS)
 
 
 @allure.id("CAS-05")
@@ -126,7 +118,7 @@ def test_validate_empty_planet_selection(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.errors_ui
-def test_validation_of_missing_vessel_selection(flight_calc_page):
+def test_validation_of_missing_vessel_selection(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -136,16 +128,14 @@ def test_validation_of_missing_vessel_selection(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.MARS_CALC_SELECT)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.MARS_CALC_SELECT)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(
-        flight_calc_page.alert_modal, data.CALC_MODAL_SELECT_VESSEL
-    )
+    flight.verify_text(flight.alert_modal, data.CALC_MODAL_SELECT_VESSEL)
 
 
 @allure.id("CAS-06")
@@ -155,7 +145,7 @@ def test_validation_of_missing_vessel_selection(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.errors_ui
-def test_intra_system_sol_light_drive_warning(flight_calc_page):
+def test_intra_system_sol_light_drive_warning(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -169,17 +159,15 @@ def test_intra_system_sol_light_drive_warning(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.MARS_CALC_SELECT)
-    flight_calc_page.select_ship(light=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.MARS_CALC_SELECT)
+    flight.select_ship(light=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(
-        flight_calc_page.warning_modal, data.CALC_MODAL_WARNING_EARTH_MARS
-    )
+    flight.verify_text(flight.warning_modal, data.CALC_MODAL_WARNING_EARTH_MARS)
 
 
 @allure.id("CAS-07")
@@ -189,7 +177,7 @@ def test_intra_system_sol_light_drive_warning(flight_calc_page):
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.errors_ui
-def test_intra_system_sol_warp_drive_warning(flight_calc_page):
+def test_intra_system_sol_warp_drive_warning(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -203,14 +191,12 @@ def test_intra_system_sol_warp_drive_warning(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.MARS_CALC_SELECT)
-    flight_calc_page.select_ship(warp=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.MARS_CALC_SELECT)
+    flight.select_ship(warp=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_text(
-        flight_calc_page.warning_modal, data.CALC_MODAL_WARNING_EARTH_MARS
-    )
+    flight.verify_text(flight.warning_modal, data.CALC_MODAL_WARNING_EARTH_MARS)

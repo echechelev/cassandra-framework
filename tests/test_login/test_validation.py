@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.validation
-def test_callsign_less_than_min_length(login_page):
+def test_callsign_less_than_min_length(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -21,11 +21,11 @@ def test_callsign_less_than_min_length(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_TOO_SHORT)
-    login_page.enter_access_code(data.ACCESS_CODE_AURORA)
+    login.enter_callsign(data.CALLSIGN_TOO_SHORT)
+    login.enter_access_code(data.ACCESS_CODE_AURORA)
 
     # ✅ ASSERT
-    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
+    login.verify_element_state(login.establish_connect_btn, "disabled")
 
 
 @allure.id("CAS-02")
@@ -35,7 +35,7 @@ def test_callsign_less_than_min_length(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.validation
-def test_access_code_less_than_min_length(login_page):
+def test_access_code_less_than_min_length(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -45,11 +45,11 @@ def test_access_code_less_than_min_length(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_AURORA)
-    login_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
+    login.enter_callsign(data.CALLSIGN_AURORA)
+    login.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
 
     # ✅ ASSERT
-    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
+    login.verify_element_state(login.establish_connect_btn, "disabled")
 
 
 @allure.id("CAS-03")
@@ -59,7 +59,7 @@ def test_access_code_less_than_min_length(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.validation
-def test_empty_callsign_with_valid_code(login_page):
+def test_empty_callsign_with_valid_code(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -69,10 +69,10 @@ def test_empty_callsign_with_valid_code(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_access_code(data.ACCESS_CODE_AURORA)
+    login.enter_access_code(data.ACCESS_CODE_AURORA)
 
     # ✅ ASSERT
-    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
+    login.verify_element_state(login.establish_connect_btn, "disabled")
 
 
 @allure.id("CAS-04")
@@ -82,7 +82,7 @@ def test_empty_callsign_with_valid_code(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.validation
-def test_empty_access_code_with_valid_callsign(login_page):
+def test_empty_access_code_with_valid_callsign(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -92,10 +92,10 @@ def test_empty_access_code_with_valid_callsign(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_AURORA)
+    login.enter_callsign(data.CALLSIGN_AURORA)
 
     # ✅ ASSERT
-    login_page.verify_element_state(login_page.establish_connect_btn, "disabled")
+    login.verify_element_state(login.establish_connect_btn, "disabled")
 
 
 @allure.id("CAS-05")
@@ -105,7 +105,7 @@ def test_empty_access_code_with_valid_callsign(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.validation
-def test_callsign_exceeds_max_length(login_page):
+def test_callsign_exceeds_max_length(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -114,7 +114,7 @@ def test_callsign_exceeds_max_length(login_page):
     """
 
     # ✅ ASSERT
-    login_page.verify_max_length(element=login_page.callsign_input, max_length=100)
+    login.verify_max_length(element=login.callsign_input, max_length=100)
 
 
 @allure.id("CAS-06")
@@ -124,7 +124,7 @@ def test_callsign_exceeds_max_length(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.validation
-def test_access_code_exceeds_max_length(login_page):
+def test_access_code_exceeds_max_length(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -133,7 +133,7 @@ def test_access_code_exceeds_max_length(login_page):
     """
 
     # ✅ ASSERT
-    login_page.verify_max_length(element=login_page.access_code_input, max_length=30)
+    login.verify_max_length(element=login.access_code_input, max_length=30)
 
 
 @allure.id("CAS-07")
@@ -143,7 +143,7 @@ def test_access_code_exceeds_max_length(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.validation
-def test_input_sanitization_callsign(login_page):
+def test_input_sanitization_callsign(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -157,20 +157,20 @@ def test_input_sanitization_callsign(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.SQL_INJECTION_PAYLOAD)
-    login_page.enter_access_code(data.ACCESS_CODE_AURORA)
+    login.enter_callsign(data.SQL_INJECTION_PAYLOAD)
+    login.enter_access_code(data.ACCESS_CODE_AURORA)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(red=True)
-    login_page.verify_text(
+    login.verify_telemetry_color_not_cassandra(red=True)
+    login.verify_text(
         {
-            login_page.callsign_input: "OR11",
-            login_page.auth_error_message: data.RED_ERROR_AUTH_INVALID,
-            login_page.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
+            login.callsign_input: "OR11",
+            login.auth_error_message: data.RED_ERROR_AUTH_INVALID,
+            login.system_telemetry: data.RED_TELEMETRY_SYSTEM_FAILURE,
         }
     )
 
-    login_page.verify_user_data_in_storage(check_session=True, should_exist=False)
+    login.verify_user_data_in_storage(check_session=True, should_exist=False)

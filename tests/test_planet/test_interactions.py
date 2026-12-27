@@ -12,7 +12,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.interactions
-def test_mercury_page_loads_successfully(planet_page):
+def test_mercury_page_loads_successfully(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=sun&planet=mercury'.
@@ -23,7 +23,7 @@ def test_mercury_page_loads_successfully(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_SUN["mercury"], expect_redirect=True
     )
 
@@ -43,7 +43,7 @@ def test_mercury_page_loads_successfully(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.interactions
-def test_proxima_b_page_loads_successfully(planet_page):
+def test_proxima_b_page_loads_successfully(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=alpha-centauri-a&planet=proxima-b'.
@@ -54,7 +54,7 @@ def test_proxima_b_page_loads_successfully(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_ALPHA_CENTAURI_A["proxima-b"], expect_redirect=True
     )
 
@@ -74,7 +74,7 @@ def test_proxima_b_page_loads_successfully(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.interactions
-def test_tau_ceti_e_page_loads_successfully(planet_page):
+def test_tau_ceti_e_page_loads_successfully(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=tau-ceti&planet=tau-ceti-e'.
@@ -85,7 +85,7 @@ def test_tau_ceti_e_page_loads_successfully(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_TAU_CETI["tau-ceti-e"], expect_redirect=True
     )
 
@@ -105,7 +105,7 @@ def test_tau_ceti_e_page_loads_successfully(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.interactions
-def test_epsilon_eridani_c_page_loads_successfully(planet_page):
+def test_epsilon_eridani_c_page_loads_successfully(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=epsilon-eridani&planet=epsilon-eridani-c'.
@@ -116,7 +116,7 @@ def test_epsilon_eridani_c_page_loads_successfully(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_EPSILON_ERIDANI["epsilon-eridani-c"], expect_redirect=True
     )
 
@@ -136,7 +136,7 @@ def test_epsilon_eridani_c_page_loads_successfully(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.interactions
-def test_teegarden_b_page_loads_successfully(planet_page):
+def test_teegarden_b_page_loads_successfully(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=teegarden&planet=teegarden-b'.
@@ -147,7 +147,7 @@ def test_teegarden_b_page_loads_successfully(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_TEEGARDEN["teegarden-b"], expect_redirect=True
     )
 
@@ -167,7 +167,7 @@ def test_teegarden_b_page_loads_successfully(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.interactions
-def test_trappist_1b_page_loads_successfully(planet_page):
+def test_trappist_1b_page_loads_successfully(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=trappist-1&planet=trappist-1b'.
@@ -178,7 +178,7 @@ def test_trappist_1b_page_loads_successfully(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_TRAPPIST_1["trappist-1b"], expect_redirect=True
     )
 
@@ -198,7 +198,7 @@ def test_trappist_1b_page_loads_successfully(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.interactions
-def test_navigate_to_sun_system_from_mercury(planet_page):
+def test_navigate_to_sun_system_from_mercury(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=sun&planet=mercury'.
@@ -207,7 +207,7 @@ def test_navigate_to_sun_system_from_mercury(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_SUN["mercury"], expect_redirect=True
     )
     planet.click_star_system()
@@ -223,7 +223,7 @@ def test_navigate_to_sun_system_from_mercury(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.interactions
-def test_navigate_to_alpha_centauri_a_from_proxima_b(planet_page):
+def test_navigate_to_alpha_centauri_a_from_proxima_b(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=alpha-centauri-a&planet=proxima-b'.
@@ -232,10 +232,10 @@ def test_navigate_to_alpha_centauri_a_from_proxima_b(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(
+    planet: PlanetPage = open_planet(
         data.PLANET_URL_ALPHA_CENTAURI_A["proxima-b"], expect_redirect=True
     )
     planet.click_star_system()
 
     # ✅ ASSERT
-    planet.wait_for_url_strict(data.STAR_SYSTEM_URL['alpha-centauri-a'])
+    planet.wait_for_url_strict(data.STAR_SYSTEM_URL["alpha-centauri-a"])

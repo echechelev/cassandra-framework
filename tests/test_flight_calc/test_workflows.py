@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.flight_calc
 @pytest.mark.workflows
-def test_voyager_flight_earth_to_mars(flight_calc_page):
+def test_voyager_flight_earth_to_mars(flight):
     """
     Сценарий:
     1. Перейти на страницу 'Flight calc page'.
@@ -31,26 +31,26 @@ def test_voyager_flight_earth_to_mars(flight_calc_page):
     """
 
     # ⚡ ACT
-    flight_calc_page.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight_calc_page.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight_calc_page.select_arr_planet(data.MARS_CALC_SELECT)
-    flight_calc_page.select_ship(voyager=True)
-    flight_calc_page.click_start_calc()
+    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_dep_planet(data.EARTH_CALC_SELECT)
+    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
+    flight.select_arr_planet(data.MARS_CALC_SELECT)
+    flight.select_ship(voyager=True)
+    flight.click_start_calc()
 
     # ✅ ASSERT
-    flight_calc_page.verify_flight_time(years=0, months=6, days=26)
+    flight.verify_flight_time(years=0, months=6, days=26)
 
     # ⚡ ACT
-    flight_calc_page.click_dashboard()
+    flight.click_dashboard()
 
     # ✅ ASSERT
-    flight_calc_page.wait_for_url(data.DASHBOARD_URL)
+    flight.wait_for_url(data.DASHBOARD_URL)
 
     # ⚡ ACT
-    flight_calc_page.click_browser_back()
+    flight.click_browser_back()
 
     # ✅ ASSERT
-    flight_calc_page.wait_for_url(data.FLIGHT_CALC_URL)
-    flight_calc_page.verify_form_cleared()
-    flight_calc_page.verify_ship_selection_cleared()
+    flight.wait_for_url(data.FLIGHT_CALC_URL)
+    flight.verify_form_cleared()
+    flight.verify_ship_selection_cleared()

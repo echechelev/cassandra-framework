@@ -9,9 +9,9 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_welcome_screen_visibility(mission_control):
+def test_welcome_screen_visibility(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -22,9 +22,9 @@ def test_welcome_screen_visibility(mission_control):
     """
 
     # ✅ ASSERT: Проверяем инварианты стартового экрана
-    mission_control.verify_text(mission_control.welcome_text, data.WELCOME_TEXT)
-    mission_control.verify_element_state(mission_control.plan_mission_btn, "enabled")
-    mission_control.verify_element_visibility(mission_control.wizard_cards, "hidden")
+    mission.verify_text(mission.welcome_text, data.WELCOME_TEXT)
+    mission.verify_element_state(mission.plan_mission_btn, "enabled")
+    mission.verify_element_visibility(mission.wizard_cards, "hidden")
 
 
 @allure.id("CAS-02")
@@ -32,9 +32,9 @@ def test_welcome_screen_visibility(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_start_wizard_by_clicking_plan_mission(mission_control):
+def test_start_wizard_by_clicking_plan_mission(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -46,27 +46,27 @@ def test_start_wizard_by_clicking_plan_mission(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
+    mission.click_plan_mission_btn()
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
+    mission.verify_element_visibility(
         {
-            mission_control.wizard_cards: "visible",
-            mission_control.welcome_text: "hidden",
-            mission_control.card_1_lock: "hidden",
-            mission_control.card_2_lock: "visible",
-            mission_control.card_3_lock: "visible",
-            mission_control.card_4_lock: "visible",
-            mission_control.card_5_lock: "visible",
+            mission.wizard_cards: "visible",
+            mission.welcome_text: "hidden",
+            mission.card_1_lock: "hidden",
+            mission.card_2_lock: "visible",
+            mission.card_3_lock: "visible",
+            mission.card_4_lock: "visible",
+            mission.card_5_lock: "visible",
         }
     )
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_1_title: data.CARD_1_TITLE,
-            mission_control.card_2_title: data.CLASSIFIED,
-            mission_control.card_3_title: data.CLASSIFIED,
-            mission_control.card_4_title: data.CLASSIFIED,
-            mission_control.card_5_title: data.CLASSIFIED,
+            mission.card_1_title: data.CARD_1_TITLE,
+            mission.card_2_title: data.CLASSIFIED,
+            mission.card_3_title: data.CLASSIFIED,
+            mission.card_4_title: data.CLASSIFIED,
+            mission.card_5_title: data.CLASSIFIED,
         }
     )
 
@@ -76,9 +76,9 @@ def test_start_wizard_by_clicking_plan_mission(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_open_destination_card_1_modal(mission_control):
+def test_open_destination_card_1_modal(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -90,20 +90,20 @@ def test_open_destination_card_1_modal(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
-    mission_control.click_card(1)
+    mission.click_plan_mission_btn()
+    mission.click_card(1)
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.modal_card_1_title: data.CARD_1_MODAL_TITLE,
-            mission_control.modal_card_1_warning_text: data.CARD_1_WARNING_TEXT,
+            mission.modal_card_1_title: data.CARD_1_MODAL_TITLE,
+            mission.modal_card_1_warning_text: data.CARD_1_WARNING_TEXT,
         }
     )
-    mission_control.verify_element_visibility(
+    mission.verify_element_visibility(
         {
-            mission_control.modal_card_1_system_select: "visible",
-            mission_control.modal_card_1_planet_select: "visible",
+            mission.modal_card_1_system_select: "visible",
+            mission.modal_card_1_planet_select: "visible",
         }
     )
 
@@ -113,9 +113,9 @@ def test_open_destination_card_1_modal(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_select_system_to_unlock_planet_dropdown(mission_control):
+def test_select_system_to_unlock_planet_dropdown(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -127,16 +127,14 @@ def test_select_system_to_unlock_planet_dropdown(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
-    mission_control.click_card(1)
-    mission_control.select_arrival_system(data.TAU_CETI_NAME_MC)
+    mission.click_plan_mission_btn()
+    mission.click_card(1)
+    mission.select_arrival_system(data.TAU_CETI_NAME_MC)
 
     # ✅ ASSERT
-    mission_control.verify_element_state(
-        mission_control.modal_card_1_planet_select, "enabled"
-    )
-    mission_control.verify_select_options(
-        mission_control.modal_card_1_planet_select,
+    mission.verify_element_state(mission.modal_card_1_planet_select, "enabled")
+    mission.verify_select_options(
+        mission.modal_card_1_planet_select,
         [
             data.TAU_CETI_E_NAME_MC,
             data.TAU_CETI_F_NAME_MC,
@@ -151,9 +149,9 @@ def test_select_system_to_unlock_planet_dropdown(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_select_planet_populates_info_block(mission_control):
+def test_select_planet_populates_info_block(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -169,20 +167,20 @@ def test_select_planet_populates_info_block(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
-    mission_control.click_card(1)
-    mission_control.select_arrival_system(data.TRAPPIST_1_NAME_MC)
-    mission_control.select_arrival_planet(data.TRAPPIST_1E_NAME_MC)
+    mission.click_plan_mission_btn()
+    mission.click_card(1)
+    mission.select_arrival_system(data.TRAPPIST_1_NAME_MC)
+    mission.select_arrival_planet(data.TRAPPIST_1E_NAME_MC)
 
     # ✅ ASSERT
-    mission_control.verify_element_color(
-        mission_control.modal_card_1_cis_value, "green", check_color=True
+    mission.verify_element_color(
+        mission.modal_card_1_cis_value, "green", check_color=True
     )
-    mission_control.verify_text(
-        mission_control.modal_card_1_circle_target_label,
+    mission.verify_text(
+        mission.modal_card_1_circle_target_label,
         data.TRAPPIST_1E_NAME,
     )
-    mission_control.verify_card_1_totals(
+    mission.verify_card_1_totals(
         expected_cis="77.0%",
         expected_distance="39.5 ly",
         expected_flight_time="91y 9m 28d",
@@ -194,9 +192,9 @@ def test_select_planet_populates_info_block(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_save_card_1(mission_control):
+def test_successfully_save_card_1(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -211,20 +209,20 @@ def test_successfully_save_card_1(mission_control):
     """
 
     # ⚡ ACT
-    mission_control.click_plan_mission_btn()
-    mission_control.click_card(1)
-    mission_control.select_arrival_system(data.TRAPPIST_1_NAME_MC)
-    mission_control.select_arrival_planet(data.TRAPPIST_1H_NAME_MC)
-    mission_control.click_accept_btn()
+    mission.click_plan_mission_btn()
+    mission.click_card(1)
+    mission.select_arrival_system(data.TRAPPIST_1_NAME_MC)
+    mission.select_arrival_planet(data.TRAPPIST_1H_NAME_MC)
+    mission.click_accept_btn()
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_1_planet_name: data.TRAPPIST_1_NAME,
-            mission_control.card_1_status: data.CARD_STATUS,
+            mission.card_1_planet_name: data.TRAPPIST_1_NAME,
+            mission.card_1_status: data.CARD_STATUS,
         }
     )
-    mission_control.verify_session_storage_key(data.DESTINATION_CARD_KEY)
+    mission.verify_session_storage_key(data.DESTINATION_CARD_KEY)
 
 
 @allure.id("CAS-07")
@@ -232,9 +230,9 @@ def test_successfully_save_card_1(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_open_directive_card_2_modal(mission_control):
+def test_open_directive_card_2_modal(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -247,21 +245,21 @@ def test_open_directive_card_2_modal(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.ALPHA_CENTAURI_NAME_MC, planet_name=data.PROXIMA_B_NAME_MC
     )
 
     # ⚡ ACT
-    mission_control.click_card(2)
+    mission.click_card(2)
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.modal_card_2_title: data.CARD_2_TITLE,
-            mission_control.modal_card_2_type_orbital: data.DIRECTIVE_ORBITAL,
-            mission_control.modal_card_2_type_expedition: data.DIRECTIVE_EXPEDITION,
-            mission_control.modal_card_2_type_colonization: data.DIRECTIVE_COLONIZATION,
-            mission_control.modal_card_2_info_text: data.CARD_2_INFO_TEXT,
+            mission.modal_card_2_title: data.CARD_2_TITLE,
+            mission.modal_card_2_type_orbital: data.DIRECTIVE_ORBITAL,
+            mission.modal_card_2_type_expedition: data.DIRECTIVE_EXPEDITION,
+            mission.modal_card_2_type_colonization: data.DIRECTIVE_COLONIZATION,
+            mission.modal_card_2_info_text: data.CARD_2_INFO_TEXT,
         }
     )
 
@@ -271,9 +269,9 @@ def test_open_directive_card_2_modal(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_selecting_directive_refreshes_info_block(mission_control):
+def test_selecting_directive_refreshes_info_block(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -285,21 +283,21 @@ def test_selecting_directive_refreshes_info_block(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
 
     # ⚡ ACT
-    mission_control.click_card(2)
-    mission_control.click_directive(expedition=True)
+    mission.click_card(2)
+    mission.click_directive(expedition=True)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.modal_card_2_info_text,
+    mission.verify_text(
+        mission.modal_card_2_info_text,
         data.INFO_TEXT_EXPEDITION,
     )
-    mission_control.verify_element_has_class(
-        mission_control.modal_card_2_directive_expedition_circle, "directive-selected"
+    mission.verify_element_has_class(
+        mission.modal_card_2_directive_expedition_circle, "directive-selected"
     )
 
 
@@ -308,9 +306,9 @@ def test_selecting_directive_refreshes_info_block(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_save_card_2(mission_control):
+def test_successfully_save_card_2(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -325,23 +323,23 @@ def test_successfully_save_card_2(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TEEGARDEN_NAME_MC, planet_name=data.TEEGARDEN_B_NAME_MC
     )
 
     # ⚡ ACT
-    mission_control.click_card(2)
-    mission_control.click_directive(orbital=True)
-    mission_control.click_accept_btn()
+    mission.click_card(2)
+    mission.click_directive(orbital=True)
+    mission.click_accept_btn()
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_2_directive_name: data.DIRECTIVE_ORBITAL,
-            mission_control.card_2_status: data.CARD_STATUS,
+            mission.card_2_directive_name: data.DIRECTIVE_ORBITAL,
+            mission.card_2_status: data.CARD_STATUS,
         }
     )
-    mission_control.verify_session_storage_key(data.DIRECTIVE_CARD_KEY)
+    mission.verify_session_storage_key(data.DIRECTIVE_CARD_KEY)
 
 
 @allure.id("CAS-10")
@@ -349,9 +347,9 @@ def test_successfully_save_card_2(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_open_vessel_card_3_modal(mission_control):
+def test_open_vessel_card_3_modal(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -366,21 +364,21 @@ def test_open_vessel_card_3_modal(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ⚡ ACT
-    mission_control.click_card(3)
+    mission.click_card(3)
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.modal_card_3_title: data.CARD_3_MODAL_TITLE,
-            mission_control.modal_card_3_vessel_type: data.DIRECTIVE_ORBITAL,
-            mission_control.modal_card_3_vessel_name: data.VESSEL_HORIZON,
-            mission_control.modal_card_3_engine_info_text: data.ENGINE_INFO_PLACEHOLDER,
+            mission.modal_card_3_title: data.CARD_3_MODAL_TITLE,
+            mission.modal_card_3_vessel_type: data.DIRECTIVE_ORBITAL,
+            mission.modal_card_3_vessel_name: data.VESSEL_HORIZON,
+            mission.modal_card_3_engine_info_text: data.ENGINE_INFO_PLACEHOLDER,
         }
     )
 
@@ -390,9 +388,9 @@ def test_open_vessel_card_3_modal(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_drive_selection_updates_speedometer_and_description(mission_control):
+def test_drive_selection_updates_speedometer_and_description(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -406,25 +404,23 @@ def test_drive_selection_updates_speedometer_and_description(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_E_NAME_MC
     )
-    mission_control.fill_card_2(data.DIRECTIVE_EXPEDITION)
+    mission.fill_card_2(data.DIRECTIVE_EXPEDITION)
 
     # ⚡ ACT
-    mission_control.click_card(3)
-    mission_control.select_drive_type(drive_name=data.DRIVE_PLASMA)
+    mission.click_card(3)
+    mission.select_drive_type(drive_name=data.DRIVE_PLASMA)
 
     # ✅ ASSERT
-    mission_control.verify_text(
-        mission_control.modal_card_3_engine_info_text, data.ENGINE_INFO_PLASMA
-    )
-    mission_control.verify_element_color(
-        mission_control.modal_card_3_engine_info_container,
+    mission.verify_text(mission.modal_card_3_engine_info_text, data.ENGINE_INFO_PLASMA)
+    mission.verify_element_color(
+        mission.modal_card_3_engine_info_container,
         color_name="gold",
         check_border=True,
     )
-    mission_control.verify_speed_needle_by_speed(data.SPEED_PLASMA)
+    mission.verify_speed_needle_by_speed(data.SPEED_PLASMA)
 
 
 @allure.id("CAS-12")
@@ -432,9 +428,9 @@ def test_drive_selection_updates_speedometer_and_description(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_save_card_3(mission_control):
+def test_successfully_save_card_3(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -449,25 +445,25 @@ def test_successfully_save_card_3(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.EPSILON_ERIDANI_NAME_MC,
         planet_name=data.EPSILON_ERIDANI_C_NAME_MC,
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
+    mission.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
 
     # ⚡ ACT
-    mission_control.click_card(3)
-    mission_control.select_drive_type(data.DRIVE_GENESIS)
-    mission_control.click_accept_btn()
+    mission.click_card(3)
+    mission.select_drive_type(data.DRIVE_GENESIS)
+    mission.click_accept_btn()
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_3_vessel_name: data.VESSEL_PANGAEA,
-            mission_control.card_3_status: data.CARD_STATUS,
+            mission.card_3_vessel_name: data.VESSEL_PANGAEA,
+            mission.card_3_status: data.CARD_STATUS,
         }
     )
-    mission_control.verify_session_storage_key(data.VESSEL_CARD_KEY)
+    mission.verify_session_storage_key(data.VESSEL_CARD_KEY)
 
 
 @allure.id("CAS-13")
@@ -475,9 +471,9 @@ def test_successfully_save_card_3(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_open_vessel_card_4_modals(mission_control):
+def test_open_vessel_card_4_modals(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -497,54 +493,54 @@ def test_open_vessel_card_4_modals(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_PLASMA)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_PLASMA)
 
     # ⚡ ACT 1: Открываем первую модалку карты 4
-    mission_control.click_card(4)
-    mission_control.click_start_config_btn()
+    mission.click_card(4)
+    mission.click_start_config_btn()
 
     # ✅ ASSERT 1: Проверяем модалку шага 1
-    mission_control.verify_text(mission_control.modal_card_4_title, data.TITLE_SENSOR)
-    mission_control.verify_element_visibility(
+    mission.verify_text(mission.modal_card_4_title, data.TITLE_SENSOR)
+    mission.verify_element_visibility(
         {
-            mission_control.modal_card_4_sensors_basic: "visible",
-            mission_control.modal_card_4_sensors_standard: "visible",
-            mission_control.modal_card_4_sensors_deep: "visible",
-            mission_control.modal_card_4_total_container: "visible",
+            mission.modal_card_4_sensors_basic: "visible",
+            mission.modal_card_4_sensors_standard: "visible",
+            mission.modal_card_4_sensors_deep: "visible",
+            mission.modal_card_4_total_container: "visible",
         }
     )
 
     # ⚡ ACT 2: Открываем вторую модалку карты 4
-    mission_control.click_config_orb(data.ORB_SENSORS_DEEP)
-    mission_control.click_next_btn()
+    mission.click_config_orb(data.ORB_SENSORS_DEEP)
+    mission.click_next_btn()
 
     # ✅ ASSERT 2: Проверяем модалку шага 2
-    mission_control.verify_text(mission_control.modal_card_4_title, data.TITLE_SHIELD)
-    mission_control.verify_element_visibility(
+    mission.verify_text(mission.modal_card_4_title, data.TITLE_SHIELD)
+    mission.verify_element_visibility(
         {
-            mission_control.modal_card_4_shields_minimal: "visible",
-            mission_control.modal_card_4_shields_medium: "visible",
-            mission_control.modal_card_4_shields_full: "visible",
-            mission_control.modal_card_4_total_container: "visible",
+            mission.modal_card_4_shields_minimal: "visible",
+            mission.modal_card_4_shields_medium: "visible",
+            mission.modal_card_4_shields_full: "visible",
+            mission.modal_card_4_total_container: "visible",
         }
     )
 
     # ⚡ ACT 3: Открываем третью модалку карты 4
-    mission_control.click_config_orb(data.ORB_SHIELDS_FULL)
-    mission_control.click_next_btn()
+    mission.click_config_orb(data.ORB_SHIELDS_FULL)
+    mission.click_next_btn()
 
     # ✅ ASSERT 3: Проверяем модалку шага 3
-    mission_control.verify_text(mission_control.modal_card_4_title, data.TITLE_FLIGHT)
-    mission_control.verify_element_visibility(
+    mission.verify_text(mission.modal_card_4_title, data.TITLE_FLIGHT)
+    mission.verify_element_visibility(
         {
-            mission_control.modal_card_4_control_programmed: "visible",
-            mission_control.modal_card_4_control_adaptive: "visible",
-            mission_control.modal_card_4_control_ai: "visible",
-            mission_control.modal_card_4_total_container: "visible",
+            mission.modal_card_4_control_programmed: "visible",
+            mission.modal_card_4_control_adaptive: "visible",
+            mission.modal_card_4_control_ai: "visible",
+            mission.modal_card_4_total_container: "visible",
         }
     )
 
@@ -554,9 +550,9 @@ def test_open_vessel_card_4_modals(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_card_4_wizard_steps_interaction(mission_control):
+def test_card_4_wizard_steps_interaction(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -578,54 +574,54 @@ def test_card_4_wizard_steps_interaction(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TEEGARDEN_NAME_MC, planet_name=data.TEEGARDEN_B_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
-    mission_control.fill_card_3(drive_name=data.DRIVE_GENESIS)
+    mission.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
+    mission.fill_card_3(drive_name=data.DRIVE_GENESIS)
 
-    mission_control.click_card(4)
-    mission_control.click_start_config_btn()
+    mission.click_card(4)
+    mission.click_start_config_btn()
 
     # ⚡ ШАГ 1: СЕНСОРЫ
-    mission_control.click_config_orb(data.ORB_SENSORS_STANDARD)
+    mission.click_config_orb(data.ORB_SENSORS_STANDARD)
 
     # ✅ ASSERT 1
-    mission_control.verify_element_has_class(
-        mission_control.modal_card_4_sensors_standard, "active", check_parent=True
+    mission.verify_element_has_class(
+        mission.modal_card_4_sensors_standard, "active", check_parent=True
     )
-    mission_control.verify_card_4_totals(expected_speed="0.29c", expected_success="57%")
-    mission_control.verify_element_visibility(mission_control.next_btn, "visible")
+    mission.verify_card_4_totals(expected_speed="0.29c", expected_success="57%")
+    mission.verify_element_visibility(mission.next_btn, "visible")
 
     # ⚡ ШАГ 2: ЩИТЫ
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_SHIELDS_MEDIUM)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_SHIELDS_MEDIUM)
 
     # ✅ ASSERT 2
-    mission_control.verify_element_has_class(
-        mission_control.modal_card_4_shields_medium, "active", check_parent=True
+    mission.verify_element_has_class(
+        mission.modal_card_4_shields_medium, "active", check_parent=True
     )
-    mission_control.verify_card_4_totals(expected_speed="0.27c", expected_success="64%")
-    mission_control.verify_element_visibility(
+    mission.verify_card_4_totals(expected_speed="0.27c", expected_success="64%")
+    mission.verify_element_visibility(
         {
-            mission_control.back_btn: "visible",
-            mission_control.next_btn: "visible",
+            mission.back_btn: "visible",
+            mission.next_btn: "visible",
         }
     )
 
     # ⚡ ШАГ 3: КОНТРОЛЬ
-    mission_control.click_next_btn()
-    mission_control.click_config_orb(data.ORB_CONTROL_ADAPTIVE)
+    mission.click_next_btn()
+    mission.click_config_orb(data.ORB_CONTROL_ADAPTIVE)
 
     # ✅ ASSERT 3
-    mission_control.verify_element_has_class(
-        mission_control.modal_card_4_control_adaptive, "active", check_parent=True
+    mission.verify_element_has_class(
+        mission.modal_card_4_control_adaptive, "active", check_parent=True
     )
-    mission_control.verify_card_4_totals(expected_speed="0.26c", expected_success="70%")
-    mission_control.verify_element_visibility(
+    mission.verify_card_4_totals(expected_speed="0.26c", expected_success="70%")
+    mission.verify_element_visibility(
         {
-            mission_control.back_btn: "visible",
-            mission_control.accept_btn: "visible",
+            mission.back_btn: "visible",
+            mission.accept_btn: "visible",
         }
     )
 
@@ -635,9 +631,9 @@ def test_card_4_wizard_steps_interaction(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_save_card_4(mission_control):
+def test_successfully_save_card_4(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -652,26 +648,26 @@ def test_successfully_save_card_4(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TEEGARDEN_NAME_MC, planet_name=data.TEEGARDEN_B_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
-    mission_control.fill_card_3(drive_name=data.DRIVE_GENESIS)
+    mission.fill_card_2(directive=data.DIRECTIVE_COLONIZATION)
+    mission.fill_card_3(drive_name=data.DRIVE_GENESIS)
 
     # ⚡ ACT
-    mission_control.fill_card_4(
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_STANDARD,
         shields=data.ORB_SHIELDS_MEDIUM,
         control=data.ORB_CONTROL_ADAPTIVE,
     )
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_4_configuration: "STD/MEDIUM/ADAPT",
-            mission_control.card_4_status: data.CARD_STATUS,
+            mission.card_4_configuration: "STD/MEDIUM/ADAPT",
+            mission.card_4_status: data.CARD_STATUS,
         }
     )
-    mission_control.verify_session_storage_key(data.CONFIGURATION_CARD_KEY)
+    mission.verify_session_storage_key(data.CONFIGURATION_CARD_KEY)
 
 
 @allure.id("CAS-16")
@@ -679,9 +675,9 @@ def test_successfully_save_card_4(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_open_vessel_card_5_modal(mission_control):
+def test_open_vessel_card_5_modal(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -694,30 +690,28 @@ def test_open_vessel_card_5_modal(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_STANDARD,
         shields=data.ORB_SHIELDS_MEDIUM,
         control=data.ORB_CONTROL_ADAPTIVE,
     )
 
     # ⚡ ACT
-    mission_control.click_card(5)
+    mission.click_card(5)
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.modal_card_5_title: data.CARD_5_MODAL_TITLE,
-            mission_control.modal_card_5_click_hint: data.CLICK_TITLE,
+            mission.modal_card_5_title: data.CARD_5_MODAL_TITLE,
+            mission.modal_card_5_click_hint: data.CLICK_TITLE,
         }
     )
-    mission_control.verify_element_visibility(
-        mission_control.modal_card_5_data_block, "visible"
-    )
+    mission.verify_element_visibility(mission.modal_card_5_data_block, "visible")
 
 
 @allure.id("CAS-17")
@@ -725,9 +719,9 @@ def test_open_vessel_card_5_modal(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_calculate_trajectory_via_route_click(mission_control):
+def test_calculate_trajectory_via_route_click(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -740,26 +734,24 @@ def test_calculate_trajectory_via_route_click(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_STANDARD,
         shields=data.ORB_SHIELDS_MEDIUM,
         control=data.ORB_CONTROL_ADAPTIVE,
     )
 
     # ⚡ ACT
-    mission_control.click_card(5)
-    mission_control.click_trajectory_zone()
+    mission.click_card(5)
+    mission.click_trajectory_zone()
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
-        mission_control.modal_card_5_click_hint, "hidden"
-    )
-    mission_control.verify_card_5_data(
+    mission.verify_element_visibility(mission.modal_card_5_click_hint, "hidden")
+    mission.verify_card_5_data(
         expected_speed="0.34c", expected_time="40y 4m 27d", expected_success="70%"
     )
 
@@ -769,9 +761,9 @@ def test_calculate_trajectory_via_route_click(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_save_card_5(mission_control):
+def test_successfully_save_card_5(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -786,31 +778,31 @@ def test_successfully_save_card_5(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TAU_CETI_NAME_MC, planet_name=data.TAU_CETI_F_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_EXPEDITION)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_STANDARD,
         shields=data.ORB_SHIELDS_MEDIUM,
         control=data.ORB_CONTROL_ADAPTIVE,
     )
 
     # ⚡ ACT
-    mission_control.click_card(5)
-    mission_control.click_trajectory_zone()
-    mission_control.click_accept_btn()
+    mission.click_card(5)
+    mission.click_trajectory_zone()
+    mission.click_accept_btn()
 
     # ✅ ASSERT
-    mission_control.verify_text(
+    mission.verify_text(
         {
-            mission_control.card_5_planet_name: data.TAU_CETI_F_NAME,
-            mission_control.card_5_status: data.CARD_STATUS,
+            mission.card_5_planet_name: data.TAU_CETI_F_NAME,
+            mission.card_5_status: data.CARD_STATUS,
         }
     )
 
-    mission_control.verify_session_storage_key(data.TRAJECTORY_CARD_KEY)
+    mission.verify_session_storage_key(data.TRAJECTORY_CARD_KEY)
 
 
 @allure.id("CAS-19")
@@ -818,9 +810,9 @@ def test_successfully_save_card_5(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_edit_card_1(mission_control):
+def test_successfully_edit_card_1(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -835,31 +827,29 @@ def test_successfully_edit_card_1(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
     )
 
     # ⚡ ACT 1
-    mission_control.click_edit_card(1)
+    mission.click_edit_card(1)
 
     # ✅ ASSERT 1
-    mission_control.verify_element_visibility(
+    mission.verify_element_visibility(
         {
-            mission_control.accept_btn: "hidden",
-            mission_control.save_btn: "visible",
+            mission.accept_btn: "hidden",
+            mission.save_btn: "visible",
         }
     )
 
     # ⚡ ACT 2
-    mission_control.edit_arrival_system(data.TAU_CETI_NAME_MC)
-    mission_control.edit_arrival_planet(data.TAU_CETI_F_NAME_MC)
-    mission_control.click_save_btn()
+    mission.edit_arrival_system(data.TAU_CETI_NAME_MC)
+    mission.edit_arrival_planet(data.TAU_CETI_F_NAME_MC)
+    mission.click_save_btn()
 
     # ✅ ASSERT 2
-    mission_control.verify_text(
-        mission_control.card_1_planet_name, data.TAU_CETI_F_NAME
-    )
-    mission_control.verify_session_storage_content("DestinationCard1", data.EDIT_CARD_1)
+    mission.verify_text(mission.card_1_planet_name, data.TAU_CETI_F_NAME)
+    mission.verify_session_storage_content("DestinationCard1", data.EDIT_CARD_1)
 
 
 @allure.id("CAS-20")
@@ -867,9 +857,9 @@ def test_successfully_edit_card_1(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_edit_card_2(mission_control):
+def test_successfully_edit_card_2(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -885,38 +875,34 @@ def test_successfully_edit_card_2(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
 
     # ⚡ ACT 1
-    mission_control.click_edit_card(2)
+    mission.click_edit_card(2)
 
     # ✅ ASSERT 1
-    mission_control.verify_element_visibility(
+    mission.verify_element_visibility(
         {
-            mission_control.accept_btn: "hidden",
-            mission_control.save_btn: "visible",
+            mission.accept_btn: "hidden",
+            mission.save_btn: "visible",
         }
     )
 
     # ⚡ ACT 2
-    mission_control.click_edit_directive(expedition=True)
+    mission.click_edit_directive(expedition=True)
 
     # ✅ ASSERT 2
-    mission_control.verify_text(
-        mission_control.modal_card_2_info_text, data.INFO_TEXT_EXPEDITION
-    )
+    mission.verify_text(mission.modal_card_2_info_text, data.INFO_TEXT_EXPEDITION)
 
     # ⚡ ACT 3
-    mission_control.click_save_btn()
+    mission.click_save_btn()
 
     # ✅ ASSERT 3
-    mission_control.verify_text(
-        mission_control.card_2_directive_name, data.DIRECTIVE_EXPEDITION
-    )
-    mission_control.verify_session_storage_content("DirectiveCard2", data.EDIT_CARD_2)
+    mission.verify_text(mission.card_2_directive_name, data.DIRECTIVE_EXPEDITION)
+    mission.verify_session_storage_content("DirectiveCard2", data.EDIT_CARD_2)
 
 
 @allure.id("CAS-21")
@@ -924,9 +910,9 @@ def test_successfully_edit_card_2(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_edit_card_3(mission_control):
+def test_successfully_edit_card_3(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -942,37 +928,35 @@ def test_successfully_edit_card_3(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
 
     # ⚡ ACT 1
-    mission_control.click_edit_card(3)
+    mission.click_edit_card(3)
 
     # ✅ ASSERT 1
-    mission_control.verify_element_visibility(
+    mission.verify_element_visibility(
         {
-            mission_control.accept_btn: "hidden",
-            mission_control.save_btn: "visible",
+            mission.accept_btn: "hidden",
+            mission.save_btn: "visible",
         }
     )
 
     # ⚡ ACT 2
-    mission_control.edit_drive_type(data.DRIVE_PLASMA)
+    mission.edit_drive_type(data.DRIVE_PLASMA)
 
     # ✅ ASSERT 2
-    mission_control.verify_text(
-        mission_control.modal_card_3_engine_info_text, data.ENGINE_INFO_PLASMA
-    )
+    mission.verify_text(mission.modal_card_3_engine_info_text, data.ENGINE_INFO_PLASMA)
 
     # ⚡ ACT 3
-    mission_control.click_save_btn()
+    mission.click_save_btn()
 
     # ✅ ASSERT 3
-    mission_control.verify_text(mission_control.card_3_engine_name, data.DRIVE_PLASMA)
-    mission_control.verify_session_storage_content("VesselCard3", data.EDIT_CARD_3)
+    mission.verify_text(mission.card_3_engine_name, data.DRIVE_PLASMA)
+    mission.verify_session_storage_content("VesselCard3", data.EDIT_CARD_3)
 
 
 @allure.id("CAS-22")
@@ -980,9 +964,9 @@ def test_successfully_edit_card_3(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_edit_card_4(mission_control):
+def test_successfully_edit_card_4(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -1004,65 +988,61 @@ def test_successfully_edit_card_4(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_BASIC,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
 
     # ⚡ ACT 1: Редактирование "Sensor Array"
-    mission_control.click_edit_card(4)
-    mission_control.edit_config_orb(data.ORB_SENSORS_STANDARD)
+    mission.click_edit_card(4)
+    mission.edit_config_orb(data.ORB_SENSORS_STANDARD)
 
     # ✅ ASSERT 1: Проверяем подсветку орба и пересчет параметров
-    mission_control.verify_element_has_class(
-        mission_control.modal_card_4_sensors_standard, "active", check_parent=True
+    mission.verify_element_has_class(
+        mission.modal_card_4_sensors_standard, "active", check_parent=True
     )
-    mission_control.verify_card_4_totals(expected_speed="0.48c", expected_success="50%")
+    mission.verify_card_4_totals(expected_speed="0.48c", expected_success="50%")
 
     # ⚡ ACT 2: Редактирование "Shield Systems"
-    mission_control.click_next_btn()
-    mission_control.edit_config_orb(data.ORB_SHIELDS_MEDIUM)
+    mission.click_next_btn()
+    mission.edit_config_orb(data.ORB_SHIELDS_MEDIUM)
 
     # ✅ ASSERT 2: Проверяем подсветку орба и пересчет параметров
-    mission_control.verify_element_has_class(
-        mission_control.modal_card_4_shields_medium, "active", check_parent=True
+    mission.verify_element_has_class(
+        mission.modal_card_4_shields_medium, "active", check_parent=True
     )
-    mission_control.verify_card_4_totals(expected_speed="0.46c", expected_success="60%")
+    mission.verify_card_4_totals(expected_speed="0.46c", expected_success="60%")
 
     # ⚡ ACT 3: Редактирование "Flight Control System"
-    mission_control.click_next_btn()
-    mission_control.edit_config_orb(data.ORB_CONTROL_ADAPTIVE)
+    mission.click_next_btn()
+    mission.edit_config_orb(data.ORB_CONTROL_ADAPTIVE)
 
     # ✅ ASSERT 3: Проверяем подсветку орба и пересчет параметров
-    mission_control.verify_element_has_class(
-        mission_control.modal_card_4_control_adaptive, "active", check_parent=True
+    mission.verify_element_has_class(
+        mission.modal_card_4_control_adaptive, "active", check_parent=True
     )
-    mission_control.verify_card_4_totals(expected_speed="0.42c", expected_success="70%")
+    mission.verify_card_4_totals(expected_speed="0.42c", expected_success="70%")
 
     # ✅ ASSERT 4: Проверяем кнопка "Accept" скрыта, отображается кнопка "Save"
-    mission_control.verify_element_visibility(
+    mission.verify_element_visibility(
         {
-            mission_control.accept_btn: "hidden",
-            mission_control.save_btn: "visible",
+            mission.accept_btn: "hidden",
+            mission.save_btn: "visible",
         }
     )
 
     # ⚡ ACT 4: Нажимаем кнопку "Save"
-    mission_control.click_save_btn()
+    mission.click_save_btn()
 
     # ✅ ASSERT 5: Проверяем новые данные орбов и ключ в SessionStorage
-    mission_control.verify_text(
-        mission_control.card_4_configuration, "STD/MEDIUM/ADAPT"
-    )
-    mission_control.verify_session_storage_content(
-        "ConfigurationCard4", data.EDIT_CARD_4
-    )
+    mission.verify_text(mission.card_4_configuration, "STD/MEDIUM/ADAPT")
+    mission.verify_session_storage_content("ConfigurationCard4", data.EDIT_CARD_4)
 
 
 @allure.id("CAS-23")
@@ -1070,9 +1050,9 @@ def test_successfully_edit_card_4(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_successfully_edit_card_5(mission_control):
+def test_successfully_edit_card_5(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -1087,41 +1067,39 @@ def test_successfully_edit_card_5(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.fill_card_1(
+    mission.fill_card_1(
         system_name=data.TRAPPIST_1_NAME_MC, planet_name=data.TRAPPIST_1H_NAME_MC
     )
-    mission_control.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
-    mission_control.fill_card_3(drive_name=data.DRIVE_ION)
-    mission_control.fill_card_4(
+    mission.fill_card_2(directive=data.DIRECTIVE_ORBITAL)
+    mission.fill_card_3(drive_name=data.DRIVE_ION)
+    mission.fill_card_4(
         sensors=data.ORB_SENSORS_BASIC,
         shields=data.ORB_SHIELDS_MINIMAL,
         control=data.ORB_CONTROL_PROGRAMMED,
     )
-    mission_control.fill_card_5()
+    mission.fill_card_5()
 
     # ⚡ ACT 1
-    mission_control.click_edit_card(5)
+    mission.click_edit_card(5)
 
     # ✅ ASSERT 1:
-    mission_control.verify_card_5_data(
+    mission.verify_card_5_data(
         expected_speed="0.5c", expected_time="91y 9m 28d", expected_success="40%"
     )
 
-    mission_control.verify_element_visibility(
+    mission.verify_element_visibility(
         {
-            mission_control.accept_btn: "hidden",
-            mission_control.save_btn: "visible",
+            mission.accept_btn: "hidden",
+            mission.save_btn: "visible",
         }
     )
 
     # ⚡ ACT 2
-    mission_control.click_save_btn()
+    mission.click_save_btn()
 
     # ✅ ASSERT 2
-    mission_control.verify_text(
-        mission_control.card_5_planet_name, data.TRAPPIST_1H_NAME
-    )
-    mission_control.verify_session_storage_content("TrajectoryCard5", data.EDIT_CARD_5)
+    mission.verify_text(mission.card_5_planet_name, data.TRAPPIST_1H_NAME)
+    mission.verify_session_storage_content("TrajectoryCard5", data.EDIT_CARD_5)
 
 
 @allure.id("CAS-24")
@@ -1129,9 +1107,9 @@ def test_successfully_edit_card_5(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_close_error_modal(mission_control):
+def test_close_error_modal(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -1143,18 +1121,16 @@ def test_close_error_modal(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.click_plan_mission_btn()
-    mission_control.click_card(1)
-    mission_control.select_arrival_system(data.TRAPPIST_1_NAME_MC)
-    mission_control.click_accept_btn(check_disappeared=False)
+    mission.click_plan_mission_btn()
+    mission.click_card(1)
+    mission.select_arrival_system(data.TRAPPIST_1_NAME_MC)
+    mission.click_accept_btn(check_disappeared=False)
 
     # ⚡ ACT
-    mission_control.close_modal_error_btn.click()
+    mission.close_modal_error_btn.click()
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
-        mission_control.error_modal_overlay, "hidden"
-    )
+    mission.verify_element_visibility(mission.error_modal_overlay, "hidden")
 
 
 @allure.id("CAS-25")
@@ -1162,9 +1138,9 @@ def test_close_error_modal(mission_control):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission_control
+@pytest.mark.mission
 @pytest.mark.interactions
-def test_cancel_closes_card_modal(mission_control):
+def test_cancel_closes_card_modal(mission):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -1176,15 +1152,13 @@ def test_cancel_closes_card_modal(mission_control):
     """
 
     # 🎬 ARRANGE
-    mission_control.click_plan_mission_btn()
-    mission_control.click_card(1)
-    mission_control.select_arrival_system(data.TRAPPIST_1_NAME_MC)
+    mission.click_plan_mission_btn()
+    mission.click_card(1)
+    mission.select_arrival_system(data.TRAPPIST_1_NAME_MC)
 
     # ⚡ ACT
-    mission_control.click_cancel_btn()
+    mission.click_cancel_btn()
 
     # ✅ ASSERT
-    mission_control.verify_element_visibility(
-        mission_control.card_modal_container, "hidden"
-    )
-    mission_control.verify_session_storage_key("DestinationCard1", False)
+    mission.verify_element_visibility(mission.card_modal_container, "hidden")
+    mission.verify_session_storage_key("DestinationCard1", False)

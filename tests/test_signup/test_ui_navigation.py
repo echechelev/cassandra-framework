@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_initial_page_state(signup_page):
+def test_initial_page_state(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -24,20 +24,20 @@ def test_initial_page_state(signup_page):
     """
 
     # ✅ ASSERT
-    signup_page.verify_text(
+    signup.verify_text(
         {
-            signup_page.page_subtitle: data.PHASE_1_IDENTITY,
-            signup_page.system_telemetry: data.BLUE_TELEMETRY_AWAITING_OPERATOR,
+            signup.page_subtitle: data.PHASE_1_IDENTITY,
+            signup.system_telemetry: data.BLUE_TELEMETRY_AWAITING_OPERATOR,
         }
     )
-    signup_page.verify_empty_field_state(
+    signup.verify_empty_field_state(
         {
-            signup_page.callsign_input: True,
-            signup_page.function_input: True,
+            signup.callsign_input: True,
+            signup.function_input: True,
         }
     )
-    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
-    signup_page.verify_telemetry_color_not_cassandra(blue=True)
+    signup.verify_element_state(signup.proceed_btn, "disabled")
+    signup.verify_telemetry_color_not_cassandra(blue=True)
 
 
 @allure.id("CAS-02")
@@ -47,7 +47,7 @@ def test_initial_page_state(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_initial_step_2_state(signup_page):
+def test_initial_step_2_state(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -57,19 +57,19 @@ def test_initial_step_2_state(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ✅ ASSERT
-    signup_page.verify_empty_field_state(
+    signup.verify_empty_field_state(
         {
-            signup_page.access_code_input: False,
-            signup_page.confirm_access_code_input: False,
-            signup_page.recovery_cipher_input: False,
+            signup.access_code_input: False,
+            signup.confirm_access_code_input: False,
+            signup.recovery_cipher_input: False,
         }
     )
-    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
+    signup.verify_element_state(signup.proceed_btn, "disabled")
 
 
 @allure.id("CAS-03")
@@ -79,7 +79,7 @@ def test_initial_step_2_state(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_reactive_button_state(signup_page):
+def test_reactive_button_state(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -92,17 +92,17 @@ def test_reactive_button_state(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.FULL_NAME_TOO_SHORT)
-    signup_page.select_role(data.ROLE_ENGINEER)
+    signup.enter_full_name(data.FULL_NAME_TOO_SHORT)
+    signup.select_role(data.ROLE_ENGINEER)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.proceed_btn, "disabled")
+    signup.verify_element_state(signup.proceed_btn, "disabled")
 
     # ⚡ ACT
-    signup_page.enter_full_name(name=data.MIN_VALID_LENGTH_STR, clear=True)
+    signup.enter_full_name(name=data.MIN_VALID_LENGTH_STR, clear=True)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.proceed_btn, "enabled")
+    signup.verify_element_state(signup.proceed_btn, "enabled")
 
 
 @allure.id("CAS-04")
@@ -112,7 +112,7 @@ def test_reactive_button_state(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_reactive_complete_button_state(signup_page):
+def test_reactive_complete_button_state(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -124,25 +124,25 @@ def test_reactive_complete_button_state(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
-    signup_page.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
+    signup.enter_access_code(data.ACCESS_CODE_TOO_SHORT)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_TOO_SHORT)
+    signup.enter_recovery_cipher(data.RECOVERY_CIPHER_TOO_SHORT)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "disabled")
+    signup.verify_element_state(signup.complete_btn, "disabled")
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.MIN_VALID_LENGTH_STR)
-    signup_page.enter_confirm_access_code(data.MIN_VALID_LENGTH_STR)
-    signup_page.enter_recovery_cipher(data.MIN_VALID_LENGTH_STR)
+    signup.enter_access_code(data.MIN_VALID_LENGTH_STR)
+    signup.enter_confirm_access_code(data.MIN_VALID_LENGTH_STR)
+    signup.enter_recovery_cipher(data.MIN_VALID_LENGTH_STR)
 
     # ✅ ASSERT
-    signup_page.verify_element_state(signup_page.complete_btn, "enabled")
+    signup.verify_element_state(signup.complete_btn, "enabled")
 
 
 @allure.id("CAS-05")
@@ -152,7 +152,7 @@ def test_reactive_complete_button_state(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_back_button_to_step_1(signup_page):
+def test_back_button_to_step_1(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -163,15 +163,15 @@ def test_back_button_to_step_1(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.click_back_operator_data()
+    signup.click_back_operator_data()
 
     # ✅ ASSERT
-    signup_page.verify_text(signup_page.page_subtitle, data.PHASE_1_IDENTITY)
+    signup.verify_text(signup.page_subtitle, data.PHASE_1_IDENTITY)
 
 
 @allure.id("CAS-06")
@@ -181,7 +181,7 @@ def test_back_button_to_step_1(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_toggle_password_visibility(signup_page):
+def test_toggle_password_visibility(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -194,31 +194,27 @@ def test_toggle_password_visibility(signup_page):
     """
 
     # 🎬 ARRANGE
-    signup_page.enter_full_name(data.NAME_NOVA)
-    signup_page.select_role(data.ROLE_ENGINEER)
-    signup_page.click_proceed()
+    signup.enter_full_name(data.NAME_NOVA)
+    signup.select_role(data.ROLE_ENGINEER)
+    signup.click_proceed()
 
     # ⚡ ACT
-    signup_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
-    signup_page.click_toggle_access_code()
-    signup_page.click_toggle_confirm_code()
+    signup.enter_access_code(data.ACCESS_CODE_NOVA)
+    signup.enter_confirm_access_code(data.ACCESS_CODE_NOVA)
+    signup.click_toggle_access_code()
+    signup.click_toggle_confirm_code()
 
     # ✅ ASSERT
-    signup_page.verify_field_type_after_toggle(access_code=True, expected_type="text")
-    signup_page.verify_field_type_after_toggle(confirm_code=True, expected_type="text")
+    signup.verify_field_type_after_toggle(access_code=True, expected_type="text")
+    signup.verify_field_type_after_toggle(confirm_code=True, expected_type="text")
 
     # ⚡ ACT
-    signup_page.click_toggle_access_code()
-    signup_page.click_toggle_confirm_code()
+    signup.click_toggle_access_code()
+    signup.click_toggle_confirm_code()
 
     # ✅ ASSERT
-    signup_page.verify_field_type_after_toggle(
-        access_code=True, expected_type="password"
-    )
-    signup_page.verify_field_type_after_toggle(
-        confirm_code=True, expected_type="password"
-    )
+    signup.verify_field_type_after_toggle(access_code=True, expected_type="password")
+    signup.verify_field_type_after_toggle(confirm_code=True, expected_type="password")
 
 
 @allure.id("CAS-07")
@@ -228,7 +224,7 @@ def test_toggle_password_visibility(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_successful_navigation_to_the_log_in(signup_page):
+def test_successful_navigation_to_the_log_in(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -237,10 +233,10 @@ def test_successful_navigation_to_the_log_in(signup_page):
     """
 
     # ⚡ ACT
-    signup_page.click_log_in()
+    signup.click_log_in()
 
     # ✅ ASSERT
-    signup_page.wait_for_url(data.LOGIN_URL)
+    signup.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-08")
@@ -250,7 +246,7 @@ def test_successful_navigation_to_the_log_in(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_successful_navigation_to_the_access_restoration(signup_page):
+def test_successful_navigation_to_the_access_restoration(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -259,10 +255,10 @@ def test_successful_navigation_to_the_access_restoration(signup_page):
     """
 
     # ⚡ ACT
-    signup_page.click_restore()
+    signup.click_restore()
 
     # ✅ ASSERT
-    signup_page.wait_for_url(data.ACCESS_RESTORATION_URL)
+    signup.wait_for_url(data.ACCESS_RESTORATION_URL)
 
 
 @allure.id("CAS-09")
@@ -272,7 +268,7 @@ def test_successful_navigation_to_the_access_restoration(signup_page):
 @pytest.mark.regress
 @pytest.mark.signup
 @pytest.mark.ui_navigation
-def test_log_in_button_hover_effect_validation(signup_page):
+def test_log_in_button_hover_effect_validation(signup):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -281,6 +277,4 @@ def test_log_in_button_hover_effect_validation(signup_page):
     """
 
     # ✅ ASSERT
-    signup_page.verify_hover_effects(
-        signup_page.log_in_btn, "Log in", expected_scale=1.15
-    )
+    signup.verify_hover_effects(signup.log_in_btn, "Log in", expected_scale=1.15)

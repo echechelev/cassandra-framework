@@ -12,7 +12,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.states
-def test_mercury_panels(planet_page):
+def test_mercury_panels(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=sun&planet=mercury'.
@@ -23,7 +23,9 @@ def test_mercury_panels(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(data.PLANET_URL_SUN["mercury"], expect_redirect=True)
+    planet: PlanetPage = open_planet(
+        data.PLANET_URL_SUN["mercury"], expect_redirect=True
+    )
 
     # ✅ ASSERT
     planet.verify_tech_mass(data.MERCURY_MASS)
@@ -38,7 +40,7 @@ def test_mercury_panels(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.states
-def test_proxima_b_panels(planet_page):
+def test_proxima_b_panels(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=alpha-centauri-a&planet=proxima-b'.
@@ -49,7 +51,9 @@ def test_proxima_b_panels(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(data.PLANET_URL_ALPHA_CENTAURI_A["proxima-b"], expect_redirect=True)
+    planet: PlanetPage = open_planet(
+        data.PLANET_URL_ALPHA_CENTAURI_A["proxima-b"], expect_redirect=True
+    )
 
     # ✅ ASSERT
     planet.verify_tech_mass(data.PROXIMA_B_MASS)
@@ -64,7 +68,7 @@ def test_proxima_b_panels(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.states
-def test_tau_ceti_e_panels(planet_page):
+def test_tau_ceti_e_panels(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=tau-ceti&planet=tau-ceti-e'.
@@ -75,7 +79,9 @@ def test_tau_ceti_e_panels(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(data.PLANET_URL_TAU_CETI["tau-ceti-e"], expect_redirect=True)
+    planet: PlanetPage = open_planet(
+        data.PLANET_URL_TAU_CETI["tau-ceti-e"], expect_redirect=True
+    )
 
     # ✅ ASSERT
     planet.verify_tech_mass(data.TAU_CETI_E_MASS)
@@ -90,7 +96,7 @@ def test_tau_ceti_e_panels(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.states
-def test_epsilon_eridani_c_panels(planet_page):
+def test_epsilon_eridani_c_panels(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=epsilon-eridani&planet=epsilon-eridani-c'.
@@ -101,7 +107,9 @@ def test_epsilon_eridani_c_panels(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(data.PLANET_URL_EPSILON_ERIDANI["epsilon-eridani-c"], expect_redirect=True)
+    planet: PlanetPage = open_planet(
+        data.PLANET_URL_EPSILON_ERIDANI["epsilon-eridani-c"], expect_redirect=True
+    )
 
     # ✅ ASSERT
     planet.verify_tech_mass(data.EPSILON_ERIDANI_C_MASS)
@@ -116,7 +124,7 @@ def test_epsilon_eridani_c_panels(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.states
-def test_teegarden_b_panels(planet_page):
+def test_teegarden_b_panels(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=teegarden&planet=teegarden-b'.
@@ -127,7 +135,9 @@ def test_teegarden_b_panels(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(data.PLANET_URL_TEEGARDEN["teegarden-b"], expect_redirect=True)
+    planet: PlanetPage = open_planet(
+        data.PLANET_URL_TEEGARDEN["teegarden-b"], expect_redirect=True
+    )
 
     # ✅ ASSERT
     planet.verify_tech_mass(data.TEEGARDEN_B_MASS)
@@ -142,7 +152,7 @@ def test_teegarden_b_panels(planet_page):
 @pytest.mark.regress
 @pytest.mark.planet
 @pytest.mark.states
-def test_trappist_1b_panels(planet_page):
+def test_trappist_1b_panels(open_planet):
     """
     Сценарий:
     1. Перейти на страницу 'planet.html?star=trappist-1&planet=trappist-1b'.
@@ -153,7 +163,9 @@ def test_trappist_1b_panels(planet_page):
     """
 
     # ⚡ ACT
-    planet: PlanetPage = planet_page(data.PLANET_URL_TRAPPIST_1["trappist-1b"], expect_redirect=True)
+    planet: PlanetPage = open_planet(
+        data.PLANET_URL_TRAPPIST_1["trappist-1b"], expect_redirect=True
+    )
 
     # ✅ ASSERT
     planet.verify_tech_mass(data.TRAPPIST_1B_MASS)

@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.errors_ui
-def test_redirect_to_dashboard_with_active_session(dashboard_page_aurora):
+def test_redirect_to_dashboard_with_active_session(aurora):
     """
     Сценарий:
     1. Выполнить авторизацию под пользователем 'AURORA'.
@@ -21,7 +21,7 @@ def test_redirect_to_dashboard_with_active_session(dashboard_page_aurora):
     """
 
     # ⚡ ACT
-    dashboard_page_aurora.open_url(data.INDEX_URL)
+    aurora.open_url(data.INDEX_URL)
 
     # ✅ ASSERT
-    dashboard_page_aurora.wait_for_url(data.DASHBOARD_URL)
+    aurora.wait_for_url(data.DASHBOARD_URL)

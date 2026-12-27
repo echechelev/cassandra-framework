@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.errors
-def test_invalid_new_access_code(restore_page):
+def test_invalid_new_access_code(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -26,20 +26,20 @@ def test_invalid_new_access_code(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_WRONG)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_WRONG)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
 
     # ⚡ ACT
-    restore_page.click_restore_access(wait_for_success=False)
+    restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.verify_text(
+    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_text(
         {
-            restore_page.error_message: data.RED_ERROR_SECURITY_FAILED,
-            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+            restore.error_message: data.RED_ERROR_SECURITY_FAILED,
+            restore.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
         }
     )
 
@@ -51,7 +51,7 @@ def test_invalid_new_access_code(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.errors
-def test_access_codes_mismatch(restore_page):
+def test_access_codes_mismatch(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -66,20 +66,20 @@ def test_access_codes_mismatch(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_WRONG)
 
     # ⚡ ACT
-    restore_page.click_restore_access(wait_for_success=False)
+    restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.verify_text(
+    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_text(
         {
-            restore_page.error_message: data.RED_ERROR_SECURITY_FAILED,
-            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+            restore.error_message: data.RED_ERROR_SECURITY_FAILED,
+            restore.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
         }
     )
 
@@ -91,7 +91,7 @@ def test_access_codes_mismatch(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.errors
-def test_invalid_recovery_cipher(restore_page):
+def test_invalid_recovery_cipher(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -106,20 +106,20 @@ def test_invalid_recovery_cipher(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_WRONG)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_WRONG)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    restore_page.click_restore_access(wait_for_success=False)
+    restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.verify_text(
+    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_text(
         {
-            restore_page.error_message: data.RED_ERROR_SECURITY_FAILED,
-            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+            restore.error_message: data.RED_ERROR_SECURITY_FAILED,
+            restore.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
         }
     )
 
@@ -131,7 +131,7 @@ def test_invalid_recovery_cipher(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.errors
-def test_user_already_restored(restore_page):
+def test_user_already_restored(restore):
     """
     1. Перейти на страницу 'Access Restoration'.
     2. Ввести 'KNOPA' в поле 'Callsign', 'AERO' в поле 'Recovery Cipher'.
@@ -149,33 +149,33 @@ def test_user_already_restored(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    restore_page.click_restore_access()
+    restore.click_restore_access()
 
     # ✅ ASSERT
-    restore_page.verify_user_data_in_storage(
+    restore.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_KNOPA, check_local=True
     )
 
     # ⚡ ACT
-    restore_page.click_refresh_page()
-    restore_page.enter_callsign(data.CALLSIGN_KNOPA)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.click_restore_access(wait_for_success=False)
+    restore.click_refresh_page()
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.verify_text(
+    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_text(
         {
-            restore_page.error_message: data.RED_ERROR_ALREADY_RESTORED,
-            restore_page.system_telemetry: data.RED_TELEMETRY_OPERATOR_RESTORED,
+            restore.error_message: data.RED_ERROR_ALREADY_RESTORED,
+            restore.system_telemetry: data.RED_TELEMETRY_OPERATOR_RESTORED,
         }
     )
 
@@ -187,7 +187,7 @@ def test_user_already_restored(restore_page):
 @pytest.mark.regress
 @pytest.mark.access_restoration
 @pytest.mark.errors
-def test_access_restoration_unknown_callsign(restore_page):
+def test_access_restoration_unknown_callsign(restore):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration'.
@@ -202,19 +202,19 @@ def test_access_restoration_unknown_callsign(restore_page):
     """
 
     # 🎬 ARRANGE
-    restore_page.enter_callsign(data.CALLSIGN_WRONG)
-    restore_page.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
-    restore_page.enter_new_access_code(data.ACCESS_CODE_KNOPA)
-    restore_page.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_callsign(data.CALLSIGN_WRONG)
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    restore_page.click_restore_access(wait_for_success=False)
+    restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore_page.verify_telemetry_color_not_cassandra(red=True)
-    restore_page.verify_text(
+    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_text(
         {
-            restore_page.error_message: data.RED_ERROR_ACCESS_RECOVERY,
-            restore_page.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED
+            restore.error_message: data.RED_ERROR_ACCESS_RECOVERY,
+            restore.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
         }
     )

@@ -10,9 +10,9 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.workflows
-def test_full_scan_to_archive(cis_index):
+def test_full_scan_to_archive(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -29,20 +29,20 @@ def test_full_scan_to_archive(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.TEEGARDEN_C_NAME, data.TEEGARDEN_B_NAME])
+    cis.add_and_scan_planets([data.TEEGARDEN_C_NAME, data.TEEGARDEN_B_NAME])
 
     # ✅ ASSERT
-    cis_index.verify_planet_in_archive(
+    cis.verify_planet_in_archive(
         [
             data.TEEGARDEN_C_NAME,
             data.TEEGARDEN_B_NAME,
         ],
         should_exist=True,
     )
-    cis_index.verify_archive_sorted_by_score_descending()
-    cis_index.verify_element_state(cis_index.analyze_cis_btn, "disabled")
-    cis_index.verify_text(
-        cis_index.system_telemetry,
+    cis.verify_archive_sorted_by_score_descending()
+    cis.verify_element_state(cis.analyze_cis_btn, "disabled")
+    cis.verify_text(
+        cis.system_telemetry,
         data.GREEN_TELEMETRY_CIS_SCAN_COMPLETE_TEEGARDEN_B,
     )
 
@@ -52,9 +52,9 @@ def test_full_scan_to_archive(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.workflows
-def test_cancel_scan_and_reset(cis_index):
+def test_cancel_scan_and_reset(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -68,17 +68,17 @@ def test_cancel_scan_and_reset(cis_index):
     """
 
     # ⚡ ACT
-    cis_index.click_add_planet()
-    cis_index.select_planet(data.MERCURY_NAME)
-    cis_index.click_add_planet()
-    cis_index.select_planet(data.VENUS_NAME)
+    cis.click_add_planet()
+    cis.select_planet(data.MERCURY_NAME)
+    cis.click_add_planet()
+    cis.select_planet(data.VENUS_NAME)
 
     # ✅ ASSERT
-    cis_index.verify_text(
+    cis.verify_text(
         {
-            cis_index.scan_planet_name: data.VENUS_NAME,
-            cis_index.archive_list: data.CIS_NO_SCAN_ARCHIVE,
-            cis_index.system_telemetry: data.GREEN_TELEMETRY_CIS_TARGET_VENUS,
+            cis.scan_planet_name: data.VENUS_NAME,
+            cis.archive_list: data.CIS_NO_SCAN_ARCHIVE,
+            cis.system_telemetry: data.GREEN_TELEMETRY_CIS_TARGET_VENUS,
         }
     )
 
@@ -88,9 +88,9 @@ def test_cancel_scan_and_reset(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.workflows
-def test_rescanning_after_archive_removal(cis_index):
+def test_rescanning_after_archive_removal(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -109,29 +109,29 @@ def test_rescanning_after_archive_removal(cis_index):
     """
 
     # 🎬 ARRANGE
-    cis_index.add_and_scan_planets([data.MARS_NAME])
+    cis.add_and_scan_planets([data.MARS_NAME])
 
     # ⚡ ACT
-    cis_index.click_delete_for_planet(data.MARS_NAME)
-    cis_index.click_confirm_delete(delete_modal=True)
-    cis_index.wait_for_data_sync(1)
+    cis.click_delete_for_planet(data.MARS_NAME)
+    cis.click_confirm_delete(delete_modal=True)
+    cis.wait_for_data_sync(1)
 
     # ✅ ASSERT
-    cis_index.verify_planet_in_archive(data.MARS_NAME, should_exist=False)
-    cis_index.verify_text(
+    cis.verify_planet_in_archive(data.MARS_NAME, should_exist=False)
+    cis.verify_text(
         {
-            cis_index.scanner_empty: data.CIS_TEXT_DEEP_SCAN_READY,
-            cis_index.archive_list: data.CIS_NO_SCAN_ARCHIVE,
+            cis.scanner_empty: data.CIS_TEXT_DEEP_SCAN_READY,
+            cis.archive_list: data.CIS_NO_SCAN_ARCHIVE,
         }
     )
-    cis_index.verify_element_state(cis_index.analyze_cis_btn, "disabled")
+    cis.verify_element_state(cis.analyze_cis_btn, "disabled")
 
     # ⚡ ACT
-    cis_index.add_and_scan_planets([data.MARS_NAME])
+    cis.add_and_scan_planets([data.MARS_NAME])
 
     # ✅ ASSERT
-    cis_index.verify_planet_in_archive(data.MARS_NAME)
-    cis_index.verify_element_state(cis_index.analyze_cis_btn, "disabled")
+    cis.verify_planet_in_archive(data.MARS_NAME)
+    cis.verify_element_state(cis.analyze_cis_btn, "disabled")
 
 
 @allure.id("CAS-04")
@@ -139,9 +139,9 @@ def test_rescanning_after_archive_removal(cis_index):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_index_table
+@pytest.mark.cis_table
 @pytest.mark.workflows
-def test_index_info_button_state_verification(cis_index):
+def test_index_info_button_state_verification(cis):
     """
     Сценарий:
     1. Перейти на страницу 'Cis index table page'.
@@ -154,24 +154,24 @@ def test_index_info_button_state_verification(cis_index):
     """
 
     # ✅ ASSERT
-    cis_index.verify_element_state(cis_index.index_info_btn, "enabled")
+    cis.verify_element_state(cis.index_info_btn, "enabled")
 
     # 🎬 ARRANGE
-    cis_index.click_add_planet()
-    cis_index.select_planet(data.URANUS_NAME)
-    cis_index.click_analyze_cis(wait_for_completion=False)
+    cis.click_add_planet()
+    cis.select_planet(data.URANUS_NAME)
+    cis.click_analyze_cis(wait_for_completion=False)
 
     # ✅ ASSERT
-    cis_index.verify_element_state(cis_index.index_info_btn, "disabled")
+    cis.verify_element_state(cis.index_info_btn, "disabled")
 
     # ⏳ Ожидание завершения анимации (временно увеличиваем таймаут)
     old_timeout = browser.config.timeout
     browser.config.timeout = 12
 
     try:
-        cis_index.cis_result.should(be.visible)
+        cis.cis_result.should(be.visible)
     finally:
         browser.config.timeout = old_timeout
 
     # ✅ ASSERT
-    cis_index.verify_element_state(cis_index.index_info_btn, "enabled")
+    cis.verify_element_state(cis.index_info_btn, "enabled")

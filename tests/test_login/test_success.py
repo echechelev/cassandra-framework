@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.success
-def test_successful_authorization_aurora(login_page):
+def test_successful_authorization_aurora(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -25,21 +25,19 @@ def test_successful_authorization_aurora(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_AURORA)
-    login_page.enter_access_code(data.ACCESS_CODE_AURORA)
+    login.enter_callsign(data.CALLSIGN_AURORA)
+    login.enter_access_code(data.ACCESS_CODE_AURORA)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(green=True)
-    login_page.verify_text(
-        login_page.system_telemetry, data.GREEN_TELEMETRY_WELCOME_AURORA
-    )
-    login_page.verify_user_data_in_storage(
+    login.verify_telemetry_color_not_cassandra(green=True)
+    login.verify_text(login.system_telemetry, data.GREEN_TELEMETRY_WELCOME_AURORA)
+    login.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_AURORA, check_session=True, should_exist=True
     )
-    login_page.wait_for_url(data.DASHBOARD_URL)
+    login.wait_for_url(data.DASHBOARD_URL)
 
 
 @allure.id("CAS-02")
@@ -49,7 +47,7 @@ def test_successful_authorization_aurora(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.success
-def test_successful_authorization_orion(login_page):
+def test_successful_authorization_orion(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -63,21 +61,19 @@ def test_successful_authorization_orion(login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_ORION)
-    login_page.enter_access_code(data.ACCESS_CODE_ORION)
+    login.enter_callsign(data.CALLSIGN_ORION)
+    login.enter_access_code(data.ACCESS_CODE_ORION)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(green=True)
-    login_page.verify_text(
-        login_page.system_telemetry, data.GREEN_TELEMETRY_WELCOME_ORION
-    )
-    login_page.verify_user_data_in_storage(
+    login.verify_telemetry_color_not_cassandra(green=True)
+    login.verify_text(login.system_telemetry, data.GREEN_TELEMETRY_WELCOME_ORION)
+    login.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_ORION, check_session=True, should_exist=True
     )
-    login_page.wait_for_url(data.DASHBOARD_URL)
+    login.wait_for_url(data.DASHBOARD_URL)
 
 
 @allure.id("CAS-03")
@@ -87,7 +83,7 @@ def test_successful_authorization_orion(login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.success
-def test_successful_authorization_nova(nova_created, login_page):
+def test_successful_authorization_nova(nova_created, login):
     """
     Сценарий:
     1. Перейти на страницу 'Signup page'.
@@ -105,19 +101,17 @@ def test_successful_authorization_nova(nova_created, login_page):
     # 🎬 ARRANGE
 
     # ⚡ ACT
-    login_page.enter_callsign(data.CALLSIGN_NOVA)
-    login_page.enter_access_code(data.ACCESS_CODE_NOVA)
-    login_page.click_establish_connect()
+    login.enter_callsign(data.CALLSIGN_NOVA)
+    login.enter_access_code(data.ACCESS_CODE_NOVA)
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(green=True)
-    login_page.verify_text(
-        login_page.system_telemetry, data.GREEN_TELEMETRY_WELCOME_NOVA
-    )
-    login_page.verify_user_data_in_storage(
+    login.verify_telemetry_color_not_cassandra(green=True)
+    login.verify_text(login.system_telemetry, data.GREEN_TELEMETRY_WELCOME_NOVA)
+    login.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_NOVA, check_session=True, should_exist=True
     )
-    login_page.wait_for_url(data.DASHBOARD_URL)
+    login.wait_for_url(data.DASHBOARD_URL)
 
 
 @allure.id("CAS-04")
@@ -127,7 +121,7 @@ def test_successful_authorization_nova(nova_created, login_page):
 @pytest.mark.regress
 @pytest.mark.login
 @pytest.mark.success
-def test_successful_authorization_knopa(knopa_restored, login_page):
+def test_successful_authorization_knopa(knopa_restored, login):
     """
     Сценарий:
     1. Перейти на страницу 'Access Restoration page'.
@@ -143,18 +137,16 @@ def test_successful_authorization_knopa(knopa_restored, login_page):
     """
 
     # 🎬 ARRANGE
-    login_page.enter_callsign(data.CALLSIGN_KNOPA)
-    login_page.enter_access_code(data.ACCESS_CODE_KNOPA)
+    login.enter_callsign(data.CALLSIGN_KNOPA)
+    login.enter_access_code(data.ACCESS_CODE_KNOPA)
 
     # ⚡ ACT
-    login_page.click_establish_connect()
+    login.click_establish_connect()
 
     # ✅ ASSERT
-    login_page.verify_telemetry_color_not_cassandra(green=True)
-    login_page.verify_text(
-        login_page.system_telemetry, data.GREEN_TELEMETRY_WELCOME_KNOPA
-    )
-    login_page.verify_user_data_in_storage(
+    login.verify_telemetry_color_not_cassandra(green=True)
+    login.verify_text(login.system_telemetry, data.GREEN_TELEMETRY_WELCOME_KNOPA)
+    login.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_KNOPA, check_session=True, should_exist=True
     )
-    login_page.wait_for_url(data.DASHBOARD_URL)
+    login.wait_for_url(data.DASHBOARD_URL)

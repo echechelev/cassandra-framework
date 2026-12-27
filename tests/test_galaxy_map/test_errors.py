@@ -21,15 +21,13 @@ def test_access_denied_redirect_on_empty_storage():
     """
 
     # ⚡ ACT
-    galaxy_map_page = GalaxyMapPage()
-    galaxy_map_page.open_unauthenticated(data.GALAXY_MAP_URL)
+    galaxy = GalaxyMapPage()
+    galaxy.open_unauthenticated(data.GALAXY_MAP_URL)
 
     # ✅ ASSERT
-    galaxy_map_page.verify_text(
-        galaxy_map_page.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED
-    )
-    galaxy_map_page.verify_telemetry_color_with_cassandra(red=True)
-    galaxy_map_page.wait_for_url(data.LOGIN_URL)
+    galaxy.verify_text(galaxy.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
+    galaxy.verify_telemetry_color_with_cassandra(red=True)
+    galaxy.wait_for_url(data.LOGIN_URL)
 
 
 @allure.id("CAS-02")
@@ -39,7 +37,7 @@ def test_access_denied_redirect_on_empty_storage():
 @pytest.mark.regress
 @pytest.mark.galaxy_map
 @pytest.mark.errors_ui
-def test_redirect_corrupted_session_mission_control(login_page):
+def test_redirect_corrupted_session_mission_control(login):
     """
     Сценарий:
     1. Перейти на страницу 'Login Page'.
@@ -51,15 +49,13 @@ def test_redirect_corrupted_session_mission_control(login_page):
     """
 
     # ⚡ ACT
-    login_page.set_corrupted_user_data(check_session=True)
+    login.set_corrupted_user_data(check_session=True)
 
-    galaxy_map_page = GalaxyMapPage()
-    galaxy_map_page.open()
+    galaxy = GalaxyMapPage()
+    galaxy.open()
 
     # ✅ ASSERT
-    galaxy_map_page.verify_text(
-        galaxy_map_page.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED
-    )
-    galaxy_map_page.verify_telemetry_color_with_cassandra(red=True)
-    galaxy_map_page.wait_for_url(data.LOGIN_URL)
-    galaxy_map_page.verify_user_data_in_storage(check_session=True, should_exist=False)
+    galaxy.verify_text(galaxy.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
+    galaxy.verify_telemetry_color_with_cassandra(red=True)
+    galaxy.wait_for_url(data.LOGIN_URL)
+    galaxy.verify_user_data_in_storage(check_session=True, should_exist=False)

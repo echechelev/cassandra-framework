@@ -11,7 +11,7 @@ from tests import data
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.states
-def test_validate_cassandra_logo(index_page):
+def test_validate_cassandra_logo(index):
     """
     Сценарий:
     1. Перейти на страницу 'Index page'.
@@ -20,8 +20,8 @@ def test_validate_cassandra_logo(index_page):
     """
 
     # ✅ ASSERT
-    index_page.verify_text(index_page.logo_cassan, data.LOGO_CASSAN)
-    index_page.verify_text(index_page.logo_dra, data.LOGO_DRA)
+    index.verify_text(index.logo_cassan, data.LOGO_CASSAN)
+    index.verify_text(index.logo_dra, data.LOGO_DRA)
 
 
 @allure.id("CAS-02")
@@ -31,7 +31,7 @@ def test_validate_cassandra_logo(index_page):
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.states
-def test_validate_title_and_slogan(index_page):
+def test_validate_title_and_slogan(index):
     """
     Сценарий:
     1. Перейти на страницу 'Index page'.
@@ -40,8 +40,8 @@ def test_validate_title_and_slogan(index_page):
     """
 
     # ✅ ASSERT
-    index_page.verify_text(index_page.project_title, data.PROJECT_TITLE)
-    index_page.verify_text(index_page.project_slogan, data.PROJECT_SLOGAN)
+    index.verify_text(index.project_title, data.PROJECT_TITLE)
+    index.verify_text(index.project_slogan, data.PROJECT_SLOGAN)
 
 
 @allure.id("CAS-03")
@@ -51,14 +51,14 @@ def test_validate_title_and_slogan(index_page):
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.states
-def test_validate_footer_copyright(index_page):
+def test_validate_footer_copyright(index):
     """
     Сценарий:
     1. Перейти на страницу 'Index page'.
     2. Проверить: наличие футера и текста по 'data-wm-id'.
     """
     # ✅ ASSERT
-    index_page.verify_text(index_page.footer_copyright, data.COPYRIGHT_TEXT)
+    index.verify_text(index.footer_copyright, data.COPYRIGHT_TEXT)
 
 
 @allure.id("CAS-04")
@@ -68,7 +68,7 @@ def test_validate_footer_copyright(index_page):
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.states
-def test_navigation_buttons_content(index_page):
+def test_navigation_buttons_content(index):
     """
     Сценарий:
     1. Открыть страницу 'Index Page' (index.html).
@@ -78,7 +78,7 @@ def test_navigation_buttons_content(index_page):
     """
 
     # ✅ ASSERT
-    index_page.check_button_content(
+    index.check_button_content(
         {
             "nav-login-btn": "LOG IN",
             "nav-signup-btn": "SIGN UP",
@@ -94,7 +94,7 @@ def test_navigation_buttons_content(index_page):
 @pytest.mark.regress
 @pytest.mark.index
 @pytest.mark.states
-def test_navigation_buttons_href_attributes(index_page):
+def test_navigation_buttons_href_attributes(index):
     """
     Сценарий:
     1. Открыть страницу 'Index Page' (index.html).
@@ -104,7 +104,7 @@ def test_navigation_buttons_href_attributes(index_page):
     """
 
     # ✅ ASSERT
-    index_page.check_button_href(
+    index.check_button_href(
         {
             "nav-login-btn": data.LOGIN_URL,
             "nav-signup-btn": data.SIGNUP_URL,
