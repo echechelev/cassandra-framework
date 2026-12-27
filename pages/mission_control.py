@@ -1,3 +1,5 @@
+import json
+
 import allure
 from selene import be, browser, have
 from selenium.common.exceptions import (
@@ -1100,6 +1102,72 @@ class MissionControlPage(CorePage):
         self.wait_for_data_sync(2)
         self.launch_container.should(be.visible)
 
+    @allure.step("Проверка наличия опций в селекте")
+    def verify_select_options(self, select_element, expected_options: list[str]):
+        """
+        Проверяет, что в выпадающем списке есть все ожидаемые опции.
+        """
+        with allure.step(f"Ожидаемые опции: {expected_options}"):
+            for option in expected_options:
+                select_element.should(have.text(option))
+        return self
+
+    @allure.step("Проверка ключа(ей) в sessionStorage")
+    def verify_session_storage_key(self, keys: str | list[str], expected_present: bool = True):
+        """
+        Универсальная проверка наличия/отсутствия ключа или списка ключей в sessionStorage.
+
+        :param keys: Имя ключа (str) или список имён (list[str]),
+                    например 'DestinationCard1' или ['DestinationCard1', 'DirectiveCard2'].
+        :param expected_present:
+            True  — ключ(и) должны присутствовать и содержать валидный JSON.
+            False — ключ(и) должны отсутствовать (проверка каскадного сброса).
+        """
+        keys_list = [keys] if isinstance(keys, str) else keys
+
+        for key in keys_list:
+            state = "присутствует и валиден" if expected_present else "отсутствует"
+            with allure.step(f"Проверяем ключ '{key}' (ожидается: {state})"):
+                value = browser.driver.execute_script(f"return sessionStorage.getItem('{key}');")
+
+                if expected_present:
+                    assert value is not None, (
+                        f"❌ Key '{key}' is expected to be present in sessionStorage, but was not found."
+                    )
+   
+                    json.loads(value)
+                else:
+                    assert value is None, (
+                        f"❌ Key '{key}' is expected to be absent from sessionStorage, but was found: {value}"
+                    )
+
+        return self
+
+    @allure.step("Проверка содержимого sessionStorage")
+    def verify_session_storage_content(self, key_name: str, expected_data: dict):
+        """
+        Проверяет, что в sessionStorage по указанному ключу хранятся ожидаемые данные.
+    
+        :param key_name: Имя ключа в sessionStorage (например, 'DestinationCard1', 'DirectiveCard2')
+        :param expected_data: Словарь с ожидаемыми данными
+        """
+        with allure.step(f"Проверяем данные ключа '{key_name}'"):
+            actual_value = browser.driver.execute_script(f"return sessionStorage.getItem('{key_name}');")
+        
+            assert actual_value is not None, (
+                f"❌ Key '{key_name}' not found in sessionStorage. "
+                f"Expected data: {expected_data}"
+            )
+
+            actual_data = json.loads(actual_value)
+
+            assert actual_data == expected_data, (
+                f"❌ SessionStorage content mismatch for key '{key_name}'.\n"
+                f"Expected: {expected_data}\n"
+                f"Actual:   {actual_data}"
+            )
+        
+        return self
 
     # endregion
 

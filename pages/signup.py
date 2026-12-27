@@ -407,5 +407,19 @@ class SignupPage(CorePage):
             )
         return self
 
+    @allure.step("Проверяем значение поля")
+    def verify_field_value(self, element, expected_value: str):
+        """Проверяет, что поле ввода содержит ожидаемое значение."""
+        try:
+            element.should(have.value(expected_value))
+        except TimeoutException:
+            actual_value = element().get_attribute("value")
+            raise AssertionError(
+                f"❌ Field value mismatch!\n"
+                f"   Expected: '{expected_value}'\n"
+                f"   Actual: '{actual_value}'"
+            )
+        return self
+
     # endregion
     # ========================================================================

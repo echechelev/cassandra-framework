@@ -1,6 +1,5 @@
 import allure
 from selene import be, browser, have
-from selenium.common.exceptions import TimeoutException
 
 from pages.core import CorePage
 from tests import data
@@ -37,39 +36,20 @@ class AccessRestorationPage(CorePage):
     # region 1️⃣ 🌐 НАВИГАЦИЯ
     # ========================================================================
 
-    @allure.step("🌐 Открытие страницы восстановления")
+    @allure.step("Открытие страницы восстановления")
     def open(self):
         """Открывает страницу восстановления и проверяет её загрузку.
 
         Returns:
             self: Экземпляр AccessRestorationPage для chaining-а методов.
-
-        Raises:
-            AssertionError: Если страница не загрузилась в течение таймаута.
         """
         with allure.step(f"Открываем страницу: {self.PATH}"):
             browser.open(self.PATH)
 
         with allure.step("Проверяем URL и отрисовку элементов"):
-            try:
+            self.wait_for_url(data.ACCESS_RESTORATION_URL)    
+            self.callsign_input.should(be.visible)
 
-                self.wait_for_url(data.ACCESS_RESTORATION_URL)    
-
-                self.callsign_input.should(be.visible)
-
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Access-Restoration-Page did not load!\n"
-                    f"   Expected URL: {self.PATH}\n"
-                    f"   Actual URL: {browser.driver.current_url}\n"
-                    "   Timeout: callsign_input did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while opening Access_Restoration Page!\n"
-                    f"   Path: {self.PATH}\n"
-                    f"   Error: {e}"
-                ) from e
         return self
 
     # ========================================================================
@@ -138,29 +118,10 @@ class AccessRestorationPage(CorePage):
                             Если False, просто кликает (для негативных тестов).
         """
         with allure.step("Кликаем по кнопке Restore Access"):
-            try:
-                self.restore_access_btn.should(be.visible).should(be.enabled)
-                self.restore_access_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Restore Access button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Restore Access!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(self.restore_access_btn, "Restore Access")
 
         with allure.step("Ожидание смены статуса телеметрии"):
-            try:
-                self.system_telemetry.should(have.no.text("SYSTEM READY"))
-            except Exception as e:
-                raise AssertionError(
-                    "❌ System did not respond after restoration attempt!\n"
-                    "   Telemetry is still showing 'SYSTEM READY'. "
-                    "Check if JS timeout or button click failed."
-                ) from e
+            self.system_telemetry.should(have.no.text("SYSTEM READY"))
 
         if wait_for_success:
             with allure.step("Ждём появления блока сводки (экран успеха)"):
@@ -172,87 +133,14 @@ class AccessRestorationPage(CorePage):
     def click_toggle_new_access_code(self):
         """Переключает видимость поля нового кода доступа."""
         with allure.step("Кликаем по кнопке Toggle New Access Code"):
-            try:
-                self.toggle_new_access_code_btn.should(be.visible).should(be.enabled)
-                self.toggle_new_access_code_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Toggle New Access Code button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f" Unexpected error while clicking Toggle New Access Code!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(self.toggle_new_access_code_btn, "Toggle New Access Code")
         return self
-    
+
     @allure.step("Нажатие на кнопку Toggle Confirm Access Code")
     def click_toggle_confirm_access_code(self):
         """Переключает видимость поля подтверждения кода доступа."""
         with allure.step("Кликаем по кнопке Toggle Confirm Access Code"):
-            try:
-                self.toggle_confirm_access_code_btn.should(be.visible).should(be.enabled)
-                self.toggle_confirm_access_code_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Toggle Confirm Access Code button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f" Unexpected error while clicking Toggle Confirm Access Code!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(self.toggle_confirm_access_code_btn, "Toggle Confirm Access Code")
         return self
 
-    # endregion
-
-    # ========================================================================
-    # region 4️⃣ ✅ ПРОВЕРКИ СОСТОЯНИЙ
-    # ========================================================================
-
-    @allure.step("Проверяем поля сводки на экране успешного восстановления")
-    def verify_restoration_summary(
-        self,
-        expected_callsign: str | None = None,
-        expected_role: str | None = None,
-        expected_function: str | None = None,
-        expected_id: str | None = None,
-        expected_new_code: str | None = None,
-    ):
-        """
-        Проверяет указанные поля сводки на экране успешного восстановления.
-        Все параметры опциональны — можно проверять точечно.
-
-        Args:
-            expected_callsign: Ожидаемый позывной (например, 'KNOPA').
-            expected_role: Ожидаемая роль с иконкой (например, '✈️ Pilot').
-            expected_function: Ожидаемая функция (например, 'Flight Operations').
-            expected_id: Ожидаемый ID оператора (например, '769-1A').
-            expected_new_code: Ожидаемый новый ключ доступа (например, 'AERO_99').
-        """
-        try:
-            if expected_callsign is not None:
-                self.sum_callsign.should(have.exact_text(expected_callsign))
-            if expected_role is not None:
-                self.sum_role.should(have.exact_text(expected_role))
-            if expected_function is not None:
-                self.sum_function.should(have.exact_text(expected_function))
-            if expected_id is not None:
-                self.sum_id.should(have.exact_text(expected_id))
-            if expected_new_code is not None:
-                self.sum_new_code.should(have.exact_text(expected_new_code))
-                
-        except TimeoutException:
-            raise AssertionError(
-                "❌ Restoration summary verification failed!\n"
-                f"   Expected Callsign: '{expected_callsign}'\n"
-                f"   Expected Role: '{expected_role}'\n"
-                f"   Expected Function: '{expected_function}'\n"
-                f"   Expected ID: '{expected_id}'\n"
-                f"   Expected New Code: '{expected_new_code}'\n"
-                "   Condition: Specified summary fields must match expected values"
-            )
-        return self
     # endregion
