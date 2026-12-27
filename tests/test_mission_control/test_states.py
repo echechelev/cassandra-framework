@@ -1,5 +1,6 @@
 import allure
 import pytest
+from selene import be
 
 from pages.mission_control import MissionControlPage
 from tests import data
@@ -221,9 +222,7 @@ def test_cassandra_btn_enabled_after_all_cards(mission_control):
         mission_control.cassandra_launch_btn,
         "enabled",
     )
-    mission_control.verify_element_clickable(
-        mission_control.cassandra_launch_btn,
-    )
+    mission_control.cassandra_launch_btn.should(be.clickable)
 
 
 @allure.id("CAS-07")

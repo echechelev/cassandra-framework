@@ -71,38 +71,20 @@ class CisIndexTablePage(CorePage):
     # region 1️⃣ 🌐 НАВИГАЦИЯ
     # ========================================================================
 
-    @allure.step("🌐 Открытие страницы расчета индекса CIS")
+    @allure.step("Открытие страницы расчета индекса CIS")
     def open(self):
-        """Открывает страницу расссчета индексса и проверяет её загрузку.
+        """Открывает страницу расчета индекса и проверяет её загрузку.
 
         Returns:
             self: Экземпляр Cis Index Table page для chaining-а методов.
-
-        Raises:
-            AssertionError: Если страница не загрузилась в течение таймаута.
         """
         with allure.step(f"Открываем страницу: {self.PATH}"):
             browser.open(self.PATH)
 
         with allure.step("Проверяем URL и отрисовку элементов"):
-            try:
-                self.wait_for_url(data.CIS_INDEX_TABLE_URL)
+            self.wait_for_url(data.CIS_INDEX_TABLE_URL)
+            self.add_planet_btn.should(be.visible)
 
-                self.add_planet_btn.should(be.visible)
-
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ CIS page did not load!\n"
-                    f"   Expected URL: {self.PATH}\n"
-                    f"   Actual URL: {browser.driver.current_url}\n"
-                    "   Timeout: add_planet_btn did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while opening cis index table page!\n"
-                    f"   Path: {self.PATH}\n"
-                    f"   Error: {e}"
-                ) from e
         return self
 
     #endregion
@@ -122,26 +104,13 @@ class CisIndexTablePage(CorePage):
             expected_error_message: Ожидаемый текст ошибки (если ожидается ошибка, например, дубликата).
         """
         with allure.step("Кликаем по кнопке Add planet"):
-            try:
-                self.add_planet_btn.should(be.visible).should(be.enabled)
-                self.add_planet_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Add planet button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Add planet!\n" f"   Error: {e}"
-                ) from e
+            self._click(self.add_planet_btn, "Add planet")
 
         if expected_error_message:
             with allure.step(f"Проверяем появление ошибки: '{expected_error_message}'"):
                 self.toast_message.should(have.text(expected_error_message))
         else:
-            with allure.step(
-                "Ожидаем появление модального окна выбора планеты (planet_selector_modal)"
-            ):
+            with allure.step("Ожидаем появление модального окна выбора планеты"):
                 self.planet_selector_modal.should(be.visible)
 
         return self
@@ -156,39 +125,14 @@ class CisIndexTablePage(CorePage):
         Args:
             wait_for_completion: Ожидать ли появления блока CIS Result после клика.
         """
-        with allure.step("Проверяем, что кнопка Analyze CIS активна"):
-            self.analyze_cis_btn.should(be.visible).should(be.enabled)
-
         with allure.step("Кликаем по кнопке Analyze CIS"):
-            try:
-                self.analyze_cis_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Analyze CIS button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Analyze CIS!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(self.analyze_cis_btn, "Analyze CIS")
 
         if wait_for_completion:
             with allure.step("Ожидаем завершения расчета (появление CIS Result)"):
-                try:
-                    self.cis_result.with_(timeout=10).should(be.visible).should(
-                        have.text(data.CIS_INDEX_TEXT)
-                    )
-                except TimeoutException:
-                    raise AssertionError(
-                        "❌ CIS Result not appeared or text mismatch!\n"
-                        "   Timeout: calculation took more than 10 seconds or text is incorrect"
-                    )
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Unexpected error while waiting for CIS Result!\n"
-                        f"   Error: {e}"
-                    ) from e
+                self.cis_result.with_(timeout=10).should(be.visible).should(
+                    have.text(data.CIS_INDEX_TEXT)
+                )
 
             with allure.step("Ожидание 3 сек. для сохранения записи в архив"):
                 self.wait_for_data_sync(3)
@@ -202,18 +146,7 @@ class CisIndexTablePage(CorePage):
         и ожидает появления модалки Scan Info.
         """
         with allure.step("Кликаем по кнопке Index info"):
-            try:
-                self.index_info_btn.should(be.visible).should(be.enabled)
-                self.index_info_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Index info button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Index info!\n" f"   Error: {e}"
-                ) from e
+            self._click(self.index_info_btn, "Index info")
 
         with allure.step("Ожидаем появление модального окна Scan Info"):
             self.scan_info_modal.should(be.visible)
@@ -233,31 +166,18 @@ class CisIndexTablePage(CorePage):
             click_cross: Клик по крестику (modal_close_btn).
             click_cancel: Клик по кнопке отмены (modal_cancel_btn).
         """
-
         if sum([click_cross, click_cancel]) != 1:
             raise ValueError(
-                "❌ Must specify exactly one close method (cross, cancel, or body)."
+                "❌ Must specify exactly one close method (cross or cancel)."
             )
 
         if click_cross:
             with allure.step("Закрываем модалку кликом по крестику"):
-                try:
-                    self.add_modal_close_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click cross button (modal_close_btn)!\n"
-                        f"   Error: {e}"
-                    ) from e
+                self._click(self.add_modal_close_btn, "Cross")
 
         elif click_cancel:
             with allure.step("Закрываем модалку кликом по кнопке Cancel"):
-                try:
-                    self.add_modal_cancel_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click Cancel button (modal_cancel_btn)!\n"
-                        f"   Error: {e}"
-                    ) from e
+                self._click(self.add_modal_cancel_btn, "Cancel")
 
         return self
 
@@ -268,37 +188,24 @@ class CisIndexTablePage(CorePage):
         click_cancel: bool = False,
     ):
         """
-        Закрывает модалку информации парамтеров одним из доступных способов.
+        Закрывает модалку информации параметров одним из доступных способов.
 
         Args:
             click_cross: Клик по крестику (modal_close_btn).
             click_cancel: Клик по кнопке отмены (modal_cancel_btn).
         """
-      
         if sum([click_cross, click_cancel]) != 1:
             raise ValueError(
-                "❌ Must specify exactly one close method (cross, cancel, or body)."
+                "❌ Must specify exactly one close method (cross or cancel)."
             )
 
         if click_cross:
             with allure.step("Закрываем модалку кликом по крестику"):
-                try:
-                    self.scan_modal_close_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click cross button (modal_close_btn)!\n"
-                        f"   Error: {e}"
-                    ) from e
+                self._click(self.scan_modal_close_btn, "Cross")
 
         elif click_cancel:
             with allure.step("Закрываем модалку кликом по кнопке Cancel"):
-                try:
-                    self.scan_modal_cancel_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click Cancel button (modal_cancel_btn)!\n"
-                        f"   Error: {e}"
-                    ) from e
+                self._click(self.scan_modal_cancel_btn, "Cancel")
 
         return self
 
@@ -315,7 +222,6 @@ class CisIndexTablePage(CorePage):
             click_cross: Клик по крестику.
             click_cancel: Клик по кнопке отмены.
         """
-
         if sum([click_cross, click_cancel]) != 1:
             raise ValueError(
                 "❌ Must specify exactly one close method (cross or cancel)."
@@ -323,21 +229,11 @@ class CisIndexTablePage(CorePage):
 
         if click_cross:
             with allure.step("Закрываем модалку удаления кликом по крестику"):
-                try:
-                    self.delete_all_modal_close_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click cross button!\n" f"   Error: {e}"
-                    ) from e
+                self._click(self.delete_all_modal_close_btn, "Cross")
 
         elif click_cancel:
             with allure.step("Закрываем модалку удаления кликом по кнопке Cancel"):
-                try:
-                    self.delete_all_modal_cancel_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click Cancel button!\n" f"   Error: {e}"
-                    ) from e
+                self._click(self.delete_all_modal_cancel_btn, "Cancel")
 
         return self
 
@@ -348,18 +244,7 @@ class CisIndexTablePage(CorePage):
         и ожидает появления модалки подтверждения удаления.
         """
         with allure.step("Кликаем по кнопке Clear all"):
-            try:
-                self.clear_all_btn.should(be.visible).should(be.enabled)
-                self.clear_all_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Clear all button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Clear all!\n" f"   Error: {e}"
-                ) from e
+            self._click(self.clear_all_btn, "Clear all")
 
         with allure.step("Ожидаем появление модального окна Delete clear all"):
             self.delete_confirm_clear_all_modal.should(be.visible)
@@ -377,7 +262,6 @@ class CisIndexTablePage(CorePage):
             click_cross: Клик по крестику.
             click_cancel: Клик по кнопке отмены.
         """
-  
         if sum([click_cross, click_cancel]) != 1:
             raise ValueError(
                 "❌ Must specify exactly one close method (cross or cancel)."
@@ -385,21 +269,11 @@ class CisIndexTablePage(CorePage):
 
         if click_cross:
             with allure.step("Закрываем модалку 'Детали' кликом по крестику"):
-                try:
-                    self.details_modal_close_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click cross button!\n" f"   Error: {e}"
-                    ) from e
+                self._click(self.details_modal_close_btn, "Cross")
 
         elif click_cancel:
             with allure.step("Закрываем модалку 'Детали' кликом по кнопке Cancel"):
-                try:
-                    self.details_modal_cancel_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click Cancel button!\n" f"   Error: {e}"
-                    ) from e
+                self._click(self.details_modal_cancel_btn, "Cancel")
 
         return self
 
@@ -408,25 +282,10 @@ class CisIndexTablePage(CorePage):
         """
         Кликает по кнопке Details для конкретной планеты в архиве
         и ожидает появление модалки. Ищет кнопку по атрибуту data-planet.
-
         """
-
         with allure.step(f"Кликаем по кнопке DETAILS для планеты '{planet_name}'"):
             details_btn = browser.element(f'.action-btn[data-planet="{planet_name}"]')
-
-            try:
-                details_btn.should(be.visible).should(be.enabled)
-                details_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    f"❌ DETAILS button for planet '{planet_name}' not found!\n"
-                    f" Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to click DETAILS button for planet '{planet_name}'!\n"
-                    f" Error: {e}"
-                ) from e
+            self._click(details_btn, f"Details for {planet_name}")
 
         with allure.step("Ожидаем появление модалки DETAILS"):
             self.details_modal.should(be.visible)
@@ -439,25 +298,10 @@ class CisIndexTablePage(CorePage):
         Кликает по кнопке DELETE для конкретной планеты в архиве
         и ожидает появление модалки удаления.
         Ищет кнопку по атрибуту data-planet.
-
         """
-
         with allure.step(f"Кликаем по кнопке DELETE для планеты '{planet_name}'"):
             delete_btn = browser.element(f'.delete-btn[data-planet="{planet_name}"]')
-
-            try:
-                delete_btn.should(be.visible).should(be.enabled)
-                delete_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    f"❌ DELETE button for planet '{planet_name}' not found!\n"
-                    f" Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to click DELETE button for planet '{planet_name}'!\n"
-                    f" Error: {e}"
-                ) from e
+            self._click(delete_btn, f"Delete for {planet_name}")
 
         with allure.step("Ожидаем появление модалки подтверждения удаления"):
             self.delete_confirm_delete_modal.should(be.visible)
@@ -470,66 +314,40 @@ class CisIndexTablePage(CorePage):
     ):
         """
         Кликает по кнопке подтверждения удаления (DELETE/CLEAR ALL)
-        и ожидает закрытия соотвествующей модалки.
+        и ожидает закрытия соответствующей модалки.
 
         Args:
             delete_modal: Ожидать закрытие модалки удаления одной записи (delete_confirm_delete_modal).
             clear_all_modal: Ожидать закрытие модалки очистки всего архива (delete_confirm_clear_all_modal)
         """
-
         if sum([delete_modal, clear_all_modal]) != 1:
             raise ValueError(
-                "❌ Must specify exactly one modal type (delete_modal or clear_modal)."
+                "❌ Must specify exactly one modal type (delete_modal or clear_all_modal)."
             )
 
         with allure.step("Кликаем по кнопке подтверждения удаления"):
-            try:
-                self.delete_all_modal_confirm_delete_btn.should(be.visible).should(
-                    be.enabled
-                )
-                self.delete_all_modal_confirm_delete_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Confirm delete button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking confir, delete button!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(self.delete_all_modal_confirm_delete_btn, "Confirm Delete")
 
         if delete_modal:
-            with allure.step("Ожидаем закрытие модалки подтверждения удаления записи"):
+            with allure.step("Ожидаем закрытие модалки удаления записи"):
                 self.delete_confirm_delete_modal.should(be.hidden)
 
         elif clear_all_modal:
-            with allure.step("Ожидаем закрытие модалки подтверждения удаления записи"):
+            with allure.step("Ожидаем закрытие модалки очистки всего архива"):
                 self.delete_confirm_clear_all_modal.should(be.hidden)
 
         return self
 
-    @allure.step("📐 Нажатие кнопки CIS FORMULA и ожидание модалки")
+    @allure.step("Нажатие кнопки CIS FORMULA и ожидание модалки")
     def click_cis_formula(self):
         """
         Нажимает кнопку открытия модального окна методологии расчета CIS
         и ожидает появления модалки CIS Formula.
         """
-        with allure.step("🖱️ Кликаем по кнопке CIS FORMULA"):
-            try:
-                self.cis_formula_btn.should(be.visible).should(be.enabled)
-                self.cis_formula_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ CIS FORMULA button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking CIS FORMULA!\n" f"   Error: {e}"
-                ) from e
+        with allure.step("Кликаем по кнопке CIS FORMULA"):
+            self._click(self.cis_formula_btn, "CIS FORMULA")
 
-        with allure.step("⏳ Ожидаем появление модального окна CIS Formula"):
+        with allure.step("Ожидаем появление модального окна CIS Formula"):
             self.cis_formula_modal.should(be.visible)
 
         return self
@@ -554,23 +372,11 @@ class CisIndexTablePage(CorePage):
 
         if click_cross:
             with allure.step("Закрываем модалку кликом по крестику"):
-                try:
-                    self.cis_close_modal_formula_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click the cross button (cis_close_modal_formula_btn)!\n"
-                        f"   Error: {e}"
-                    ) from e
+                self._click(self.cis_close_modal_formula_btn, "Cross")
 
         elif click_cancel:
             with allure.step("Закрываем модалку кликом по кнопке Cancel"):
-                try:
-                    self.cis_cancel_modal_formula_btn.click()
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Failed to click the Cancel button (cis_cancel_modal_formula_btn)!\n"
-                        f"   Error: {e}"
-                    ) from e
+                self._click(self.cis_cancel_modal_formula_btn, "Cancel")
 
         return self
 
@@ -579,33 +385,6 @@ class CisIndexTablePage(CorePage):
     # ========================================================================
     # region 3️⃣ ✅ ПРОВЕРКИ СОСТОЯНИЙ
     # ========================================================================
-
-    @allure.step("Verify planet visibility in modal")
-    def verify_planet_visible_in_modal(
-        self,
-        planets: list[str] | str,
-    ):
-        """
-        Проверяет, что планеты отображаются в модалке выбора.
-        :param planets: Имя планеты (str) или список имен (list[str])
-        """
-        # Нормализуем вход: если пришла строка — оборачиваем в список
-        if isinstance(planets, str):
-            planets = [planets]
-
-        for planet_name in planets:
-            target_label = self.planet_labels.element_by(have.text(planet_name))
-
-            try:
-                with allure.step(f"Check that planet label '{planet_name}' is visible in modal"):
-                    target_label.should(be.visible)
-            except TimeoutException:
-                raise AssertionError(
-                    f"❌ Planet '{planet_name}' is not found or not visible in the modal."
-                )
-
-        return self
-
     @allure.step("Проверка наличия или отсутствия планеты в архиве")
     def verify_planet_in_archive(
         self,
@@ -620,7 +399,6 @@ class CisIndexTablePage(CorePage):
             should_exist: Если True - проверяет наличие (по умолчанию). 
                         Если False - проверяет отсутствие.
         """
-        # Если пришел список — рекурсивно проверяем каждую планету
         if isinstance(planet_name_or_list, list):
             for name in planet_name_or_list:
                 self.verify_planet_in_archive(name, should_exist)
@@ -631,67 +409,13 @@ class CisIndexTablePage(CorePage):
         with allure.step(f"Проверяем {state_word} планеты '{planet_name_or_list}' в архиве"):
             target_planet = self.archive_planet_names.element_by(have.text(planet_name_or_list))
 
-            try:
-                if should_exist:
-                    target_planet.should(be.visible)
-                else:
-                    target_planet.should(be.hidden) 
-                
-            except TimeoutException:
-                if should_exist:
-                    raise AssertionError(
-                        f"❌ Planet '{planet_name_or_list}' not found in archive!\n"
-                        f"   Timeout: planet did not appear in archive list"
-                    )
-                else:
-                    raise AssertionError(
-                        f"❌ Planet '{planet_name_or_list}' is still present in archive!\n"
-                        f"   Expected: planet should be absent"
-                    )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to verify planet '{planet_name_or_list}' in archive!\n"
-                    f"   Error: {e}"
-                ) from e
+            if should_exist:
+                target_planet.should(be.visible)
+            else:
+                target_planet.should(be.hidden)
 
         return self
-
-    @allure.step("Проверка состояния окна")
-    def verify_window_state(self, window_element, is_visible: bool = True):
-        """
-        Проверяет состояние окна (видно/скрыто).
-
-        Args:
-            window_element: Локатор элемента окна.
-            is_visible: True (по умолчанию) — окно должно быть видно.
-                        False — окно должно быть скрыто.
-        """
-
-        element_desc = str(window_element)
-
-        if is_visible:
-            with allure.step(f"Убеждаемся, что окно {element_desc} видимо"):
-                try:
-                    window_element.should(be.visible)
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Window {element_desc} is NOT visible, but it should be!\n"
-                        f"   Expected: window to be visible on the screen.\n"
-                        f"   Actual: window is hidden or missing."
-                    ) from e
-        else:
-            with allure.step(f"Убеждаемся, что окно {element_desc} скрыто"):
-                try:
-                    window_element.should(be.hidden)
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Window {element_desc} is VISIBLE, but it should be hidden!\n"
-                        f"   Expected: window to be closed/hidden.\n"
-                        f"   Actual: window is still open on the screen."
-                    ) from e
-
-        return self
-
+   
     @allure.step("Полная валидация результатов расчета CIS")
     def validate_complete_cis_calculation(
         self, 
@@ -732,7 +456,7 @@ class CisIndexTablePage(CorePage):
         :param param_name_or_dict: Имя параметра (str) ИЛИ словарь {имя: rgb}
         :param expected_rgb: Ожидаемый RGB цвет (обязателен, если передано одно имя)
         """
-        # Если пришел словарь — рекурсивно проверяем каждый параметр
+
         if isinstance(param_name_or_dict, dict):
             for name, rgb in param_name_or_dict.items():
                 self.verify_param_bar_color(name, rgb)
@@ -743,7 +467,6 @@ class CisIndexTablePage(CorePage):
 
         param_key = param_name_or_dict.lower().replace(" ", "_")
         
-        # Находим элемент через Selene и проверяем видимость
         param_bar = browser.element(f"div[data-param-key='{param_key}'] .param-bar")
         
         try:
@@ -753,8 +476,7 @@ class CisIndexTablePage(CorePage):
                 f"❌ Parameter bar for '{param_name_or_dict}' is not visible!\n"
                 f"   Selector: div[data-param-key='{param_key}'] .param-bar"
             )
-        
-        # Проверяем цвет через JS
+
         script = f"""
             const el = document.querySelector("div[data-param-key='{param_key}'] .param-bar");
             if (!el) return 'ELEMENT_NOT_FOUND';
@@ -797,18 +519,9 @@ class CisIndexTablePage(CorePage):
         """
         param_key = param_name.lower().replace(" ", "_")
     
-        # Находим элемент через Selene и проверяем видимость
         param_bar = browser.element(f"div[data-param-key='{param_key}'] .param-bar")
+        param_bar.should(be.visible)
     
-        try:
-            param_bar.should(be.visible)
-        except TimeoutException:
-            raise AssertionError(
-                f"❌ Parameter bar for '{param_name}' is not visible!\n"
-                f"   Selector: div[data-param-key='{param_key}'] .param-bar"
-            )
-    
-        # Проверяем градиент через JS
         script = (
             f"return window.getComputedStyle("
             f"document.querySelector(\"div[data-param-key='{param_key}'] .param-bar\")"
@@ -912,7 +625,6 @@ class CisIndexTablePage(CorePage):
         Возвращает локатор элемента значения параметра.
         Использует надежный атрибут data-param-key и contains() для классов.
         """
-   
         param_key = param_name.lower().replace(" ", "_").strip()
         
         xpath = (
@@ -920,7 +632,7 @@ class CisIndexTablePage(CorePage):
             f"//div[contains(@class, 'param-value')]"
         )
         
-        return browser.element((By.XPATH, xpath))
+        return browser.element(xpath)
         
     @allure.step("Выбор планеты")
     def select_planet(self, planet_name: str, wait_for_close: bool = True):
@@ -932,21 +644,13 @@ class CisIndexTablePage(CorePage):
             wait_for_close: Если True (по умолчанию) — ждёт закрытия модалки.
                             Если False — не ждёт (для негативных сценариев, например, дубликата).
         """
-   
         target_label = self.planet_labels.element_by(have.text(planet_name))
 
         with allure.step(f"Ищем карточку планеты с лейблом '{planet_name}'"):
             target_label.should(be.visible)
 
         with allure.step(f"Кликаем по карточке планеты '{planet_name}'"):
-            try:
-              
-                target_label.element("..").click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to click planet card '{planet_name}'!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(target_label.element(".."), f"Planet card '{planet_name}'")
 
         if wait_for_close:
             with allure.step("Ожидаем закрытие модального окна выбора планеты"):

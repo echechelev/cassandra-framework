@@ -1,5 +1,5 @@
 import allure
-from selene import be, browser
+from selene import be, browser, query
 from selenium.common.exceptions import TimeoutException
 
 from pages.core import CorePage
@@ -140,4 +140,37 @@ class IndexPage(CorePage):
                     f"❌ Unexpected error while checking ECG animation!\n"
                     f"   Error: {e}"
                 ) from e
+        return self
+
+    @allure.step("Проверка атрибута href кнопки навигации")
+    def check_button_href(
+        self,
+        button_id_or_dict: dict[str, str] | str,
+        expected_href: str | None = None,
+    ):
+        """
+        Проверяет, что атрибут href кнопки заканчивается на ожидаемое значение.
+        :param button_id_or_dict: ID кнопки (str) ИЛИ словарь {id: href}
+        :param expected_href: Ожидаемое окончание href (обязателен, если передан один ID)
+        """
+
+        if isinstance(button_id_or_dict, dict):
+            for btn_id, href in button_id_or_dict.items():
+                self.check_button_href(btn_id, href)
+            return self
+
+        if expected_href is None:
+            raise ValueError("Для одиночной кнопки аргумент expected_href обязателен!")
+
+        with allure.step(f"Проверяем href кнопки {button_id_or_dict}"):
+            btn = browser.element(f'[data-wm-id="{button_id_or_dict}"]')
+            btn.should(be.visible)
+
+            actual_href = btn.get(query.attribute('href'))
+
+            assert actual_href.endswith(expected_href), (
+                f"❌ Invalid href for button {button_id_or_dict}!\n"
+                f"   Expected to end with: {expected_href}\n"
+                f"   Actual value: {actual_href}"
+            )
         return self

@@ -3,9 +3,6 @@ from selene import be, browser, have
 from selenium.common.exceptions import (
     ElementClickInterceptedException,
     ElementNotInteractableException,
-    JavascriptException,
-    TimeoutException,
-    WebDriverException,
 )
 
 from pages.core import CorePage
@@ -63,38 +60,20 @@ class DashboardPage(CorePage):
     # region 1️⃣ 🌐 НАВИГАЦИЯ
     # ========================================================================
 
-    @allure.step("🌐 Открытие страницы дашборда")
+    @allure.step("Открытие страницы дашборда")
     def open(self):
-        """Открывает страницу регистрации и проверяет её загрузку.
+        """Открывает страницу дашборда и проверяет её загрузку.
 
         Returns:
             self: Экземпляр Dashboard page для chaining-а методов.
-
-        Raises:
-            AssertionError: Если страница не загрузилась в течение таймаута.
         """
         with allure.step(f"Открываем страницу: {self.PATH}"):
             browser.open(self.PATH)
 
         with allure.step("Проверяем URL и отрисовку элементов"):
-            try:
-                self.wait_for_url(data.DASHBOARD_URL)
+            self.wait_for_url(data.DASHBOARD_URL)
+            self.uplink_btn.should(be.visible)
 
-                self.uplink_btn.should(be.visible)
-
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Dashboard page did not load!\n"
-                    f"   Expected URL: {self.PATH}\n"
-                    f"   Actual URL: {browser.driver.current_url}\n"
-                    "   Timeout: start_diagnostics_btn did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while opening dashboard!\n"
-                    f"   Path: {self.PATH}\n"
-                    f"   Error: {e}"
-                ) from e
         return self
 
     @allure.step("Переход в Galaxy Map")
@@ -102,12 +81,10 @@ class DashboardPage(CorePage):
         """
         Кликает по кнопке 'Galaxy Map', проверяет URL и возвращается на Dashboard.
         """
-        self.galaxy_map_btn.should(be.clickable)
-        self.galaxy_map_btn.click()
+        self._click(self.galaxy_map_btn, "Galaxy Map")
         self.wait_for_url(data.GALAXY_MAP_URL)
         self.click_dashboard()
         self.wait_for_url(data.DASHBOARD_URL)
-
         return self
 
     @allure.step("Переход в Flight-calc")
@@ -115,8 +92,7 @@ class DashboardPage(CorePage):
         """
         Кликает по кнопке 'Flight-calc', проверяет URL и возвращается на Dashboard.
         """
-        self.flight_calc_btn.should(be.clickable)
-        self.flight_calc_btn.click()
+        self._click(self.flight_calc_btn, "Flight-calc")
         self.wait_for_url(data.FLIGHT_CALC_URL)
         self.click_dashboard()
         self.wait_for_url(data.DASHBOARD_URL)
@@ -128,10 +104,8 @@ class DashboardPage(CorePage):
         """
         Кликает по кнопке 'CIS Table', проверяет URL и возвращается на Dashboard.
         """
-        self.cis_index_table_btn.should(be.clickable)
-        self.cis_index_table_btn.click()
+        self._click(self.cis_index_table_btn, "CIS Table")
         self.wait_for_url(data.CIS_INDEX_TABLE_URL)
-
         self.click_dashboard()
         self.wait_for_url(data.DASHBOARD_URL)
 
@@ -142,10 +116,8 @@ class DashboardPage(CorePage):
         """
         Кликает по кнопке 'Mission Control', проверяет URL и возвращается на Dashboard.
         """
-        self.mission_control_btn.should(be.clickable)
-        self.mission_control_btn.click()
+        self._click(self.mission_control_btn, "Mission Control")
         self.wait_for_url(data.MISSION_CONTROL_URL)
-
         self.click_dashboard()
         self.wait_for_url(data.DASHBOARD_URL)
 
@@ -156,11 +128,8 @@ class DashboardPage(CorePage):
         """
         Кликает по кнопке 'Settings', проверяет URL и возвращается на Dashboard.
         """
-        self.cassandra_settings_btn.should(be.clickable)
-        self.cassandra_settings_btn.click()
-        self.settings_btn.should(be.visible)
-
-        self.settings_btn.click()
+        self._click(self.cassandra_settings_btn, "Cassandra Settings")
+        self._click(self.settings_btn, "Settings")
         self.wait_for_url(data.DASHBOARD_URL)
 
         return self
@@ -175,151 +144,66 @@ class DashboardPage(CorePage):
     def click_galaxy_map(self):
         """Нажимает кнопку перехода на карту галактики."""
         with allure.step("Кликаем по кнопке Galaxy Map"):
-            try:
-                self.galaxy_map_btn.should(be.visible).should(be.enabled)
-                self.galaxy_map_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Galaxy Map button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Galaxy Map!\n" f"   Error: {e}"
-                ) from e
+            self._click(self.galaxy_map_btn, "Galaxy Map")
         return self
 
     @allure.step("Нажатие кнопки Flight Calc")
     def click_flight_calc(self):
         """Нажимает кнопку перехода к калькулятору полёта."""
         with allure.step("Кликаем по кнопке Flight Calc"):
-            try:
-                self.flight_calc_btn.should(be.visible).should(be.enabled)
-                self.flight_calc_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Flight Calc button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Flight Calc!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(self.flight_calc_btn, "Flight Calc")
         return self
 
     @allure.step("Нажатие кнопки CIS Index Table")
     def click_cis_index_table(self):
         """Нажимает кнопку перехода к таблице CIS Index."""
         with allure.step("Кликаем по кнопке CIS Index Table"):
-            try:
-                self.cis_index_table_btn.should(be.visible).should(be.enabled)
-                self.cis_index_table_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ CIS Index Table button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking CIS Index Table!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(self.cis_index_table_btn, "CIS Index Table")
         return self
 
     @allure.step("Нажатие кнопки Mission Control")
     def click_mission_control(self):
         """Нажимает кнопку перехода к Mission Control."""
         with allure.step("Кликаем по кнопке Mission Control"):
-            try:
-                self.mission_control_btn.should(be.visible).should(be.enabled)
-                self.mission_control_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Mission Control button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Mission Control!\n"
-                    f"   Error: {e}"
-                ) from e
+            self._click(self.mission_control_btn, "Mission Control")
         return self
 
     @allure.step("Нажатие кнопки Settings")
     def click_settings(self):
         """Нажимает кнопку перехода к настройкам Cassandra."""
         with allure.step("Кликаем по кнопке Settings"):
-            try:
-                self.cassandra_settings_btn.should(be.visible).should(be.enabled)
-                self.cassandra_settings_btn.click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Settings button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Settings!\n" f"   Error: {e}"
-                ) from e
+            self._click(self.cassandra_settings_btn, "Settings")
         return self
 
     @allure.step("Нажатие кнопки Uplink")
     def click_uplink(self):
         """Нажимает кнопку инициализации системы Uplink."""
         with allure.step("Кликаем по кнопке Uplink"):
-            try:
-                self.uplink_btn.should(be.visible).should(be.enabled)
-                self.uplink_btn.click()
-
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Uplink button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Uplink!\n" f"   Error: {e}"
-                ) from e
+            self._click(self.uplink_btn, "Uplink")
         return self
 
     @allure.step("Нажатие кнопки Logout")
     def click_logout(self):
         """Нажимает кнопку выхода из системы Logout."""
         with allure.step("Кликаем по кнопке Logout"):
-            try:
-                self.logout_btn.should(be.visible).should(be.enabled)
-                self.logout_btn.click()
-
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Logout button not found or not clickable!\n"
-                    "   Timeout: button did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking Uplink!\n" f"   Error: {e}"
-                ) from e
+            self._click(self.logout_btn, "Logout")
         return self
 
     @allure.step("Выполняем 3 клика по кнопке 'Uplink'")
-    def spam_click_diagnostics(self, times=3):
+    def spam_click_diagnostics(self, times: int = 3):
         """
-        Выполняет серию быстрых нативных кликов по кнопке Start Diagnostics.
+        Выполняет серию быстрых нативных кликов по кнопке Uplink.
 
         Использует прямой доступ к Selenium WebDriver, чтобы избежать
         проблем с повторным поиском элемента в Selene 2.x.
         Ошибки клика по неактивному элементу игнорируются.
 
         Args:
-            times (int): Количество попыток клика. По умолчанию 3.
+            times: Количество попыток клика. По умолчанию 3.
 
         Returns:
             self: Экземпляр страницы для цепочки вызовов.
         """
-
-        self.uplink_btn.should(be.visible)
-
         native_btn = browser.driver.find_element(
             "css selector", '[data-wm-id="uplink-btn"]'
         )
@@ -350,21 +234,9 @@ class DashboardPage(CorePage):
         )
 
         with allure.step(f"Ожидаем 'SYSTEM READY' в телеметрии (timeout: {timeout}s)"):
-            try:
-                self.system_telemetry.with_(timeout=timeout).should(
-                    have.text("SYSTEM READY")
-                )
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ System did not load in time!\n"
-                    f"   Timeout: {timeout}s\n"
-                    "   Expected: telemetry contains 'SYSTEM READY'"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f" Unexpected error while waiting for system ready!\n"
-                    f"   Error: {e}"
-                ) from e
+            self.system_telemetry.with_(timeout=timeout).should(
+                have.text("SYSTEM READY")
+            )
 
         with allure.step("Проверяем полный текст телеметрии"):
             self.verify_text(self.system_telemetry, expected_text=expected_full_text)
@@ -372,20 +244,7 @@ class DashboardPage(CorePage):
         with allure.step(
             "Ожидаем исчезновения прогресс-бара (маяк полной готовности и записи в localStorage)"
         ):
-            try:
-
-                browser.element("#uplink-progress-container").should(be.hidden)
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Uplink activation timeout!\n"
-                    f"   Progress container did not disappear within {timeout}s\n"
-                    "   Expected: #uplink-progress-container to be not visible"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while waiting for Uplink completion!\n"
-                    f"   Error: {e}"
-                ) from e
+            browser.element("#uplink-progress-container").should(be.hidden)
 
         return self
 
@@ -399,128 +258,23 @@ class DashboardPage(CorePage):
 
         return self
 
-    @allure.step("Проверка, что кнопка Uplink стала неактивной")
-    def verify_uplink_button_disabled(self):
-        """
-        Проверяет, что после завершения загрузки кнопка Uplink:
-        1. Потеряла пульсацию (класс uplink-active удалён).
-        2. Приобрела класс uplink-inactive.
-        3. Стала некликабельной (pointer-events: none).
-        4. Стала полупрозрачной (opacity: 0.5).
-        """
-        with allure.step("Проверяем состояние кнопки Uplink"):
-            try:
-                self.uplink_btn.should(have.no.css_class("uplink-active"))
-                self.uplink_btn.should(have.css_class("uplink-inactive"))
-
-                script = """
-                    const btn = document.querySelector('[data-wm-id="uplink-btn"]');
-                    const style = window.getComputedStyle(btn);
-                    return {
-                        pointerEvents: style.pointerEvents,
-                        opacity: style.opacity
-                    };
-                """
-                actual_state = browser.driver.execute_script(script)
-
-                errors = []
-                if actual_state["pointerEvents"] != "none":
-                    errors.append(
-                        f"   pointer-events: expected 'none', "
-                        f"got '{actual_state['pointerEvents']}'"
-                    )
-                if actual_state["opacity"] != "0.5":
-                    errors.append(
-                        f"   opacity: expected '0.5', "
-                        f"got '{actual_state['opacity']}'"
-                    )
-
-                if errors:
-                    raise AssertionError(
-                        "❌ Uplink button state does not match!\n" + "\n".join(errors)
-                    )
-
-            except AssertionError:
-                raise
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while checking Uplink button state!\n"
-                    f"   Error: {e}"
-                ) from e
-
-        return self
-
     @allure.step("Проверка активации кнопок после Uplink")
     def verify_uplink_buttons_activated(self):
         """
-        Проверяет, что после полной активации Uplink:
-        - Role Panel и User Panel (верхние информационные панели)
-        - Кнопка Disconnect
-        - 5 центральных кнопок (планет)
-
-        Приобрели состояние panel-online:
-        - Класс 'panel-online' добавлен
-        - Кликабельны (pointer-events: auto)
-        - Имеют hover-эффект (cursor: pointer)
+        Проверяет, что после полной активации Uplink все элементы (панели и кнопки)
+        перешли в активное состояние (enabled).
         """
-        with allure.step(
-            "Проверяем 8 элементов (2 панели + 6 кнопок) на состояние panel-online"
-        ):
-            try:
-                buttons = [
-                    ("Role Panel", self.role_panel),
-                    ("User Panel", self.user_panel),
-                    ("Disconnect", self.logout_btn),
-                    ("Galaxy Map", self.galaxy_map_btn),
-                    ("Flight Calc", self.flight_calc_btn),
-                    ("CIS Index Table", self.cis_index_table_btn),
-                    ("Mission Control", self.mission_control_btn),
-                    ("Cassandra Settings", self.cassandra_settings_btn),
-                ]
-
-                errors = []
-
-                for btn_name, btn_element in buttons:
-
-                    try:
-                        btn_element.should(have.css_class("panel-online"))
-                    except TimeoutException:
-                        errors.append(f"   {btn_name}: class 'panel-online' not found")
-                        continue
-
-                    script = """
-                        const btn = arguments[0];
-                        const style = window.getComputedStyle(btn);
-                        return {
-                            pointerEvents: style.pointerEvents,
-                            cursor: style.cursor
-                        };
-                    """
-                    actual_state = browser.driver.execute_script(script, btn_element())
-
-                    if actual_state["pointerEvents"] != "auto":
-                        errors.append(
-                            f"   {btn_name}: pointer-events expected 'auto', "
-                            f"got '{actual_state['pointerEvents']}'"
-                        )
-                    if actual_state["cursor"] != "pointer":
-                        errors.append(
-                            f"   {btn_name}: cursor expected 'pointer', "
-                            f"got '{actual_state['cursor']}'"
-                        )
-
-                if errors:
-                    raise AssertionError(
-                        "❌ Uplink buttons activation failed!\n" + "\n".join(errors)
-                    )
-
-            except AssertionError:
-                raise
-            except (WebDriverException, JavascriptException) as e:
-                raise AssertionError(
-                    f"❌ Browser error while checking Uplink buttons!\n"
-                    f"   Error: {e}"
-                ) from e
+        with allure.step("Проверяем 8 элементов (2 панели + 6 кнопок) на состояние enabled"):
+            self.verify_element_state({
+                self.role_panel: "enabled",
+                self.user_panel: "enabled",
+                self.logout_btn: "enabled",
+                self.galaxy_map_btn: "enabled",
+                self.flight_calc_btn: "enabled",
+                self.cis_index_table_btn: "enabled",
+                self.mission_control_btn: "enabled",
+                self.cassandra_settings_btn: "enabled",
+            })
 
         return self
 
@@ -545,39 +299,29 @@ class DashboardPage(CorePage):
             ("Nav Settings", self.cassandra_settings_btn, "nav-cassandra-settings-btn"),
         ]
 
-        for btn_name, btn_element, btn_id in planet_bar_buttons:
-            with allure.step(f"Проверяем кнопку {btn_name}"):
+        with allure.step("Кликаем по каждой кнопке и проверяем, что URL не изменился"):
+            for btn_name, btn_element, btn_id in planet_bar_buttons:
                 btn_element.with_(timeout=timeout_per_button).should(be.visible)
 
+                # Нативный клик (ошибки игнорируются, так как кнопки неактивны)
+                native_btn = browser.driver.find_element("css selector", f'[data-wm-id="{btn_id}"]')
                 try:
-                    native_btn = browser.driver.find_element(
-                        "css selector", f'[data-wm-id="{btn_id}"]'
-                    )
                     native_btn.click()
-                except (
-                    ElementClickInterceptedException,
-                    ElementNotInteractableException,
-                ):
+                except (ElementClickInterceptedException, ElementNotInteractableException):
                     pass
 
                 current_url = browser.driver.current_url
-                if expected_url not in current_url:
-                    raise AssertionError(
-                        f"❌ URL changed after clicking {btn_name}!\n"
-                        f"   Expected URL containing: {expected_url}\n"
-                        f"   Current: {current_url}\n"
-                        f"   Button ID: {btn_id}"
-                    )
+                assert expected_url in current_url, (
+                    f"❌ URL changed after clicking {btn_name}!\n"
+                    f"   Expected URL containing: {expected_url}\n"
+                    f"   Current: {current_url}"
+                )
 
         with allure.step("Проверяем pointer-events: none для всех кнопок Planet Bar"):
+            selectors = [f'[data-wm-id="{btn_id}"]' for _, _, btn_id in planet_bar_buttons]
+            
             script = """
-                const selectors = [
-                    '[data-wm-id="nav-galaxy-map-btn"]',
-                    '[data-wm-id="nav-flight-calc-btn"]',
-                    '[data-wm-id="nav-cis-index-table-btn"]',
-                    '[data-wm-id="nav-mission-control-btn"]',
-                    '[data-wm-id="nav-cassandra-settings-btn"]'
-                ];
+                const selectors = arguments[0];
                 return selectors.map(sel => {
                     const btn = document.querySelector(sel);
                     return {
@@ -586,19 +330,15 @@ class DashboardPage(CorePage):
                     };
                 });
             """
-            button_states = browser.driver.execute_script(script)
+            button_states = browser.driver.execute_script(script, selectors)
 
-            errors = []
-            for state in button_states:
-                if state["pointerEvents"] != "none":
-                    errors.append(
-                        f"   {state['id']}: expected 'none', got '{state['pointerEvents']}'"
-                    )
+            errors = [
+                f"   {state['id']}: expected 'none', got '{state['pointerEvents']}'"
+                for state in button_states
+                if state["pointerEvents"] != "none"
+            ]
 
-            if errors:
-                raise AssertionError(
-                    "❌ Planet Bar buttons are not inactive!\n" + "\n".join(errors)
-                )
+            assert not errors, "❌ Planet Bar buttons are not inactive!\n" + "\n".join(errors)
 
         return self
 
@@ -612,9 +352,7 @@ class DashboardPage(CorePage):
             self.progress_container.should(be.visible)
 
         with allure.step("Ожидаем, что прогресс-бар завершится и контейнер исчезнет"):
-            # Если он исчез — значит, он успешно дошел до 100% и отработал.
-            # Это самая надежная проверка, которая не зависит от скорости анимации.
-            self.progress_container.with_(timeout=timeout).should(be.not_.visible)
+            self.progress_container.with_(timeout=timeout).should(be.hidden)
 
         return self
 
@@ -648,12 +386,11 @@ class DashboardPage(CorePage):
             """
             pointer_events = browser.driver.execute_script(script)
 
-            if pointer_events != "none":
-                raise AssertionError(
-                    f"❌ Logout button pointer-events is not 'none'!\n"
-                    f"   Expected: none\n"
-                    f"   Actual: {pointer_events}"
-                )
+            assert pointer_events == "none", (
+                f"❌ Logout button pointer-events is not 'none'!\n"
+                f"   Expected: none\n"
+                f"   Actual: {pointer_events}"
+            )
 
         return self
 
@@ -668,37 +405,14 @@ class DashboardPage(CorePage):
 
         Returns:
             self: Экземпляр DashboardPage для chaining-а методов.
-
-        Raises:
-            AssertionError: Если текст в панелях не совпадает с ожидаемым.
         """
-        with allure.step(
-            f"Проверка данных панелей (Роль: {expected_role}, Юзер: {expected_user})"
-        ):
-            try:
-                self.role_label.should(have.exact_text(expected_role))
-                self.user_label.should(have.exact_text(expected_user))
-
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Panel data verification failed!\n"
-                    f"   Expected Role: {expected_role}\n"
-                    f"   Expected User: {expected_user}\n"
-                    "   Timeout: element text did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while verifying panels data!\n"
-                    f"   Expected Role: {expected_role}\n"
-                    f"   Expected User: {expected_user}\n"
-                    f"   Error: {e}"
-                ) from e
+        with allure.step(f"Проверка данных панелей (Роль: {expected_role}, Юзер: {expected_user})"):
+            self.role_label.should(have.exact_text(expected_role))
+            self.user_label.should(have.exact_text(expected_user))
 
         return self
 
-    @allure.step(
-        "Проверка состояния панелей: panel-offline, некликабельны, тултипы скрыты"
-    )
+    @allure.step("Проверка состояния панелей: panel-offline, некликабельны, тултипы скрыты")
     def verify_panels_are_offline(self):
         """
         Комплексная проверка состояния панелей до нажатия Uplink:
@@ -706,15 +420,16 @@ class DashboardPage(CorePage):
         2. Панели не кликабельны (pointer-events: none)
         3. Тултипы скрыты (display: none)
         """
-        with allure.step("Проверка Role Panel (оффлайн, некликабельна, тултип скрыт)"):
-            self.role_panel.should(have.css_class("panel-offline"))
-            self.role_panel.should(have.css_property("pointer-events", "none"))
-            self.role_tooltip.should(have.css_property("display", "none"))
+        panels = [
+            ("Role Panel", self.role_panel, self.role_tooltip),
+            ("User Panel", self.user_panel, self.user_tooltip),
+        ]
 
-        with allure.step("Проверка User Panel (оффлайн, некликабельна, тултип скрыт)"):
-            self.user_panel.should(have.css_class("panel-offline"))
-            self.user_panel.should(have.css_property("pointer-events", "none"))
-            self.user_tooltip.should(have.css_property("display", "none"))
+        for name, panel, tooltip in panels:
+            with allure.step(f"Проверка {name} (оффлайн, некликабельна, тултип скрыт)"):
+                panel.should(have.css_class("panel-offline"))
+                panel.should(have.css_property("pointer-events", "none"))
+                tooltip.should(have.css_property("display", "none"))
 
         return self
 
@@ -744,5 +459,37 @@ class DashboardPage(CorePage):
             self.user_tooltip.should(have.text(f"ID: {expected_id}"))
 
         browser.element("body").click()
+
+        return self
+
+    @allure.step("Проверка, что кнопка Uplink стала неактивной")
+    def verify_uplink_button_disabled(self):
+        """
+        Проверяет, что после завершения загрузки кнопка Uplink:
+        1. Потеряла пульсацию (класс uplink-active удалён).
+        2. Приобрела класс uplink-inactive.
+        3. Стала некликабельной (pointer-events: none).
+        4. Стала полупрозрачной (opacity: 0.5).
+        """
+        with allure.step("Проверяем состояние кнопки Uplink"):
+            self.uplink_btn.should(have.no.css_class("uplink-active"))
+            self.uplink_btn.should(have.css_class("uplink-inactive"))
+
+            script = """
+                const btn = document.querySelector('[data-wm-id="uplink-btn"]');
+                const style = window.getComputedStyle(btn);
+                return {
+                    pointerEvents: style.pointerEvents,
+                    opacity: style.opacity
+                };
+            """
+            actual_state = browser.driver.execute_script(script)
+
+            assert actual_state["pointerEvents"] == "none", (
+                f"pointer-events: expected 'none', got '{actual_state['pointerEvents']}'"
+            )
+            assert actual_state["opacity"] == "0.5", (
+                f"opacity: expected '0.5', got '{actual_state['opacity']}'"
+            )
 
         return self

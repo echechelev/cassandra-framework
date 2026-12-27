@@ -28,7 +28,8 @@ def test_verify_planet_selector_modal_opens_correctly(cis_index):
         cis_index.planet_selector_modal,
         data.CIS_PLANET_MODAL_TEXT,
     )
-    cis_index.verify_planet_visible_in_modal(
+    cis_index.verify_element_visibility_list(
+        cis_index.planet_labels,
         [
             data.EPSILON_ERIDANI_C_NAME,
             data.TEEGARDEN_B_NAME,
@@ -36,7 +37,8 @@ def test_verify_planet_selector_modal_opens_correctly(cis_index):
             data.TAU_CETI_E_NAME,
             data.MERCURY_NAME,
             data.TRAPPIST_1B_NAME,
-        ]
+        ],
+        expected_state="visible",
     )
 
 
@@ -449,11 +451,11 @@ def test_close_cis_formula_modal(cis_index):
     cis_index.close_cis_formula_modal(click_cross=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.cis_formula_modal, 'hidden')
+    cis_index.verify_element_visibility(cis_index.cis_formula_modal, "hidden")
 
     # ⚡ ACT
     cis_index.click_cis_formula()
     cis_index.close_cis_formula_modal(click_cancel=True)
 
     # ✅ ASSERT
-    cis_index.verify_element_visibility(cis_index.cis_formula_modal, 'hidden')
+    cis_index.verify_element_visibility(cis_index.cis_formula_modal, "hidden")

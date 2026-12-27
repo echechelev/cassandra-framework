@@ -1,6 +1,5 @@
 import allure
 import pytest
-from selene import be
 
 from pages.star_info import StarInfoPage
 from tests import data

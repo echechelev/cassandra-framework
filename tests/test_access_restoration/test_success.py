@@ -42,12 +42,14 @@ def test_restoration_happy_path(restore_page):
             restore_page.system_telemetry: data.GREEN_TELEMETRY_RESTORATION_COMPLETE,
         }
     )
-    restore_page.verify_restoration_summary(
-        expected_callsign=data.CALLSIGN_KNOPA,
-        expected_role=data.ROLE_DISPLAY_PILOT,
-        expected_function=data.FUNCTION_PILOT,
-        expected_id=data.OPERATOR_ID_KNOPA,
-        expected_new_code=data.ACCESS_CODE_KNOPA,
+    restore_page.verify_text(
+        {
+            restore_page.sum_callsign: data.CALLSIGN_KNOPA,
+            restore_page.sum_role: data.ROLE_DISPLAY_PILOT,
+            restore_page.sum_function: data.FUNCTION_PILOT,
+            restore_page.sum_id: data.OPERATOR_ID_KNOPA,
+            restore_page.sum_new_code: data.ACCESS_CODE_KNOPA,
+        }
     )
 
 
