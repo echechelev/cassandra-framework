@@ -308,6 +308,9 @@ def test_color_coding(cis_index):
     cis_index.add_and_scan_planets([data.TAU_CETI_H_NAME])
 
     # ✅ ASSERT
+    cis_index.verify_element_color({
+        
+    })
     cis_index.verify_param_bar_color(
         {
             "SURFACE": "rgb(46, 204, 113)",
