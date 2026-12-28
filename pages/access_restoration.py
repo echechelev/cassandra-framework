@@ -7,9 +7,13 @@ from tests import data
 
 class AccessRestorationPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # URL
     PATH = data.ACCESS_RESTORATION_URL
-    
+
     # Поля ввода
     callsign_input = browser.element('[data-wm-id="restoration-callsign-input"]')
     recovery_cipher_input = browser.element('[data-wm-id="restoration-recovery-cipher-input"]')
@@ -26,11 +30,9 @@ class AccessRestorationPage(CorePage):
     error_message = browser.element('[data-wm-id="restoration-error-message"]')
     success_message = browser.element('[data-wm-id="restoration-success-message"]')
     summary_block = browser.element('[data-wm-id="restoration-summary"]')
-    sum_callsign = browser.element('[data-wm-id="sum-callsign"]')
-    sum_role = browser.element('[data-wm-id="sum-role"]')
-    sum_function = browser.element('[data-wm-id="sum-function"]')
-    sum_id = browser.element('[data-wm-id="sum-id"]')
     sum_new_code = browser.element('[data-wm-id="sum-new-code"]')
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ

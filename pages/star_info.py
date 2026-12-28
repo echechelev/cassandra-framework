@@ -6,14 +6,16 @@ from pages.core import CorePage
 
 class StarInfoPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # Левая панель (Технические данные / Tech Panel)
     tech_panel_type = browser.element('[data-wm-id="tech-panel-type"]')
     tech_panel_name = browser.element('[data-wm-id="tech-panel-name"]')
     tech_classification = browser.element('[data-wm-id="tech-classification"]')
 
-    # Правая панель (Журнал наблюдений / Info Panel)
-    info_description = browser.element('[data-wm-id="info-description"]')
-   
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ
@@ -29,11 +31,11 @@ class StarInfoPage(CorePage):
         browser.open(url_path)
 
         if not expect_redirect:
-            browser.element('[data-wm-id="tech-panel"]').should(be.visible)
+            self.tech_panel.should(be.visible)
 
         return self
 
-    #endregion
+    # endregion
 
     # ========================================================================
     # region 2️⃣ ✅ ПРОВЕРКИ СОСТОЯНИЙ

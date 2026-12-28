@@ -6,16 +6,20 @@ from pages.core import CorePage
 
 class PlanetPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # Имя планеты
     planet_name_element = browser.element(".planet-name")
 
     # Левая панель (Технические данные)
-    tech_panel = browser.element('[data-wm-id="tech-panel"]')
     mass_planet = browser.element('[data-wm-id="tech-mass"]')
 
     # Правая панель (Профиль планты/Статусс разведки)
-    info_description = browser.element('[data-wm-id="info-description"]')
     mission_status = browser.element('[data-wm-id="mission-status-text"]')
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ
@@ -32,7 +36,7 @@ class PlanetPage(CorePage):
         browser.open(url_path)
 
         if not expect_redirect:
-            browser.element('[data-wm-id="tech-panel"]').should(be.visible)
+            self.tech_panel.should(be.visible)
 
         return self
 
