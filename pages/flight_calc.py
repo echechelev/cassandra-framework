@@ -10,6 +10,10 @@ from tests import data
 
 class FlightCalcPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # URL
     PATH = data.FLIGHT_CALC_URL
 
@@ -37,6 +41,8 @@ class FlightCalcPage(CorePage):
 
     # Окно результата
     result_time = browser.element('[data-wm-id="result-time"]')
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ

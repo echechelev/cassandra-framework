@@ -7,9 +7,13 @@ from tests import data
 
 class IndexPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # URL
     PATH = data.INDEX_URL
-    
+
     # Логотип и футер
     logo_cassan = browser.element('[data-wm-id="logo-cassan"]')
     logo_dra = browser.element('[data-wm-id="logo-dra"]')
@@ -19,6 +23,7 @@ class IndexPage(CorePage):
     project_title = browser.element('[data-wm-id="project-title"]')
     project_slogan = browser.element('[data-wm-id="project-slogan"]')
 
+    # endregion
     
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ

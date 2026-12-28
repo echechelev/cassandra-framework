@@ -7,6 +7,10 @@ from tests import data
 
 class StarSystemPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # Кнопки планеты
 
     # Sol
@@ -46,6 +50,8 @@ class StarSystemPage(CorePage):
 
     # Заголовки
     star_system_title = browser.element('[data-wm-id="star-system-title"]')
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ

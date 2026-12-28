@@ -18,14 +18,16 @@ from selenium.webdriver.support.ui import WebDriverWait
 class CorePage:
     """Общие методы и локаторы."""
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # Общие кнопки дашборда и угловые кнопки навигации
     galaxy_map_btn = browser.element('[data-wm-id="nav-galaxy-map-btn"]')
     flight_calc_btn = browser.element('[data-wm-id="nav-flight-calc-btn"]')
     cis_index_table_btn = browser.element('[data-wm-id="nav-cis-index-table-btn"]')
     mission_control_btn = browser.element('[data-wm-id="nav-mission-control-btn"]')
-    cassandra_settings_btn = browser.element(
-        '[data-wm-id="nav-cassandra-settings-btn"]'
-    )
+    cassandra_settings_btn = browser.element('[data-wm-id="nav-cassandra-settings-btn"]')
 
     # Угловые кнопки навигации
     log_in_btn = browser.element('[data-wm-id="nav-login-btn"]')
@@ -34,8 +36,22 @@ class CorePage:
     dashboard_btn = browser.element('[data-wm-id="nav-dashboard-btn"]')
     star_system_btn = browser.element('[data-wm-id="nav-star-system-btn"]')
 
-    # Служебные элементы
+    # Общие панели
+    tech_panel = browser.element('[data-wm-id="tech-panel"]')
+    info_description = browser.element('[data-wm-id="info-description"]') 
+
+    # Общие поля формы пользователя
+    sum_callsign = browser.element('[data-wm-id="sum-callsign"]')
+    sum_role = browser.element('[data-wm-id="sum-role"]')
+    sum_function = browser.element('[data-wm-id="sum-function"]')
+    sum_id = browser.element('[data-wm-id="sum-id"]')
+
+    # Телеметрия: сообщение (строка для JS + элемент для проверок)
     system_telemetry = browser.element('[data-wm-id="system-telemetry"]')
+    telemetry_message_selector = "[id='typing-target'], [data-wm-id='telemetry-message']"
+    telemetry_message = browser.element(telemetry_message_selector)
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🧭 Навигация
@@ -359,10 +375,10 @@ class CorePage:
                 "You must specify either green=True, red=True, or blue=True"
             )
 
-        telemetry_selector = "[id='typing-target'], [data-wm-id='telemetry-message']"
+        selector = self.telemetry_message_selector
 
         with allure.step(f"Ожидаемый цвет сообщения: {color_name}"):
-            element = browser.element(telemetry_selector)
+            element = browser.element(selector)
             element.should(be.visible)
 
             script = """ 

@@ -7,6 +7,10 @@ from tests import data
 
 class LoginPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # URL
     PATH = data.LOGIN_URL
 
@@ -21,6 +25,8 @@ class LoginPage(CorePage):
     # Информационные панели
     page_subtitle = browser.element('[data-wm-id="login-page-subtitle"]')
     auth_error_message = browser.element('[data-wm-id="auth-error-message"]')
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ

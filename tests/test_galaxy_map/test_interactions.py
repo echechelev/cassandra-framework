@@ -1,46 +1,15 @@
 import allure
 import pytest
-from selene import browser
 
 from tests import data
 
 STAR_SYSTEM = [
-    (
-        "CAS-02",
-        browser.element('[data-wm-id="star-sun-btn"]'),
-        "star-system.html?star=sun",
-        "Солнце",
-    ),
-    (
-        "CAS-03",
-        browser.element('[data-wm-id="star-alpha-centauri-a-btn"]'),
-        "star-system.html?star=alpha-centauri-a",
-        "Альфа Центавра",
-    ),
-    (
-        "CAS-04",
-        browser.element('[data-wm-id="star-epsilon-eridani-btn"]'),
-        "star-system.html?star=epsilon",
-        "Эпсилон",
-    ),
-    (
-        "CAS-05",
-        browser.element('[data-wm-id="star-tau-ceti-btn"]'),
-        "star-system.html?star=tau-ceti",
-        "Тау Кети",
-    ),
-    (
-        "CAS-06",
-        browser.element('[data-wm-id="star-teegarden-btn"]'),
-        "star-system.html?star=teegarden",
-        "Тригарден",
-    ),
-    (
-        "CAS-07",
-        browser.element('[data-wm-id="star-trappist-1-btn"]'),
-        "star-system.html?star=trappist",
-        "Триапсисит",
-    ),
+    ("CAS-02", "sun",              "star-system.html?star=sun",              "Солнце"),
+    ("CAS-03", "alpha-centauri-a", "star-system.html?star=alpha-centauri-a", "Альфа Центавра"),
+    ("CAS-04", "epsilon-eridani",          "star-system.html?star=epsilon",          "Эпсилон"),
+    ("CAS-05", "tau-ceti",         "star-system.html?star=tau-ceti",         "Тау Кети"),
+    ("CAS-06", "teegarden",        "star-system.html?star=teegarden",        "Тригарден"),
+    ("CAS-07", "trappist-1",         "star-system.html?star=trappist",         "Триапсисит"),
 ]
 
 
@@ -73,22 +42,21 @@ def test_successful_navigation_to_black_hole(galaxy):
 @pytest.mark.regress
 @pytest.mark.galaxy_map
 @pytest.mark.interactions
-@pytest.mark.parametrize("cas_id, btn, expected_url, star_name", STAR_SYSTEM)
+@pytest.mark.parametrize("cas_id, star_key, expected_url, star_name", STAR_SYSTEM)
 def test_successful_navigation_to_a_star_system(
-    cas_id, galaxy, btn, expected_url, star_name
+    cas_id, galaxy, star_key, expected_url, star_name
 ):
-    allure.dynamic.id(cas_id)
-    allure.dynamic.title(f"🌌 Успешная навигация к звёздной системе: {star_name}")
-
     """
     Сценарий:
     1. Перейти на страницу 'Galaxy map Page'.
-    2. Кликнуть на каждую кнопку "Star" 
-    3. Проверить: URL браузера изменяется на выбранную звезду
+    2. Кликнуть на каждую кнопку "Star".
+    3. Проверить: URL браузера изменяется на выбранную звезду.
     """
+    allure.dynamic.id(cas_id)
+    allure.dynamic.title(f"🌌 Успешная навигация к звёздной системе: {star_name}")
 
     # ⚡ ACT
-    galaxy.click_star(btn)
+    galaxy.click_star_by_key(star_key)
 
     # ✅ ASSERT
     galaxy.wait_for_url(expected_url_part=expected_url)

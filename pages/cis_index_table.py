@@ -11,6 +11,10 @@ from tests import data
 
 class CisIndexTablePage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # URL
     PATH = data.CIS_INDEX_TABLE_URL
 
@@ -66,6 +70,8 @@ class CisIndexTablePage(CorePage):
     details_planet_name = browser.element('[data-wm-id="details-planet-name"]')
     details_description = browser.element('[data-wm-id="details-description"]')
     details_warning = browser.element('[data-wm-id="details-warning"]')
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ

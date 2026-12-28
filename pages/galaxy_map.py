@@ -7,6 +7,10 @@ from tests import data
 
 class GalaxyMapPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # URL
     PATH = data.GALAXY_MAP_URL
 
@@ -21,6 +25,8 @@ class GalaxyMapPage(CorePage):
 
     # Заголовки
     galaxy_title = browser.element('[data-wm-id="galaxy-title"]')
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ
@@ -65,6 +71,13 @@ class GalaxyMapPage(CorePage):
         """Универсальный клик по любой звезде."""
         self._click(element, "Звезда")
         
+        return self
+
+    @allure.step("Клик по звезде по ключу")
+    def click_star_by_key(self, star_key: str):
+        """Кликает по кнопке звезды по её ключу (sun, tau-ceti, ...)."""
+        self.click_star(browser.element(f"[data-wm-id='star-{star_key}-btn']"))
+
         return self
 
     # endregion

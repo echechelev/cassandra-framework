@@ -11,6 +11,10 @@ from tests import data
 
 class DashboardPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # URL
     PATH = data.DASHBOARD_URL
 
@@ -30,16 +34,9 @@ class DashboardPage(CorePage):
     user_status = browser.element('[data-wm-id="status-dot"]')
 
     # Служебные элементы (для тестов анимации и состояний)
-    system_telemetry = browser.element('[data-wm-id="system-telemetry"]')
-    telemetry_message = browser.element(
-        "[id='typing-target'], [data-wm-id='telemetry-message']"
-    )
     progress_fill = browser.element("#progress-fill")
     progress_text = browser.element("#progress-text")
     progress_container = browser.element("#uplink-progress-container")
-
-    # Кнопка Settings Btn (планет-бар)
-    settings_btn = browser.element('[data-wm-id="nav-cassandra-settings-btn"]')
 
     # === Модалка настроек (404-заглушка) ===
     settings_overlay = browser.element('[data-wm-id="settings-overlay"]')
@@ -55,6 +52,8 @@ class DashboardPage(CorePage):
 
     # Добавляем коллекция для метода check_progress_bar_appeared_once
     progress_bars = browser.all("#progress-fill")
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ
@@ -130,7 +129,6 @@ class DashboardPage(CorePage):
         Кликает по кнопке 'Settings', проверяет URL и возвращается на Dashboard.
         """
         self._click(self.cassandra_settings_btn, "Cassandra Settings")
-        self._click(self.settings_btn, "Settings")
         self.wait_for_url(data.DASHBOARD_URL)
 
         return self

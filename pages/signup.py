@@ -9,6 +9,10 @@ from tests import data
 
 class SignupPage(CorePage):
 
+    # ========================================================================
+    # region 📍 ЛОКАТОРЫ
+    # ========================================================================
+
     # URL
     PATH = data.SIGNUP_URL
 
@@ -33,12 +37,10 @@ class SignupPage(CorePage):
     error_security_message = browser.element('[data-wm-id="signup-security-error"]')
     page_subtitle = browser.element('[data-wm-id="signup-page-subtitle"]')
     activation_logo = browser.element('[data-wm-id="signup-activation-logo"]')
-    sum_callsign = browser.element('[data-wm-id="sum-callsign"]')
     sum_name = browser.element('[data-wm-id="sum-name"]')
-    sum_role = browser.element('[data-wm-id="sum-role"]')
-    sum_function = browser.element('[data-wm-id="sum-function"]')
     sum_level = browser.element('[data-wm-id="sum-level"]')
-    sum_id = browser.element('[data-wm-id="sum-id"]')
+
+    # endregion
 
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ
