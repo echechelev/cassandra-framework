@@ -1,8 +1,5 @@
 import allure
 from selene import be, browser
-from selenium.common.exceptions import (
-    TimeoutException,
-)
 
 from pages.core import CorePage
 from tests import data
@@ -53,50 +50,33 @@ class StarSystemPage(CorePage):
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ
     # ========================================================================
-
-    @allure.step("🌐 Открытие страницы звёздной системы")
+    @allure.step("Открытие страницы звёздной системы")
     def open(self, star_key: str = "sun"):
         """Открывает страницу звёздной системы для переданной звезды.
-        
+
         Args:
-            star_key (str): Ключ звезды из data.STAR_SYSTEM_URL (по умолчанию 'sun').
+            star_key: Ключ звезды из data.STAR_SYSTEM_URL (по умолчанию 'sun').
         """
         path = data.STAR_SYSTEM_URL.get(star_key)
         if not path:
-            raise ValueError(f"❌ Звезда '{star_key}' не найдена в data.STAR_SYSTEM_URL!")
+            raise ValueError(f"Звезда '{star_key}' не найдена в data.STAR_SYSTEM_URL!")
 
-        with allure.step(f"Открываем страницу: {path}"):
-            browser.open(path)
+        browser.open(path)
+        self.wait_for_url(path)
+        self.star_system_title.should(be.visible)
 
-        with allure.step("Проверяем URL и отрисовку элементов"):
-            try:
-                self.wait_for_url(path)
-                self.star_system_title.should(be.visible)
-
-            except TimeoutException:
-                raise AssertionError(
-                    f"❌ Star System Page ({star_key}) did not load!\n"
-                    f"   Expected URL part: {path}\n"
-                    f"   Actual URL: {browser.driver.current_url}\n"
-                    "   Timeout: system_title did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while opening star system!\n"
-                    f"   Star Key: {star_key}\n"
-                    f"   Error: {e}"
-                ) from e
-                
         return self
+
+    # endregion
 
     # ========================================================================
     # region 2️⃣ 🖱️ ДЕЙСТВИЯ С КНОПКАМИ
     # ========================================================================
-
     @allure.step("Клик по планете")
     def click_planet(self, element):
         """Универсальный клик по любой планете."""
-        element.should(be.visible).click()
+        self._click(element, "планета")
+
         return self
 
-    #endregion
+    # endregion

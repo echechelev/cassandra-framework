@@ -1,10 +1,9 @@
 import json
+import math
+import time
 
 import allure
 from selene import be, browser, have
-from selenium.common.exceptions import (
-    TimeoutException,
-)
 
 from pages.core import CorePage
 from tests import data
@@ -191,38 +190,16 @@ class MissionControlPage(CorePage):
     # region 1️⃣ 🌐 НАВИГАЦИЯ
     # ========================================================================
 
-    @allure.step("🌐 Открытие страницы контроля миссий")
+    @allure.step("Открытие страницы контроля миссий")
     def open(self):
-        """Открывает страницу контроля миссий и проверяет её загрузку.
-
-        Returns:
-            self: Экземпляр Mission control page для chaining-а методов.
-
-        Raises:
-            AssertionError: Если страница не загрузилась в течение таймаута.
-        """
+        """Открывает страницу контроля миссий и проверяет её загрузку."""
         with allure.step(f"Открываем страницу: {self.PATH}"):
             browser.open(self.PATH)
 
         with allure.step("Проверяем URL и отрисовку элементов"):
-            try:
-                self.wait_for_url(data.MISSION_CONTROL_URL)
+            self.wait_for_url(data.MISSION_CONTROL_URL)
+            self.plan_mission_btn.should(be.visible)
 
-                self.plan_mission_btn.should(be.visible)
-
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Mission control page did not load!\n"
-                    f"   Expected URL: {self.PATH}\n"
-                    f"   Actual URL: {browser.driver.current_url}\n"
-                    "   Timeout: plan_mission_btn did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while opening mission control page!\n"
-                    f"   Path: {self.PATH}\n"
-                    f"   Error: {e}"
-                ) from e
         return self
 
     # endregion
@@ -230,286 +207,173 @@ class MissionControlPage(CorePage):
     # ========================================================================
     # region 2️⃣ 🖱️ Общие методы для кнопок
     # ========================================================================
-
     @allure.step("Нажатие кнопки Plan Mission")
     def click_plan_mission_btn(self):
-        """
-        Кликает по кнопке Plan Mission и ожидает появления Карточки 1 (card-1).
-        """
+        """Кликает по кнопке Plan Mission и ожидает появления Карточки 1."""
         with allure.step("Кликаем по кнопке Plan Mission"):
-            try:
-                self.plan_mission_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Plan Mission button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.plan_mission_btn, "Plan Mission")
 
         with allure.step("Ожидаем появления Карточки 1 (card-1)"):
-            try:
-                self.card_1.should(be.visible)
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Card 1 (card-1) did not appear after click!\n"
-                    "   Custom error: element wait timeout"
-                ) from e
+            self.card_1.should(be.visible)
 
         return self
 
     @allure.step("Нажатие кнопки Accept")
     def click_accept_btn(self, check_disappeared: bool = True):
-        """
-        Даёт время на рендер модалки, кликает по кнопке Accept
-        и (опционально) ждёт её исчезновения.
-        """
+        """Даёт время на рендер модалки, кликает по кнопке Accept и (опционально) ждёт её исчезновения."""
         with allure.step("Ожидаем синхронизации данных модалки"):
             self.wait_for_data_sync(0.5)
 
         with allure.step("Кликаем по кнопке Accept"):
-            try:
-                self.accept_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Accept button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.accept_btn, "Accept")
 
         if check_disappeared:
             with allure.step("Ожидаем исчезновения кнопки Accept"):
-                try:
-                    self.accept_btn.should(be.hidden)
-                except Exception as e:
-                    raise AssertionError(
-                        "❌ Accept button did not disappear after click!\n"
-                        "   Custom error: element wait timeout"
-                    ) from e
+                self.accept_btn.should(be.hidden)
 
         return self
 
     @allure.step("Нажатие кнопки Save")
     def click_save_btn(self, check_disappeared: bool = True):
-        """
-        Даёт время на рендер модалки, кликает по кнопке Save
-        и (опционально) ждёт её исчезновения.
-        """
+        """Даёт время на рендер модалки, кликает по кнопке Save и (опционально) ждёт её исчезновения."""
         with allure.step("Ожидаем синхронизации данных модалки"):
             self.wait_for_data_sync(0.5)
 
         with allure.step("Кликаем по кнопке Save"):
-            try:
-                self.save_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Save button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.save_btn, "Save")
 
         if check_disappeared:
             with allure.step("Ожидаем исчезновения кнопки Save"):
-                try:
-                    self.save_btn.should(be.hidden)
-                except Exception as e:
-                    raise AssertionError(
-                        "❌ Save button did not disappear after click!\n"
-                        "   Custom error: element wait timeout"
-                    ) from e
+                self.save_btn.should(be.hidden)
 
         return self
 
     @allure.step("Нажатие кнопки Cancel")
     def click_cancel_btn(self, check_disappeared: bool = True):
-        """
-        Даёт время на рендер модалки, кликает по кнопке Cancel
-        и (опционально) ждёт её исчезновения.
-        """
+        """Даёт время на рендер модалки, кликает по кнопке Cancel и (опционально) ждёт её исчезновения."""
         with allure.step("Ожидаем синхронизации данных модалки"):
             self.wait_for_data_sync(0.5)
 
         with allure.step("Кликаем по кнопке Cancel"):
-            try:
-                self.cancel_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Cancel button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.cancel_btn, "Cancel")
 
         if check_disappeared:
             with allure.step("Ожидаем исчезновения кнопки Cancel"):
-                try:
-                    self.cancel_btn.should(be.hidden)
-                except Exception as e:
-                    raise AssertionError(
-                        "❌ Cancel button did not disappear after click!\n"
-                        "   Custom error: element wait timeout"
-                    ) from e
+                self.cancel_btn.should(be.hidden)
 
         return self
 
     @allure.step("Нажатие кнопки Cancel в модалке сброса")
     def click_reset_cancel_btn(self, check_disappeared: bool = True):
-        """
-        Даёт время на рендер модалки, кликает по кнопке Cancel
-        и (опционально) ждёт её исчезновения.
-        """
+        """Даёт время на рендер модалки, кликает по кнопке Cancel и (опционально) ждёт её исчезновения."""
         with allure.step("Ожидаем синхронизации данных модалки"):
             self.wait_for_data_sync(0.5)
 
         with allure.step("Кликаем по кнопке Cancel"):
-            try:
-                self.reset_cancel_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Cancel button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.reset_cancel_btn, "Cancel в модалке сброса")
 
         if check_disappeared:
             with allure.step("Ожидаем исчезновения кнопки Cancel"):
-                try:
-                    self.reset_cancel_btn.should(be.hidden)
-                except Exception as e:
-                    raise AssertionError(
-                        "❌ Cancel button did not disappear after click!\n"
-                        "   Custom error: element wait timeout"
-                    ) from e
+                self.reset_cancel_btn.should(be.hidden)
 
         return self
 
     @allure.step("Нажатие кнопки Confirm reset в модалке сброса")
     def click_reset_confirm_btn(self, check_disappeared: bool = True):
-        """
-        Даёт время на рендер модалки, кликает по кнопке Confirm reset
-        и (опционально) ждёт её исчезновения.
-        """
+        """Даёт время на рендер модалки, кликает по кнопке Confirm reset и (опционально) ждёт её исчезновения."""
         with allure.step("Ожидаем синхронизации данных модалки"):
             self.wait_for_data_sync(0.5)
 
         with allure.step("Кликаем по кнопке Confirm reset"):
-            try:
-                self.reset_confirm_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Confirm reset button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.reset_confirm_btn, "Confirm reset")
 
         if check_disappeared:
             with allure.step("Ожидаем исчезновения кнопки Confirm reset"):
-                try:
-                    self.reset_confirm_btn.should(be.hidden)
-                except Exception as e:
-                    raise AssertionError(
-                        "❌ Confirm reset button did not disappear after click!\n"
-                        "   Custom error: element wait timeout"
-                    ) from e
+                self.reset_confirm_btn.should(be.hidden)
 
         return self
 
     @allure.step("Нажатие кнопки Next")
     def click_next_btn(self):
-        """
-        Даёт время на рендер модалки и кликает по кнопке Next.
-        """
+        """Даёт время на рендер модалки и кликает по кнопке Next."""
         with allure.step("Ожидаем синхронизации данных модалки"):
             self.wait_for_data_sync(0.5)
 
         with allure.step("Кликаем по кнопке Next"):
-            try:
-                self.next_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Next button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.next_btn, "Next")
 
         return self
 
     @allure.step("Закрытие Error Modal")
     def close_error_modal(self):
-        """
-        Кликает по кнопке закрытия Error Modal и проверяет её исчезновение.
-        """
+        """Кликает по кнопке закрытия Error Modal и проверяет её исчезновение."""
         with allure.step("Ожидаем синхронизации данных модалки"):
             self.wait_for_data_sync(0.5)
 
         with allure.step("Кликаем по кнопке закрытия Error Modal"):
-            try:
-                self.close_modal_error_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Error Modal close button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.close_modal_error_btn, "Закрытие Error Modal")
 
         with allure.step("Проверяем, что Error Modal исчезла"):
-            try:
-                self.error_modal_overlay.should(be.hidden)
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Error Modal did not disappear after close!\n"
-                    "   Custom error: element wait timeout"
-                ) from e
+            self.error_modal_overlay.should(be.hidden)
 
         return self
 
-    @allure.step("Нажатие на карточку {card_number}")
+    @allure.step("Нажатие на карточку")
     def click_card(self, card_number: int, skip_button_check: bool = False):
-        """
-        Кликает по выбранной карточке и проверяет появление ожидаемой кнопки.
-    
-        :param card_number: Номер карточки (1-5).
-        :param skip_button_check: Если True — пропускает проверку кнопки ТОЛЬКО для карты 4.
-                                Для карт 1, 2, 3, 5 флаг не влияет (всегда проверяют Cancel).
-        """
-        cards_config = {
-            1: {"locator": self.card_1, "expected_button": "cancel_btn"},
-            2: {"locator": self.card_2, "expected_button": "cancel_btn"},
-            3: {"locator": self.card_3, "expected_button": "cancel_btn"},
-            4: {"locator": self.card_4, "expected_button": "start_config_btn"},
-            5: {"locator": self.card_5, "expected_button": "cancel_btn"},
-        }
+        """Кликает по выбранной карточке и проверяет появление ожидаемой кнопки.
 
-        if card_number not in cards_config:
-            raise ValueError(f"Неверный номер карты: {card_number}. Ожидается 1-5")
+        Args:
+            card_number: Номер карточки (1-5).
+            skip_button_check: Если True — пропускает проверку кнопки ТОЛЬКО для карты 4.
+        """
+        with allure.step(f"Нажатие на карточку {card_number}"):
+            cards_config = {
+                1: {"locator": self.card_1, "expected_button": "cancel_btn"},
+                2: {"locator": self.card_2, "expected_button": "cancel_btn"},
+                3: {"locator": self.card_3, "expected_button": "cancel_btn"},
+                4: {"locator": self.card_4, "expected_button": "start_config_btn"},
+                5: {"locator": self.card_5, "expected_button": "cancel_btn"},
+            }
 
-        config = cards_config[card_number]
-        self._click_and_verify_card(
-            config["locator"], 
-            f"Card {card_number}", 
-            config["expected_button"],
-            skip_button_check=skip_button_check
-        )
+            assert card_number in cards_config, (
+                f"Неверный номер карты: {card_number}. Ожидается 1-5"
+            )
+
+            config = cards_config[card_number]
+            self._click_and_verify_card(
+                config["locator"], 
+                f"Card {card_number}", 
+                config["expected_button"],
+                skip_button_check=skip_button_check
+            )
 
         return self
 
-    @allure.step("Открытие карты {card_number} на редактирование")
+    @allure.step("Открытие карты на редактирование")
     def click_edit_card(self, card_number: int):
-        """
-        Кликает по заполненной карте для открытия её в режиме редактирования.
-        Проверяет, что модальное окно открылось.
-        """
-        cards_config = {
-            1: self.card_1,
-            2: self.card_2,
-            3: self.card_3,
-            4: self.card_4,
-            5: self.card_5,
-        }
+        """Кликает по заполненной карте для открытия её в режиме редактирования."""
+        with allure.step(f"Открытие карты {card_number} на редактирование"):
+            cards_config = {
+                1: self.card_1,
+                2: self.card_2,
+                3: self.card_3,
+                4: self.card_4,
+                5: self.card_5,
+            }
 
-        if card_number not in cards_config:
-            raise ValueError(f"Неверный номер карты: {card_number}. Ожидается 1-5")
+            assert card_number in cards_config, (
+                f"Неверный номер карты: {card_number}. Ожидается 1-5"
+            )
 
-        cards_config[card_number].click()
-        self.card_modal_container.should(be.visible)
+            self._click(cards_config[card_number], f"Card {card_number}")
+            self.card_modal_container.should(be.visible)
 
         return self
 
     @allure.step("Нажатие кнопки CASSANDRA LAUNCH")
     def click_cassandra_btn(self, wait_for_launch: bool = False):
-        """
-        Кликает по кнопке запуска миссии.
-    
+        """Кликает по кнопке запуска миссии.
+
         Args:
             wait_for_launch: Если True, ожидает появления launch_container после клика.
         """
@@ -517,13 +381,7 @@ class MissionControlPage(CorePage):
             self.wait_for_data_sync(0.5)
 
         with allure.step("Кликаем по кнопке CASSANDRA LAUNCH"):
-            try:
-                self.cassandra_launch_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the CASSANDRA LAUNCH button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.cassandra_launch_btn, "CASSANDRA LAUNCH")
 
         if wait_for_launch:
             with allure.step("Ожидаем появления контейнера запуска"):
@@ -534,29 +392,13 @@ class MissionControlPage(CorePage):
 
     @allure.step("Нажатие кнопки Confirm")
     def click_confirm_btn(self, check_disappeared: bool = True):
-        """
-        Даёт время на рендер модалки, кликает по кнопке Confirm
-        и (опционально) ждёт исчезновения модалки reset_modal_container.
-        """
-
+        """Даёт время на рендер модалки, кликает по кнопке Confirm и (опционально) ждёт исчезновения модалки сброса."""
         with allure.step("Кликаем по кнопке Confirm"):
-            try:
-                self.reset_confirm_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Confirm button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.reset_confirm_btn, "Confirm")
 
         if check_disappeared:
             with allure.step("Ожидаем исчезновения модалки сброса"):
-                try:
-                    self.reset_modal_container.should(be.hidden)
-                except Exception as e:
-                    raise AssertionError(
-                        "❌ Reset modal did not disappear after Confirm click!\n"
-                        "   Custom error: element wait timeout"
-                    ) from e
+                self.reset_modal_container.should(be.hidden)
 
         return self
 
@@ -565,135 +407,59 @@ class MissionControlPage(CorePage):
     # ========================================================================
     # region 3️⃣ 🗂️ ПОЛЯ И КНОПКИ КАРТЫ 1
     # ========================================================================
-
     @allure.step("Заполнение поля Arrival System")
     def select_arrival_system(self, system_name: str):
-        """
-        Открывает селект-поле Arrival System и выбирает звезду по значению.
-        Использует CSS-селектор по value — устойчив к апострофам в названиях
-        (например, "Teegarden's Star").
-        """
-
+        """Открывает селект-поле Arrival System и выбирает звезду по значению."""
         with allure.step("Кликаем по полю Arrival System"):
-            try:
-                self.modal_card_1_system_select.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Arrival System field!\n"
-                    "   Custom error: field not found or not clickable"
-                ) from e
+            self.modal_card_1_system_select.click()
 
         with allure.step(f"Выбираем звезду '{system_name}' из списка"):
-            try:
-
-                self.modal_card_1_system_select.element(
-                    f'option[value="{system_name}"]'
-                ).click()
-                self.modal_body.click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to select star '{system_name}'!\n"
-                    "   Custom error: star not found in the dropdown list"
-                ) from e
+            self.modal_card_1_system_select.element(
+                f'option[value="{system_name}"]'
+            ).click()
+            self.modal_body.click()
 
         return self
 
     @allure.step("Заполнение поля Arrival Planet")
     def select_arrival_planet(self, planet_name: str):
-        """
-        Открывает селект-поле Arrival Planet и выбирает планету по тексту.
-        """
+        """Открывает селект-поле Arrival Planet и выбирает планету по тексту."""
         with allure.step("Кликаем по полю Arrival Planet"):
-            try:
-                self.modal_card_1_planet_select.click()
-                self.modal_body.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Arrival Planet field!\n"
-                    "   Custom error: field not found or not clickable"
-                ) from e
+            self.modal_card_1_planet_select.click()
+            self.modal_body.click()
 
         with allure.step(f"Выбираем планету '{planet_name}' из списка"):
-            try:
-                browser.element(f"//option[text()='{planet_name}']").click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to select planet '{planet_name}'!\n"
-                    "   Custom error: planet not found in the dropdown list"
-                ) from e
+            browser.element(f"//option[text()='{planet_name}']").click()
 
         return self
 
-    @allure.step("Изменение Arrival System на '{system_name}' (режим редактирования)")
+    @allure.step("Изменение Arrival System в режиме редактирования")
     def edit_arrival_system(self, system_name: str):
-        """
-        Открывает селект-поле Arrival System и выбирает звезду в режиме редактирования.
-        Содержит точечную паузу для компенсации задержки отрисовки (paint delay) 
-        нативного dropdown после восстановления данных из sessionStorage.
-        """
-        with allure.step("Подготовка поля к взаимодействию в режиме редактирования"):
-            self.modal_card_1_system_select.should(be.visible)
-            self.modal_card_1_system_select.should(be.enabled)
-
-        self.wait_for_data_sync(0.5) 
-
-        with allure.step("Кликаем по полю Arrival System"):
-            try:
-                self.modal_card_1_system_select.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Arrival System field in edit mode!\n"
-                    "   Custom error: field not found or not clickable"
-                ) from e
-
-        with allure.step(f"Выбираем звезду '{system_name}' из списка"):
-            try:
-                option = self.modal_card_1_system_select.element(
-                    f'option[value="{system_name}"]'
-                )
-
-                option.should(be.present)
-            
-                option.click()
-                self.modal_body.click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to select star '{system_name}' in edit mode!\n"
-                    "   Custom error: star not found in the dropdown list"
-                ) from e
+        """Открывает селект-поле Arrival System и выбирает звезду в режиме редактирования."""
+        with allure.step(f"Изменение Arrival System на '{system_name}'"):
+            self.modal_card_1_system_select.should(be.visible).should(be.enabled)
+            self.wait_for_data_sync(0.5)
+        
+            self.modal_card_1_system_select.click()
+        
+            option = self.modal_card_1_system_select.element(f'option[value="{system_name}"]')
+            option.should(be.present)
+            option.click()
+            self.modal_body.click()
 
         return self
 
-    @allure.step("Изменение Arrival Planet на '{planet_name}' (режим редактирования)")
+    @allure.step("Изменение Arrival Planet в режиме редактирования")
     def edit_arrival_planet(self, planet_name: str):
-        """
-        Открывает селект-поле Arrival Planet и выбирает планету по тексту в режиме редактирования.
-        Содержит точечную паузу для компенсации задержки отрисовки (paint delay).
-        """
-        with allure.step("Подготовка поля к взаимодействию в режиме редактирования"):
-            self.modal_card_1_planet_select.should(be.visible)
-            self.modal_card_1_planet_select.should(be.enabled)
-        
+        """Открывает селект-поле Arrival Planet и выбирает планету по тексту в режиме редактирования."""
+        with allure.step(f"Изменение Arrival Planet на '{planet_name}'"):
+            self.modal_card_1_planet_select.should(be.visible).should(be.enabled)
             self.wait_for_data_sync(0.5)
 
-        with allure.step("Кликаем по полю Arrival Planet"):
-            try:
-                self.modal_card_1_planet_select.click()
-                self.modal_body.click() 
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Arrival Planet field in edit mode!\n"
-                    "   Custom error: field not found or not clickable"
-                ) from e
-
-        with allure.step(f"Выбираем планету '{planet_name}' из списка"):
-            try:
-                browser.element(f"//option[text()='{planet_name}']").click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to select planet '{planet_name}' in edit mode!\n"
-                    "   Custom error: planet not found in the dropdown list"
-                ) from e
+            self.modal_card_1_planet_select.click()
+            self.modal_body.click()
+        
+            browser.element(f"//option[text()='{planet_name}']").click()
 
         return self
 
@@ -702,7 +468,6 @@ class MissionControlPage(CorePage):
     # ========================================================================
     # region 4️⃣ 🗂️ ПОЛЯ И КНОПКИ КАРТЫ 2
     # ========================================================================
-
     @allure.step("Выбор директивы миссии")
     def click_directive(
         self,
@@ -710,115 +475,86 @@ class MissionControlPage(CorePage):
         expedition: bool = False,
         colonization: bool = False,
     ):
-        """
-        Кликает по выбранной директиве и проверяет её выделение.
-        """
-        if orbital:
-            self._click_and_verify_directive(self.modal_card_2_type_orbital, "ORBITAL")
-        if expedition:
-            self._click_and_verify_directive(
-                self.modal_card_2_type_expedition, "EXPEDITION"
+        """Кликает по выбранной директиве и проверяет её выделение."""
+        directives = {
+            "ORBITAL": (self.modal_card_2_type_orbital, orbital),
+            "EXPEDITION": (self.modal_card_2_type_expedition, expedition),
+            "COLONIZATION": (self.modal_card_2_type_colonization, colonization),
+        }
+
+        selected = [name for name, (_, is_selected) in directives.items() if is_selected]
+
+        with allure.step(f"Выбор директивы: {selected[0] if selected else 'НЕ УКАЗАНА'}"):
+            assert len(selected) == 1, (
+                f"Выбрано {len(selected)} директив: {selected}. "
+                "Необходимо передать True ровно в один аргумент."
             )
-        if colonization:
-            self._click_and_verify_directive(
-                self.modal_card_2_type_colonization, "COLONIZATION"
-            )
+
+            directive_name = selected[0]
+            locator, _ = directives[directive_name]
+            self._click_and_verify_directive(locator, directive_name)
 
         return self
 
-    @allure.step("Изменение директивы миссии (режим редактирования)")
+    @allure.step("Изменение директивы миссии в режиме редактирования")
     def click_edit_directive(
         self,
         orbital: bool = False,
         expedition: bool = False,
         colonization: bool = False,
     ):
-        """
-        Кликает по выбранной директиве в режиме редактирования.
-        Содержит точечную паузу для компенсации задержки отрисовки (paint delay)
-        после восстановления данных из sessionStorage.
-        """
-        with allure.step("Подготовка директив к взаимодействию в режиме редактирования"):
+        """Кликает по выбранной директиве в режиме редактирования."""
+        with allure.step("Подготовка директив к взаимодействию"):
             self.modal_card_2_type_orbital.should(be.visible)
-        
             self.wait_for_data_sync(0.5)
 
-        if orbital:
-            self._click_and_verify_directive(self.modal_card_2_type_orbital, "ORBITAL")
-        if expedition:
-            self._click_and_verify_directive(
-                self.modal_card_2_type_expedition, "EXPEDITION"
-            )
-        if colonization:
-            self._click_and_verify_directive(
-                self.modal_card_2_type_colonization, "COLONIZATION"
+        directives = {
+            "ORBITAL": (self.modal_card_2_type_orbital, orbital),
+            "EXPEDITION": (self.modal_card_2_type_expedition, expedition),
+            "COLONIZATION": (self.modal_card_2_type_colonization, colonization),
+        }
+
+        selected = [name for name, (_, is_selected) in directives.items() if is_selected]
+
+        with allure.step(f"Выбор директивы: {selected[0] if selected else 'НЕ УКАЗАНА'}"):
+            assert len(selected) == 1, (
+                f"Выбрано {len(selected)} директив: {selected}. "
+                "Необходимо передать True ровно в один аргумент."
             )
 
-        return self
+            directive_name = selected[0]
+            locator, _ = directives[directive_name]
+            self._click_and_verify_directive(locator, directive_name)
+
+        return self  
 
     # endregion
 
     # ========================================================================
     # region 5️⃣ 🗂️ ПОЛЯ И КНОПКИ КАРТЫ 3
     # ========================================================================
-
     @allure.step("Заполнение поля Drive Type")
     def select_drive_type(self, drive_name: str):
-        """
-        Открывает селект-поле Drive Type и выбирает двигатель по тексту.
-        """
+        """Открывает селект-поле Drive Type и выбирает двигатель по тексту."""
         with allure.step("Кликаем по полю Drive Type"):
-            try:
-                self.modal_card_3_engine_select.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Drive Type field!\n"
-                    "   Custom error: field not found or not clickable"
-                ) from e
+            self.modal_card_3_engine_select.click()
 
         with allure.step(f"Выбираем двигатель '{drive_name}' из списка"):
-            try:
-                browser.element(f"//option[text()='{drive_name}']").click()
-                self.modal_body.click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to select drive '{drive_name}'!\n"
-                    "   Custom error: drive not found in the dropdown list"
-                ) from e
+            browser.element(f"//option[text()='{drive_name}']").click()
+            self.modal_body.click()
 
         return self
 
-    @allure.step("Изменение Drive Type на '{drive_name}' (режим редактирования)")
+    @allure.step("Изменение Drive Type в режиме редактирования")
     def edit_drive_type(self, drive_name: str):
-        """
-        Открывает селект-поле Drive Type и выбирает двигатель по тексту в режиме редактирования.
-        Содержит точечную паузу для компенсации задержки отрисовки (paint delay)
-        после восстановления данных из sessionStorage.
-        """
-        with allure.step("Подготовка поля Drive Type к взаимодействию в режиме редактирования"):
-            self.modal_card_3_engine_select.should(be.visible)
-            self.modal_card_3_engine_select.should(be.enabled)
-        
+        """Открывает селект-поле Drive Type и выбирает двигатель по тексту в режиме редактирования."""
+        with allure.step(f"Изменение Drive Type на '{drive_name}'"):
+            self.modal_card_3_engine_select.should(be.visible).should(be.enabled)
             self.wait_for_data_sync(0.5)
 
-        with allure.step("Кликаем по полю Drive Type"):
-            try:
-                self.modal_card_3_engine_select.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Drive Type field in edit mode!\n"
-                    "   Custom error: field not found or not clickable"
-                ) from e
-
-        with allure.step(f"Выбираем двигатель '{drive_name}' из списка"):
-            try:
-                browser.element(f"//option[text()='{drive_name}']").click()
-                self.modal_body.click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to select drive '{drive_name}' in edit mode!\n"
-                    "   Custom error: drive not found in the dropdown list"
-                ) from e
+            self.modal_card_3_engine_select.click()
+            browser.element(f"//option[text()='{drive_name}']").click()
+            self.modal_body.click()
 
         return self
 
@@ -827,117 +563,61 @@ class MissionControlPage(CorePage):
     # ========================================================================
     # region 6️⃣ 🗂️ ПОЛЯ И КНОПКИ КАРТЫ 4
     # ========================================================================
-
     @allure.step("Нажатие кнопки Start Configuration")
     def click_start_config_btn(self):
-        """
-        Кликает по кнопке Start Configuration и ожидает появления кнопки Next.
-        """
+        """Кликает по кнопке Start Configuration и ожидает появления кнопки Next."""
         with allure.step("Кликаем по кнопке Start Configuration"):
-            try:
-                self.modal_card_4_start_config_btn.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Start Configuration button!\n"
-                    "   Custom error: button not found or not clickable"
-                ) from e
+            self._click(self.modal_card_4_start_config_btn, "Start Configuration")
 
-        with allure.step("Ожидаем появления кнопки Next (next-btn)"):
-            try:
-                self.next_btn.should(be.visible)
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Next button (next-btn) did not appear after click!\n"
-                    "   Custom error: element wait timeout"
-                ) from e
+        with allure.step("Ожидаем появления кнопки Next"):
+            self.next_btn.should(be.visible)
 
         return self
 
-    @allure.step("Выбор орба конфигурации: {orb_name}")
-    def click_config_orb(self, orb_name: str) -> "MissionControlPage":
-        """
-        Выбирает орб конфигурации на Карте 4.
+    @allure.step("Выбор орба конфигурации")
+    def click_config_orb(self, orb_name: str):
+        """Выбирает орб конфигурации на Карте 4.
 
         Args:
-            orb_name: Короткое имя орба с подчёркиваниями.
-                    Допустимые значения:
-                        Шаг 1 (Sensors): sensors_basic, sensors_standard, sensors_deep
-                        Шаг 2 (Shields): shields_minimal, shields_medium, shields_full
-                        Шаг 3 (Control): control_programmed, control_adaptive, control_ai
+            orb_name: Короткое имя орба с подчёркиваниями (например, sensors_basic, shields_minimal).
         """
-
         data_wm_id = f"mc-modal-card4-orb-{orb_name.replace('_', '-')}"
 
-        with allure.step(f"Кликаем по орбу с data-wm-id='{data_wm_id}'"):
-            try:
-                orb_element = browser.element(f"[data-wm-id='{data_wm_id}']")
-                orb_element.should(be.visible)
-                orb_element.click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to select config orb '{orb_name}'!\n"
-                    f"   data-wm-id: {data_wm_id}\n"
-                    f"   Custom error: orb not found or not clickable"
-                ) from e
+        with allure.step(f"Кликаем по орбу: {orb_name} (data-wm-id='{data_wm_id}')"):
+            orb_element = browser.element(f"[data-wm-id='{data_wm_id}']")
+            self._click(orb_element, f"Орб {orb_name}")
 
         return self
 
-    @allure.step("Выбор орба конфигурации: {orb_name} (режим редактирования)")
-    def edit_config_orb(self, orb_name: str) -> "MissionControlPage":
-        """
-        Выбирает орб конфигурации на Карте 4 в режиме редактирования.
-        Содержит точечную паузу для компенсации задержки отрисовки (paint delay)
-        после восстановления данных из sessionStorage.
+    @allure.step("Выбор орба конфигурации в режиме редактирования")
+    def edit_config_orb(self, orb_name: str):
+        """Выбирает орб конфигурации на Карте 4 в режиме редактирования.
 
         Args:
-            orb_name: Короткое имя орба с подчёркиваниями.
-                    Допустимые значения:
-                        Шаг 1 (Sensors): sensors_basic, sensors_standard, sensors_deep
-                        Шаг 2 (Shields): shields_minimal, shields_medium, shields_full
-                        Шаг 3 (Control): control_programmed, control_adaptive, control_ai
+            orb_name: Короткое имя орба с подчёркиваниями (например, sensors_basic, shields_minimal).
         """
-
-        with allure.step("Подготовка орбов конфигурации к взаимодействию в режиме редактирования"):
+        with allure.step("Подготовка орбов конфигурации к взаимодействию"):
             browser.element("[data-wm-id*='mc-modal-card4-orb-']").should(be.visible)
- 
             self.wait_for_data_sync(0.5)
 
         data_wm_id = f"mc-modal-card4-orb-{orb_name.replace('_', '-')}"
 
-        with allure.step(f"Кликаем по орбу с data-wm-id='{data_wm_id}' (режим редактирования)"):
-            try:
-                orb_element = browser.element(f"[data-wm-id='{data_wm_id}']")
-                orb_element.should(be.visible)
-                orb_element.click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to select config orb '{orb_name}' in edit mode!\n"
-                    f"   data-wm-id: {data_wm_id}\n"
-                    f"   Custom error: orb not found or not clickable"
-                ) from e
+        with allure.step(f"Кликаем по орбу: {orb_name} (data-wm-id='{data_wm_id}')"):
+            orb_element = browser.element(f"[data-wm-id='{data_wm_id}']")
+            self._click(orb_element, f"Орб {orb_name} (edit mode)")
 
-        return self
+        return self 
     
     # endregion
 
     # ========================================================================
     # region 7️⃣ 🗂️ ПОЛЯ И КНОПКИ КАРТЫ 5
     # ========================================================================
-
-    @allure.step("Клик по зоне расчёта траектории (Trajectory Zone)")
+    @allure.step("Клик по зоне расчёта траектории")
     def click_trajectory_zone(self):
-        """
-        Кликает по зоне расчёта траектории на Карте 5 и ждёт завершения анимации.
-        Анимация занимает ~5 сек + запас на рендер = 6 сек.
-        """
+        """Кликает по зоне расчёта траектории и ждёт завершения анимации."""
         with allure.step("Кликаем по зоне расчёта траектории"):
-            try:
-                self.modal_card_5_trajectory_zone.click()
-            except Exception as e:
-                raise AssertionError(
-                    "❌ Failed to click the Trajectory Zone!\n"
-                    "   Custom error: zone not found or not clickable"
-                ) from e
+            self._click(self.modal_card_5_trajectory_zone, "Trajectory Zone")
 
         with allure.step("Ожидаем завершения расчёта траектории (6 сек)"):
             self.wait_for_data_sync(6)
@@ -949,122 +629,109 @@ class MissionControlPage(CorePage):
     # ========================================================================
     # region 8️⃣ ✅ ПРОВЕРКИ СОСТОЯНИЙ
     # ========================================================================
-
     @allure.step("Проверка наличия CSS класса у элемента")
     def verify_element_has_class(
         self, element, expected_class: str, check_parent: bool = False
     ):
-        """
-        Универсальная проверка наличия CSS класса у элемента.
-        Использует нативный Selene have.css_class со Smart Waits.
+        """Универсальная проверка наличия CSS класса у элемента.
 
-        :param element: Selene элемент
-        :param expected_class: Имя класса, например 'directive-selected' или 'active'
-        :param check_parent: Если True, проверяет класс у родительского элемента (для орбов)
+        Args:
+            element: Selene элемент.
+            expected_class: Имя класса, например 'directive-selected' или 'active'.
+            check_parent: Если True, проверяет класс у родительского элемента (для орбов).
         """
-
         target_element = element.element("..") if check_parent else element
-
         target_element.should(have.css_class(expected_class))
 
         return self
 
-    @allure.step("Проверка стрелки спидометра: ожидается {speed}c")
+    @allure.step("Проверка стрелки спидометра")
     def verify_speed_needle_by_speed(
         self,
         speed: float,
         tolerance: float = 5.0,
         timeout: float = 5.0,
     ):
-        """
-        Проверяет угол стрелки спидометра по переданной скорости.
-        Использует polling — сам ждёт завершения CSS-анимации (2.5s + overshoot).
+        """Проверяет угол стрелки спидометра по переданной скорости.
 
-        :param speed: Скорость двигателя в долях c (например, 0.3, 0.5, 0.8).
-        :param tolerance: Допуск в градусах (по умолчанию ±5°).
-        :param timeout: Максимальное время ожидания (по умолчанию 5 сек).
+        Args:
+            speed: Скорость двигателя в долях c (например, 0.3, 0.5, 0.8).
+            tolerance: Допуск в градусах (по умолчанию ±5°).
+            timeout: Максимальное время ожидания (по умолчанию 5 сек).
         """
-        import math
-        import time
-
+    
         SPEEDOMETER_MAX_SPEED = 0.9
         SPEEDOMETER_MAX_ANGLE = 270
 
         speed = float(speed)
         expected_angle = speed * (SPEEDOMETER_MAX_ANGLE / SPEEDOMETER_MAX_SPEED)
 
-        deadline = time.time() + timeout
-        last_transform = None
-        last_actual_angle = None
+        with allure.step(f"Проверяем угол стрелки: ожидается {speed}c ({expected_angle}°)"):
+            deadline = time.time() + timeout
+            last_transform = None
+            last_actual_angle = None
 
-        while time.time() < deadline:
-            
-            transform = browser.driver.execute_script(
-                "const el = document.querySelector("
-                "  '[data-wm-id=\"mc-modal-card3-speed-needle\"]');"
-                "return el ? window.getComputedStyle(el).transform : null;"
+            while time.time() < deadline:
+                transform = browser.driver.execute_script(
+                    "const el = document.querySelector("
+                    "  '[data-wm-id=\"mc-modal-card3-speed-needle\"]');"
+                    "return el ? window.getComputedStyle(el).transform : null;"
+                )
+                last_transform = transform
+
+                if transform and transform != "none":
+                    try:
+                        values = (
+                            transform.replace("matrix(", "").replace(")", "").split(",")
+                        )
+                        a = float(values[0].strip())
+                        b = float(values[1].strip())
+                        actual_angle = math.degrees(math.atan2(b, a))
+                        if actual_angle < 0:
+                            actual_angle += 360
+                        last_actual_angle = actual_angle
+
+                        diff = abs(actual_angle - expected_angle)
+                        if diff > 180:
+                            diff = 360 - diff
+
+                        if diff <= tolerance:
+                            return self
+                    except (ValueError, IndexError):
+                        pass
+
+                self.wait_for_data_sync(0.2)
+
+            raise AssertionError(
+                f"Speed needle did not reach expected angle within {timeout}s. "
+                f"Expected: {expected_angle}° (for {speed}c), "
+                f"Actual: {last_actual_angle}, Transform: {last_transform}"
             )
-            last_transform = transform
-
-            if transform and transform != "none":
-                try:
-                    values = (
-                        transform.replace("matrix(", "").replace(")", "").split(",")
-                    )
-                    a = float(values[0].strip())
-                    b = float(values[1].strip())
-                    actual_angle = math.degrees(math.atan2(b, a))
-                    if actual_angle < 0:
-                        actual_angle += 360
-                    last_actual_angle = actual_angle
-
-                    diff = abs(actual_angle - expected_angle)
-                    if diff > 180:
-                        diff = 360 - diff
-
-                    if diff <= tolerance:
-                        return self  
-                except (ValueError, IndexError):
-                    pass
-
-            self.wait_for_data_sync(0.2)  
-
-        raise AssertionError(
-            f"❌ Speed needle did not reach expected angle within {timeout}s.\n"
-            f"   Expected: {expected_angle}° (for {speed}c)\n"
-            f"   Actual:   {last_actual_angle}\n"
-            f"   Transform: {last_transform}"
-        )
 
     @allure.step("Проверка пересчета значений Карты 1 (CIS, Distance, Flight Time)")
     def verify_card_1_totals(
         self, expected_cis: str, expected_distance: str, expected_flight_time: str
-    ) -> "MissionControlPage":
-        """
-        Проверяет точные значения CIS, Distance и Flight Time в модалке Карты 1.
+    ):
+        """Проверяет точные значения CIS, Distance и Flight Time в модалке Карты 1.
 
         Args:
             expected_cis: Ожидаемое значение CIS (например, "78.8%").
             expected_distance: Ожидаемое значение дистанции (например, "11.9 ly").
-            expected_flight_time: Ожидаемое время полета (например, "27 years 5 months and 23 days").
+            expected_flight_time: Ожидаемое время полета (например, "27 years 5 months").
         """
-  
         self.verify_text(self.modal_card_1_cis_value, expected_cis)
         self.verify_text(self.modal_card_1_distance_value, expected_distance)
         self.verify_text(self.modal_card_1_flight_time_value, expected_flight_time)
 
-        return self 
+        return self
 
     @allure.step("Проверка пересчета итоговых значений (Speed и Success)")
-    def verify_card_4_totals(
-        self, expected_speed: str, expected_success: str
-    ) -> "MissionControlPage":
-        """
-        Проверяет видимость контейнера итогов и точные значения Speed и Success.
+    def verify_card_4_totals(self, expected_speed: str, expected_success: str):
+        """Проверяет видимость контейнера итогов и точные значения Speed и Success.
 
         Args:
-            expected_speed: Ожидаемое значение скорости (например, "150").
-            expected_success: Ожидаемое значение успеха (например, "85%").
+            expected_speed: Ожидаемое значение скорости.
+            expected_success: Ожидаемое значение успеха.
         """
         self.verify_element_visibility({self.modal_card_4_total_container: "visible"})
         self.verify_text(self.modal_card_4_total_speed, expected_speed)
@@ -1075,16 +742,14 @@ class MissionControlPage(CorePage):
     @allure.step("Проверка итоговых данных Карты 5 (Speed, Time, Success)")
     def verify_card_5_data(
         self, expected_speed: str, expected_time: str, expected_success: str
-    ) -> "MissionControlPage":
-        """
-        Проверяет видимость контейнера итогов и точные значения Speed, Time и Success.
+    ):
+        """Проверяет видимость контейнера итогов и точные значения Speed, Time и Success.
 
         Args:
-            expected_speed: Ожидаемое значение скорости (например, "0.50c").
-            expected_time: Ожидаемое время полета (например, "12y 4m 15d").
-            expected_success: Ожидаемое значение успеха (например, "67%").
+            expected_speed: Ожидаемое значение скорости.
+            expected_time: Ожидаемое время полета.
+            expected_success: Ожидаемое значение успеха.
         """
-
         self.verify_element_visibility({self.modal_card_5_data_block: "visible"})
         self.verify_text(self.modal_card_5_speed_value, expected_speed)
         self.verify_text(self.modal_card_5_time_value, expected_time)
@@ -1094,6 +759,7 @@ class MissionControlPage(CorePage):
 
     @allure.step("Пропускаем анимацию и видео через sessionStorage")
     def skip_animation_and_video(self):
+        """Пропускает анимацию и видео через sessionStorage."""
         browser.execute_script("""
             sessionStorage.setItem('missionLaunched', 'true');
         """)
@@ -1102,26 +768,25 @@ class MissionControlPage(CorePage):
         self.wait_for_data_sync(2)
         self.launch_container.should(be.visible)
 
+        return self
+
     @allure.step("Проверка наличия опций в селекте")
     def verify_select_options(self, select_element, expected_options: list[str]):
-        """
-        Проверяет, что в выпадающем списке есть все ожидаемые опции.
-        """
+        """Проверяет, что в выпадающем списке есть все ожидаемые опции."""
         with allure.step(f"Ожидаемые опции: {expected_options}"):
             for option in expected_options:
                 select_element.should(have.text(option))
+
         return self
 
     @allure.step("Проверка ключа(ей) в sessionStorage")
     def verify_session_storage_key(self, keys: str | list[str], expected_present: bool = True):
-        """
-        Универсальная проверка наличия/отсутствия ключа или списка ключей в sessionStorage.
+        """Универсальная проверка наличия/отсутствия ключа или списка ключей в sessionStorage.
 
-        :param keys: Имя ключа (str) или список имён (list[str]),
-                    например 'DestinationCard1' или ['DestinationCard1', 'DirectiveCard2'].
-        :param expected_present:
-            True  — ключ(и) должны присутствовать и содержать валидный JSON.
-            False — ключ(и) должны отсутствовать (проверка каскадного сброса).
+        Args:
+            keys: Имя ключа (str) или список имён (list[str]).
+            expected_present: True — ключ(и) должны присутствовать и содержать валидный JSON.
+                            False — ключ(и) должны отсутствовать.
         """
         keys_list = [keys] if isinstance(keys, str) else keys
 
@@ -1132,41 +797,38 @@ class MissionControlPage(CorePage):
 
                 if expected_present:
                     assert value is not None, (
-                        f"❌ Key '{key}' is expected to be present in sessionStorage, but was not found."
-                    )
-   
+                        f"Key '{key}' is expected to be present in sessionStorage, but was not found."
+                    )   
                     json.loads(value)
                 else:
                     assert value is None, (
-                        f"❌ Key '{key}' is expected to be absent from sessionStorage, but was found: {value}"
+                        f"Key '{key}' is expected to be absent from sessionStorage, but was found: {value}"
                     )
 
         return self
 
     @allure.step("Проверка содержимого sessionStorage")
     def verify_session_storage_content(self, key_name: str, expected_data: dict):
-        """
-        Проверяет, что в sessionStorage по указанному ключу хранятся ожидаемые данные.
-    
-        :param key_name: Имя ключа в sessionStorage (например, 'DestinationCard1', 'DirectiveCard2')
-        :param expected_data: Словарь с ожидаемыми данными
+        """Проверяет, что в sessionStorage по указанному ключу хранятся ожидаемые данные.
+
+        Args:
+            key_name: Имя ключа в sessionStorage.
+            expected_data: Словарь с ожидаемыми данными.
         """
         with allure.step(f"Проверяем данные ключа '{key_name}'"):
             actual_value = browser.driver.execute_script(f"return sessionStorage.getItem('{key_name}');")
-        
+
             assert actual_value is not None, (
-                f"❌ Key '{key_name}' not found in sessionStorage. "
-                f"Expected data: {expected_data}"
+                f"Key '{key_name}' not found in sessionStorage. Expected data: {expected_data}"
             )
 
             actual_data = json.loads(actual_value)
 
             assert actual_data == expected_data, (
-                f"❌ SessionStorage content mismatch for key '{key_name}'.\n"
-                f"Expected: {expected_data}\n"
-                f"Actual:   {actual_data}"
+                f"SessionStorage content mismatch for key '{key_name}'. "
+                f"Expected: {expected_data}, Actual: {actual_data}"
             )
-        
+
         return self
 
     # endregion
@@ -1174,49 +836,45 @@ class MissionControlPage(CorePage):
     # ========================================================================
     # region 9️⃣ 🛠️ ХЕЛПЕРЫ
     # ========================================================================
-
     def fill_card_1(self, system_name: str, planet_name: str):
-        """
-        Полностью заполняет Карточку 1 (позитивный сценарий).
-        Включает нажатие Plan Mission, выбор карточки, заполнение полей и Accept.
-        """
+        """Полностью заполняет Карточку 1 (позитивный сценарий)."""
+
         self.click_plan_mission_btn()
         self.click_card(1)
         self.select_arrival_system(system_name)
         self.select_arrival_planet(planet_name)
         self.click_accept_btn()
+
         return self
 
     def fill_card_2(self, directive: str):
-        """
-        Полностью заполняет Карточку 2 (позитивный сценарий):
-        """
+        """Полностью заполняет Карточку 2 (позитивный сценарий)."""
+
         self.click_card(2)
 
         directive = directive.lower()
+        assert directive in ["orbital", "expedition", "colonization"], (
+            f"Unknown directive: '{directive}'. Choose from 'orbital', 'expedition', 'colonization'."
+        )
+
         if directive == "orbital":
             self.click_directive(orbital=True)
         elif directive == "expedition":
             self.click_directive(expedition=True)
         elif directive == "colonization":
             self.click_directive(colonization=True)
-        else:
-            raise ValueError(
-                f"❌ Unknown directive: '{directive}'!\n"
-                "   Custom error: choose from 'orbital', 'expedition', 'colonization'."
-            )
 
         self.click_accept_btn()
+
         return self
 
     def fill_card_3(self, drive_name: str):
-        """
-        Полностью заполняет Карточку 3 (позитивный сценарий).
-        Включает нажатие на карточку, выбор двигателя и Accept.
-        """
+        """Полностью заполняет Карточку 3 (позитивный сценарий)."""
+
         self.click_card(3)
         self.select_drive_type(drive_name)
         self.click_accept_btn()
+
         return self
 
     def fill_card_4(
@@ -1224,9 +882,8 @@ class MissionControlPage(CorePage):
         sensors: str,
         shields: str,
         control: str,
-    ) -> "MissionControlPage":
-        """
-        Полностью заполняет Карту 4 (позитивный сценарий).
+    ):
+        """Полностью заполняет Карту 4 (позитивный сценарий).
         Включает нажатие на карточку, Start Configuration, выбор трёх орбов и Accept.
 
         Args:
@@ -1234,6 +891,7 @@ class MissionControlPage(CorePage):
             shields: shields_minimal | shields_medium | shields_full
             control: control_programmed | control_adaptive | control_ai
         """
+
         self.click_card(4)
         self.click_start_config_btn()
 
@@ -1248,11 +906,9 @@ class MissionControlPage(CorePage):
 
         return self
 
-    def fill_card_5(self) -> "MissionControlPage":
-        """
-        Полностью заполняет Карту 5 (позитивный сценарий).
-        Включает нажатие на карточку, расчёт траектории и Accept.
-        """
+    def fill_card_5(self):
+        """Полностью заполняет Карту 5 (позитивный сценарий)."""
+
         self.click_card(5)
         self.click_trajectory_zone()
         self.click_accept_btn()
@@ -1270,8 +926,8 @@ class MissionControlPage(CorePage):
         expected_button: str = "cancel",
         skip_button_check: bool = False,
     ):
-        """
-        Приватный метод: клик по карточке и проверка появления ожидаемой кнопки.
+        
+        """Клик по карточке и проверка появления ожидаемой кнопки.
 
         Args:
             card_element: Элемент карточки для клика.
@@ -1279,53 +935,24 @@ class MissionControlPage(CorePage):
             expected_button: Какую кнопку проверять после клика.
             skip_button_check: Если True и это карта 4 — пропускает проверку кнопки Start.
         """
-        with allure.step(f"Клик по {card_name}"):
-            card_element.click()
+
+        self._click(card_element, card_name)
 
         if skip_button_check and expected_button == "start_config_btn":
-            return self
+            return
 
         if expected_button == "start_config_btn":
             button_element = self.modal_card_4_start_config_btn
-            button_name = "Start Configuration"
         else:
             button_element = self.cancel_btn
-            button_name = "Cancel"
 
-        with allure.step(f"Проверяем появление кнопки '{button_name}'"):
-            try:
-                button_element.should(be.visible)
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ {button_name} button not found on {card_name}!\n"
-                    "   Custom error: element wait timeout"
-                ) from e
-
-        return self
+        button_element.should(be.visible)
 
     def _click_and_verify_directive(self, directive_element, directive_name: str):
-        """
-        Приватный метод: кликает по директиве и проверяет её выделение.
-        """
-        with allure.step(f"Кликаем по директиве '{directive_name}'"):
-            try:
-                directive_element.click()
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Failed to click the '{directive_name}' directive!\n"
-                    "   Custom error: directive not found or not clickable"
-                ) from e
-
-        with allure.step(f"Проверяем выделение директивы '{directive_name}'"):
-            try:
-               
-                directive_element.element(".route-circle-card-1").should(
-                    have.css_class("directive-selected")
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Directive '{directive_name}' was not selected!\n"
-                    "   Custom error: class 'directive-selected' not found"
-                ) from e
+        """Кликает по директиве и проверяет её выделение."""
+        self._click(directive_element, directive_name)
+        directive_element.element(".route-circle-card-1").should(
+            have.css_class("directive-selected")
+        )
 
     # endregion

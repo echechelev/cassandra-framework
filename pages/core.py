@@ -46,6 +46,7 @@ class CorePage:
         """Открывает переданный URL в браузере."""
         with allure.step(f"URL: {url}"):
             browser.open(url)
+
         return self
 
     @allure.step("Ожидание перехода на URL")
@@ -114,60 +115,70 @@ class CorePage:
     def click_galaxy_map(self):
         """Нажимает кнопку карта галактики."""
         self._click(self.galaxy_map_btn, "Galaxy Map")
+
         return self
 
     @allure.step("Нажатие кнопки Flight Calc")
     def click_flight_calc(self):
         """Нажимает кнопку Flight Calc."""
         self._click(self.flight_calc_btn, "Flight Calc")
+
         return self
 
     @allure.step("Нажатие кнопки CIS Index Table")
     def click_cis_index_table(self):
         """Нажимает кнопку перехода к CIS Index Table."""
         self._click(self.cis_index_table_btn, "CIS Index Table")
+
         return self
 
     @allure.step("Нажатие кнопки Mission Control")
     def click_mission_control(self):
         """Нажимает кнопку Mission Control."""
         self._click(self.mission_control_btn, "Mission Control")
+
         return self
 
     @allure.step("Нажатие кнопки Cassandra Settings")
     def click_cassandra_settings(self):
         """Нажимает кнопку Cassandra Settings."""
         self._click(self.cassandra_settings_btn, "Cassandra Settings")
+
         return self
 
     @allure.step("Нажатие кнопки Log In")
     def click_log_in(self):
         """Нажимает кнопку входа в систему."""
         self._click(self.log_in_btn, "Log In")
+
         return self
 
     @allure.step("Нажатие кнопки Sign Up")
     def click_sign_up(self):
         """Нажимает кнопку регистрации нового пользователя."""
         self._click(self.sign_up_btn, "Sign Up")
+
         return self
 
     @allure.step("Нажатие кнопки Restore")
     def click_restore(self):
         """Нажимает кнопку восстановления доступа."""
         self._click(self.restore_btn, "Restore")
+
         return self
 
     @allure.step("Нажатие кнопки Dashboard")
     def click_dashboard(self):
         """Нажимает кнопку перехода на Dashboard."""
         self._click(self.dashboard_btn, "Dashboard")
+
         return self
 
     @allure.step("Нажатие кнопки Star-System")
     def click_star_system(self):
         """Нажимает кнопку звездная система."""
         self._click(self.star_system_btn, "Star System")
+
         return self
 
     @allure.step("Обновляем страницу браузера")
@@ -177,6 +188,7 @@ class CorePage:
         """
         with allure.step("Выполняем refresh страницы"):
             browser.driver.refresh()
+
         return self
 
     @allure.step("Нажатие кнопки 'Назад' в браузере")
@@ -184,6 +196,7 @@ class CorePage:
         """Нажимает кнопку 'Назад' в браузере для возврата на предыдущую страницу."""
         with allure.step("Выполняем переход на предыдущую страницу"):
             browser.driver.back()
+
         return self
 
     @allure.step("Попытка клика по неактивной кнопке")
@@ -194,7 +207,12 @@ class CorePage:
         with allure.step("Проверяем, что кнопка имеет статус disabled"):
             button_element.should(be.disabled)
 
-        with allure.step("Пытаемся кликнуть (для кастомных элементов клик может пройти без ошибки)"), suppress(Exception):
+        with (
+            allure.step(
+                "Пытаемся кликнуть (для кастомных элементов клик может пройти без ошибки)"
+            ),
+            suppress(Exception),
+        ):
             button_element.click()
 
         return self
@@ -362,7 +380,9 @@ class CorePage:
 
         return self
 
-    @allure.step("Проверка видимости и интерактивного состояния элемента или группы элементов")
+    @allure.step(
+        "Проверка видимости и интерактивного состояния элемента или группы элементов"
+    )
     def verify_element_state(
         self,
         element_or_dict: dict[Any, str] | Any,
@@ -371,7 +391,7 @@ class CorePage:
         """
         Проверяет, что элемент виден и имеет заданное интерактивное состояние (enabled/disabled).
         Работает с кнопками, инпутами, селектами, чекбоксами.
-        
+
         :param element_or_dict: Selene элемент ИЛИ словарь {элемент: состояние}
         :param expected_state: 'enabled' или 'disabled' (по умолчанию 'enabled')
         """
@@ -452,17 +472,20 @@ class CorePage:
                 f"❌ Неизвестное состояние: '{expected_state}'. Используйте: visible, hidden"
             )
 
-        with allure.step(f"Проверяем видимость {len(text_labels)} элементов: {state_lower}"):
+        with allure.step(
+            f"Проверяем видимость {len(text_labels)} элементов: {state_lower}"
+        ):
             for label in text_labels:
                 # filtered_by возвращает коллекцию, берем из неё первый элемент
                 target = elements.filtered_by(have.text(label)).first
-                
+
                 if state_lower == "visible":
                     target.should(be.visible)
                 elif state_lower == "hidden":
                     target.should(be.hidden)
 
         return self
+
     # endregion
 
     # ========================================================================
@@ -478,6 +501,7 @@ class CorePage:
             browser.driver.execute_script(
                 "localStorage.clear(); sessionStorage.clear();"
             )
+
         return self
 
     @allure.step("Установка повреждённых данных в хранилище")
@@ -673,6 +697,7 @@ class CorePage:
         """
         with allure.step(f"Ждем {seconds} сек."):
             time.sleep(seconds)
+            
         return self
 
     # endregion

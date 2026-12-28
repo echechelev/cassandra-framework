@@ -509,6 +509,7 @@ class CisIndexTablePage(CorePage):
             f"   Expected to contain: {expected_rgb}\n"
             f"   Actual:   {actual_color}"
         )
+
         return self
 
     @allure.step("Проверка полосатого градиента (Star Radiation)")
@@ -576,6 +577,7 @@ class CisIndexTablePage(CorePage):
             f"   Expected ({color_name}): {expected_rgb}\n"
             f"   Actual styles: {actual_styles}"
         )
+
         return self 
 
     @allure.step("Проверка сортировки архива по убыванию CIS Score")
@@ -602,6 +604,7 @@ class CisIndexTablePage(CorePage):
             f"   Expected: {sorted(scores, reverse=True)}\n"
             f"   Actual:   {scores}"
         )
+
         return self
     
     #endregion
@@ -619,6 +622,8 @@ class CisIndexTablePage(CorePage):
             self.click_add_planet()
             self.select_planet(planet_name)
             self.click_analyze_cis()
+
+        return self
 
     def get_scan_parameter_element(self, param_name: str):
         """

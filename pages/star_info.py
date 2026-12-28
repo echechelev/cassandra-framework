@@ -1,8 +1,5 @@
 import allure
 from selene import be, browser, have
-from selenium.common.exceptions import (
-    TimeoutException,
-)
 
 from pages.core import CorePage
 
@@ -21,38 +18,19 @@ class StarInfoPage(CorePage):
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ
     # ========================================================================
+    @allure.step("Открытие страницы Star Info")
+    def open(self, url_path: str, expect_redirect: bool = False):
+        """Открывает страницу Star Info через переданный URL.
 
-    @allure.step("🌟 Открытие страницы Star Info")
-    def open(self, url_path: str, expect_redirect: bool = False) -> "StarInfoPage":
-        """
-        Открывает страницу Star Info через переданный URL.
-        
         Args:
-            url_path: Путь к странице (например, из data.STAR_INFO_URL).
-            expect_redirect: Если True, не ждет отрисовки tech-panel 
-                             (используется для тестов редиректа).
+            url_path: Путь к странице.
+            expect_redirect: Если True, не ждет отрисовки tech-panel.
         """
-        with allure.step(f"Переход по адресу: {url_path}"):
-            browser.open(url_path)
+        browser.open(url_path)
 
         if not expect_redirect:
-            with allure.step("Проверяем отрисовку элементов"):
-                try:
-                    browser.element('[data-wm-id="tech-panel"]').should(be.visible)
-                except TimeoutException:
-                    raise AssertionError(
-                        f"❌ Star Info Page did not load!\n"
-                        f"   Expected URL part: {url_path}\n"
-                        f"   Actual URL: {browser.driver.current_url}\n"
-                        "   Timeout: tech-panel did not appear in time"
-                    )
-                except Exception as e:
-                    raise AssertionError(
-                        f"❌ Unexpected error while opening star-info!\n"
-                        f"   Path: {url_path}\n"
-                        f"   Error: {e}"
-                    ) from e
-                
+            browser.element('[data-wm-id="tech-panel"]').should(be.visible)
+
         return self
 
     #endregion
@@ -60,53 +38,26 @@ class StarInfoPage(CorePage):
     # ========================================================================
     # region 2️⃣ ✅ ПРОВЕРКИ СОСТОЯНИЙ
     # ========================================================================
-
-    def verify_visual_class(self, expected_class: str) -> "StarInfoPage":
-        """
-        Проверяет отрисовку визуала объекта (звезды или черной дыры).
-        """
-        with allure.step(f"Проверка отрисовки визуала: {expected_class}"):
-
-            selector = '.black-hole' if expected_class == 'black-hole' else f'.star-sphere.{expected_class}'
-            element = browser.element(selector)
-
-            try:
-                
-                element.should(be.visible)
-            except TimeoutException:
-               
-                raise AssertionError(
-                    f"❌ Visual element with selector '{selector}' is not visible or not found on the page."
-                )
+    @allure.step("Проверка отрисовки визуала")
+    def verify_visual_class(self, expected_class: str):
+        """Проверяет отрисовку визуала объекта."""
+        selector = '.black-hole' if expected_class == 'black-hole' else f'.star-sphere.{expected_class}'
+        browser.element(selector).should(be.visible)
 
         return self
 
-    def verify_tech_classification(self, expected_text: str) -> "StarInfoPage":
-        """
-        Проверяет текст классификации в левой технической панели.
-        """
-        with allure.step(f"Проверка классификации (левая панель): '{expected_text}'"):
-            try:
-                self.tech_classification.should(have.text(expected_text))
-            except TimeoutException:
-                raise AssertionError(
-                    f"❌ Tech classification text mismatch. Expected to contain: '{expected_text}'."
-                )
-                
+    @allure.step("Проверка классификации звезды")
+    def verify_tech_classification(self, expected_text: str):
+        """Проверяет текст классификации в левой технической панели."""
+        self.tech_classification.should(have.text(expected_text))
+
         return self
 
-    def verify_info_description(self, expected_text: str) -> "StarInfoPage":
-        """
-        Проверяет начало описания в правой информационной панели.
-        """
-        with allure.step(f"Проверка описания (правая панель): '{expected_text}'"):
-            try:
-                self.info_description.should(have.text(expected_text))
-            except TimeoutException:
-                raise AssertionError(
-                    f"❌ Info description text mismatch. Expected to contain: '{expected_text}'."
-                )
-                
+    @allure.step("Проверка описания звезды")
+    def verify_info_description(self, expected_text: str):
+        """Проверяет начало описания в правой информационной панели."""
+        self.info_description.should(have.text(expected_text))
+    
         return self
     
     #endregion

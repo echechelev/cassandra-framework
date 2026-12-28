@@ -1,8 +1,5 @@
 import allure
 from selene import be, browser
-from selenium.common.exceptions import (
-    TimeoutException,
-)
 
 from pages.core import CorePage
 from tests import data
@@ -28,74 +25,46 @@ class GalaxyMapPage(CorePage):
     # ========================================================================
     # region 1️⃣ 🌐 НАВИГАЦИЯ
     # ========================================================================
-
-    @allure.step("🌐 Открытие страницы дашборда")
+    @allure.step("Открытие страницы карты галактик")
     def open(self):
-        """Открывает страницу карта глактик и проверяет её загрузку.
-
-        Returns:
-            self: Экземпляр Galaxy Map Page для chaining-а методов.
-
-        Raises:
-            AssertionError: Если страница не загрузилась в течение таймаута.
-        """
+        """Открывает страницу карты галактик и проверяет её загрузку."""
         with allure.step(f"Открываем страницу: {self.PATH}"):
             browser.open(self.PATH)
 
         with allure.step("Проверяем URL и отрисовку элементов"):
-            try:
-                self.wait_for_url(data.GALAXY_MAP_URL)
+            self.wait_for_url(data.GALAXY_MAP_URL)
+            self.dashboard_btn.should(be.visible)
 
-                self.dashboard_btn.should(be.visible)
-
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Galaxy Map Page did not load!\n"
-                    f"   Expected URL: {self.PATH}\n"
-                    f"   Actual URL: {browser.driver.current_url}\n"
-                    "   Timeout: start_diagnostics_btn did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while opening galaxy-map!\n"
-                    f"   Path: {self.PATH}\n"
-                    f"   Error: {e}"
-                ) from e
         return self
-
-    @allure.step("🌟 Клик по кнопке звезды: {star_key}")
-    def click_star_button(self, star_key: str):
-        browser.element(f"[data-wm-id='star-{star_key}-btn']").should(be.visible).click()
-        
-        self.wait_for_url(f"star-system.html?star={star_key}")
 
     # endregion
 
     # ========================================================================
     # region 2️⃣ 🖱️ ДЕЙСТВИЯ С КНОПКАМИ
     # ========================================================================
+    @allure.step("Клик по кнопке звезды")
+    def click_star_button(self, star_key: str):
+        """Кликает по кнопке звезды и ожидает перехода на страницу звёздной системы."""
+        with allure.step(f"Клик по кнопке звезды: {star_key}"):
+            star_btn = browser.element(f"[data-wm-id='star-{star_key}-btn']")
+            self._click(star_btn, f"Звезда {star_key}")
+            self.wait_for_url(f"star-system.html?star={star_key}")
+
+        return self
 
     @allure.step("Нажатие на черную дыру")
     def click_black_hole(self):
         """Нажимает на черную дыру."""
         with allure.step("Кликаем по черной дыре"):
-            try:
-                self.black_hole_btn.should(be.visible).click()
-            except TimeoutException:
-                raise AssertionError(
-                    "❌ Black hole not found or not clickable!\n"
-                    "   Timeout: element did not appear in time"
-                )
-            except Exception as e:
-                raise AssertionError(
-                    f"❌ Unexpected error while clicking black hole!\n" f"   Error: {e}"
-                ) from e
+            self._click(self.black_hole_btn, "Черная дыра")
+
         return self
 
     @allure.step("Клик по звёздной системе")
     def click_star(self, element):
         """Универсальный клик по любой звезде."""
-        element.should(be.visible).click()
+        self._click(element, "Звезда")
+        
         return self
 
     # endregion
