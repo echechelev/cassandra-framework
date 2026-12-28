@@ -11,7 +11,7 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_cassandra_button_is_disabled_by_default(mission):
     """
@@ -29,7 +29,7 @@ def test_cassandra_button_is_disabled_by_default(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_card_2_enabled_after_fill_card_1(mission):
     """
@@ -65,7 +65,7 @@ def test_card_2_enabled_after_fill_card_1(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_card_3_enabled_after_fill_card_2(mission):
     """
@@ -104,7 +104,7 @@ def test_card_3_enabled_after_fill_card_2(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_card_4_enabled_after_fill_card_3(mission):
     """
@@ -144,7 +144,7 @@ def test_card_4_enabled_after_fill_card_3(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_card_5_enabled_after_fill_card_4(mission):
     """
@@ -189,7 +189,7 @@ def test_card_5_enabled_after_fill_card_4(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_cassandra_btn_enabled_after_all_cards(mission):
     """
@@ -228,7 +228,7 @@ def test_cassandra_btn_enabled_after_all_cards(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_cassandra_button_locks_on_first_click(mission):
     """
@@ -274,9 +274,9 @@ def test_cassandra_button_locks_on_first_click(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
-def test_telemetry_displayed_on_welcome_screen(dashboard_page_aurora):
+def test_telemetry_displayed_on_welcome_screen(aurora):
     """
     Сценарий:
     1. Перейти на страницу 'Mission control'.
@@ -299,7 +299,7 @@ def test_telemetry_displayed_on_welcome_screen(dashboard_page_aurora):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_telemetry_after_wizard_launch(mission):
     """
@@ -325,7 +325,7 @@ def test_telemetry_after_wizard_launch(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_telemetry_after_card_1_fill(mission):
     """
@@ -354,7 +354,7 @@ def test_telemetry_after_card_1_fill(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_telemetry_after_card_2_fill(mission):
     """
@@ -384,7 +384,7 @@ def test_telemetry_after_card_2_fill(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_telemetry_after_card_3_fill(mission):
     """
@@ -417,7 +417,7 @@ def test_telemetry_after_card_3_fill(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_telemetry_after_card_4_fill(mission):
     """
@@ -455,7 +455,7 @@ def test_telemetry_after_card_4_fill(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_telemetry_after_card_5_fill(mission):
     """
@@ -492,7 +492,7 @@ def test_telemetry_after_card_5_fill(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_engine_color_at_speed_le_0_5c(mission):
     """
@@ -527,7 +527,7 @@ def test_engine_color_at_speed_le_0_5c(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_engine_color_over_0_8c(mission):
     """
@@ -562,7 +562,7 @@ def test_engine_color_over_0_8c(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_success_formula_minimum_percentage(mission):
     """
@@ -599,7 +599,7 @@ def test_success_formula_minimum_percentage(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_success_formula_max_chance_upper_clamp(mission):
     """
@@ -636,7 +636,7 @@ def test_success_formula_max_chance_upper_clamp(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_success_formula_mixed_modifiers(mission):
     """
@@ -673,7 +673,7 @@ def test_success_formula_mixed_modifiers(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_speed_formula_minimum_possible_speed(mission):
     """
@@ -711,7 +711,7 @@ def test_speed_formula_minimum_possible_speed(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_speed_formula_maximum_possible_speed(mission):
     """
@@ -749,7 +749,7 @@ def test_speed_formula_maximum_possible_speed(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_flight_time_recalculation(mission):
     """
@@ -789,7 +789,7 @@ def test_flight_time_recalculation(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_state_persistence_on_f5(mission):
     """
@@ -834,7 +834,7 @@ def test_state_persistence_on_f5(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_protection_against_relaunch_on_f5(mission):
     """
@@ -880,7 +880,7 @@ def test_protection_against_relaunch_on_f5(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.states
 def test_cassandra_btn_disabled_after_video_ends(mission):
     """

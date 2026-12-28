@@ -85,6 +85,7 @@ class DashboardPage(CorePage):
         self.wait_for_url(data.GALAXY_MAP_URL)
         self.click_dashboard()
         self.wait_for_url(data.DASHBOARD_URL)
+
         return self
 
     @allure.step("Переход в Flight-calc")
@@ -145,6 +146,7 @@ class DashboardPage(CorePage):
         """Нажимает кнопку перехода на карту галактики."""
         with allure.step("Кликаем по кнопке Galaxy Map"):
             self._click(self.galaxy_map_btn, "Galaxy Map")
+
         return self
 
     @allure.step("Нажатие кнопки Flight Calc")
@@ -152,6 +154,7 @@ class DashboardPage(CorePage):
         """Нажимает кнопку перехода к калькулятору полёта."""
         with allure.step("Кликаем по кнопке Flight Calc"):
             self._click(self.flight_calc_btn, "Flight Calc")
+
         return self
 
     @allure.step("Нажатие кнопки CIS Index Table")
@@ -159,6 +162,7 @@ class DashboardPage(CorePage):
         """Нажимает кнопку перехода к таблице CIS Index."""
         with allure.step("Кликаем по кнопке CIS Index Table"):
             self._click(self.cis_index_table_btn, "CIS Index Table")
+
         return self
 
     @allure.step("Нажатие кнопки Mission Control")
@@ -166,6 +170,7 @@ class DashboardPage(CorePage):
         """Нажимает кнопку перехода к Mission Control."""
         with allure.step("Кликаем по кнопке Mission Control"):
             self._click(self.mission_control_btn, "Mission Control")
+
         return self
 
     @allure.step("Нажатие кнопки Settings")
@@ -173,6 +178,7 @@ class DashboardPage(CorePage):
         """Нажимает кнопку перехода к настройкам Cassandra."""
         with allure.step("Кликаем по кнопке Settings"):
             self._click(self.cassandra_settings_btn, "Settings")
+
         return self
 
     @allure.step("Нажатие кнопки Uplink")
@@ -180,6 +186,7 @@ class DashboardPage(CorePage):
         """Нажимает кнопку инициализации системы Uplink."""
         with allure.step("Кликаем по кнопке Uplink"):
             self._click(self.uplink_btn, "Uplink")
+
         return self
 
     @allure.step("Нажатие кнопки Logout")
@@ -187,6 +194,7 @@ class DashboardPage(CorePage):
         """Нажимает кнопку выхода из системы Logout."""
         with allure.step("Кликаем по кнопке Logout"):
             self._click(self.logout_btn, "Logout")
+            
         return self
 
     @allure.step("Выполняем 3 клика по кнопке 'Uplink'")
@@ -493,3 +501,5 @@ class DashboardPage(CorePage):
             )
 
         return self
+
+    # endregion

@@ -75,20 +75,18 @@ def test_successful_registration_nova(signup):
     signup.click_complete_registration()
 
     # ✅ ASSERT
+    signup.verify_telemetry_color_not_cassandra(green=True)
     signup.verify_text(
         {
             signup.page_subtitle: data.WELCOME_OPERATOR,
             signup.system_telemetry: data.GREEN_TELEMETRY_REGISTRATION_COMPLETE,
+            signup.sum_callsign: data.CALLSIGN_NOVA,
+            signup.sum_name: data.NAME_NOVA,
+            signup.sum_role: data.ROLE_DISPLAY_ENGINEER,
+            signup.sum_function: data.FUNCTION_ENGINEER,
+            signup.sum_level: data.ACCESS_LEVEL_ENGINEER,
+            signup.sum_id: data.OPERATOR_ID_NOVA,
         }
-    )
-    signup.verify_telemetry_color_not_cassandra(green=True)
-    signup.verify_step_3_summary(
-        expected_callsign=data.CALLSIGN_NOVA,
-        expected_full_name=data.NAME_NOVA,
-        expected_role=data.ROLE_DISPLAY_ENGINEER,
-        expected_function=data.FUNCTION_ENGINEER,
-        expected_level=data.ACCESS_LEVEL_ENGINEER,
-        expected_id=data.OPERATOR_ID_NOVA,
     )
 
 

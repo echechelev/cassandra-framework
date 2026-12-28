@@ -302,7 +302,7 @@ def test_open_planet_details_from_archive(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.interactions
 def test_verify_telemetry_updates_during_scanning_process(cis):
     """
@@ -347,7 +347,7 @@ def test_verify_telemetry_updates_during_scanning_process(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.interactions
 def test_verify_telemetry_updates_after_deletion_process(cis):
     """
@@ -397,7 +397,7 @@ def test_verify_telemetry_updates_after_deletion_process(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.interactions
 def test_cis_formula_modal_content(cis):
     """
@@ -432,7 +432,7 @@ def test_cis_formula_modal_content(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.interactions
 def test_close_cis_formula_modal(cis):
     """

@@ -9,7 +9,7 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_cis_calculation_earth_reference(cis):
     """
@@ -57,7 +57,7 @@ def test_cis_calculation_earth_reference(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_cis_calculation_green_zone(cis):
     """
@@ -105,7 +105,7 @@ def test_cis_calculation_green_zone(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_cis_calculation_yellow_zone(cis):
     """
@@ -153,7 +153,7 @@ def test_cis_calculation_yellow_zone(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_cis_calculation_red_zone(cis):
     """
@@ -201,7 +201,7 @@ def test_cis_calculation_red_zone(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_cis_calculation_gray_zone(cis):
     """
@@ -256,7 +256,7 @@ def test_cis_calculation_gray_zone(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_ui_blocked_during_scan(cis):
     """
@@ -289,7 +289,7 @@ def test_ui_blocked_during_scan(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_color_coding(cis):
     """
@@ -327,7 +327,7 @@ def test_color_coding(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_archive_sort_by_cis_desc(cis):
     """
@@ -352,7 +352,7 @@ def test_archive_sort_by_cis_desc(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_sort_persistence_during_navigation(cis):
     """
@@ -385,7 +385,7 @@ def test_sort_persistence_during_navigation(cis):
     # ⚡ ACT
     cis.click_browser_back()
     cis.wait_for_data_sync(1)
-    cis.click_cis_table()
+    cis.click_cis_index_table()
     cis.wait_for_data_sync(1)
 
     # ✅ ASSERT
@@ -394,7 +394,7 @@ def test_sort_persistence_during_navigation(cis):
     # ⚡ ACT
     cis.click_dashboard()
     cis.wait_for_data_sync(1)
-    cis.click_cis_table()
+    cis.click_cis_index_table()
     cis.wait_for_data_sync(1)
 
     # ✅ ASSERT
@@ -406,7 +406,7 @@ def test_sort_persistence_during_navigation(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_state_persistence_on_f5(cis):
     """
@@ -442,7 +442,7 @@ def test_state_persistence_on_f5(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_state_persistence_on_back(cis):
     """
@@ -465,7 +465,7 @@ def test_state_persistence_on_back(cis):
     # ⚡ ACT
     cis.click_browser_back()
     cis.wait_for_data_sync(1)
-    cis.click_cis_table()
+    cis.click_cis_index_table()
 
     # ✅ ASSERT
     cis.wait_for_url(data.CIS_INDEX_TABLE_URL)
@@ -479,7 +479,7 @@ def test_state_persistence_on_back(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_state_persistence_on_nav(cis):
     """
@@ -502,7 +502,7 @@ def test_state_persistence_on_nav(cis):
     # ⚡ ACT
     cis.click_dashboard()
     cis.wait_for_data_sync(1)
-    cis.click_cis_table()
+    cis.click_cis_index_table()
 
     # ✅ ASSERT
     cis.wait_for_url(data.CIS_INDEX_TABLE_URL)
@@ -516,7 +516,7 @@ def test_state_persistence_on_nav(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_archive_clear_all(cis):
     """
@@ -557,7 +557,7 @@ def test_archive_clear_all(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.states
 def test_archive_delete_single(cis):
     """

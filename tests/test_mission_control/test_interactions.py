@@ -9,7 +9,7 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_welcome_screen_visibility(mission):
     """
@@ -32,7 +32,7 @@ def test_welcome_screen_visibility(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_start_wizard_by_clicking_plan_mission(mission):
     """
@@ -76,7 +76,7 @@ def test_start_wizard_by_clicking_plan_mission(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_open_destination_card_1_modal(mission):
     """
@@ -113,7 +113,7 @@ def test_open_destination_card_1_modal(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_select_system_to_unlock_planet_dropdown(mission):
     """
@@ -149,7 +149,7 @@ def test_select_system_to_unlock_planet_dropdown(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_select_planet_populates_info_block(mission):
     """
@@ -192,7 +192,7 @@ def test_select_planet_populates_info_block(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_save_card_1(mission):
     """
@@ -230,7 +230,7 @@ def test_successfully_save_card_1(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_open_directive_card_2_modal(mission):
     """
@@ -269,7 +269,7 @@ def test_open_directive_card_2_modal(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_selecting_directive_refreshes_info_block(mission):
     """
@@ -306,7 +306,7 @@ def test_selecting_directive_refreshes_info_block(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_save_card_2(mission):
     """
@@ -347,7 +347,7 @@ def test_successfully_save_card_2(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_open_vessel_card_3_modal(mission):
     """
@@ -388,7 +388,7 @@ def test_open_vessel_card_3_modal(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_drive_selection_updates_speedometer_and_description(mission):
     """
@@ -428,7 +428,7 @@ def test_drive_selection_updates_speedometer_and_description(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_save_card_3(mission):
     """
@@ -471,7 +471,7 @@ def test_successfully_save_card_3(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_open_vessel_card_4_modals(mission):
     """
@@ -550,7 +550,7 @@ def test_open_vessel_card_4_modals(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_card_4_wizard_steps_interaction(mission):
     """
@@ -631,7 +631,7 @@ def test_card_4_wizard_steps_interaction(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_save_card_4(mission):
     """
@@ -675,7 +675,7 @@ def test_successfully_save_card_4(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_open_vessel_card_5_modal(mission):
     """
@@ -719,7 +719,7 @@ def test_open_vessel_card_5_modal(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_calculate_trajectory_via_route_click(mission):
     """
@@ -761,7 +761,7 @@ def test_calculate_trajectory_via_route_click(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_save_card_5(mission):
     """
@@ -810,7 +810,7 @@ def test_successfully_save_card_5(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_edit_card_1(mission):
     """
@@ -857,7 +857,7 @@ def test_successfully_edit_card_1(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_edit_card_2(mission):
     """
@@ -910,7 +910,7 @@ def test_successfully_edit_card_2(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_edit_card_3(mission):
     """
@@ -964,7 +964,7 @@ def test_successfully_edit_card_3(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_edit_card_4(mission):
     """
@@ -1050,7 +1050,7 @@ def test_successfully_edit_card_4(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_successfully_edit_card_5(mission):
     """
@@ -1107,7 +1107,7 @@ def test_successfully_edit_card_5(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_close_error_modal(mission):
     """
@@ -1138,7 +1138,7 @@ def test_close_error_modal(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.interactions
 def test_cancel_closes_card_modal(mission):
     """

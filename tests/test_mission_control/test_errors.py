@@ -10,7 +10,7 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_access_denied_redirect_on_empty_storage():
     """
@@ -35,7 +35,7 @@ def test_access_denied_redirect_on_empty_storage():
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_redirect_corrupted_session_mission(login):
     """
@@ -66,7 +66,7 @@ def test_redirect_corrupted_session_mission(login):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_save_card_1_no_planet(mission):
     """
@@ -96,7 +96,7 @@ def test_save_card_1_no_planet(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_save_card_2_no_directive(mission):
     """
@@ -131,7 +131,7 @@ def test_save_card_2_no_directive(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_save_card_3_no_drive_type(mission):
     """
@@ -166,7 +166,7 @@ def test_save_card_3_no_drive_type(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_save_card_4_no_configuration(mission):
     """
@@ -226,7 +226,7 @@ def test_save_card_4_no_configuration(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_save_card_5_no_trajectory(mission):
     """
@@ -268,7 +268,7 @@ def test_save_card_5_no_trajectory(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_click_on_locked_card(mission):
     """
@@ -299,7 +299,7 @@ def test_click_on_locked_card(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.errors_ui
 def test_click_cassandra_before_all_cards_filled(mission):
     """
