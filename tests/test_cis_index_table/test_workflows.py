@@ -10,7 +10,7 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.workflows
 def test_full_scan_to_archive(cis):
     """
@@ -52,7 +52,7 @@ def test_full_scan_to_archive(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.workflows
 def test_cancel_scan_and_reset(cis):
     """
@@ -88,7 +88,7 @@ def test_cancel_scan_and_reset(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.workflows
 def test_rescanning_after_archive_removal(cis):
     """
@@ -139,7 +139,7 @@ def test_rescanning_after_archive_removal(cis):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "cis-index-table")
 @pytest.mark.regress
-@pytest.mark.cis_table
+@pytest.mark.cis_index_table
 @pytest.mark.workflows
 def test_index_info_button_state_verification(cis):
     """

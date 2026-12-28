@@ -12,7 +12,7 @@ from tests import data
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_complete_mission_planning_workflow(mission):
     """
@@ -76,7 +76,7 @@ def test_complete_mission_planning_workflow(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_card_5_reopens_in_view_mode(mission):
     """
@@ -131,7 +131,7 @@ def test_card_5_reopens_in_view_mode(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_cascade_reset_on_card_1_change(mission):
     """
@@ -208,7 +208,7 @@ def test_cascade_reset_on_card_1_change(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_cascade_reset_on_card_2_change(mission):
     """
@@ -281,7 +281,7 @@ def test_cascade_reset_on_card_2_change(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_cascade_reset_on_card_3_change(mission):
     """
@@ -351,7 +351,7 @@ def test_cascade_reset_on_card_3_change(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_cascade_reset_on_card_4_change(mission):
     """
@@ -410,7 +410,7 @@ def test_cascade_reset_on_card_4_change(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_reopen_card_4_after_cascade_reset(mission):
     """
@@ -455,7 +455,7 @@ def test_reopen_card_4_after_cascade_reset(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_card_2_update_without_card_3_no_reset_modal(mission):
     """
@@ -495,7 +495,7 @@ def test_card_2_update_without_card_3_no_reset_modal(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_cancel_cascade_reset(mission):
     """
@@ -557,7 +557,7 @@ def test_cancel_cascade_reset(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_dashboard_navigation(mission):
     """
@@ -581,7 +581,7 @@ def test_dashboard_navigation(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_return_to_login_via_new_mission(mission):
     """
@@ -635,7 +635,7 @@ def test_return_to_login_via_new_mission(mission):
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "mission-control")
 @pytest.mark.regress
-@pytest.mark.mission
+@pytest.mark.mission_control
 @pytest.mark.workflows
 def test_state_restoration_after_dashboard_navigation(mission):
     """
@@ -660,7 +660,7 @@ def test_state_restoration_after_dashboard_navigation(mission):
 
     # ⚡ ACT
     mission.click_dashboard()
-    mission.click_mission()
+    mission.click_mission_control()
 
     # ✅ ASSERT
     mission.wait_for_url(data.MISSION_CONTROL_URL)
