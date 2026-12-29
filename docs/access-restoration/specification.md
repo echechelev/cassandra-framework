@@ -180,69 +180,244 @@
 
     - Тесты разделены на логические файлы в директории tests/testaccess_restoration/. Ниже приведено описание каждого сценария с привязкой к файлу реализации.
 
-### test_errors.py — Негативные сценарии и ошибки
+### test_e2e.py — Сквозные сценарии (End-to-End).
 
-- **CAS-01: Неверный новый ключ доступа.**
+- **CAS-01: Успешное восстановление доступа для KNOPA.**
 
-  - Переход: Открыть страницу Access Restoration.
-Ввести валидные значения в поля Callsign (KNOPA) и Recovery Cipher (AERO). Ввести неверное значение WRONG_CODE в поле New Access Code. Ввести такое же неверное значение WRONG_CODE в поле Confirm Access Code. Нажать кнопку RESTORE ACCESS.
+  - Переход: Открыть страницу "Access Restoration".
 
-  - Ожидаемый результат: Через 2 секунды появляется блок ошибки с текстом ⚠️ Security protocol failed. Invalid credentials provided.. Телеметрия красная: > SECURITY PROTOCOL FAILED. RESTORATION ABORTED. Кнопка возвращается в активное состояние.
+  - Действие: 
+  
+    - Ввести валидный позывной в поле "Callsign". 
+    
+    - Ввести валидный шифр восстановления в поле "Recovery Cipher". 
+    
+    - Ввести валидый код доступа в поле "New Access Code". 
+    
+    - Ввести валидный код доступа в поле "Confirm Access Code". 
+    
+    - Нажать кнопку "RESTORE ACCESS".
 
+  - Ожидаемый результат: 
+  
+    - В новом модальном окне появляется заголовок "Access Protocol Verified".
+
+    - Телеметрия зелёная,  текст телеметрии "RESTORATION COMPLETE. NEW CREDENTIALS ISSUED" 
+     
+    - В блоке сводки отображаются валидные данные "Callsign", "Role","Function", "Operator ID", "New Access Code". 
+
+### test_errors.py — Негативные сценарии и ошибки.
+    
+- **CAS-01: Неверный новый код доступа.**
+
+  - Переход: Открыть страницу "Access Restoration".
+
+  - Действие: 
+
+    - Ввести валидное позывной в поле "Callsign". 
+    
+    - Ввести валидный шифр восстановления в поле "Recovery Cipher". 
+    
+    - Ввести невалидный код доступа в поле "New Access Code". 
+    
+    - Ввести невалидный код доступа в поле "Confirm Access Code". 
+    
+    - Нажать кнопку "RESTORE ACCESS".
+
+  - Ожидаемый результат: 
+
+    - Телеметрия красная, текст телеметрии "SECURITY PROTOCOL FAILED. RESTORATION ABORTED". 
+  
+    - Появляется блок ошибки с текстом "Security protocol failed. Invalid credentials provided". 
+    
 - **CAS-02: Несовпадение новых ключей доступа**.
 
   - Переход: Открыть страницу Access Restoration.
 
-  - Действие: Ввести валидные значения в поля Callsign (KNOPA) и Recovery Cipher (AERO). Ввести валидное значение AERO_99 в поле New Access Code. Ввести неверное значение WRONG в поле Confirm Access Code. Нажать кнопку RESTORE ACCESS.
+  - Действие: 
 
-  - Ожидаемый результат: Через 2 секунды появляется блок ошибки с текстом ⚠️ Security protocol failed. Invalid credentials provided.. Телеметрия красная: > SECURITY PROTOCOL FAILED. RESTORATION ABORTED. Кнопка возвращается в активное состояние.
+    - Ввести валидный позывной в поле "Callsign". 
+    
+    - Ввести валидный шифр восстановления в поле "Recovery Cipher".
+    
+    - Ввести валидный код доступа в поле "New Access Code". 
+    
+    - Ввести невалидный код доступа в поле "Confirm Access Code". 
+    
+    - Нажать кнопку "RESTORE ACCESS".
+
+  - Ожидаемый результат: 
+
+    - Телеметрия красная, текст телеметрии "SECURITY PROTOCOL FAILED. RESTORATION ABORTED". 
+  
+    - Появляется блок ошибки с текстом "Security protocol failed. Invalid credentials provided". 
   
 - **CAS-03: Неверный шифр восстановления.**
 
   - Переход: Открыть страницу Access Restoration.
 
-  - Действие: Ввести валидное значение KNOPA в поле Callsign. Ввести неверное значение WRONG в поле Recovery Cipher. Ввести валидное значение AERO_99 в поле New Access Code. Ввести валидное значение AERO_99 в поле Confirm Access Code. Нажать кнопку RESTORE ACCESS.
+  - Действие: 
 
-  - Ожидаемый результат: Через 2 секунды появляется блок ошибки с текстом ⚠️ Security protocol failed. Invalid credentials provided.. Телеметрия красная: > SECURITY PROTOCOL FAILED. RESTORATION ABORTED. Кнопка возвращается в активное состояние.
+    - Ввести валидный позывной в поле "Callsign". 
+    
+    - Ввести невалидный шифр восстановления в поле "Recovery Cipher".
+    
+    - Ввести валидный код доступа в поле "New Access Code". 
+    
+    - Ввести валидный код доступа в поле "Confirm Access Code". 
+    
+    - Нажать кнопку "RESTORE ACCESS".
+
+  - Ожидаемый результат: 
+
+    - Телеметрия красная, текст телеметрии "SECURITY PROTOCOL FAILED. RESTORATION ABORTED". 
+  
+    - Появляется блок ошибки с текстом "Security protocol failed. Invalid credentials provided". 
 
 - **CAS-04: Попытка повторного восстановления доступа.**
 
-  - Предусловие: Успешно восстановить доступ пользователю KNOPA через страницу Access Restoration (ввести KNOPA, AERO, AERO_99, AERO_99 и нажать RESTORE ACCESS). Дождаться появления экрана успеха.
+  - Переход: Открыть страницу Access Restoration.
 
-  - Переход: Обновить страницу (F5).
+  - Действие: 
 
-  - Действие: Ввести валидное значение KNOPA в поле Callsign. Ввести валидное значение AERO в поле Recovery Cipher. Ввести валидное значение AERO_99 в поле New Access Code. Ввести валидное значение AERO_99 в поле Confirm Access Code. Нажать кнопку RESTORE ACCESS.
+    - Ввести валидный позывной и шифр восстановления  в поля "Callsign" и "Recovery Cipher".
+    
+    - Ввести валидные коды доступа в поля "New Access Code" и "Confirm Access Code"
+       
+    - Нажать кнопку "RESTORE ACCESS".
 
-  - Ожидаемый результат: Через 2 секунды появляется блок ошибки с текстом ⚠️ Operator 'KNOPA' has already been restored. Please use your new credentials to log in.. Телеметрия красная: > SECURITY PROTOCOL FAILED. OPERATOR ALREADY RESTORED.. Кнопка возвращается в активное состояние.
+    - Обновить страницу (F5).
 
+    - Снова ввести валидные значения в поля "Callsign", "Recovery Cipher", "New Access Code" и "Confirm Access Code".
+
+    - Нажать кнопку "RESTORE ACCESS".
+       
+  - Ожидаемый результат: 
+
+    - После первого нажатия кнопки 'RESTORE ACCESS: в localStorage[restoredUsers] появилась запись с ключом введенного позывного.
+
+    - После второго нажатия кнопки 'RESTORE ACCESS: Телеметрия красная, текст телеметрии "SECURITY PROTOCOL FAILED. OPERATOR ALREADY RESTORED". 
+
+    - После второго нажатия кнопки "RESTORE ACCESS": появляется блок ошибки с текстом "Operator '{введенный позывной}' has already been restored. Please use your new credentials to log in.".
+  
 - **CAS-05: Попытка восстановления для неизвестного оператора.**
 
   - Переход: Открыть страницу Access Restoration.
 
-  - Действие: Ввести неверное значение UNKNOWN в поле Callsign. Ввести валидное значение AERO в поле Recovery Cipher. Ввести валидное значение AERO_99 в поле New Access Code. Ввести валидное значение AERO_99 в поле Confirm Access Code. Нажать кнопку RESTORE ACCESS.
+  - Действие: 
 
-  - Ожидаемый результат: Через 2 секунды появляется блок ошибки с текстом ⚠️ Restoration unavailable. Only operator KNOPA is eligible for access recovery.. Телеметрия красная: > SECURITY PROTOCOL FAILED. RESTORATION ABORTED. Кнопка возвращается в активное состояние.
+    - Ввести невалидный позывной в поле "Callsign". 
+    
+    - Ввести валидный шифр восстановления в поле "Recovery Cipher".
+    
+    - Ввести валидный код доступа в поле "New Access Code". 
+    
+    - Ввести валидный код доступа в поле "Confirm Access Code". 
+    
+    - Нажать кнопку "RESTORE ACCESS".
 
-### test_success.py — Позитивные сценарии
+  - Ожидаемый результат: 
 
-- **CAS-01: Успешное восстановление доступа для KNOPA.**
+    - Телеметрия красная, текст телеметрии "SECURITY PROTOCOL FAILED. RESTORATION ABORTED". 
+  
+    - После нажатия кнопки "RESTORE ACCESS": появляется блок ошибки с текстом "Restoration unavailable. Only operator '{введенный позывной}' is eligible for access recovery.".
 
-  - Переход: Открыть страницу Access Restoration.
+- **CAS-06: SQL-инъекция в поле Callsign.**
 
-  - Действие: Ввести валидное значение KNOPA в поле Callsign. Ввести валидное значение AERO в поле Recovery Cipher. Ввести валидное значение AERO_99 в поле New Access Code. Ввести валидное значение AERO_99 в поле Confirm Access Code. Нажать кнопку RESTORE ACCESS.
+  - Переход: Открыть страницу "Access Restoration".
 
-  - Ожидаемый результат: Через 2 секунды форма скрывается, отображается экран успеха. Появляется сообщение ✅ Access Protocol Verified (зелёный цвет). Отображается заголовок ACCESS RESTORED. В блоке сводки отображаются данные: Callsign: KNOPA, Role: ✈️ Pilot, Function: Flight Operations, Operator ID: 769-1A, New Access Code: AERO_99. Телеметрия зелёная: > RESTORATION COMPLETE. NEW CREDENTIALS ISSUED. Спутник плавно меняет цвет на белый с синими радиоволнами (добавляется класс signal-restored к body).
+  - Действие:
 
-- **CAS-02: Проверка данных в localStorage после успеха.**
+    - Ввести SQL-инъекцию в поле "Callsign".
 
-  - Переход: Открыть страницу Access Restoration.
+    - Ввести валидный шифр восстановления в поле "Recovery Cipher".
 
-  - Действие: Ввести валидное значение KNOPA в поле Callsign. Ввести валидное значение AERO в поле Recovery Cipher. Ввести валидное значение AERO_99 в поле New Access Code. Ввести валидное значение AERO_99 в поле Confirm Access Code. Нажать кнопку RESTORE ACCESS.
+    - Ввести валидный код доступа в поле "New Access Code".
 
-  - Ожидаемый результат: Через 2 секунды отображается экран успеха. В localStorage по ключу restoredUsers сохраняется объект с ключом KNOPA, содержащий обновлённые данные пользователя с accessCode: "AERO_99".
+    - Ввести валидный код доступа в поле "Confirm Access Code".
+    
+    - Нажать кнопку "RESTORE ACCESS".
 
-### test_ui_navigation.py — UI-состояния, тултипы, hover-эффекты, навигация
+  - Ожидаемый результат:
 
+    - После ввода SQL-инъекции: фронтенд автоматически отсекает спецсимволы — в поле "Callsign" остаётся только очищенный текст.
+
+    - После нажатия кнопки "RESTORE ACCESS": телеметрия красная, текст телеметрии "SECURITY PROTOCOL FAILED. RESTORATION ABORTED".
+
+    - После нажатия кнопки "RESTORE ACCESS": появляется блок ошибки с текстом "Restoration unavailable. Only operator '{введенный позывной}' is eligible for access recovery.".
+
+    - После нажатия кнопки "RESTORE ACCESS": данные не сохраняются в "localStorage".
+
+- **CAS-07: SQL-инъекция в поле Recovery Cipher.**
+
+  - Переход: Открыть страницу "Access Restoration".
+
+  - Действие: 
+  
+    - Ввести валидный позывной в поле "Callsign". 
+    
+    - Ввести SQL-инъекцию в поле "Recovery Cipher". 
+    
+    - Ввести валидный код доступа в поле "New Access Code".
+     
+    - Ввести код доступа в поле "Confirm Access Code".
+
+  - Ожидаемый результат: 
+  
+    - После ввода SQL-инъекции: фронтенд автоматически отсекает спецсимволы и цифры — в поле "Recovery Cipher" остаётся только очищенный текст. 
+    
+    - После ввода остальных полей: кнопка "RESTORE ACCESS" остаётся неактивной, так как длина поля "Recovery Cipher" менее 4 символов. 
+    
+    - Отправка формы не происходит. Данные не сохраняются в "localStorage".
+
+### test_functional.py — Бизнес-логика и навигация
+
+- **CAS-01: Проверка данных в localStorage после успеха.**
+
+  - Переход: Открыть страницу "Access Restoration".
+
+  - Действие: 
+  
+    - Ввести валидный позывной в поле "Callsign". 
+    
+    - Ввести валидный шифр восстановления в поле "Recovery Cipher". 
+    
+    - Ввести валидный код доступа в поле "New Access Code".
+     
+    - Ввести валидный код доступа в поле "Confirm Access Code".
+     
+    - Нажать кнопку "RESTORE ACCESS".
+
+  - Ожидаемый результат:
+  
+    - В localStorage['restoredUsers'] появляется запись с ключом введенного позывного.
+
+- **CAS-02: Успешная навигация на страницу Log In.**
+
+  - Переход: Открыть страницу "Access Restoration".
+
+  - Действие: 
+  
+    - Нажать на кнопку "Log In".
+
+  - Ожидаемый результат: 
+  
+    - Происходит переход на страницу авторизации.
+
+
+- **CAS-03: Успешная навигация на страницу Sign Up.**
+
+  - Переход: Открыть страницу "Access Restoration".
+
+  - Действие: 
+  
+    - Нажать на кнопку Sign Up.
+
+  - Ожидаемый результат: 
+  
+    - Происходит переход на страницу регистрации.
+
+### test_validation.py — Валидация полей, UI-состояния и анимации
 
 - **CAS-01: Состояние страницы при загрузке.**
 
@@ -269,21 +444,7 @@
 
   - Ожидаемый результат: После первого нажатия тип обоих полей меняется с password на text, символы становятся видимыми. После повторного нажатия тип полей возвращается с text на password, символы скрываются.
 
-- **CAS-04: Успешная навигация на страницу Log In.**
 
-  - Переход: Открыть страницу Access Restoration.
-
-  - Действие: Нажать на угловую кнопку Log In (иконка 🔭).
-
-  - Ожидаемый результат: Происходит мгновенная навигация, URL страницы меняется на login.html.
-
-- **CAS-05: Успешная навигация на страницу Sign Up.**
-
-  - Переход: Открыть страницу Access Restoration.
-
-  - Действие: Нажать на угловую кнопку Sign Up (иконка 📡).
-
-  - Ожидаемый результат: Происходит мгновенная навигация, URL страницы меняется на signup.html.
 
 - **CAS-06: Валидация hover-эффекта кнопки Sign Up**
 
@@ -293,7 +454,7 @@
 
   - Ожидаемый результат: CSS-свойство transform содержит scale(1.15). 
 
-### test_validation.py - Проверка состояний, валидация UI, анимации
+
 
 - **CAS-01: Позывной короче минимальной длины.**
 
@@ -359,21 +520,7 @@
 
   - Ожидаемый результат: Поле Confirm Access Code принимает не более 30 символов (избыточные символы игнорируются или обрезаются).
 
-- **CAS-09: SQL-инъекция в поле Callsign.**
 
-  - Переход: Открыть страницу Access Restoration.
-
-  - Действие: Ввести SQL-инъекцию ' OR '1'='1 в поле Callsign. Ввести валидное значение AERO в поле Recovery Cipher. Ввести валидное значение AERO_99 в поле New Access Code. Ввести валидное значение AERO_99 в поле Confirm Access Code. Нажать кнопку RESTORE ACCESS.
-
-  - Ожидаемый результат: Фронтенд автоматически отсекает спецсимволы — в поле Callsign остаётся только OR11. Через 2 секунды появляется сообщение об ошибке: ⚠️ Restoration unavailable. Only operator KNOPA is eligible for access recovery. Отображается красная телеметрия: > SECURITY PROTOCOL FAILED. RESTORATION ABORTED. Данные не сохраняются в localStorage.
-
-- **CAS-10: SQL-инъекция в поле Recovery Cipher.**
-
-  - Переход: Открыть страницу Access Restoration.
-
-  - Действие: Ввести валидное значение KNOPA в поле Callsign. Ввести SQL-инъекцию ' OR '1'='1 в поле Recovery Cipher. Ввести валидное значение AERO_99 в поле New Access Code. Ввести валидное значение AERO_99 в поле Confirm Access Code.
-
-  - Ожидаемый результат: Фронтенд автоматически отсекает спецсимволы и цифры — в поле Recovery Cipher остаётся только OR (2 символа). Кнопка RESTORE ACCESS остаётся неактивной (disabled), так как длина поля Recovery Cipher менее 4 символов. Отправка формы не происходит. Данные не сохраняются в localStorage.
  
 ## 8. 🎨 Визуальные требования
 

@@ -212,6 +212,8 @@ RECOVERY_CIPHER_WRONG = "WRONG"
 
 # Инъекции
 SQL_INJECTION_PAYLOAD = "' OR '1'='1'"
+SQL_INJECTION_SANITIZED_CALLSIGN = "OR11"
+SQL_INJECTION_SANITIZED_CIPHER = "OR"
 
 # ==========================================
 # 🎖️ РОЛИ, ФУНКЦИИ И УРОВНИ ДОСТУПА (Roles & Access)

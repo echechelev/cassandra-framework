@@ -8,21 +8,19 @@ from tests import data
 @allure.title("🔑 Неверный новый код доступа")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
-@pytest.mark.regress
 @pytest.mark.access_restoration
+@pytest.mark.regress
 @pytest.mark.errors
 def test_invalid_new_access_code(restore):
     """
     Сценарий:
-    1. Перейти на страницу 'Access Restoration'.
-    2. Ввести 'KNOPA' в поле 'Callsign'.
-    3. Ввести 'AERO' в поле 'Recovery Cipher'.
-    4. Ввести неверное значение 'WRONG_CODE' в поле 'New Access Code'.
-    5. Ввести такое же неверное значение 'WRONG_CODE' в поле 'Confirm Access Code'.
-    6. Нажать кнопку 'RESTORE ACCESS' (wait_for_success=False).
-    7. Проверить: текст ошибки в блоке `Restoration Error Block` — `⚠️ Security protocol failed. Invalid credentials provided.`
-    8. Проверить: текст телеметрии — `> SECURITY PROTOCOL FAILED. RESTORATION ABORTED`.
-    9. Проверить: цвет текста телеметрии красный.
+    1. Ввести валидный позывной в поле 'Callsign'.
+    2. Ввести валидный шифр восстановления в поле 'Recovery Cipher'.
+    3. Ввести невалидный код доступа в поле 'New Access Code'.
+    4. Ввести невалидный код в поле 'Confirm Access Code'.
+    5. Нажать кнопку 'RESTORE ACCESS'.
+    6. Проверить: текст и цвет телеметрии.
+    7. Проверить: текст блока ошибки.
     """
 
     # 🎬 ARRANGE
@@ -45,24 +43,22 @@ def test_invalid_new_access_code(restore):
 
 
 @allure.id("CAS-02")
-@allure.title("🔑 Несовпадение новых ключей доступа")
+@allure.title("🔑 Несовпадение новых кодов доступа")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
-@pytest.mark.regress
 @pytest.mark.access_restoration
+@pytest.mark.regress
 @pytest.mark.errors
 def test_access_codes_mismatch(restore):
     """
     Сценарий:
-    1. Перейти на страницу 'Access Restoration'.
-    2. Ввести 'KNOPA' в поле 'Callsign'.
-    3. Ввести 'AERO' в поле 'Recovery Cipher'.
-    4. Ввести 'AERO_99' в поле 'New Access Code'.
-    5. Ввести неверное значение 'WRONG' в поле 'Confirm Access Code'.
-    6. Нажать кнопку 'RESTORE ACCESS' (wait_for_success=False).
-    7. Проверить: текст ошибки в блоке `Restoration Error Block` — `⚠️ Security protocol failed...
-    8. Проверить: текст телеметрии — `> SECURITY PROTOCOL FAILED. RESTORATION ABORTED`.
-    9. Проверить: цвет текста телеметрии красный.
+    1. Ввести валидный позывной в поле 'Callsign'.
+    2. Ввести валидный шифр востановления поле 'Recovery Cipher'.
+    3. Ввести валдиный код доступа в поле 'New Access Code'.
+    4. Ввести невалдиный код доступа в поле 'Confirm Access Code'.
+    5. Нажать кнопку 'RESTORE ACCESS'.
+    6. Проверить: текст и цвет телеметрии.
+    7. Проверить: текст блока ошибки.
     """
 
     # 🎬 ARRANGE
@@ -88,21 +84,19 @@ def test_access_codes_mismatch(restore):
 @allure.title("🔐 Неверный шифр восстановления")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
-@pytest.mark.regress
 @pytest.mark.access_restoration
+@pytest.mark.regress
 @pytest.mark.errors
 def test_invalid_recovery_cipher(restore):
     """
     Сценарий:
-    1. Перейти на страницу 'Access Restoration'.
-    2. Ввести 'KNOPA' в поле 'Callsign'.
-    3. Ввести неверное значение 'WRONG' в поле 'Recovery Cipher'.
-    4. Ввести 'AERO_99' в поле 'New Access Code'.
-    5. Ввести 'AERO_99' в поле 'Confirm Access Code'.
-    6. Нажать кнопку 'RESTORE ACCESS' (wait_for_success=False).
-    7. Проверить: текст ошибки в блоке `Restoration Error Block` — `⚠️ Security protocol failed..`
-    8. Проверить: текст телеметрии — `> SECURITY PROTOCOL FAILED. RESTORATION ABORTED`.
-    9. Проверить: цвет текста телеметрии красный.
+    1. Ввести валидный позывной в поле 'Callsign'.
+    2. Ввести невалидный шифр восстановления в поле 'Recovery Cipher'.
+    3. Ввести валидный код доступа в поле 'New Access Code'.
+    4. Ввести валидный код доступа в поле 'Confirm Access Code'.
+    5. Нажать кнопку 'RESTORE ACCESS'.
+    6. Проверить: текст и цвет телеметрии.
+    7. Проверить: текст блока ошибки.
     """
 
     # 🎬 ARRANGE
@@ -128,24 +122,21 @@ def test_invalid_recovery_cipher(restore):
 @allure.title("🔁 Попытка повторного восстановления доступа")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
-@pytest.mark.regress
 @pytest.mark.access_restoration
+@pytest.mark.regress
 @pytest.mark.errors
 def test_user_already_restored(restore):
     """
-    1. Перейти на страницу 'Access Restoration'.
-    2. Ввести 'KNOPA' в поле 'Callsign', 'AERO' в поле 'Recovery Cipher'.
-    3. Ввести 'AERO_99' в поле 'New Access Code' и 'AERO_99' в поле 'Confirm Access Code'.
-    4. Нажать кнопку 'RESTORE ACCESS' (wait_for_success=True).
-    5. Проверить: в localStorage['restoredUsers'] появилась запись с ключом 'KNOPA'.
-    6. Обновить страницу (F5).
-    7. Ввести 'KNOPA' в поле 'Callsign', 'AERO' в поле 'Recovery Cipher'.
-    8. Ввести 'AERO_99' в поле 'New Access Code' и 'AERO_99' в поле 'Confirm Access Code'.
-    9. Нажать кнопку 'RESTORE ACCESS' (wait_for_success=False).
-    10. Проверить: текст ошибки в блоке `Restoration Error Block` —
-    `⚠️ Operator KNOPA has already been restored. Please use your new credentials to log in.`
-    11. Проверить: текст телеметрии — `> SECURITY PROTOCOL FAILED. OPERATOR ALREADY RESTORED.`
-    12. Проверить: цвет текста телеметрии красный.
+    Сценарий:
+    1. Ввести валидные позывной и шифр восстановления в поля 'Callsign' и 'Recovery Cipher'.
+    2. Ввести валидные коды доступа в поля 'New Access Code' и 'Confirm Access Code'.
+    3. Нажать кнопку 'RESTORE ACCESS'.
+    4. Проверить: в localStorage['restoredUsers'] появилась запись с ключом введенного позывного.
+    5. Обновить страницу (F5).
+    6. Повторно ввести валидные позывной, шифр восстановления и коды доступа.
+    7. Нажать кнопку 'RESTORE ACCESS'.
+    8. Проверить: текст и цвет телеметрии.
+    9. Проверить: текст блока ошибки.
     """
 
     # 🎬 ARRANGE
@@ -154,15 +145,15 @@ def test_user_already_restored(restore):
     restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
     restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
 
-    # ⚡ ACT
+    # ⚡ ACT 1:
     restore.click_restore_access()
 
-    # ✅ ASSERT
+    # ✅ ASSERT 1:
     restore.verify_user_data_in_storage(
         expected_callsign=data.CALLSIGN_KNOPA, check_local=True
     )
 
-    # ⚡ ACT
+    # ⚡ ACT 2:
     restore.click_refresh_page()
     restore.enter_callsign(data.CALLSIGN_KNOPA)
     restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
@@ -170,7 +161,7 @@ def test_user_already_restored(restore):
     restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
     restore.click_restore_access(wait_for_success=False)
 
-    # ✅ ASSERT
+    # ✅ ASSERT 2:
     restore.verify_telemetry_color_not_cassandra(red=True)
     restore.verify_text(
         {
@@ -184,21 +175,19 @@ def test_user_already_restored(restore):
 @allure.title("🚫 Попытка восстановления для неизвестного оператора")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
-@pytest.mark.regress
 @pytest.mark.access_restoration
+@pytest.mark.regress
 @pytest.mark.errors
 def test_access_restoration_unknown_callsign(restore):
     """
     Сценарий:
-    1. Перейти на страницу 'Access Restoration'.
-    2. Ввести 'UNKNOWN' в поле 'Callsign'.
-    3. Ввести 'AERO' в поле 'Recovery Cipher'.
-    4. Ввести 'AERO_99' в поле 'New Access Code'.
-    5. Ввести 'AERO_99' в поле 'Confirm Access Code'.
-    6. Нажать кнопку 'RESTORE ACCESS'.
-    7. Проверить: текст ошибки в блоке `Restoration Error Block` — `⚠️ Restoration unavailable...
-    8. Проверить: текст телеметрии — `> SECURITY PROTOCOL FAILED. RESTORATION ABORTED`.
-    9. Проверить: цвет текста телеметрии красный.
+    1. Ввести невалидный позывной в поле 'Callsign'.
+    2. Ввести валидный шифр восстановления в поле 'Recovery Cipher'.
+    3. Ввести валидный код доступа в поле 'New Access Code'.
+    4. Ввести валидный код доступа в поле 'Confirm Access Code'.
+    5. Нажать кнопку 'RESTORE ACCESS'.
+    6. Проверить: текст и цвет телеметрии.
+    7. Проверить: текст блока ошибки.
     """
 
     # 🎬 ARRANGE
@@ -217,4 +206,87 @@ def test_access_restoration_unknown_callsign(restore):
             restore.error_message: data.RED_ERROR_ACCESS_RECOVERY,
             restore.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
         }
+    )
+
+
+@allure.id("CAS-06")
+@allure.title("🛡️ SQL-инъекция в поле Callsign")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "access_restoration")
+@pytest.mark.access_restoration
+@pytest.mark.regress
+@pytest.mark.errors
+def test_sql_injection_in_callsign(restore):
+    """
+    Сценарий:
+    1. Ввести SQL-инъекцию в поле 'Callsign'.
+    2. Проверить: фронтенд автоматически отсекает спецсимволы в поле 'Callsign'.
+    3. Ввести валидный шифр восстановления в поле 'Recovery Cipher'.
+    4. Ввести валидный код доступа в поле 'New Access Code'.
+    5. Ввести валидный код доступа в поле 'Confirm Access Code'.
+    6. Нажать кнопку 'RESTORE ACCESS'.
+    7. Проверить: текст и цвет телеметрии.
+    8. Проверить: текст блока ошибки.
+    9. Проверить: данные не сохраняются в `localStorage`.
+    """
+
+    # ⚡ ACT 1:
+    restore.enter_callsign(data.SQL_INJECTION_PAYLOAD)
+
+    # ✅ ASSERT 1:
+    restore.verify_text(restore.callsign_input, data.SQL_INJECTION_SANITIZED_CALLSIGN)
+
+    # ⚡ ACT 2:
+    restore.enter_recovery_cipher(data.RECOVERY_CIPHER_KNOPA)
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+    restore.click_restore_access(wait_for_success=False)
+
+    # ✅ ASSERT 2:
+    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_text(
+        {
+            restore.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,
+            restore.error_message: data.RED_ERROR_ACCESS_RECOVERY,
+        }
+    )
+    restore.verify_user_data_in_storage(
+        expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=False
+    )
+
+
+@allure.id("CAS-07")
+@allure.title("🛡️ SQL-инъекция в поле Recovery Cipher")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "access_restoration")
+@pytest.mark.access_restoration
+@pytest.mark.regress
+@pytest.mark.errors
+def test_sql_injection_in_recovery_cipher(restore):
+    """
+    Сценарий:
+    1. Ввести валидный позывной в поле 'Callsign'.
+    2. Ввести SQL-инъекцию в поле 'Recovery Cipher'.
+    3. Проверить: фронтенд автоматически отсекает спецсимволы и цифры в поле 'Recovery Cipher'.
+    4. Ввести валидный код доступа в поле 'New Access Code'.
+    5. Ввести валидный код доступа в поле 'Confirm Access Code'.
+    6. Проверить: кнопка "RESTORE ACCESS" остаётся неактивной.
+    7. Проверить: данные не сохраняются в `localStorage`.
+    """
+
+    # ⚡ ACT 1:
+    restore.enter_callsign(data.CALLSIGN_KNOPA)
+    restore.enter_recovery_cipher(data.SQL_INJECTION_PAYLOAD)
+
+    # ✅ ASSERT 1:
+    restore.verify_text(restore.recovery_cipher_input, data.SQL_INJECTION_SANITIZED_CIPHER)
+
+    # ⚡ ACT 2:
+    restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
+    restore.enter_confirm_access_code(data.ACCESS_CODE_KNOPA)
+
+    # ✅ ASSERT 2:
+    restore.verify_element_state(restore.restore_access_btn, "disabled")
+    restore.verify_user_data_in_storage(
+        expected_callsign=data.CALLSIGN_KNOPA, check_local=True, should_exist=False
     )
