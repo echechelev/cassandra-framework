@@ -1,15 +1,16 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/echechelev/cassandra-framework/main/assets/evknopia-banner.png" alt="Evknopia - Cassandra Framework" width="300">
+  <img src="https://raw.githubusercontent.com/echechelev/cassandra-framework/main/assets/evknopia-banner.png" alt="Cassandra Framework" width="300">
 </p>
 
 <h1 align="center">Cassandra Framework</h1>
 <p align="center">
-  <strong>QA Automation Framework for Colonization Assessment System</strong><br>
-  <em>Built with love by Evgenii Chechelev & his space cat 🐱🚀</em>
+  <strong>Фреймворк автоматизированного тестирования для системы оценки жизнепригодности планет</strong><br>
+  <em>235 автотестов | 12 модулей | Full-cycle QA Engineering</em>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-blue.svg" alt="Python">
+  <img src="https://img.shields.io/badge/Tests-235+-orange.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Framework-Selene-orange.svg" alt="Selene">
   <img src="https://img.shields.io/badge/Runner-pytest-purple.svg" alt="pytest">
   <img src="https://img.shields.io/badge/Reports-Allure-green.svg" alt="Allure">
@@ -17,78 +18,202 @@
 
 ---
 
-## 🌌 About
+## 🌌 О проекте: Философия и концепция
 
-**Cassandra** is a comprehensive, architecturally sound test automation framework designed for a static web application (Colonization Assessment System). 
+**Cassandra Framework** — независимый R&D-проект, «Протокол априорной оценки планетарных систем».
 
-This project is a full-cycle demonstration of SDET capabilities: from system analysis and technical specification writing to frontend development, test architecture, and automation. It proves that robust QA engineering can be achieved even in a backend-less, mock-driven environment.
+Название отсылает к мифической Кассандре, чей дар предвидения позволяло видеть будущее, но не менять его. В контексте QA это воплощает главную идею: **качество закладывается на этапе проектирования**, а надежная система должна «предвидеть» сбои до того, как они станут критическими. 
 
-## 🚀 Key Architectural Features
+Я не просто ищу баги — я оцениваю жизнеспособность системы в целом.
 
-- **Strict Page Object Model (POM)**: Modular design with fluent interface (`return self`), centralized locators, and built-in custom exception handling.
-- **Ironclad Locators**: Exclusive use of `data-wm-id` attributes for resilient, DOM-independent UI targeting.
-- **12-Factor App Configuration**: Environment-driven `BASE_URL` (local file system or GitHub Pages) via `os.getenv`.
-- **AAA Pattern in Tests**: Clear separation of Arrange, Act, and Assert with rich Allure step detailing.
-- **Mock-Driven Development**: Fully functional frontend authentication emulated via `localStorage` and `data.js`, eliminating external dependencies.
+Проект демонстрирует архитектурные подходы, методологию SDPO и инженерную культуру в автоматизации. Все модели, расчеты и визуализации — авторские.
 
 ---
 
-## 📦 Module 1: Login Page (Authorization)
+## 🛸 Доступ к системе (Demo Credentials)
 
-The first completed module of the framework, showcasing end-to-end quality assurance.
+Чтобы запустить симуляцию и оценить работу протокола, используйте тестовые данные для входа:
 
-### ✨ Features & Advantages
-
-- **Reactive Validation**: The "Establish Connection" button remains `disabled` until strict minimum length requirements are met (Callsign ≥ 3, Access Code ≥ 4).
-- **Real-time Input Sanitization**: Cyrillic characters are blocked in Callsign; Access Code strictly accepts only Latin letters, numbers, and underscores.
-- **UX/UI State Tracking**: Automated verification of complex state transitions, including a 3-second simulated network delay, button pulsing animations, and dynamic Telemetry color changes (Blue → Green/Red).
-- **Security by Obscurity**: Generic error messages prevent user enumeration.
-- **Comprehensive Coverage**: 15 distinct CAS (Cassandra Automation Scenarios) covering basic flows, negative validation, edge cases, and basic security payloads.
+- **Позывной:** `AURORA`
+- **Код доступа:** `COMET_42`
 
 ---
 
-## 🗂️ Project Structure
+### 📊 Алгоритм и Методология: Индекс CIS
 
+Стандартные научные индексы (ESI, PHI) не подходили для задач моделирования колонизации: 
+ESI оценивает сходство с Землёй, а не пригодность, а PHI опирается на недоступные данные. 
+
+Поэтому был разработан авторский **CIS (Cassandra Index of Suitability)** — взвешенная модель из 9 параметров с уникальной механикой динамического магнитного щита.
+
+📖 [CIS: сравнение с ESI/PHI →](CIS_METHODOLOGY.md)
+
+---
+
+### 🏗️ Инженерная реализация (QA-инфраструктура)
+
+На техническом уровне Cassandra — это масштабируемый фреймворк автоматизированного тестирования, разработанный с нуля. Проект демонстрирует полный цикл QA-инженерии: от системного анализа и проектирования архитектуры до реализации автотестов, покрывающих 11 функциональных модулей.
+
+Проект показывает, как выстроить QA-инфраструктуру с глубоким пониманием паттернов проектирования и принципов поддерживаемости кода — от архитектуры до CI/CD.
+
+---
+
+### 🛡️ Безопасность и архитектура данных
+
+Проект реализован как **frontend-only демо** — без выделенного бэкенда и БД. Учетные данные для входа хранятся на стороне клиента.
+
+**Важно:**
+- Все данные — **синтетические**. В репозитории и приложении нет реальной пользовательской информации.
+- Серверная авторизация с полноценным бэкендом запланирована в **Roadmap проекта**.
+
+---
+
+### 🚀 Архитектурные особенности
+
+**🏛️ Page Object & Локаторы**
+Модульная структура с Fluent interface (`return self`) для читаемых цепочек. Централизованное управление локаторами через кастомные атрибуты `data-wm-id` и встроенные умные ожидания (smart waits).
+
+**🧪 Дизайн тестов**
+Строгий паттерн AAA, изоляция через независимые фикстуры и Data-driven подход (данные вынесены в `users.json` / `data.py`). Тесты параметризованы и полностью независимы друг от друга.
+
+**⚙️ Инфраструктура и Code Quality**
+Контроль стиля через Pre-commit hooks (`flake8`, `black`, `isort`). Конфигурация через `pyproject.toml`, переменные окружения (`BASE_URL`) и генерация детальных отчетов через Allure.
+
+**🛡️ Глубина тестирования (QA Accents)**
+Выхожу за рамки "happy path":
+*   **UX/UI состояния:** проверка анимаций, сетевых задержек и переходов.
+*   **Security & Edge cases:** валидация ввода, XSS-пейлоады, защита от брутфорса и граничные значения.
+*   **Реактивная валидация:** тестирование форм в реальном времени.
+
+
+
+### 📦 Покрытые модули
+
+| Модуль | Статус | Описание |
+|--------|--------|----------|
+| **test_access_restoration** | ✅ Completed | Восстановление доступа, email-верификация |
+| **test_cis_index_table** | ✅ Completed | Расчеты индекса жизнепригодности cis |
+| **test_dashboard** | ✅ Completed | Главный дашборд, виджеты, навигация |
+| **test_flight_calc** | ✅ Completed | Калькулятора времени полета|
+| **test_galaxy_map** | ✅ Completed | Интерактивная карта галактики, выбор звезд |
+| **test_index** | ✅ Completed | Лендинг, основная навигация |
+| **test_login** | ✅ Completed | Авторизация, валидация, реактивность, security |
+| **test_mission_control** | ✅ Completed | Контроль запуска миссий, подготовка и старт |
+| **test_planet** | ✅ Completed | Планеты, детальная информация |
+| **test_signup** | ✅ Completed | Регистрация, валидация полей, обработка ошибок |
+| **test_star_info** | ✅ Completed | Детальная информация о звездах |
+| **test_star_system** | ✅ Completed | Планетарные системы, орбиты |
+
+
+---
+
+### 🗂️ Структура проекта
+
+```text
+cassandra-framework/
+│
+├── app/                        # Исходный код фронтенд-приложения (HTML/CSS/JS)
+├── assets/                     # Статические ресурсы (баннеры, гифки, логотипы)
+├── docs/                       # Техническая документация и спецификации (ТЗ)
+│
+├── pages/                      # Реализация паттерна Page Object Model (POM)
+│   ├── __init__.py             # Инициализация пакета
+│   ├── access_restoration.py   # Страница восстановления доступа
+│   ├── cis_index_table.py      # Страница расчета индекса cis
+│   ├── core.py                 # 🔑 Ядро: базовый класс для всех страниц
+│   ├── dashboard.py            # Главный дашборд
+│   ├── flight_calc.py          # Калькулятор времени полета
+│   ├── galaxy_map.py           # Карта галактики
+│   ├── index.py                # Главная страница (лендинг)
+│   ├── login.py                # Страница авторизации
+│   ├── mission_control.py      # Страница контроля миссий
+│   ├── planet.py               # Информация о планетах
+│   ├── signup.py               # Страница регистрации
+│   ├── star_info.py            # Информация о звездах
+│   └── star_system.py          # Планетарные системы
+│
+├── tests/                      # Автотесты (318 сценариев)
+│   ├── __init__.py             # Инициализация пакета
+│   ├── conftest.py             # Глобальные и модульные фикстуры pytest
+│   ├── data.py                 # Тестовые данные, константы и конфигурации
+│   ├── users.json              # Демо-учетные данные для авторизации
+│   ├── test_access_restoration # Тесты восстановления доступа
+│   ├── test_cis_index_table    # Тесты расчета индекса cis
+│   ├── test_dashboard          # Тесты дашборда
+│   ├── test_flight_calc        # Тесты калькулятора времени полета
+│   ├── test_galaxy_map         # Тесты карты галактики
+│   ├── test_index              # Тесты главной страницы
+│   ├── test_login              # Тесты авторизации
+│   ├── test_mission_control    # Тесты контроля миссий            
+│   ├── test_planet             # Тесты планет
+│   ├── test_signup             # Тесты регистрации
+│   ├── test_star_info          # Тесты информации о звездах
+│   └── test_star_system        # Тесты планетарных систем
+│
+├── allure-results              # Результаты Allure-отчетов (gitignored)          
+├── venv                        # Виртуальное окружение Python (gitignored)
+│
+── .flake8                      # Конфигурация линтера flake8
+├── .gitignore                  # Правила игнорирования файлов Git
+├── .pre-commit-config.yaml     # Конфигурация pre-commit хуков
+├── CAS_PHILOSOPHY.md           # Философия и идеология проекта Кассандра
+├── LICENSE                     # MIT License
+├── pyproject.toml              # Настройки проекта, линтеров и форматтеров
+├── pytest.ini                  # Конфигурация запуска pytest и Allure
+├── README.md                   # Этот файл
+├── requirements.txt            # Зависимости Python-окружения
 ```
-cassandra/
-├── app/                        # Static frontend application (HTML/CSS/JS)
-├── assets/                     # Global project assets (images, GIFs, banners)
-├── data/                       # Frontend mock data (JS/JSON configurations)
-├── docs/                       # Project documentation
-│   └── login/             # Login Page specific documentation
-│       ├── assets/             # Images and GIFs for Login Page
-│       ├── design/             # Mockups and screenshots for Login Page
-│       └── specification/      # Technical Specification for Login Page
-├── pages/                      # Page Object Model implementation
-│   └── login/             # Locators and methods for the Authorization page
-── tests/                      # Automated test suites
-│   └── test_login/             # Authorization page test modules
-│       ├── data/               # Test data (demo credentials, constants)*
-│       ├── test_basic.py       # Basic flow and reactivity tests
-│       ├── test_edge_cases.py  # Boundary values and security tests
-│       └── test_validation.py  # Negative scenarios and length validation
-└── README.md
 
-```
+### 🛠️ Технологический стек
 
+**🤖 Automation & Backend**
+- **Python 3.11+** — основной язык разработки
+- **pytest** — тестовый раннер с мощной системой фикстур
+- **selene** — лаконичная обёртка над Selenium
+- **allure-pytest** — детальные отчеты с визуализацией шагов
 
-*Note: Test credentials are stored in plain text within the tests/test_login/data/ directory. This is an intentional design choice for this educational, backend-less mock project to ensure transparency and ease of demonstration. In a production environment, secrets would be managed via secure vaults.*
+**🧹 Code Quality**
+- **black** — автоматическое форматирование
+- **isort** — сортировка импортов
+- **flake8** — линтинг и проверка стиля
+- **pre-commit** — хуки для автоматических проверок перед коммитом
 
+**🎨 Frontend (тестируемое приложение)**
+- **HTML5, CSS3, JavaScript (ES6+)**
+- **Vanilla JS** — чистый JavaScript без фреймворков
 
+**🌐 Infrastructure & Data**
+- **GitHub Pages** — хостинг приложения
+- **Git** — контроль версий
+- **JSON** — тестовые данные и конфигурации
 
+---
 
-## 🔧 Tech Stack
+###  Roadmap
 
-- **Language**: Python 3.11+
-- **Test Runner**: pytest
-- **Automation Library**: selene (modern Selenium wrapper)
-- **Reporting**: allure-pytest
-- **Code Quality**: black, isort, flake8
-- **Frontend**: Vanilla HTML5, CSS3, JavaScript (ES6+)
-- **Hosting**: GitHub Pages (planned)
+### ✅ Реализовано (Q3 2026)
+- [x] Базовая масштабируемая архитектура фреймворка
+- [x] 12 функциональных модулей (235 стабильных тестов)
+- [x] Pre-commit hooks и строгий code quality контроль
+- [x] Allure интеграция и кастомные шаги
+- [x] Data-driven подход и моки
+- [x] Развёрнут локальный сервер на Ubuntu, используемый как среда для разработки и проверки функциональности.
 
-## 🚧 Status
+### 🚧 В работе (Q4 2026)
+- [ ] Расширение общего покрытия до 300+ тестов
 
-**Active Development** — Core architecture and Login Page automation (Module 1) are completed and ready for review. Documentation, design assets, and subsequent modules (Registration, Forgot Password, Landing) are actively being structured.
+### 🔮 Планы (2027)
+- [ ] Проектирование структуры системы, определение слоёв, компонентов и их взаимодействия.
+- [ ] Разработка контрактов API, схемы базы данных и моделей данных.
+- [ ] Реализация серверной части и интеграция с существующим фронтендом.
+---
 
-*By Evknopia | QA Automation Engineer | Turning coffee into clean code & reliable tests ☕🛠️*
+### 👨💻 Автор
+
+**Evgenii Chechelev (Evknopia)**  
+*QA Automation Engineer | SDET | Space Enthusiast*
+
+> «Качество — это не проверка галочек, а системная инженерная работа. Каждый тест — это инвестиция в надёжность продукта.»
+
+- 🔗 GitHub: [@echechelev](https://github.com/echechelev)
+- 🚀 Project: [Cassandra Framework](https://github.com/echechelev/cassandra-framework)
