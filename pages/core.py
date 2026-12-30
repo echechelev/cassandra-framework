@@ -12,8 +12,6 @@ from selene.core.entity import Element
 from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.support.ui import WebDriverWait
 
-# 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣
-
 
 class CorePage:
     """Общие методы и локаторы."""
@@ -107,7 +105,7 @@ class CorePage:
 
         return self
 
-    @allure.step("🚫 Открытие страницы без авторизации")
+    @allure.step("Открытие страницы без авторизации")
     def open_unauthenticated(self, url: str):
         """
         Открывает страницу с очищенным sessionStorage (для негативных тестов).
