@@ -4,7 +4,7 @@ import pytest
 from tests import data
 
 
-@allure.id("CAS-01")
+@allure.id("AR-E2E-01")
 @allure.title("✅ Успешное восстановление доступа для KNOPA")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
