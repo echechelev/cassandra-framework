@@ -21,7 +21,7 @@ def test_restoration_happy_path_knopa(restore):
     4. Ввести валидный код доступа в поле 'Confirm Access Code'.
     5. Нажать кнопку 'RESTORE ACCESS'.
     6. Проверить: заголовок модального окна.
-    7. Проверить: текст  и цвет телеметрии.
+    7. Проверить: текст и цвет телеметрии.
     8. Проверить: данные в модальном окне сводки корректны.
     """
 
@@ -40,10 +40,6 @@ def test_restoration_happy_path_knopa(restore):
         {
             restore.success_message: data.PROTOCOL_VERIFIED,
             restore.system_telemetry: data.GREEN_TELEMETRY_RESTORATION_COMPLETE,
-        }
-    )
-    restore.verify_text(
-        {
             restore.sum_callsign: data.CALLSIGN_KNOPA,
             restore.sum_role: data.ROLE_DISPLAY_PILOT,
             restore.sum_function: data.FUNCTION_PILOT,

@@ -63,9 +63,9 @@ def test_navigation_to_login(restore):
 @allure.title("📡 Успешная навигация на страницу Sign Up.")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
-@pytest.mark.regress
 @pytest.mark.access_restoration
-@pytest.mark.ui_navigation
+@pytest.mark.regress
+@pytest.mark.functional
 def test_navigation_to_signup(restore):
     """
     Сценарий:
