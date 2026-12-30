@@ -4,7 +4,7 @@ import pytest
 from tests import data
 
 
-@allure.id("CAS-01")
+@allure.id("AR-FUN-01")
 @allure.title("💾 Проверка данных в localStorage после успеха")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -37,7 +37,7 @@ def test_data_saved_in_localstorage(restore):
     )
 
 
-@allure.id("CAS-02")
+@allure.id("AR-FUN-02")
 @allure.title("🔭 Успешная навигация на страницу Log In.")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -59,7 +59,7 @@ def test_navigation_to_login(restore):
     restore.wait_for_url(data.LOGIN_URL)
 
 
-@allure.id("CAS-03")
+@allure.id("AR-FUN-03")
 @allure.title("📡 Успешная навигация на страницу Sign Up.")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")

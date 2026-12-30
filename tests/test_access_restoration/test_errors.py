@@ -4,7 +4,7 @@ import pytest
 from tests import data
 
 
-@allure.id("CAS-01")
+@allure.id("AR-ERR-01")
 @allure.title("🔑 Неверный новый код доступа")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -42,7 +42,7 @@ def test_invalid_new_access_code(restore):
     )
 
 
-@allure.id("CAS-02")
+@allure.id("AR-ERR-02")
 @allure.title("🔑 Несовпадение новых кодов доступа")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -80,7 +80,7 @@ def test_access_codes_mismatch(restore):
     )
 
 
-@allure.id("CAS-03")
+@allure.id("AR-ERR-03")
 @allure.title("🔐 Неверный шифр восстановления")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -118,7 +118,7 @@ def test_invalid_recovery_cipher(restore):
     )
 
 
-@allure.id("CAS-04")
+@allure.id("AR-ERR-04")
 @allure.title("🔁 Попытка повторного восстановления доступа")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -171,7 +171,7 @@ def test_user_already_restored(restore):
     )
 
 
-@allure.id("CAS-05")
+@allure.id("AR-ERR-05")
 @allure.title("🚫 Попытка восстановления для неизвестного оператора")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -209,7 +209,7 @@ def test_access_restoration_unknown_callsign(restore):
     )
 
 
-@allure.id("CAS-06")
+@allure.id("AR-ERR-06")
 @allure.title("🛡️ SQL-инъекция в поле Callsign")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -255,7 +255,7 @@ def test_sql_injection_in_callsign(restore):
     )
 
 
-@allure.id("CAS-07")
+@allure.id("AR-ERR-07")
 @allure.title("🛡️ SQL-инъекция в поле Recovery Cipher")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "access_restoration")
@@ -279,7 +279,9 @@ def test_sql_injection_in_recovery_cipher(restore):
     restore.enter_recovery_cipher(data.SQL_INJECTION_PAYLOAD)
 
     # ✅ ASSERT 1:
-    restore.verify_text(restore.recovery_cipher_input, data.SQL_INJECTION_SANITIZED_CIPHER)
+    restore.verify_text(
+        restore.recovery_cipher_input, data.SQL_INJECTION_SANITIZED_CIPHER
+    )
 
     # ⚡ ACT 2:
     restore.enter_new_access_code(data.ACCESS_CODE_KNOPA)
