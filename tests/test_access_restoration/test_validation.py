@@ -22,7 +22,7 @@ def test_initial_page_state(restore):
     """
 
     # ✅ ASSERT
-    restore.verify_telemetry_color_not_cassandra(blue=True)
+    restore.verify_telemetry_color(blue=True)
     restore.verify_text(
         {
             restore.page_subtitle: data.RESTORATION_PROTOCOL,

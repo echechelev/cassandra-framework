@@ -35,7 +35,7 @@ def test_restoration_happy_path_knopa(restore):
     restore.click_restore_access()
 
     # ✅ ASSERT
-    restore.verify_telemetry_color_not_cassandra(green=True)
+    restore.verify_telemetry_color(green=True)
     restore.verify_text(
         {
             restore.success_message: data.PROTOCOL_VERIFIED,
