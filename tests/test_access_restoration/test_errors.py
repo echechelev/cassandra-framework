@@ -33,7 +33,7 @@ def test_invalid_new_access_code(restore):
     restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_telemetry_color(red=True)
     restore.verify_text(
         {
             restore.error_message: data.RED_ERROR_SECURITY_FAILED,
@@ -71,7 +71,7 @@ def test_access_codes_mismatch(restore):
     restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_telemetry_color(red=True)
     restore.verify_text(
         {
             restore.error_message: data.RED_ERROR_SECURITY_FAILED,
@@ -109,7 +109,7 @@ def test_invalid_recovery_cipher(restore):
     restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_telemetry_color(red=True)
     restore.verify_text(
         {
             restore.error_message: data.RED_ERROR_SECURITY_FAILED,
@@ -162,7 +162,7 @@ def test_user_already_restored(restore):
     restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT 2:
-    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_telemetry_color(red=True)
     restore.verify_text(
         {
             restore.error_message: data.RED_ERROR_ALREADY_RESTORED,
@@ -200,7 +200,7 @@ def test_access_restoration_unknown_callsign(restore):
     restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT
-    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_telemetry_color(red=True)
     restore.verify_text(
         {
             restore.error_message: data.RED_ERROR_ACCESS_RECOVERY,
@@ -243,7 +243,7 @@ def test_sql_injection_in_callsign(restore):
     restore.click_restore_access(wait_for_success=False)
 
     # ✅ ASSERT 2:
-    restore.verify_telemetry_color_not_cassandra(red=True)
+    restore.verify_telemetry_color(red=True)
     restore.verify_text(
         {
             restore.system_telemetry: data.RED_TELEMETRY_RESTORATION_ABORTED,

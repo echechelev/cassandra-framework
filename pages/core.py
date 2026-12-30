@@ -47,7 +47,6 @@ class CorePage:
     # Телеметрия: сообщение (строка для JS + элемент для проверок)
     system_telemetry = browser.element('[data-wm-id="system-telemetry"]')
     telemetry_message_selector = "[id='typing-target'], [data-wm-id='telemetry-message']"
-    telemetry_message = browser.element(telemetry_message_selector)
 
     # endregion
 
@@ -305,17 +304,17 @@ class CorePage:
 
         return self
 
-    @allure.step("Проверка цвета телеметрии (NOT Cassandra)")
-    def verify_telemetry_color_not_cassandra(
+    @allure.step("Проверка цвета телеметрии")
+    def verify_telemetry_color(
         self, green: bool = False, red: bool = False, blue: bool = False
     ):
         """
         Проверяет цвет всего блока телеметрии [data-wm-id="system-telemetry"].
 
-        Используется на страницах, где НЕТ имени Кассандры:
+        Используется на страницах, где телеметрия идёт сплошным текстом:
         - Login Page
         - Registration Page
-        - Password Recovery Page
+        - Access Restoration Page
         """
         if green:
             expected_color = "rgb(46, 204, 113)"
@@ -349,15 +348,18 @@ class CorePage:
 
         return self
 
-    @allure.step("Проверка цвета телеметрии (WITH Cassandra, игнорируя её имя)")
-    def verify_telemetry_color_with_cassandra(
+    @allure.step("Проверка цвета текста телеметрии")
+    def verify_telemetry_message_color(
         self, green: bool = False, red: bool = False, blue: bool = False
     ):
         """
         Проверяет цвет ТОЛЬКО текста сообщения [data-wm-id="telemetry-message"],
         игнорируя цвет имени Кассандры.
 
-        Используется на Dashboard Page, где имя ИИ и сообщение — разные элементы.
+        Используется на страницах, где имя ИИ и сообщение — разные элементы:
+        - Dashboard Page
+        - CIS Index Table
+        - Mission Control
         """
         if green:
             expected_color = "rgb(46, 204, 113)"
