@@ -342,6 +342,8 @@ class CisIndexTablePage(CorePage):
             with allure.step("Ожидаем закрытие модалки очистки всего архива"):
                 self.delete_confirm_clear_all_modal.should(be.hidden)
 
+        self.wait_for_data_sync(1)
+
         return self
 
     @allure.step("Нажатие кнопки CIS FORMULA и ожидание модалки")
@@ -592,6 +594,8 @@ class CisIndexTablePage(CorePage):
         Проверяет, что записи в архиве отсортированы по убыванию CIS Score.
         Первая запись должна иметь наивысший процент.
         """
+
+        self.wait_for_data_sync(1)
 
         web_elements = browser.driver.find_elements(By.CSS_SELECTOR, '.archive-row .cis-value')
         
