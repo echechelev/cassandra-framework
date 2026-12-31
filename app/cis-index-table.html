@@ -2321,7 +2321,7 @@
   function updateTelemetry(msg) {
     const tel = document.getElementById('dashboard-telemetry');
     if (tel) {
-      tel.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span style="color: #2ecc71;">${msg}</span>`;
+      tel.innerHTML = `> <span class="telemetry-cassan">CASSAN</span><span class="telemetry-dra">DRA</span>: <span data-wm-id="telemetry-message" style="color: #2ecc71;">${msg}</span>`;
     }
   }
 

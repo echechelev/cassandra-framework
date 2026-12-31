@@ -202,6 +202,7 @@ class CorePage:
         with allure.step("Выполняем refresh страницы"):
             browser.driver.refresh()
 
+        self.wait_for_data_sync(1)
         return self
 
     @allure.step("Нажатие кнопки 'Назад' в браузере")
@@ -210,6 +211,7 @@ class CorePage:
         with allure.step("Выполняем переход на предыдущую страницу"):
             browser.driver.back()
 
+        self.wait_for_data_sync(1)
         return self
 
     @allure.step("Попытка клика по неактивной кнопке")
@@ -228,6 +230,7 @@ class CorePage:
         ):
             button_element.click()
 
+        self.wait_for_data_sync(1)
         return self
 
     # endregion
@@ -492,8 +495,8 @@ class CorePage:
             f"Проверяем видимость {len(text_labels)} элементов: {state_lower}"
         ):
             for label in text_labels:
-                # filtered_by возвращает коллекцию, берем из неё первый элемент
-                target = elements.filtered_by(have.text(label)).first
+               
+                target = elements.by(have.text(label)).first
 
                 if state_lower == "visible":
                     target.should(be.visible)
