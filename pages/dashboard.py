@@ -1,3 +1,5 @@
+from typing import Any
+
 import allure
 from selene import be, browser, have
 from selenium.common.exceptions import (
@@ -434,8 +436,8 @@ class DashboardPage(CorePage):
         for name, panel, tooltip in panels:
             with allure.step(f"Проверка {name} (оффлайн, некликабельна, тултип скрыт)"):
                 panel.should(have.css_class("panel-offline"))
-                panel.should(have.css_property("pointer-events", "none"))
-                tooltip.should(have.css_property("display", "none"))
+                panel.should(have.css_property("pointer-events").value("none"))  # type: ignore
+                tooltip.should(have.css_property("display").value("none"))       # type: ignore
 
         return self
 
@@ -497,6 +499,47 @@ class DashboardPage(CorePage):
             assert actual_state["opacity"] == "0.5", (
                 f"opacity: expected '0.5', got '{actual_state['opacity']}'"
             )
+
+        return self
+
+    @allure.step(
+        "Проверка состояния элемента Дашборда по CSS-классам (panel-online / panel-offline)"
+    )
+    def verify_dashboard_element_state(
+        self,
+        element_or_dict: dict[Any, str] | Any,
+        expected_state: str | None = None,
+    ):
+        """
+        Проверяет, что элемент Дашборда виден и имеет заданное состояние,
+        определяемое CSS-классами (вместо HTML-атрибута disabled).
+
+        Используется для кнопок и панелей Дашборда, где блокировка реализована
+        через классы panel-offline / panel-online и CSS pointer-events.
+
+        :param element_or_dict: Selene элемент ИЛИ словарь {элемент: состояние}
+        :param expected_state: 'enabled' (panel-online) или 'disabled' (panel-offline)
+        """
+        if isinstance(element_or_dict, dict):
+            for el, state in element_or_dict.items():
+                self.verify_dashboard_element_state(el, state)
+            return self
+
+        if expected_state is None:
+            expected_state = "enabled"
+
+        state_lower = expected_state.lower()
+
+        if state_lower not in ("enabled", "disabled"):
+            raise ValueError(
+                f"❌ Неизвестное состояние: '{expected_state}'. Используйте: enabled, disabled"
+            )
+
+        with allure.step(f"Проверяем состояние элемента Дашборда: {state_lower}"):
+            if state_lower == "enabled":
+                element_or_dict.should(have.css_class("panel-online"))
+            elif state_lower == "disabled":
+                element_or_dict.should(have.css_class("panel-offline"))
 
         return self
 
