@@ -124,7 +124,6 @@ def galaxy(aurora: DashboardPage) -> Iterator[GalaxyMapPage]:
     """🔓 Открывает страницу карты галактик без ожидания аплинка и очищает Storage после теста."""
 
     aurora.fast_forward_uplink()
-    aurora.click_refresh_page()
 
     aurora.galaxy_map_btn.should(be.visible)
 
@@ -142,7 +141,6 @@ def flight(aurora: DashboardPage) -> Iterator[FlightCalcPage]:
     """🔓 Открывает страницу калькулятора полетов без ожидания аплинка и очищает Storage после теста."""
 
     aurora.fast_forward_uplink()
-    aurora.click_refresh_page()
 
     page = FlightCalcPage()
     page.open()
@@ -154,8 +152,8 @@ def flight(aurora: DashboardPage) -> Iterator[FlightCalcPage]:
 @pytest.fixture()
 def cis(aurora: DashboardPage) -> Iterator[CisIndexTablePage]:
     """🔓 Открывает страницу cis без ожидания аплинка и очищает Storage после теста."""
+
     aurora.fast_forward_uplink()
-    aurora.click_refresh_page()
 
     page = CisIndexTablePage()
     page.open()
@@ -169,7 +167,6 @@ def mission(aurora: DashboardPage) -> Iterator[MissionControlPage]:
     """🔓 Открывает страницу контроля миссий без ожидания аплинка и очищает Storage после теста."""
 
     aurora.fast_forward_uplink()
-    aurora.click_refresh_page()
 
     page = MissionControlPage()
     page.open()
@@ -205,7 +202,6 @@ def open_star_info(aurora: DashboardPage) -> Callable[[str, bool], StarInfoPage]
                          tech-panel (используется для тестов редиректа).
     """
     aurora.fast_forward_uplink()
-    aurora.click_refresh_page()
 
     def _factory(url_path: str, expect_redirect: bool = False) -> StarInfoPage:
         return StarInfoPage().open(url_path, expect_redirect=expect_redirect)
@@ -227,7 +223,6 @@ def open_planet(aurora: DashboardPage) -> Callable[[str, bool], PlanetPage]:
                          tech-panel (используется для тестов редиректа).
     """
     aurora.fast_forward_uplink()
-    aurora.click_refresh_page()
 
     def _factory(url_path: str, expect_redirect: bool = False) -> PlanetPage:
         return PlanetPage().open(url_path, expect_redirect=expect_redirect)
