@@ -779,34 +779,6 @@ class MissionControlPage(CorePage):
 
         return self
 
-    @allure.step("Проверка ключа(ей) в sessionStorage")
-    def verify_session_storage_key(self, keys: str | list[str], expected_present: bool = True):
-        """Универсальная проверка наличия/отсутствия ключа или списка ключей в sessionStorage.
-
-        Args:
-            keys: Имя ключа (str) или список имён (list[str]).
-            expected_present: True — ключ(и) должны присутствовать и содержать валидный JSON.
-                            False — ключ(и) должны отсутствовать.
-        """
-        keys_list = [keys] if isinstance(keys, str) else keys
-
-        for key in keys_list:
-            state = "присутствует и валиден" if expected_present else "отсутствует"
-            with allure.step(f"Проверяем ключ '{key}' (ожидается: {state})"):
-                value = browser.driver.execute_script(f"return sessionStorage.getItem('{key}');")
-
-                if expected_present:
-                    assert value is not None, (
-                        f"Key '{key}' is expected to be present in sessionStorage, but was not found."
-                    )   
-                    json.loads(value)
-                else:
-                    assert value is None, (
-                        f"Key '{key}' is expected to be absent from sessionStorage, but was found: {value}"
-                    )
-
-        return self
-
     @allure.step("Проверка содержимого sessionStorage")
     def verify_session_storage_content(self, key_name: str, expected_data: dict):
         """Проверяет, что в sessionStorage по указанному ключу хранятся ожидаемые данные.
