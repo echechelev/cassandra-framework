@@ -188,7 +188,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -216,7 +216,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
 
@@ -240,7 +240,7 @@
 
   - Переход: 
   
-    - Открыть страницу Access Restoration.
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
 
@@ -264,7 +264,7 @@
 
   - Переход: 
   
-    - Открыть страницу Access Restoration.
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
 
@@ -288,7 +288,7 @@
 
   - Переход: 
   
-    - Открыть страницу Access Restoration.
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
 
@@ -316,7 +316,7 @@
 
   - Переход: 
     
-    - Открыть страницу Access Restoration.
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
 
@@ -340,7 +340,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие:
 
@@ -368,7 +368,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -394,7 +394,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -416,7 +416,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -430,7 +430,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -446,7 +446,7 @@
 
   - Переход: 
   
-    - Открыть страницу Access Restoration.
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -466,7 +466,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -480,7 +480,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -500,7 +500,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -520,7 +520,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -540,7 +540,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
 
@@ -560,7 +560,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -574,7 +574,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -588,7 +588,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -602,7 +602,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
@@ -616,7 +616,7 @@
 
   - Переход: 
   
-    - Открыть страницу "Access Restoration".
+    - Перейти на страницу "Access-restoration.html".
 
   - Действие: 
   
