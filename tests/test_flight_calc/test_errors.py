@@ -5,19 +5,21 @@ from pages.flight_calc import FlightCalcPage
 from tests import data
 
 
-@allure.id("CAS-01")
+@allure.id("FC-ERR-01")
 @allure.title("🚫 Редирект при отсутствии данных в sessionStorage")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "flight-calc")
-@pytest.mark.regress
 @pytest.mark.flight_calc
-@pytest.mark.errors_ui
+@pytest.mark.regress
+@pytest.mark.errors
 def test_access_denied_redirect_on_empty_storage():
     """
     Сценарий:
-    1. Перейти на страницу 'Flight calc page'.
-    2. Проверить: текст телеметрии становится красным и содержит '> ACCESS DENIED. REDIRECTING...'
-    3. Проверить: через 1.5 сек происходит автоматический редирект на 'login.html'.
+    1. Перейти на страницу "login.html".
+    2. Очистить sessionStorage (удалить currentUser).
+    3. Перейти на страницу "Flight-calc.html" и перезагрузить её.
+    4. Проверить: текст и цвет телеметрии (ошибка доступа).
+    5. Проверить: происходит автоматический редирект на "login.html".
     """
 
     # ⚡ ACT
@@ -25,27 +27,27 @@ def test_access_denied_redirect_on_empty_storage():
     flight.open_unauthenticated(data.FLIGHT_CALC_URL)
 
     # ✅ ASSERT
+    flight.verify_telemetry_message_color(red=True)
     flight.verify_text(flight.system_telemetry, data.RED_TELEMETRY_ACCESS_DENIED)
-    flight.verify_telemetry_color_with_cassandra(red=True)
     flight.wait_for_url(data.LOGIN_URL)
 
 
-@allure.id("CAS-02")
+@allure.id("FC-ERR-02")
 @allure.title("💥  Обработка поврежденных данных в 'sessionStorage'")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "flight-calc")
-@pytest.mark.regress
 @pytest.mark.flight_calc
-@pytest.mark.errors_ui
+@pytest.mark.regress
+@pytest.mark.errors
 def test_redirect_corrupted_session_mission_control(login):
     """
     Сценарий:
-    1. Перейти на страницу 'Login Page'.
+    1. Перейти на страницу "login.html".
     2. Установить в sessionStorage невалидный JSON под ключом 'currentUser'.
-    3. Перейти на страницу 'Flight calc page'.
-    4. Проверить: телеметрия отображает красным цветом '> DATA CORRUPTED. REDIRECTING...'.
-    5. Проверить: через 2.0 сек происходит редирект на login.html.
-    6. Проверить: ключ 'currentUser' удалён из 'sessionStorage'.
+    3. Перейти на страницу "Flight-calc.html".
+    4. Проверить: текст и цвет телеметрии.
+    5. Проверить: происходит редирект на "login.html".
+    6. Проверить: ключ 'currentUser' удалён из sessionStorage после редиректа.
     """
 
     # ⚡ ACT
@@ -55,51 +57,49 @@ def test_redirect_corrupted_session_mission_control(login):
     flight.open()
 
     # ✅ ASSERT
+    flight.verify_telemetry_message_color(red=True)
     flight.verify_text(flight.system_telemetry, data.RED_TELEMETRY_DATA_CORRUPTED)
-    flight.verify_telemetry_color_with_cassandra(red=True)
     flight.wait_for_url(data.LOGIN_URL)
     flight.verify_user_data_in_storage(check_session=True, should_exist=False)
 
 
-@allure.id("CAS-03")
-@allure.title("🚫 Валидация отсутствия выбора системы")
+@allure.id("FC-ERR-03")
+@allure.title("🚫 Нельзя произвести расчет без выбора системы")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "flight-calc")
-@pytest.mark.regress
 @pytest.mark.flight_calc
-@pytest.mark.errors_ui
-def test_validate_empty_system_selection(flight):
+@pytest.mark.regress
+@pytest.mark.errors
+def test_cannot_calculate_without_system(flight):
     """
     Сценарий:
-    1. Перейти на страницу 'Flight calc page'.
-    2. Не выбирать системы, выбрать корабль Вояджер.
-    3. Кликнуть на data-wm-id="start-btn".
-    4. Проверить: открывается Alert Modal с текстом "Please select both Departure and Arrival systems first.".
+    1. Нажать на кнопку "Start".
+    2. Проверить: открывается модальное окно с предупреждением.
+    3. Проверить: текст предупреждения соответствует ожидаемому.
     """
 
     # ⚡ ACT
-    flight.select_ship(voyager=True)
     flight.click_start_calc()
 
     # ✅ ASSERT
+    flight.verify_element_visibility(flight.alert_modal, "visible")
     flight.verify_text(flight.alert_modal, data.CALC_MODAL_SELECT_SYSTEMS)
 
 
-@allure.id("CAS-04")
-@allure.title("🚫 Валидация отсутствия выбора планеты")
+@allure.id("FC-ERR-04")
+@allure.title("🚫 Нельзя произвести расчет без выбора планеты")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "flight-calc")
-@pytest.mark.regress
 @pytest.mark.flight_calc
-@pytest.mark.errors_ui
-def test_validate_empty_planet_selection(flight):
+@pytest.mark.regress
+@pytest.mark.errors
+def test_cannot_calculate_without_planet(flight):
     """
     Сценарий:
-    1. Перейти на страницу 'Flight calc page'.
-    2. Выбрать систему "Sol" в поле Dep System.
-    3. Выбрать систему "Sol" в поле Arr System.
-    4. Кликнуть на кнопку 'Start'
-    5. Проверить: открывается Alert Modal с текстом "Please select both Departure and Arrival planets.".
+    1. Выбрать системы в секциях отправления и прибытия (Dep System / Arr System).
+    2. Нажать на кнопку "Start".
+    3. Проверить: открывается модальное окно с предупреждением.
+    4. Проверить: текст предупреждения соответствует ожидаемому.
     """
 
     # ⚡ ACT
@@ -108,95 +108,108 @@ def test_validate_empty_planet_selection(flight):
     flight.click_start_calc()
 
     # ✅ ASSERT
+    flight.verify_element_visibility(flight.alert_modal, "visible")
     flight.verify_text(flight.alert_modal, data.CALC_MODAL_SELECT_PLANETS)
 
 
-@allure.id("CAS-05")
-@allure.title("🚫 Валидация отсутствия выбора корабля")
+@allure.id("FC-ERR-05")
+@allure.title("🚫 Нельзя произвести расчет без выбора корабля")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "flight-calc")
-@pytest.mark.regress
 @pytest.mark.flight_calc
-@pytest.mark.errors_ui
-def test_validation_of_missing_vessel_selection(flight):
+@pytest.mark.regress
+@pytest.mark.errors
+def test_cannot_calculate_without_vessel(flight):
     """
     Сценарий:
-    1. Перейти на страницу 'Flight calc page'.
-    2. Выбрать маршрут Earth → Mars..
-    3. Не выбирая корабль, кликнуть на data-wm-id="start-btn".
-    4. Проверить: открывается Alert Modal с текстом "Please select a Vessel Class."
+    1. Выбрать системы в секциях отправления и прибытия (Dep System / Arr System).
+    2. Выбрать планеты в секциях отправления и прибытия (Dep Planet / Arr Planet).
+    3. Нажать на кнопку "Start".
+    4. Проверить: открывается модальное окно с предупреждением.
+    5. Проверить: текст предупреждения соответствует ожидаемому.
     """
 
+    # 🎬 ARRANGE
+    flight.fill_systems_and_planets(
+        dep_system=data.SOL_CALC_ID_SYSTEM,
+        dep_planet=data.EARTH_CALC_SELECT,
+        arr_system=data.SOL_CALC_ID_SYSTEM,
+        arr_planet=data.MARS_CALC_SELECT,
+    )
+
     # ⚡ ACT
-    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight.select_arr_planet(data.MARS_CALC_SELECT)
     flight.click_start_calc()
 
     # ✅ ASSERT
+    flight.verify_element_visibility(flight.alert_modal, "visible")
     flight.verify_text(flight.alert_modal, data.CALC_MODAL_SELECT_VESSEL)
 
 
-@allure.id("CAS-06")
-@allure.title("⚠️ Попытка полета внутри системы Sol на Light Drive")
+@allure.id("FC-ERR-06")
+@allure.title("⚠️ Попытка полета внутри системы Light Drive")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "flight-calc")
-@pytest.mark.regress
 @pytest.mark.flight_calc
-@pytest.mark.errors_ui
-def test_intra_system_sol_light_drive_warning(flight):
+@pytest.mark.regress
+@pytest.mark.errors
+def test_intra_system_light_drive_warning(flight):
     """
     Сценарий:
-    1. Перейти на страницу 'Flight calc page'.
-    2. Выбрать систему "Sol" в поле Dep System.
-    3. Выбрать планету 'Earth' в поле Dep Planet.
-    4. Выбрать систему "Sol" в поле Arr System.
-    5. Выбрать планету 'Mars' в поле Arr Planet.
-    6. Выбрать тип корабля 'Light Drive (0.1 c)'.
-    7. Нажать кнопку 'Start'.
-    8. Проверить: в выдаче появляется модальное окно "Distance: 0.000031 light-years (minimum required: 1.0 ly)".
+    1. Выбрать системы в секциях отправления и прибытия (Dep System / Arr System).
+    2. Выбрать планеты в секциях отправления и прибытия (Dep Planet / Arr Planet).
+    3. Выбрать тип корабля 'Light Drive (0.1 c)'.
+    4. Нажать кнопку 'Start'.
+    5. Проверить: открывается модальное окно с ошибкой.
+    6. Проверить: текст предупреждения соответствует ожидаемому.
     """
 
-    # ⚡ ACT
-    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight.select_arr_planet(data.MARS_CALC_SELECT)
+    # 🎬 ARRANGE
+    flight.fill_systems_and_planets(
+        dep_system=data.SOL_CALC_ID_SYSTEM,
+        dep_planet=data.EARTH_CALC_SELECT,
+        arr_system=data.SOL_CALC_ID_SYSTEM,
+        arr_planet=data.MARS_CALC_SELECT,
+    )
     flight.select_ship(light=True)
-    flight.click_start_calc()
-
-    # ✅ ASSERT
-    flight.verify_text(flight.warning_modal, data.CALC_MODAL_WARNING_EARTH_MARS)
-
-
-@allure.id("CAS-07")
-@allure.title("⚠️ Попытка полета внутри системы Sol на Warp Drive")
-@allure.label("owner", "Evgeniy Chechelev")
-@allure.label("feature", "flight-calc")
-@pytest.mark.regress
-@pytest.mark.flight_calc
-@pytest.mark.errors_ui
-def test_intra_system_sol_warp_drive_warning(flight):
-    """
-    Сценарий:
-    1. Перейти на страницу 'Flight calc page'.
-    2. Выбрать систему "Sol" в поле Dep System.
-    3. Выбрать планету 'Earth' в поле Dep Planet.
-    4. Выбрать систему "Sol" в поле Arr System.
-    5. Выбрать планету 'Mars' в поле Arr Planet.
-    6. ВВыбрать тип корабля 'Warp Drive (0.5 c)'.
-    7. Нажать кнопку 'Start'.
-    8. Проверить: в выдаче появляется модальное окно "Distance: 0.000031 light-years (minimum required: 1.0 ly)".
-    """
 
     # ⚡ ACT
-    flight.select_dep_system(data.SOL_CALC_ID_SYSTEM)
-    flight.select_dep_planet(data.EARTH_CALC_SELECT)
-    flight.select_arr_system(data.SOL_CALC_ID_SYSTEM)
-    flight.select_arr_planet(data.MARS_CALC_SELECT)
-    flight.select_ship(warp=True)
     flight.click_start_calc()
 
     # ✅ ASSERT
-    flight.verify_text(flight.warning_modal, data.CALC_MODAL_WARNING_EARTH_MARS)
+    flight.verify_element_visibility(flight.warning_modal, "visible")
+    flight.verify_text(flight.warning_modal, data.CALC_MODAL_WARNING_MIN_DISTANCE)
+
+
+@allure.id("FC-ERR-07")
+@allure.title("⚠️ Попытка полета внутри системы на Warp Drive")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "flight-calc")
+@pytest.mark.flight_calc
+@pytest.mark.regress
+@pytest.mark.errors
+def test_intra_system_warp_drive_warning(flight):
+    """
+    Сценарий:
+    1. Выбрать системы в секциях отправления и прибытия (Dep System / Arr System).
+    2. Выбрать планеты в секциях отправления и прибытия (Dep Planet / Arr Planet).
+    3. Выбрать тип корабля 'Warp Drive (0.5 c)'.
+    4. Нажать кнопку 'Start'.
+    5. Проверить: открывается модальное окно с ошибкой.
+    6. Проверить: текст предупреждения соответствует ожидаемому.
+    """
+
+    # 🎬 ARRANGE
+    flight.fill_systems_and_planets(
+        dep_system=data.SOL_CALC_ID_SYSTEM,
+        dep_planet=data.EARTH_CALC_SELECT,
+        arr_system=data.SOL_CALC_ID_SYSTEM,
+        arr_planet=data.MARS_CALC_SELECT,
+    )
+    flight.select_ship(warp=True)
+
+    # ⚡ ACT
+    flight.click_start_calc()
+
+    # ✅ ASSERT
+    flight.verify_element_visibility(flight.warning_modal, "visible")
+    flight.verify_text(flight.warning_modal, data.CALC_MODAL_WARNING_MIN_DISTANCE)

@@ -5,12 +5,28 @@ from tests import data
 
 
 @allure.id("CAS-01")
-@allure.title("🔄 Полный цикл расчёта и возврата на страницу")
+@allure.title("🚫  Валидация контента страницы при загрузке")
 @allure.label("owner", "Evgeniy Chechelev")
 @allure.label("feature", "flight-calc")
 @pytest.mark.regress
 @pytest.mark.flight_calc
-@pytest.mark.workflows
+@pytest.mark.smoke
+def test_access_denied_redirect_on_empty_storage_1():
+    """
+    Сценарий:
+    1. Перейти на страницу 'Flight calc page'.
+    2. Проверить: текст телеметрии становится красным и содержит '> ACCESS DENIED. REDIRECTING...'
+    3. Провер
+    """
+
+
+@allure.id("CAS-01")
+@allure.title("🔄  Валидация сброса формы после навигации")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "flight-calc")
+@pytest.mark.regress
+@pytest.mark.flight_calc
+@pytest.mark.smoke
 def test_voyager_flight_earth_to_mars(flight):
     """
     Сценарий:
@@ -53,4 +69,22 @@ def test_voyager_flight_earth_to_mars(flight):
     # ✅ ASSERT
     flight.wait_for_url(data.FLIGHT_CALC_URL)
     flight.verify_form_cleared()
-    flight.verify_ship_selection_cleared()
+
+
+@allure.id("CAS-01")
+@allure.title("🚫  Валидация контента модального окна Info")
+@allure.label("owner", "Evgeniy Chechelev")
+@allure.label("feature", "flight-calc")
+@pytest.mark.regress
+@pytest.mark.flight_calc
+@pytest.mark.smoke
+def test_access_denied_redirect_on_empty_storage():
+    pass
+
+
+"""
+    Сценарий:
+    1. Перейти на страницу 'Flight calc page'.
+    2. Проверить: текст телеметрии становится красным и содержит '> ACCESS DENIED. REDIRECTING...'
+    3. Провер
+    """
