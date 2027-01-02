@@ -530,7 +530,7 @@ CALC_MODAL_SELECT_SYSTEMS = "Please select both Departure and Arrival systems fi
 CALC_MODAL_SELECT_PLANETS = "Please select both Departure and Arrival planets."
 CALC_MODAL_SELECT_VESSEL = "Please select a Vessel Class."
 CALC_MODAL_INFO = "Flight Calculation Methodology"
-CALC_MODAL_WARNING_EARTH_MARS = (
+CALC_MODAL_WARNING_MIN_DISTANCE = (
     "Distance: 0.000031 light-years (minimum required: 1.0 ly)"
 )
 

@@ -113,7 +113,7 @@ class FlightCalcPage(CorePage):
             self.arr_system_select.should(have.value(system_name))
 
         return self
-    
+
     @allure.step("Выбор планеты прибытия")
     def select_arr_planet(self, planet_name: str):
         """Выбирает планету прибытия из выпадающего списка."""
@@ -157,7 +157,9 @@ class FlightCalcPage(CorePage):
             name for name, (_, is_selected) in ship_buttons.items() if is_selected
         ]
 
-        with allure.step(f"Выбираем класс корабля: {selected if selected else 'НЕ УКАЗАН'}"):
+        with allure.step(
+            f"Выбираем класс корабля: {selected if selected else 'НЕ УКАЗАН'}"
+        ):
             assert len(selected) == 1, (
                 f"Выбрано {len(selected)} классов корабля: {selected}. "
                 "Необходимо передать True ровно в один аргумент."
@@ -172,7 +174,7 @@ class FlightCalcPage(CorePage):
     # endregion
 
     # ========================================================================
-    # region 3️⃣ 🖱️ Методы для кнопок 
+    # region 3️⃣ 🖱️ Методы для кнопок
     # ========================================================================
     @allure.step("Нажатие кнопки Start")
     def click_start_calc(self):
@@ -195,40 +197,43 @@ class FlightCalcPage(CorePage):
         """Нажимает кнопку очистки полей."""
         with allure.step("Кликаем по кнопке Clear"):
             self._click(self.clear_btn, "Clear")
-            
+
         return self
 
     # endregion
 
     # ========================================================================
     # region 4️⃣ ✅ ПРОВЕРКИ СОСТОЯНИЙ
-    # ========================================================================   
+    # ========================================================================
     @allure.step("Проверка заполнения списка планет отправления")
     def verify_dep_planets_populated(
         self,
         system_id: str,
         expected_planet_id: str | None = None,
-        unexpected_planet_id: str | None = None,
+        unexpected_planet_ids: list[str] | None = None,
     ):
         """Проверяет наличие и/или отсутствие конкретных планет в селекте отправления.
 
         Args:
             system_id: ID системы (для логирования).
             expected_planet_id: ID планеты, которая ДОЛЖНА быть в списке (опционально).
-            unexpected_planet_id: ID планеты, которой НЕ ДОЛЖНО быть в списке (опционально).
+            unexpected_planet_ids: Список ID планет, которых НЕ ДОЛЖНО быть в списке (опционально).
         """
-        with allure.step(f"Проверяем корректность списка планет для системы '{system_id}'"):
+        with allure.step(
+            f"Проверяем корректность списка планет для системы '{system_id}'"
+        ):
             if expected_planet_id:
                 with allure.step(f"Ожидаем наличие планеты: {expected_planet_id}"):
                     self.dep_planet_select.element(
                         f'option[value="{expected_planet_id}"]'
                     ).should(be.present)
 
-            if unexpected_planet_id:
-                with allure.step(f"Ожидаем отсутствие планеты: {unexpected_planet_id}"):
-                    self.dep_planet_select.element(
-                        f'option[value="{unexpected_planet_id}"]'
-                    ).should(be.absent)
+            if unexpected_planet_ids:
+                for planet_id in unexpected_planet_ids:
+                    with allure.step(f"Ожидаем отсутствие планеты: {planet_id}"):
+                        self.dep_planet_select.element(
+                            f'option[value="{planet_id}"]'
+                        ).should(be.absent)
 
         return self
 
@@ -237,27 +242,30 @@ class FlightCalcPage(CorePage):
         self,
         system_id: str,
         expected_planet_id: str | None = None,
-        unexpected_planet_id: str | None = None,
+        unexpected_planet_ids: list[str] | None = None,
     ):
         """Проверяет наличие и/или отсутствие конкретных планет в селекте прибытия.
 
         Args:
             system_id: ID системы (для логирования).
             expected_planet_id: ID планеты, которая ДОЛЖНА быть в списке (опционально).
-            unexpected_planet_id: ID планеты, которой НЕ ДОЛЖНО быть в списке (опционально).
+            unexpected_planet_ids: Список ID планет, которых НЕ ДОЛЖНО быть в списке (опционально).
         """
-        with allure.step(f"Проверяем корректность списка планет для системы '{system_id}' в Arr Planet"):
+        with allure.step(
+            f"Проверяем корректность списка планет для системы '{system_id}' в Arr Planet"
+        ):
             if expected_planet_id:
                 with allure.step(f"Ожидаем наличие планеты: {expected_planet_id}"):
                     self.arr_planet_select.element(
                         f'option[value="{expected_planet_id}"]'
                     ).should(be.present)
 
-            if unexpected_planet_id:
-                with allure.step(f"Ожидаем отсутствие планеты: {unexpected_planet_id}"):
-                    self.arr_planet_select.element(
-                        f'option[value="{unexpected_planet_id}"]'
-                    ).should(be.absent)
+            if unexpected_planet_ids:
+                for planet_id in unexpected_planet_ids:
+                    with allure.step(f"Ожидаем отсутствие планеты: {planet_id}"):
+                        self.arr_planet_select.element(
+                            f'option[value="{planet_id}"]'
+                        ).should(be.absent)
 
         return self
 
@@ -276,7 +284,9 @@ class FlightCalcPage(CorePage):
             ]
 
             for select_element, expected_text in fields_to_check:
-                select_element.element('option:checked').should(have.text(expected_text))
+                select_element.element("option:checked").should(
+                    have.text(expected_text)
+                )
 
         return self
 
@@ -287,7 +297,9 @@ class FlightCalcPage(CorePage):
             active_count = browser.driver.execute_script(
                 "return document.querySelectorAll('.ship-option.active').length"
             )
-            assert active_count == 0, f"Найдено {active_count} активных кнопок кораблей!"
+            assert (
+                active_count == 0
+            ), f"Найдено {active_count} активных кнопок кораблей!"
 
         return self
 
@@ -299,15 +311,51 @@ class FlightCalcPage(CorePage):
 
             actual_text = browser.driver.find_element(By.ID, "result-time").text
 
-            numbers = re.findall(r'\d+', actual_text)
-            assert len(numbers) == 3, (
-                f"В тексте '{actual_text}' найдено {len(numbers)} чисел вместо 3."
-            )
+            numbers = re.findall(r"\d+", actual_text)
+            assert (
+                len(numbers) == 3
+            ), f"В тексте '{actual_text}' найдено {len(numbers)} чисел вместо 3."
 
-            assert int(numbers[0]) == years, f"Несовпадение лет: ожидалось {years}, получено {numbers[0]}"
-            assert int(numbers[1]) == months, f"Несовпадение месяцев: ожидалось {months}, получено {numbers[1]}"
-            assert int(numbers[2]) == days, f"Несовпадение дней: ожидалось {days}, получено {numbers[2]}"
+            assert (
+                int(numbers[0]) == years
+            ), f"Несовпадение лет: ожидалось {years}, получено {numbers[0]}"
+            assert (
+                int(numbers[1]) == months
+            ), f"Несовпадение месяцев: ожидалось {months}, получено {numbers[1]}"
+            assert (
+                int(numbers[2]) == days
+            ), f"Несовпадение дней: ожидалось {days}, получено {numbers[2]}"
 
         return self
-    
+
+    # endregion
+
+    # ========================================================================
+    # region 4️⃣ 🛠️ ХЕЛПЕРЫ
+    # ========================================================================
+
+    @allure.step("Заполнение секций отправления и прилета")
+    def fill_systems_and_planets(
+        self,
+        dep_system: str,
+        dep_planet: str,
+        arr_system: str,
+        arr_planet: str,
+    ):
+        """Заполняет секции отправления и прилета
+
+        Args:
+            dep_system - система отправления.
+            dep_planet - планета отправления.
+            arr_system - система прибытия.
+            arr_planet - планета прибытия.
+        """
+
+        self.select_dep_system(system_name=dep_system)
+        self.select_dep_planet(planet_name=dep_planet)
+        self.select_arr_system(system_name=arr_system)
+        self.select_arr_planet(planet_name=arr_planet)
+
+        return self
+
     # endregion
